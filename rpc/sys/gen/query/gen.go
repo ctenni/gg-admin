@@ -16,34 +16,39 @@ import (
 )
 
 var (
-	Q       = new(Query)
-	SysUser *sysUser
+	Q           = new(Query)
+	SysUser     *sysUser
+	SysUserInfo *sysUserInfo
 )
 
 func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 	*Q = *Use(db, opts...)
 	SysUser = &Q.SysUser
+	SysUserInfo = &Q.SysUserInfo
 }
 
 func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 	return &Query{
-		db:      db,
-		SysUser: newSysUser(db, opts...),
+		db:          db,
+		SysUser:     newSysUser(db, opts...),
+		SysUserInfo: newSysUserInfo(db, opts...),
 	}
 }
 
 type Query struct {
 	db *gorm.DB
 
-	SysUser sysUser
+	SysUser     sysUser
+	SysUserInfo sysUserInfo
 }
 
 func (q *Query) Available() bool { return q.db != nil }
 
 func (q *Query) clone(db *gorm.DB) *Query {
 	return &Query{
-		db:      db,
-		SysUser: q.SysUser.clone(db),
+		db:          db,
+		SysUser:     q.SysUser.clone(db),
+		SysUserInfo: q.SysUserInfo.clone(db),
 	}
 }
 
@@ -57,18 +62,21 @@ func (q *Query) WriteDB() *Query {
 
 func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 	return &Query{
-		db:      db,
-		SysUser: q.SysUser.replaceDB(db),
+		db:          db,
+		SysUser:     q.SysUser.replaceDB(db),
+		SysUserInfo: q.SysUserInfo.replaceDB(db),
 	}
 }
 
 type queryCtx struct {
-	SysUser ISysUserDo
+	SysUser     ISysUserDo
+	SysUserInfo ISysUserInfoDo
 }
 
 func (q *Query) WithContext(ctx context.Context) *queryCtx {
 	return &queryCtx{
-		SysUser: q.SysUser.WithContext(ctx),
+		SysUser:     q.SysUser.WithContext(ctx),
+		SysUserInfo: q.SysUserInfo.WithContext(ctx),
 	}
 }
 

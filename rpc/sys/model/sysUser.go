@@ -6,7 +6,6 @@ import (
 
 type SysUser struct {
 	BmsBaseModel
-	ID           int64  `json:"id" gorm:"primaryKey;autoIncrement:true;comment:主键ID"`
 	Mobile       string `json:"mobile"  gorm:"size:11;comment:用户手机号/账号;"`
 	Password     string `json:"-"  gorm:"size:255;comment:用户登录密码"`
 	SysType      int64  `json:"sysType" gorm:"type:int(1);comment:系统类型 1平台管理 2商家 3用户;"`
@@ -26,7 +25,7 @@ type SysUser struct {
 	UpdatedBy    string     `json:"updatedBy" gorm:"size:50;comment:更新者"`
 	IsDeleted    int64      ` json:"isDeleted" gorm:"column:is_deleted;not null;comment:是否删除  0：否  1：是" json:"is_deleted"` // 是否删除  0：否  1：是
 
-	//SysUserInfo SysUserInfo `json:"SysUserInfo" gorm:"foreignKey:UserID;references:ID;comment:用户信息"`
+	SysUserInfo SysUserInfo `json:"SysUserInfo" gorm:"-;foreignKey:UserID;references:ID;comment:用户信息"`
 }
 
 /*
