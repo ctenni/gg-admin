@@ -1,0 +1,30 @@
+package config
+
+import (
+	"github.com/zeromicro/go-zero/core/stores/redis"
+	"github.com/zeromicro/go-zero/rest"
+	"github.com/zeromicro/go-zero/zrpc"
+)
+
+type Config struct {
+	rest.RestConf
+	Auth           JwtAuthConf
+	CustomRedis    CustomRedisConf
+	ImportExcelCtl ImportExcelCtlConf
+	SysRpc         zrpc.RpcClientConf
+}
+
+type JwtAuthConf struct {
+	AccessSecret string
+	AccessExpire int
+}
+
+type CustomRedisConf struct {
+	redis.RedisConf
+	KeyExpire int `json:"keyExpire"`
+}
+
+type ImportExcelCtlConf struct {
+	MasRows      int    `json:"masRows"`
+	TemplatePath string `json:"templatePath"`
+}

@@ -227,13 +227,13 @@ func (s sysUserInfoDo) DeleteRealByID(id int64) (err error) {
 }
 
 // 根据userID获取用户信息
-// select * from @@table where open_id = @openID
+// select * from @@table where user_id = @userID
 func (s sysUserInfoDo) GetByuserID(userID int64) (result model.SysUserInfo, err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
-	params = append(params, openID)
-	generateSQL.WriteString("根据userID获取用户信息 select * from sys_user_info where open_id = ? ")
+	params = append(params, userID)
+	generateSQL.WriteString("根据userID获取用户信息 select * from sys_user_info where user_id = ? ")
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert

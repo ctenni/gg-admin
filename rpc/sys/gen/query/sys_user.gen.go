@@ -267,18 +267,14 @@ func (s sysUserDo) DeleteRealByID(id int64) (err error) {
 	return
 }
 
-// //根据id查询
-// //select * from @@table where id = @id
-// QuerierBase
 // 根据手机号查询
 // select * from @@table where mobile = @mobile
 func (s sysUserDo) GetByMobile(mobile string) (result model.SysUser, err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
-	params = append(params, id)
 	params = append(params, mobile)
-	generateSQL.WriteString("//根据id查询 //select * from sys_user where id = ? QuerierBase 根据手机号查询 select * from sys_user where mobile = ? ")
+	generateSQL.WriteString("根据手机号查询 select * from sys_user where mobile = ? ")
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert

@@ -1,0 +1,133 @@
+info(
+    desc: "用户信息"
+    author: "liufeihua"
+    email: "1002219331@qq.com"
+)
+
+//message SysUser {
+//  int64 ID = 1;
+//  string Mobile = 2;
+//  int64 SysType = 3;
+//  string OpenID = 4;
+//  string UnionID = 5;
+//  int64 IsFirstLogin = 6;
+//  int64 Status = 7;
+//  int64 DeptID = 8;
+//  string Remark = 9;
+//  string LoginTime = 10;
+//  string LoginIp = 11;
+//  string LoginOs = 12;
+//  string LoginBrowser = 13;
+//  string CreatedBy = 14;
+//  string UpdatedBy = 15;
+//  int64 IsDeleted = 16;
+//}
+//message SysUserInfo{
+//  int64 UserID = 1;
+//  string Nickname = 2;
+//  string MobileCountryCode = 3;
+//  string Email = 4;
+//  int64 Age = 5;
+//  int64 Sex = 6;
+//  string Avatar = 7;
+//}
+
+
+type (
+    SysUser {
+        ID int64 `json:"id"`
+        Mobile string `json:"mobile"`
+        SysType int64 `json:"sysType"`
+        OpenID string `json:"openID"`
+        UnionID string `json:"unionID"`
+        IsFirstLogin int64 `json:"isFirstLogin"`
+        Status int64 `json:"status"`
+        DeptID int64 `json:"deptID"`
+        Remark string `json:"remark"`
+        LoginTime string `json:"loginTime"`
+        LoginIp string `json:"loginIp"`
+        LoginOs string `json:"loginOs"`
+        LoginBrowser string `json:"loginBrowser"`
+        CreatedBy string `json:"createdBy"`
+        UpdatedBy string `json:"updatedBy"`
+        IsDeleted int64 `json:"isDeleted"`
+    }
+    SysUserInfo {
+        UserID int64 `json:"userID"`
+        Nickname string `json:"nickname"`
+        MobileCountryCode string `json:"mobileCountryCode"`
+        Email string `json:"email"`
+        Age int64 `json:"age"`
+        Sex int64 `json:"sex"`
+        Avatar string `json:"avatar"`
+    }
+    RegisterReq {
+        Mobile string `json:"mobile"`
+        Password string `json:"password"`
+        CaptchaId string `json:"captchaId"`
+        CaptchaVal string `json:"captchaVal"`
+        SysType int64 `json:"sysType,options=1|2|3"`
+    }
+    RegisterResp {
+        AccessToken string `json:"accessToken"`
+        AccessExpire int64 `json:"accessExpire"`
+        RefreshAfter int64 `json:"refreshAfter"`
+        SysUserInfo SysUserInfo `json:"sysUserInfo"`
+    }
+
+    CaptchaReq {
+    }
+
+    CaptchaResp {
+        CaptchaId string `json:"captchaId"`
+        PicPath string `json:"picPath"`
+        CaptchaLength int64 `json:"captchaLength"`
+        OpenCaptcha bool `json:"openCaptcha"`
+    }
+
+    LoginReq {
+        Mobile string `json:"mobile"`
+        Password string `json:"password"`
+        CaptchaId string `json:"captchaId"`
+        CaptchaVal string `json:"captchaVal"`
+        SysType int64 `json:"sysType,options=1"`
+    }
+    LoginResp {
+        AccessToken string `json:"accessToken"`
+        AccessExpire int64 `json:"accessExpire"`
+        RefreshAfter int64 `json:"refreshAfter"`
+        SysUserInfo SysUserInfo `json:"sysUserInfo"`
+    }
+)
+
+
+//@server(
+//    prefix:     /admin-api/sys/user
+//    group:      sys/user
+//    jwt: Auth
+//    middleware: CheckUrl
+//)
+//service admin-api {
+//    //获取用户信息
+//    @handler GetUserInfo
+//    get /getUserInfo returns (userInfoResp)
+//}
+
+@server(
+    prefix: /admin-api/sys/user
+    group: sys/user
+)
+service admin-api {
+    @doc "验证码"
+    @handler captcha
+    post /captcha (CaptchaReq) returns (CaptchaResp)
+
+    @doc "注册"
+    @handler register
+    post /register (RegisterReq) returns (RegisterResp)
+
+    @doc "login"
+    @handler login
+    post /login (LoginReq) returns (LoginResp)
+}
+

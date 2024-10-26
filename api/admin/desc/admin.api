@@ -1,0 +1,15 @@
+syntax = "v1"
+
+info (
+	title:   "admin 管理端 api"
+	desc:    "admin 管理端 api"
+	author:  "ctenni"
+	email:   ""
+	date:    "2024-10-26"
+	version: "v1"
+)
+
+import (
+	"sys/user.api"
+)
+

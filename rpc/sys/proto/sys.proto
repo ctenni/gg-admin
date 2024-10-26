@@ -2,4 +2,97 @@ syntax = "proto3";
 
 package sysclient;
 
-option go_package = "sysclient";
+option go_package = "./sysclient";
+
+//======================sysUser======================
+message SysUser {
+  int64 ID = 1;
+  string Mobile = 2;
+  int64 SysType = 3;
+  string OpenID = 4;
+  string UnionID = 5;
+  int64 IsFirstLogin = 6;
+  int64 Status = 7;
+  int64 DeptID = 8;
+  string Remark = 9;
+  string LoginTime = 10;
+  string LoginIp = 11;
+  string LoginOs = 12;
+  string LoginBrowser = 13;
+  string CreatedBy = 14;
+  string UpdatedBy = 15;
+  int64 IsDeleted = 16;
+}
+message SysUserInfo{
+  int64 UserID = 1;
+  string Nickname = 2;
+  string MobileCountryCode = 3;
+  string Email = 4;
+  int64 Age = 5;
+  int64 Sex = 6;
+  string Avatar = 7;
+}
+
+message CaptchaReq {
+}
+message CaptchaResp {
+  string CaptchaId = 1;
+  string PicPath = 2;
+  int64 CenterLength = 3;
+  bool OpenCaptcha = 4;
+}
+message VerifyCaptchaReq{
+  string CaptchaId = 1;
+  string CaptchaVal = 2;
+}
+message VerifyCaptchaResp{
+  bool CaptchaOk = 1;
+}
+
+message RegisterReq {
+  string Mobile = 1;
+  string Password = 2;
+  string CaptchaId = 3;
+  string CaptchaVal = 4;
+  int64 SysType = 5;
+}
+
+message RegisterResp {
+  string AccessToken = 1;
+  int64 AccessExpire = 2;
+  int64 RefreshAfter = 3;
+}
+message SysUserLoginReq {
+  string Mobile = 1;
+  string Password = 2;
+  string CaptchaId = 3;
+  string CaptchaVal = 4;
+  int64 SysType = 5;
+}
+message SysUserLoginResp {
+  string AccessToken = 1;
+  int64 AccessExpire = 2;
+  int64 RefreshAfter = 3;
+  SysUserInfo UserInfo = 4;
+}
+message LoginXcxReq {
+  string Code = 1;
+  int64 SysType = 2;
+}
+message LoginXcxResp {
+  string AccessToken = 1;
+  int64 AccessExpire = 2;
+  int64 RefreshAfter = 3;
+}
+service SysUserService {
+  //获取验证码
+  rpc Captcha(CaptchaReq) returns (CaptchaResp);
+  //验证验证码
+  rpc VerifyCaptcha(VerifyCaptchaReq) returns (VerifyCaptchaResp);
+  //注册
+  rpc Register(RegisterReq) returns (RegisterResp);
+  //登录
+  rpc Login(SysUserLoginReq) returns (SysUserLoginResp);
+  //小程序登录
+  rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
+}

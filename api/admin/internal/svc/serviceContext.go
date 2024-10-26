@@ -1,0 +1,44 @@
+package svc
+
+import (
+	"gg-admin/api/admin/internal/config"
+	"gg-admin/common/errorx"
+	"gg-admin/rpc/sys/client/sysuserservice"
+	"github.com/zeromicro/go-zero/core/logx"
+	"github.com/zeromicro/go-zero/core/stores/redis"
+	"github.com/zeromicro/go-zero/zrpc"
+)
+
+type ServiceContext struct {
+	Config         config.Config
+	CustomRedis    *CustomRedis
+	SysUserService sysuserservice.SysUserService
+}
+
+func NewServiceContext(c config.Config) *ServiceContext {
+	newRedis := initRedisCache(c)
+	sysUserClient := zrpc.MustNewClient(c.SysRpc)
+	return &ServiceContext{
+		Config:         c,
+		SysUserService: sysuserservice.NewSysUserService(sysUserClient),
+		CustomRedis:    newRedis,
+	}
+}
+
+type CustomRedis struct {
+	*redis.Redis
+	KeyExpire int
+}
+
+func initRedisCache(c config.Config) (rc *CustomRedis) {
+	rc = &CustomRedis{}
+	newRedis := redis.MustNewRedis(c.CustomRedis.RedisConf)
+
+	if !newRedis.Ping() {
+		logx.Must(errorx.REDIS_LINK_DATA_ERROR)
+		return nil
+	}
+	rc.Redis = newRedis
+	rc.KeyExpire = c.CustomRedis.KeyExpire
+	return
+}
