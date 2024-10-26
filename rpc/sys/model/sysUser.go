@@ -45,16 +45,6 @@ func (r SysUser) TableComment() string {
 
 }
 
-type UserJwtInfo struct {
-	ID         int64  `json:"id"`
-	Mobile     string `json:"mobile"`
-	Status     int64  `json:"status"`
-	Roles      string `json:"roles"`
-	SysType    int64  `json:"sysType"`
-	TenantID   int64  `json:"tenantId"`
-	TenantName string `json:"tenantName"`
-}
-
 const (
 	//SysType常量
 	SysTypePlatform int64 = 1

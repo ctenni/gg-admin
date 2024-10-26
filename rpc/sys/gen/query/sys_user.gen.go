@@ -232,6 +232,7 @@ type ISysUserDo interface {
 	GetByID(id int64) (result model.SysUser, err error)
 	DeleteRealByID(id int64) (err error)
 	GetByMobile(mobile string) (result model.SysUser, err error)
+	GetByMobileSysType(mobile string, sysType int64) (result model.SysUser, err error)
 	GetByOpenID(openID string) (result model.SysUser, err error)
 }
 
@@ -275,6 +276,23 @@ func (s sysUserDo) GetByMobile(mobile string) (result model.SysUser, err error) 
 	var generateSQL strings.Builder
 	params = append(params, mobile)
 	generateSQL.WriteString("根据手机号查询 select * from sys_user where mobile = ? ")
+
+	var executeSQL *gorm.DB
+	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	err = executeSQL.Error
+
+	return
+}
+
+// 根据手机号 sysType查询
+// select * from @@table where mobile = @mobile and sys_type = @sysType
+func (s sysUserDo) GetByMobileSysType(mobile string, sysType int64) (result model.SysUser, err error) {
+	var params []interface{}
+
+	var generateSQL strings.Builder
+	params = append(params, mobile)
+	params = append(params, sysType)
+	generateSQL.WriteString("根据手机号 sysType查询 select * from sys_user where mobile = ? and sys_type = ? ")
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert

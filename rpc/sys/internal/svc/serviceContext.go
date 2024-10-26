@@ -1,13 +1,17 @@
 package svc
 
 import (
+	"context"
+	"fmt"
 	"gg-admin/common/errorx"
 	"gg-admin/rpc/sys/gen/query"
 	"gg-admin/rpc/sys/internal/config"
+	"github.com/zeromicro/go-zero/core/logc"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 	"gorm.io/gorm/logger"
 	"log"
 	"os"
@@ -85,6 +89,13 @@ func initMysqlDb(c config.MySQLConf) *gorm.DB {
 
 	logx.Infof("%+v", sqlMysqlDb.Stats())
 	logx.Infof("DB Initialized.")
+
+	mysqlDb.Callback().Create().Before("gorm:create").Register("tenant_id_hook", TenantIdCreateHook())
+	mysqlDb.Callback().Query().Before("gorm:query").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
+	mysqlDb.Callback().Update().Before("gorm:update").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
+	mysqlDb.Callback().Delete().Before("gorm:delete").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
+	mysqlDb.Callback().Raw().Before("gorm:raw").Register("tenant_id_hook", TenantIdRawHook())
+
 	return mysqlDb
 }
 
@@ -99,4 +110,80 @@ func initRedisCache(c config.Config) (rc *CustomRedis) {
 	rc.Redis = newRedis
 	rc.KeyExpire = c.CustomRedis.KeyExpire
 	return
+}
+
+func TenantIdCreateHook() func(db *gorm.DB) {
+	return func(db *gorm.DB) {
+		if db.Statement.Context != nil {
+			//从上下文中获取学校ID
+			tenantId := db.Statement.Context.Value("tenantId")
+			if tenantId == nil {
+				tenantId = 0
+			}
+			logx.Info("【GRPC-TenantIdCreateHook】 tenantId ", tenantId)
+			if tenantId != nil {
+				db.Statement.SetColumn("tenant_id", tenantId)
+			}
+		} else {
+			logx.Error("【GRPC-TenantIdHook】 db.Statement.Context nil")
+		}
+	}
+}
+func TenantIdQueryUpdateDeleteHook() func(db *gorm.DB) {
+	return func(db *gorm.DB) {
+		if db.Statement.Context != nil {
+			//从上下文中获取学校ID
+			tenantId := db.Statement.Context.Value("tenantId")
+			if tenantId == nil {
+				tenantId = 0
+			}
+			logx.Info("【GRPC-TenantIdQueryUpdateDeleteHook】 tenantId ", tenantId)
+			if tenantId != nil {
+				// 遍历当前的 where 子句，检查是否已经包含 tenant_id,避免分页查询时，统计sql执行之后，重复添加
+				hasTenantID := false
+				whereClause, ok := db.Statement.Clauses["WHERE"]
+				if ok && whereClause.Expression != nil {
+					for _, cond := range db.Statement.Clauses["WHERE"].Expression.(clause.Where).Exprs {
+						if eq, ok := cond.(clause.Eq); ok {
+							logc.Info(context.Background(), "eq.Column", eq.Column)
+							// 对 eq.Column 进行类型断言为 clause.Column
+							if column, ok := eq.Column.(clause.Column); ok {
+								if column.Name == "tenant_id" {
+									hasTenantID = true
+									break
+								}
+							}
+						}
+					}
+				}
+				if !hasTenantID {
+					db.Statement.AddClause(clause.Where{Exprs: []clause.Expression{
+						clause.Eq{Column: clause.Column{Table: db.Statement.Table, Name: "tenant_id"}, Value: tenantId},
+					}})
+				}
+				//db.Statement.AddClause(clause.Where{Exprs: []clause.Expression{
+				//	clause.Eq{Column: clause.Column{Table: db.Statement.Table, Name: "tenant_id"}, Value: tenantId},
+				//}})
+			}
+		} else {
+			logx.Info("【GRPC-TenantIdHook】 db.Statement.Context nil")
+		}
+	}
+}
+func TenantIdRawHook() func(db *gorm.DB) {
+	return func(db *gorm.DB) {
+		if db.Statement.Context != nil {
+			//从上下文中获取学校ID
+			tenantId := db.Statement.Context.Value("tenantId")
+			if tenantId == nil {
+				tenantId = 0
+			}
+			logx.Info("【GRPC-TenantIdRawHook】 tenantId ", tenantId)
+			if tenantId != nil {
+				db.Statement.SQL.WriteString(fmt.Sprintf(" AND tenant_id = %d", tenantId))
+			}
+		} else {
+			logx.Info("【GRPC-TenantIdHook】 db.Statement.Context nil")
+		}
+	}
 }

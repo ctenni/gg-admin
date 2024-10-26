@@ -1,8 +1,6 @@
 package timeTool
 
 import (
-	"context"
-	"github.com/zeromicro/go-zero/core/logc"
 	"regexp"
 	"strconv"
 	"strings"
@@ -30,7 +28,7 @@ func AddDurationFromString(t *time.Time, str string) (newTime time.Time, err err
 	matches := re.FindStringSubmatch(str)
 
 	if len(matches) < 3 {
-		logc.Errorf(context.Background(), "invalid duration string: %s", str)
+		logx.Errorf("invalid duration string: %s", str)
 		return
 	}
 
@@ -38,7 +36,7 @@ func AddDurationFromString(t *time.Time, str string) (newTime time.Time, err err
 	valueStr, unitStr := matches[1], matches[2]
 	value, err := strconv.Atoi(valueStr)
 	if err != nil {
-		logc.Errorf(context.Background(), "error parsing duration: %v", err)
+		logx.Errorf("error parsing duration: %v", err)
 		return
 	}
 
@@ -60,7 +58,7 @@ func AddDurationFromString(t *time.Time, str string) (newTime time.Time, err err
 	case "y":
 		newTime = t.AddDate(1*value, 0, 0)
 	default:
-		logc.Errorf(context.Background(), "invalid duration 根据单位转换成时间间隔,字符格式不正确 ERRunitStr: %s", unitStr)
+		logx.Errorf("invalid duration 根据单位转换成时间间隔,字符格式不正确 ERRunitStr: %s", unitStr)
 		return
 	}
 	return

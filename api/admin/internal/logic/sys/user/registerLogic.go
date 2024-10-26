@@ -2,6 +2,8 @@ package user
 
 import (
 	"context"
+	"gg-admin/rpc/sys/pb/sysclient"
+	"github.com/jinzhu/copier"
 
 	"gg-admin/api/admin/internal/svc"
 	"gg-admin/api/admin/internal/types"
@@ -25,6 +27,14 @@ func NewRegisterLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Register
 }
 
 func (l *RegisterLogic) Register(req *types.RegisterReq) (resp *types.RegisterResp, err error) {
-
+	resp = &types.RegisterResp{}
+	gReq := &sysclient.RegisterReq{}
+	_ = copier.Copy(gReq, req)
+	registerResp, err := l.svcCtx.SysUserService.Register(l.ctx, gReq)
+	if err != nil {
+		logx.Error(err)
+		return
+	}
+	_ = copier.Copy(resp, registerResp)
 	return
 }
