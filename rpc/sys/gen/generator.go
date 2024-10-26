@@ -6,10 +6,9 @@ import (
 	"gorm.io/driver/mysql"
 	"gorm.io/gen"
 	"gorm.io/gorm"
-	"testing"
 )
 
-func Test_generator_test(t *testing.T) {
+func main() {
 	// Initialize the generator with configuration
 	g := gen.NewGenerator(gen.Config{
 		OutPath:       "./gen/query",                                                      // output directory, default value is ./query
@@ -102,9 +101,6 @@ type QuerierBase interface {
 	DeleteRealByID(id int64) error
 }
 type QuerierForUser interface {
-	////根据id查询
-	////select * from @@table where id = @id
-	//QuerierBase
 	//根据手机号查询
 	//select * from @@table where mobile = @mobile
 	GetByMobile(mobile string) (gen.T, error)
@@ -115,6 +111,6 @@ type QuerierForUser interface {
 
 type QuerierForUesrInfo interface {
 	//根据userID获取用户信息
-	//select * from @@table where open_id = @openID
+	//select * from @@table where user_id = @userID
 	GetByuserID(userID int64) (gen.T, error)
 }

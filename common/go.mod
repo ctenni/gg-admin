@@ -64,7 +64,4 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20240814211410-ddb44dafa142 // indirect
 	google.golang.org/protobuf v1.35.1 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
-	xiaoyuan-hd/rpc/sys v0.0.0
 )
-
-replace xiaoyuan-hd/rpc/sys => ../rpc/sys
