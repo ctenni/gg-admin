@@ -2,7 +2,6 @@ package model
 
 type SysUserInfo struct {
 	BmsBaseModel
-	ID                int64  `json:"id" gorm:"primaryKey:true;comment:主键ID"`
 	UserID            int64  `json:"userId" gorm:"comment:userID"`
 	Nickname          string `json:"nickname" gorm:"comment:用户昵称"`                                                                         // 用户昵称
 	MobileCountryCode string `json:"mobileCountryCode"  gorm:"size:255;default:86;comment:手机号国家代码"`                                        // 手机号国家代码

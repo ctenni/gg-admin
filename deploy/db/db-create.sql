@@ -1,9 +1,9 @@
-create database go_zero_bms DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
+create database gg_admin DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
 
-grant all privileges on go_zero_bms.* to 'go_zero_bms'@'%';
-grant all privileges on go_zero_bms.* to 'go_zero_bms'@'localhost';
+grant all privileges on gg_admin.* to 'gg_admin'@'%';
+grant all privileges on gg_admin.* to 'gg_admin'@'localhost';
 
-create user 'go_zero_bms'@'%' identified with mysql_native_password by 'go_zero_bms';
-create user 'go_zero_bms'@'localhost' identified with mysql_native_password by 'go_zero_bms';
+create user 'gg_admin'@'%' identified with mysql_native_password by 'gg_admin';
+create user 'gg_admin'@'localhost' identified with mysql_native_password by 'gg_admin';
 
 flush privileges;

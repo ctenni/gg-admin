@@ -6,9 +6,10 @@ import (
 	"gorm.io/driver/mysql"
 	"gorm.io/gen"
 	"gorm.io/gorm"
+	"testing"
 )
 
-func main() {
+func Test_generator_test(t *testing.T) {
 	// Initialize the generator with configuration
 	g := gen.NewGenerator(gen.Config{
 		OutPath:       "./gen/query",                                                      // output directory, default value is ./query
@@ -17,7 +18,7 @@ func main() {
 	})
 
 	//var dsn = "root:oMbPi5munxCsBSsiLoPV@tcp(110.41.179.89:3306)/zero-sys?charset=utf8mb4&parseTime=true&loc=Asia%2FShanghai"
-	dsn := "go_zero_bms:go_zero_bms@tcp(192.168.0.10)/go_zero_bms?charset=utf8mb4&parseTime=true&loc=Local"
+	dsn := "gg_admin:gg_admin@tcp(192.168.0.10)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
 	// Initialize a *gorm.DB instance
 	db, _ := gorm.Open(mysql.Open(dsn))
 
@@ -47,6 +48,11 @@ func generateFromStruct(g *gen.Generator) {
 	//生成带dynamic sql interface func 的DAO
 	g.ApplyInterface(func(querier QuerierBase) {}, model.SysUser{})
 	g.ApplyInterface(func(querier QuerierForUser) {}, model.SysUser{})
+
+	//userInfo表
+	g.ApplyInterface(func(querier QuerierBase) {}, model.SysUserInfo{})
+	g.ApplyInterface(func(querier QuerierForUesrInfo) {}, model.SysUserInfo{})
+
 }
 
 /*
@@ -96,13 +102,19 @@ type QuerierBase interface {
 	DeleteRealByID(id int64) error
 }
 type QuerierForUser interface {
-	//根据id查询
-	//select * from @@table where id = @id
-	QuerierBase
+	////根据id查询
+	////select * from @@table where id = @id
+	//QuerierBase
 	//根据手机号查询
 	//select * from @@table where mobile = @mobile
 	GetByMobile(mobile string) (gen.T, error)
 	//根据OpenID查询
 	//select * from @@table where open_id = @openID
 	GetByOpenID(openID string) (gen.T, error)
+}
+
+type QuerierForUesrInfo interface {
+	//根据userID获取用户信息
+	//select * from @@table where open_id = @openID
+	GetByuserID(userID int64) (gen.T, error)
 }
