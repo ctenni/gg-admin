@@ -2,26 +2,32 @@ package svc
 
 import (
 	"gg-admin/api/admin/internal/config"
+	"gg-admin/api/admin/internal/middleware"
 	"gg-admin/common/errorx"
 	"gg-admin/rpc/sys/client/sysuserservice"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
+	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/zrpc"
 )
 
 type ServiceContext struct {
-	Config         config.Config
-	CustomRedis    *CustomRedis
-	SysUserService sysuserservice.SysUserService
+	Config               config.Config
+	CustomRedis          *CustomRedis
+	SysUserService       sysuserservice.SysUserService
+	CheckUrl             rest.Middleware
+	UserTenantMiddleWare rest.Middleware
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	newRedis := initRedisCache(c)
 	sysUserClient := zrpc.MustNewClient(c.SysRpc)
 	return &ServiceContext{
-		Config:         c,
-		SysUserService: sysuserservice.NewSysUserService(sysUserClient),
-		CustomRedis:    newRedis,
+		Config:               c,
+		SysUserService:       sysuserservice.NewSysUserService(sysUserClient),
+		CustomRedis:          newRedis,
+		CheckUrl:             middleware.NewCheckUrlMiddleware().Handle,
+		UserTenantMiddleWare: middleware.NewUserTenantMiddleWare(c).Handle,
 	}
 }
 

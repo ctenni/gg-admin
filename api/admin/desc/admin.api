@@ -10,6 +10,7 @@ info (
 )
 
 import (
-	"sys/user.api"
+	"sys/sysUser.api"
+	"sys/sysUserTenant.api"
 )
 

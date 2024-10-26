@@ -2,6 +2,7 @@
 package main
 
 import (
+	"gg-admin/rpc/sys/gen/genInterface"
 	"gg-admin/rpc/sys/model"
 	"gorm.io/driver/mysql"
 	"gorm.io/gen"
@@ -45,12 +46,16 @@ func generateFromStruct(g *gen.Generator) {
 	//通过struct生成 DAO interface
 	//g.ApplyBasic(model.SysTenant{})
 	//生成带dynamic sql interface func 的DAO
-	g.ApplyInterface(func(querier QuerierBase) {}, model.SysUser{})
-	g.ApplyInterface(func(querier QuerierForUser) {}, model.SysUser{})
+	g.ApplyInterface(func(querier genInterface.QuerierBase) {}, model.SysUser{})
+	g.ApplyInterface(func(querier genInterface.QuerierForUser) {}, model.SysUser{})
 
 	//userInfo表
-	g.ApplyInterface(func(querier QuerierBase) {}, model.SysUserInfo{})
-	g.ApplyInterface(func(querier QuerierForUesrInfo) {}, model.SysUserInfo{})
+	g.ApplyInterface(func(querier genInterface.QuerierBase) {}, model.SysUserInfo{})
+	g.ApplyInterface(func(querier genInterface.QuerierForUesrInfo) {}, model.SysUserInfo{})
+
+	//userTenent表
+	g.ApplyInterface(func(qurier genInterface.QuerierBase) {}, model.SysUserTenant{})
+	g.ApplyInterface(func(qurier genInterface.QuerierForUserTenent) {}, model.SysUserTenant{})
 
 }
 
@@ -83,37 +88,8 @@ func genarateFromStructAndTable(g *gen.Generator) {
 	//嵌入dynamic sql interface func
 	//struct和table同时生成 DAO interface
 	g.ApplyInterface(
-		func(querier QuerierBase) {},
+		func(querier genInterface.QuerierBase) {},
 		model.SysUser{},
 		g.GenerateModel("sys_tenant"),
 	)
-}
-
-/*
-gen的动态sql
-*/
-type QuerierBase interface {
-	//根据id查询
-	//select * from @@table where id = @id
-	GetByID(id int64) (gen.T, error)
-	//真实删除
-	//delete from @@table where id = @id
-	DeleteRealByID(id int64) error
-}
-type QuerierForUser interface {
-	//根据手机号查询
-	//select * from @@table where mobile = @mobile
-	GetByMobile(mobile string) (gen.T, error)
-	//根据手机号 sysType查询
-	//select * from @@table where mobile = @mobile and sys_type = @sysType
-	GetByMobileSysType(mobile string, sysType int64) (gen.T, error)
-	//根据OpenID查询
-	//select * from @@table where open_id = @openID
-	GetByOpenID(openID string) (gen.T, error)
-}
-
-type QuerierForUesrInfo interface {
-	//根据userID获取用户信息
-	//select * from @@table where user_id = @userID
-	GetByuserID(userID int64) (gen.T, error)
 }

@@ -96,3 +96,19 @@ service SysUserService {
   //小程序登录
   rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
 }
+
+//====================SysUserTenant========================
+message SysUserTenant{
+  int64 ID = 1;
+  int64 UserID = 2;
+  int64 TenantID = 3;
+}
+message SysUserTenantGetByUserIDReq{
+  int64 UserID = 1;
+}
+message SysUserTenantGetByUserIDReply{
+  SysUserTenant SysUserTenant = 1;
+}
+service SysUserTenantService{
+  rpc GetByUserID(SysUserTenantGetByUserIDReq) returns (SysUserTenantGetByUserIDReply);
+}

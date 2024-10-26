@@ -69,3 +69,17 @@ type SysUserInfo struct {
 	Sex               int64  `json:"sex"`
 	Avatar            string `json:"avatar"`
 }
+
+type SysUserTenant struct {
+	ID       int64 `json:"id"`
+	UserID   int64 `json:"userId"`
+	TenantId int64 `json:"tenantId"`
+}
+
+type SysUserTenantGetByUserIDReq struct {
+	UserID int64 `json:"userId"`
+}
+
+type SysUserTenantGetByUserIDResp struct {
+	SysUserTenant SysUserTenant `json:"sysUserTenant"`
+}

@@ -3,8 +3,8 @@ package model
 type SysUserTenant struct {
 	BmsBaseModel
 	UserID    int64     `json:"userId"`
-	TenantId  int64     `json:"tenantId"`
-	SysTenant SysTenant `json:"tenant" gorm:"-;foreignKey:TenantID;comment:租户信息;"`
+	TenantID  int64     `json:"tenantId"`
+	SysTenant SysTenant `json:"sysTenant" gorm:"-;foreignKey:TenantID;comment:租户信息;"`
 }
 
 func (r SysUserTenant) TableComment() string {

@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	sysuser "gg-admin/api/admin/internal/handler/sys/user"
+	sysuserTenant "gg-admin/api/admin/internal/handler/sys/userTenant"
 	"gg-admin/api/admin/internal/svc"
 
 	"github.com/zeromicro/go-zero/rest"
@@ -12,26 +13,47 @@ import (
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
-		[]rest.Route{
-			{
-				// 验证码
-				Method:  http.MethodPost,
-				Path:    "/captcha",
-				Handler: sysuser.CaptchaHandler(serverCtx),
-			},
-			{
-				// login
-				Method:  http.MethodPost,
-				Path:    "/login",
-				Handler: sysuser.LoginHandler(serverCtx),
-			},
-			{
-				// 注册
-				Method:  http.MethodPost,
-				Path:    "/register",
-				Handler: sysuser.RegisterHandler(serverCtx),
-			},
-		},
+
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.UserTenantMiddleWare},
+			[]rest.Route{
+				{
+					// 验证码
+					Method:  http.MethodPost,
+					Path:    "/captcha",
+					Handler: sysuser.CaptchaHandler(serverCtx),
+				},
+				{
+					// login
+					Method:  http.MethodPost,
+					Path:    "/login",
+					Handler: sysuser.LoginHandler(serverCtx),
+				},
+				{
+					// 注册
+					Method:  http.MethodPost,
+					Path:    "/register",
+					Handler: sysuser.RegisterHandler(serverCtx),
+				},
+			}...,
+		),
+
 		rest.WithPrefix("/admin-api/sys/user"),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckUrl},
+			[]rest.Route{
+				{
+					// 通过userID获取用户租户关联
+					Method:  http.MethodPost,
+					Path:    "/getByUserID",
+					Handler: sysuserTenant.GetByUserIDHandler(serverCtx),
+				},
+			}...,
+		),
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
+		rest.WithPrefix("/admin-api/sys/userTenant"),
 	)
 }
