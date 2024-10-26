@@ -38,9 +38,10 @@ type CustomRedis struct {
 func NewServiceContext(c config.Config) *ServiceContext {
 	db := initMysqlDb(c.Mysql)
 	redisClient := initRedisCache(c)
-	query.Use(db)
+	query.SetDefault(db)
 	return &ServiceContext{
 		Config:      c,
+		Db:          db,
 		CustomRedis: redisClient,
 	}
 }

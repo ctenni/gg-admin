@@ -38,6 +38,7 @@ func main() {
 	defer s.Stop()
 
 	s.AddUnaryInterceptors(rpcserver.LoggerInterceptor)
+	s.AddUnaryInterceptors(rpcserver.ContextInterceptor)
 
 	logx.Infof("Starting rpc server at %s...\n", c.ListenOn)
 	s.Start()

@@ -35,7 +35,9 @@ func NewRegisterLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Register
 // 注册
 func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.RegisterResp, err error) {
 	resp = &sysclient.RegisterResp{}
-	u := query.SysUser.WithContext(l.ctx)
+	l.Logger.Debugf("l.ctx:%+v", l.ctx.Value("tenantID"))
+	u := query.SysUser
+	u.WithContext(l.ctx)
 	//校验验证码
 	redisCaptchaVal, err := l.svcCtx.CustomRedis.Redis.Get("gg-admin:login:captchaId:" + in.CaptchaId)
 	if err == redis.Nil || len(redisCaptchaVal) <= 0 {
