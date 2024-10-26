@@ -4,14 +4,13 @@ import (
 	"encoding/json"
 	"github.com/golang-jwt/jwt/v4"
 	"github.com/zeromicro/go-zero/core/logx"
-	"xiaoyuan-hd/rpc/sys/model"
 )
 
 // @secretKey: JWT 加解密密钥
 // @iat: 时间戳
 // @seconds: 过期时间，单位秒
 // @payload: 数据载体
-func GetJwtToken(secretKey string, iat, seconds int64, userJwtInfo *model.UserJwtInfo, customKey string, customVal any) (string, error) {
+func GetJwtToken(secretKey string, iat, seconds int64, userJwtInfo *UserJwtInfo, customKey string, customVal any) (string, error) {
 	claims := make(jwt.MapClaims)
 	if seconds <= 0 {
 
@@ -34,8 +33,8 @@ func GetJwtToken(secretKey string, iat, seconds int64, userJwtInfo *model.UserJw
 	token.Claims = claims
 	return token.SignedString([]byte(secretKey))
 }
-func ExtractClaims(tokenStr string, secretKey string) (jwtmc *jwt.MapClaims, suji *model.UserJwtInfo, bl bool) {
-	suji = new(model.UserJwtInfo)
+func ExtractClaims(tokenStr string, secretKey string) (jwtmc *jwt.MapClaims, suji *UserJwtInfo, bl bool) {
+	suji = new(UserJwtInfo)
 	jwtmc = new(jwt.MapClaims)
 	bl = false
 	token, err := jwt.Parse(tokenStr, func(token *jwt.Token) (interface{}, error) {
@@ -46,11 +45,21 @@ func ExtractClaims(tokenStr string, secretKey string) (jwtmc *jwt.MapClaims, suj
 	}
 	if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
 		if claims["userJwtInfo"] != nil {
-			suji = claims["userJwtInfo"].(*model.UserJwtInfo)
+			suji = claims["userJwtInfo"].(*UserJwtInfo)
 			bl = true
 		}
 		*jwtmc = claims
 		return
 	}
 	return
+}
+
+type UserJwtInfo struct {
+	ID         int64  `json:"id"`
+	Mobile     string `json:"mobile"`
+	Status     int64  `json:"status"`
+	Roles      string `json:"roles"`
+	SysType    int64  `json:"sysType"`
+	TenantID   int64  `json:"tenantId"`
+	TenantName string `json:"tenantName"`
 }

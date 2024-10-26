@@ -104,6 +104,9 @@ type QuerierForUser interface {
 	//根据手机号查询
 	//select * from @@table where mobile = @mobile
 	GetByMobile(mobile string) (gen.T, error)
+	//根据手机号 sysType查询
+	//select * from @@table where mobile = @mobile and sys_type = @sysType
+	GetByMobileSysType(mobile string, sysType int64) (gen.T, error)
 	//根据OpenID查询
 	//select * from @@table where open_id = @openID
 	GetByOpenID(openID string) (gen.T, error)
