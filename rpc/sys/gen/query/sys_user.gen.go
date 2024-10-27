@@ -49,6 +49,7 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 	_sysUser.CreatedBy = field.NewString(tableName, "created_by")
 	_sysUser.UpdatedBy = field.NewString(tableName, "updated_by")
 	_sysUser.IsDeleted = field.NewInt64(tableName, "is_deleted")
+	_sysUser.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysUser.fillFieldMap()
 
@@ -80,6 +81,7 @@ type sysUser struct {
 	CreatedBy    field.String
 	UpdatedBy    field.String
 	IsDeleted    field.Int64
+	TenantID     field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -117,6 +119,7 @@ func (s *sysUser) updateTableName(table string) *sysUser {
 	s.CreatedBy = field.NewString(table, "created_by")
 	s.UpdatedBy = field.NewString(table, "updated_by")
 	s.IsDeleted = field.NewInt64(table, "is_deleted")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -133,7 +136,7 @@ func (s *sysUser) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysUser) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 21)
+	s.fieldMap = make(map[string]field.Expr, 22)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -155,6 +158,7 @@ func (s *sysUser) fillFieldMap() {
 	s.fieldMap["created_by"] = s.CreatedBy
 	s.fieldMap["updated_by"] = s.UpdatedBy
 	s.fieldMap["is_deleted"] = s.IsDeleted
+	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysUser) clone(db *gorm.DB) sysUser {
@@ -236,30 +240,28 @@ type ISysUserDo interface {
 	GetByOpenID(openID string) (result model.SysUser, err error)
 }
 
-// 根据id查询
 // select * from @@table where id = @id
 func (s sysUserDo) GetByID(id int64) (result model.SysUser, err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, id)
-	generateSQL.WriteString("根据id查询 select * from sys_user where id = ? ")
+	generateSQL.WriteString("select * from sys_user where id = ? ")
 
 	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return
 }
 
-// 真实删除
 // delete from @@table where id = @id
 func (s sysUserDo) DeleteRealByID(id int64) (err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, id)
-	generateSQL.WriteString("真实删除 delete from sys_user where id = ? ")
+	generateSQL.WriteString("delete from sys_user where id = ? ")
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
@@ -268,23 +270,21 @@ func (s sysUserDo) DeleteRealByID(id int64) (err error) {
 	return
 }
 
-// 根据手机号查询
 // select * from @@table where mobile = @mobile
 func (s sysUserDo) GetByMobile(mobile string) (result model.SysUser, err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, mobile)
-	generateSQL.WriteString("根据手机号查询 select * from sys_user where mobile = ? ")
+	generateSQL.WriteString("select * from sys_user where mobile = ? ")
 
 	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return
 }
 
-// 根据手机号 sysType查询
 // select * from @@table where mobile = @mobile and sys_type = @sysType
 func (s sysUserDo) GetByMobileSysType(mobile string, sysType int64) (result model.SysUser, err error) {
 	var params []interface{}
@@ -292,26 +292,25 @@ func (s sysUserDo) GetByMobileSysType(mobile string, sysType int64) (result mode
 	var generateSQL strings.Builder
 	params = append(params, mobile)
 	params = append(params, sysType)
-	generateSQL.WriteString("根据手机号 sysType查询 select * from sys_user where mobile = ? and sys_type = ? ")
+	generateSQL.WriteString("select * from sys_user where mobile = ? and sys_type = ? ")
 
 	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return
 }
 
-// 根据OpenID查询
 // select * from @@table where open_id = @openID
 func (s sysUserDo) GetByOpenID(openID string) (result model.SysUser, err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, openID)
-	generateSQL.WriteString("根据OpenID查询 select * from sys_user where open_id = ? ")
+	generateSQL.WriteString("select * from sys_user where open_id = ? ")
 
 	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return

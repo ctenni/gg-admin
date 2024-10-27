@@ -23,7 +23,8 @@ type SysUser struct {
 	LoginBrowser string     `json:"loginBrowser" gorm:"size:64;comment:登录浏览器"`
 	CreatedBy    string     `json:"createdBy" gorm:"size:50;comment:创建者"`
 	UpdatedBy    string     `json:"updatedBy" gorm:"size:50;comment:更新者"`
-	IsDeleted    int64      ` json:"isDeleted" gorm:"column:is_deleted;not null;comment:是否删除  0：否  1：是" json:"is_deleted"` // 是否删除  0：否  1：是
+	IsDeleted    int64      ` json:"isDeleted" gorm:"column:is_deleted;not null;comment:是否删除 1：是 2：否  " json:"is_deleted"` // 是否删除  2：否  1：是
+	TenantID     int64      ` json:"tenantId" gorm:"column:tenant_id;comment:租户id"`
 
 	SysUserInfo SysUserInfo `json:"sysUserInfo" gorm:"-;foreignKey:UserID;references:ID;comment:用户信息"`
 }

@@ -9,6 +9,7 @@ import (
 	"gg-admin/rpc/sys/gen/query"
 	"gg-admin/rpc/sys/model"
 	"github.com/jinzhu/copier"
+	"gorm.io/gorm"
 	"time"
 
 	"gg-admin/rpc/sys/internal/svc"
@@ -36,8 +37,9 @@ func NewRegisterLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Register
 func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.RegisterResp, err error) {
 	resp = &sysclient.RegisterResp{}
 	l.Logger.Debugf("l.ctx:%+v", l.ctx.Value("tenantID"))
-	u := query.SysUser
-	u.WithContext(l.ctx)
+	m := query.SysUser
+	q := m.WithContext(l.ctx)
+
 	//校验验证码
 	redisCaptchaVal, err := l.svcCtx.CustomRedis.Redis.Get("gg-admin:login:captchaId:" + in.CaptchaId)
 	if err == redis.Nil || len(redisCaptchaVal) <= 0 {
@@ -53,19 +55,16 @@ func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.Reg
 	}
 
 	//根据 手机号+sysType 查询用户
-	//mobleUser := &model.SysUser{}
-	//mobleUser.Mobile = in.Mobile
-	//mobleUser.SysType = in.SysType
-
-	mobileUser, err := u.GetByMobileSysType(in.Mobile, in.SysType)
+	mobileUser, err := q.GetByMobileSysType(in.Mobile, in.SysType)
 	if err != nil {
-		l.Logger.Errorf("根据手机号查询用户失败 err:%v", err)
-		err = errorx.DB_OPERATE_R_ERROR
-		return
-	}
+		if err == gorm.ErrRecordNotFound {
 
-	//db := l.svcCtx.DB.WithContext(l.ctx)
-	//rst := db.Model(mobleUser).Where("mobile = ? and sys_type = ?", mobleUser.Mobile, mobleUser.SysType).Find(mobleUser)
+		} else {
+			l.Logger.Errorf("根据手机号查询用户失败 err:%v", err)
+			err = errorx.DB_OPERATE_R_ERROR
+			return
+		}
+	}
 	if mobileUser.ID > 0 {
 		l.Logger.Errorf("根据手机号查询用户,手机号已存在!")
 		err = errorx.REGISTER_MOBILE_EXIST
@@ -82,7 +81,7 @@ func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.Reg
 	in.Password = password
 	newUser := &model.SysUser{}
 	_ = copier.Copy(newUser, in)
-	err = u.Create(newUser)
+	err = q.Create(newUser)
 	if err != nil {
 		l.Logger.Errorf("插入用户失败 err:%v", err)
 		err = errorx.DB_OPERATE_C_ERROR

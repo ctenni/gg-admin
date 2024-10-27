@@ -174,30 +174,28 @@ type ISysUserTenantDo interface {
 	GetByUserID(userID int64) (result model.SysUserTenant, err error)
 }
 
-// 根据id查询
 // select * from @@table where id = @id
 func (s sysUserTenantDo) GetByID(id int64) (result model.SysUserTenant, err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, id)
-	generateSQL.WriteString("根据id查询 select * from sys_user_tenant where id = ? ")
+	generateSQL.WriteString("select * from sys_user_tenant where id = ? ")
 
 	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return
 }
 
-// 真实删除
 // delete from @@table where id = @id
 func (s sysUserTenantDo) DeleteRealByID(id int64) (err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, id)
-	generateSQL.WriteString("真实删除 delete from sys_user_tenant where id = ? ")
+	generateSQL.WriteString("delete from sys_user_tenant where id = ? ")
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
@@ -206,17 +204,16 @@ func (s sysUserTenantDo) DeleteRealByID(id int64) (err error) {
 	return
 }
 
-// 根据userID获取用户学校信息
 // select * from @@table where user_id = @userID
 func (s sysUserTenantDo) GetByUserID(userID int64) (result model.SysUserTenant, err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, userID)
-	generateSQL.WriteString("根据userID获取用户学校信息 select * from sys_user_tenant where user_id = ? ")
+	generateSQL.WriteString("select * from sys_user_tenant where user_id = ? ")
 
 	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return
