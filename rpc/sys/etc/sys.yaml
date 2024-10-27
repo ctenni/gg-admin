@@ -1,6 +1,6 @@
 Name: gg-admin-sys.rpc
 ListenOn: 0.0.0.0:8020
-Timeout: 3000
+Timeout: 30000
 Etcd:
   Hosts:
     - 192.168.0.10:2379

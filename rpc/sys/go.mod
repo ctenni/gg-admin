@@ -108,6 +108,10 @@ require (
 	gorm.io/datatypes v1.2.4 // indirect
 	gorm.io/hints v1.1.2 // indirect
 	gorm.io/plugin/dbresolver v1.5.3
+
 )
 
-replace gg-admin/common => ../../common
+replace (
+gg-admin/common => ../../common
+gorm.io/gen => D:\workspace\gc\gen
+)
