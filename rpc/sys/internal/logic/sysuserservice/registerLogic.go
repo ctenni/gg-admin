@@ -71,7 +71,7 @@ func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.Reg
 		return
 	}
 	//插入数据
-	pwdMwStr := in.Mobile + in.Password + "1@59" + fmt.Sprintf("%d", in.SysType)
+	pwdMwStr := in.Mobile + in.Password + "gg-admin" + fmt.Sprintf("%d", in.SysType)
 	//in.Password = tool.Md5ByString(pwdMwStr)
 	password, err := encryptTool.BcryptashPassword(pwdMwStr)
 	if err != nil {
