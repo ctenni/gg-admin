@@ -50,6 +50,11 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 	_sysUser.UpdatedBy = field.NewString(tableName, "updated_by")
 	_sysUser.IsDeleted = field.NewInt64(tableName, "is_deleted")
 	_sysUser.TenantID = field.NewInt64(tableName, "tenant_id")
+	_sysUser.SysUserInfo = sysUserHasOneSysUserInfo{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysUserInfo", "model.SysUserInfo"),
+	}
 
 	_sysUser.fillFieldMap()
 
@@ -82,6 +87,7 @@ type sysUser struct {
 	UpdatedBy    field.String
 	IsDeleted    field.Int64
 	TenantID     field.Int64
+	SysUserInfo  sysUserHasOneSysUserInfo
 
 	fieldMap map[string]field.Expr
 }
@@ -136,7 +142,7 @@ func (s *sysUser) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysUser) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 22)
+	s.fieldMap = make(map[string]field.Expr, 23)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -159,6 +165,7 @@ func (s *sysUser) fillFieldMap() {
 	s.fieldMap["updated_by"] = s.UpdatedBy
 	s.fieldMap["is_deleted"] = s.IsDeleted
 	s.fieldMap["tenant_id"] = s.TenantID
+
 }
 
 func (s sysUser) clone(db *gorm.DB) sysUser {
@@ -169,6 +176,77 @@ func (s sysUser) clone(db *gorm.DB) sysUser {
 func (s sysUser) replaceDB(db *gorm.DB) sysUser {
 	s.sysUserDo.ReplaceDB(db)
 	return s
+}
+
+type sysUserHasOneSysUserInfo struct {
+	db *gorm.DB
+
+	field.RelationField
+}
+
+func (a sysUserHasOneSysUserInfo) Where(conds ...field.Expr) *sysUserHasOneSysUserInfo {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysUserHasOneSysUserInfo) WithContext(ctx context.Context) *sysUserHasOneSysUserInfo {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysUserHasOneSysUserInfo) Session(session *gorm.Session) *sysUserHasOneSysUserInfo {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysUserHasOneSysUserInfo) Model(m *model.SysUser) *sysUserHasOneSysUserInfoTx {
+	return &sysUserHasOneSysUserInfoTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysUserHasOneSysUserInfoTx struct{ tx *gorm.Association }
+
+func (a sysUserHasOneSysUserInfoTx) Find() (result *model.SysUserInfo, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysUserHasOneSysUserInfoTx) Append(values ...*model.SysUserInfo) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysUserHasOneSysUserInfoTx) Replace(values ...*model.SysUserInfo) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysUserHasOneSysUserInfoTx) Delete(values ...*model.SysUserInfo) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysUserHasOneSysUserInfoTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysUserHasOneSysUserInfoTx) Count() int64 {
+	return a.tx.Count()
 }
 
 type sysUserDo struct{ gen.DO }
@@ -235,9 +313,6 @@ type ISysUserDo interface {
 
 	GetByID(id int64) (result model.SysUser, err error)
 	DeleteRealByID(id int64) (err error)
-	GetByMobile(mobile string) (result model.SysUser, err error)
-	GetByMobileSysType(mobile string, sysType int64) (result model.SysUser, err error)
-	GetByOpenID(openID string) (result model.SysUser, err error)
 }
 
 // select * from @@table where id = @id
@@ -249,7 +324,7 @@ func (s sysUserDo) GetByID(id int64) (result model.SysUser, err error) {
 	generateSQL.WriteString("select * from sys_user where id = ? ")
 
 	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return
@@ -265,52 +340,6 @@ func (s sysUserDo) DeleteRealByID(id int64) (err error) {
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// select * from @@table where mobile = @mobile
-func (s sysUserDo) GetByMobile(mobile string) (result model.SysUser, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, mobile)
-	generateSQL.WriteString("select * from sys_user where mobile = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// select * from @@table where mobile = @mobile and sys_type = @sysType
-func (s sysUserDo) GetByMobileSysType(mobile string, sysType int64) (result model.SysUser, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, mobile)
-	params = append(params, sysType)
-	generateSQL.WriteString("select * from sys_user where mobile = ? and sys_type = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// select * from @@table where open_id = @openID
-func (s sysUserDo) GetByOpenID(openID string) (result model.SysUser, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, openID)
-	generateSQL.WriteString("select * from sys_user where open_id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return

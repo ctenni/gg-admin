@@ -16,14 +16,18 @@ import (
 )
 
 var (
-	Q             = new(Query)
-	SysUser       *sysUser
-	SysUserInfo   *sysUserInfo
-	SysUserTenant *sysUserTenant
+	Q              = new(Query)
+	SysAdminTenant *sysAdminTenant
+	SysTenant      *sysTenant
+	SysUser        *sysUser
+	SysUserInfo    *sysUserInfo
+	SysUserTenant  *sysUserTenant
 )
 
 func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 	*Q = *Use(db, opts...)
+	SysAdminTenant = &Q.SysAdminTenant
+	SysTenant = &Q.SysTenant
 	SysUser = &Q.SysUser
 	SysUserInfo = &Q.SysUserInfo
 	SysUserTenant = &Q.SysUserTenant
@@ -31,29 +35,35 @@ func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 
 func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 	return &Query{
-		db:            db,
-		SysUser:       newSysUser(db, opts...),
-		SysUserInfo:   newSysUserInfo(db, opts...),
-		SysUserTenant: newSysUserTenant(db, opts...),
+		db:             db,
+		SysAdminTenant: newSysAdminTenant(db, opts...),
+		SysTenant:      newSysTenant(db, opts...),
+		SysUser:        newSysUser(db, opts...),
+		SysUserInfo:    newSysUserInfo(db, opts...),
+		SysUserTenant:  newSysUserTenant(db, opts...),
 	}
 }
 
 type Query struct {
 	db *gorm.DB
 
-	SysUser       sysUser
-	SysUserInfo   sysUserInfo
-	SysUserTenant sysUserTenant
+	SysAdminTenant sysAdminTenant
+	SysTenant      sysTenant
+	SysUser        sysUser
+	SysUserInfo    sysUserInfo
+	SysUserTenant  sysUserTenant
 }
 
 func (q *Query) Available() bool { return q.db != nil }
 
 func (q *Query) clone(db *gorm.DB) *Query {
 	return &Query{
-		db:            db,
-		SysUser:       q.SysUser.clone(db),
-		SysUserInfo:   q.SysUserInfo.clone(db),
-		SysUserTenant: q.SysUserTenant.clone(db),
+		db:             db,
+		SysAdminTenant: q.SysAdminTenant.clone(db),
+		SysTenant:      q.SysTenant.clone(db),
+		SysUser:        q.SysUser.clone(db),
+		SysUserInfo:    q.SysUserInfo.clone(db),
+		SysUserTenant:  q.SysUserTenant.clone(db),
 	}
 }
 
@@ -67,24 +77,30 @@ func (q *Query) WriteDB() *Query {
 
 func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 	return &Query{
-		db:            db,
-		SysUser:       q.SysUser.replaceDB(db),
-		SysUserInfo:   q.SysUserInfo.replaceDB(db),
-		SysUserTenant: q.SysUserTenant.replaceDB(db),
+		db:             db,
+		SysAdminTenant: q.SysAdminTenant.replaceDB(db),
+		SysTenant:      q.SysTenant.replaceDB(db),
+		SysUser:        q.SysUser.replaceDB(db),
+		SysUserInfo:    q.SysUserInfo.replaceDB(db),
+		SysUserTenant:  q.SysUserTenant.replaceDB(db),
 	}
 }
 
 type queryCtx struct {
-	SysUser       ISysUserDo
-	SysUserInfo   ISysUserInfoDo
-	SysUserTenant ISysUserTenantDo
+	SysAdminTenant ISysAdminTenantDo
+	SysTenant      ISysTenantDo
+	SysUser        ISysUserDo
+	SysUserInfo    ISysUserInfoDo
+	SysUserTenant  ISysUserTenantDo
 }
 
 func (q *Query) WithContext(ctx context.Context) *queryCtx {
 	return &queryCtx{
-		SysUser:       q.SysUser.WithContext(ctx),
-		SysUserInfo:   q.SysUserInfo.WithContext(ctx),
-		SysUserTenant: q.SysUserTenant.WithContext(ctx),
+		SysAdminTenant: q.SysAdminTenant.WithContext(ctx),
+		SysTenant:      q.SysTenant.WithContext(ctx),
+		SysUser:        q.SysUser.WithContext(ctx),
+		SysUserInfo:    q.SysUserInfo.WithContext(ctx),
+		SysUserTenant:  q.SysUserTenant.WithContext(ctx),
 	}
 }
 

@@ -191,7 +191,6 @@ type ISysUserInfoDo interface {
 
 	GetByID(id int64) (result model.SysUserInfo, err error)
 	DeleteRealByID(id int64) (err error)
-	GetByuserID(userID int64) (result model.SysUserInfo, err error)
 }
 
 // select * from @@table where id = @id
@@ -203,7 +202,7 @@ func (s sysUserInfoDo) GetByID(id int64) (result model.SysUserInfo, err error) {
 	generateSQL.WriteString("select * from sys_user_info where id = ? ")
 
 	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return
@@ -219,21 +218,6 @@ func (s sysUserInfoDo) DeleteRealByID(id int64) (err error) {
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// select * from @@table where user_id = @userID
-func (s sysUserInfoDo) GetByuserID(userID int64) (result model.SysUserInfo, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, userID)
-	generateSQL.WriteString("select * from sys_user_info where user_id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return
