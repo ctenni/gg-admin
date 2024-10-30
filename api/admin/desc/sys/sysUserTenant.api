@@ -23,7 +23,6 @@ type (
     prefix: /admin-api/sys/userTenant
     group: sys/userTenant
     jwt: Auth
-    middleware: CheckUrl
 )
 service admin-api{
     @doc "通过userID获取用户租户关联"

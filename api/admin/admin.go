@@ -32,7 +32,7 @@ func main() {
 
 	ctx := svc.NewServiceContext(c)
 
-	//添加全局中间件
+	//添加全局中间件,请求会按照 server.Use() 顺序执行
 	//全局操作日志
 	server.Use(ctx.OperationLog)
 	//jwt黑名单校验

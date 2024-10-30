@@ -2,6 +2,7 @@ package jwtTool
 
 import (
 	"encoding/json"
+	"fmt"
 	"github.com/golang-jwt/jwt/v4"
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -45,7 +46,7 @@ func ExtractClaims(tokenStr string, secretKey string) (jwtmc *jwt.MapClaims, suj
 	}
 	if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
 		if claims["userJwtInfo"] != nil {
-			suji = claims["userJwtInfo"].(*UserJwtInfo)
+			json.Unmarshal([]byte(fmt.Sprintf("%v", claims["userJwtInfo"])), suji)
 			bl = true
 		}
 		*jwtmc = claims

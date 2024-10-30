@@ -26,7 +26,7 @@ Log:
   MaxContentLength: 1024
   Compress: true
 Auth:
-  AccessSecret: ydb@159159
+  AccessSecret: gg-admin
   AccessExpire: 86400 # 24小时
 #  AccessExpire: 30
 CustomRedis:
