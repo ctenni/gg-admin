@@ -5,9 +5,10 @@ package model
 */
 type SysAdminTenant struct {
 	BmsBaseModel
-	UserID    int64     `json:"userId" gorm:"not null;comment:管理员用户id;"`
-	TenantID  int64     `json:"tenantId" gorm:"not null;comment:租户id;"`
-	SysTenant SysTenant `json:"sysTenant" gorm:"-;foreignKey:TenantID;comment:租户信息;"`
+	UserID   int64 `json:"userId" gorm:"not null;comment:管理员用户id;"`
+	TenantID int64 `json:"tenantId" gorm:"not null;comment:租户id;"`
+	//SysTenant SysTenant `json:"sysTenant" gorm:"-;foreignKey:TenantID;comment:租户信息;"`
+	SysTenant SysTenant `json:"sysTenant" gorm:"foreignKey:TenantID;comment:租户信息;"`
 }
 
 func (r SysAdminTenant) TableName() string {

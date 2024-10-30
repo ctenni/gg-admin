@@ -52,9 +52,9 @@ func (l *LoginLogic) Login(in *sysclient.SysUserLoginReq) (resp *sysclient.SysUs
 
 	//检查用户是否存在
 	m := query.SysUser
-	mobileUser, err := m.GetByMobile(in.Mobile)
+	mobileUser, err := m.Where(m.Mobile.Eq(in.Mobile)).First()
 	if err != nil && err != gorm.ErrRecordNotFound {
-		l.Logger.Errorf("根据手机号查询用户失败 err:%v", err)
+		l.Logger.Errorf("根据手机号查询用户失败 ERR:%v", err)
 		err = errorx.DB_OPERATE_R_ERROR
 		return
 	}

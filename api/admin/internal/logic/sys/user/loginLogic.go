@@ -39,7 +39,7 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err erro
 	//key := "gg-admin:admin:user-url:token:" + strconv.FormatInt(resp.UserInfo.UserID, 10)
 	//err = l.svcCtx.CustomRedis.Set(key, strings.Join(resp.UserInfo.ApiUrls, ","))
 	if err != nil {
-		l.Logger.Errorf("设置用户：%s,权限到redis异常: %+v", loginResp.UserInfo.Nickname, err)
+		l.Logger.Errorf("设置用户：%s,权限到redis异常: %+v", loginResp.SysUserInfo.Nickname, err)
 	}
 
 	//清除apiUrls

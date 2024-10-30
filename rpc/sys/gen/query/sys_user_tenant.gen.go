@@ -34,6 +34,11 @@ func newSysUserTenant(db *gorm.DB, opts ...gen.DOOption) sysUserTenant {
 	_sysUserTenant.DeletedAt = field.NewField(tableName, "deleted_at")
 	_sysUserTenant.UserID = field.NewInt64(tableName, "user_id")
 	_sysUserTenant.TenantID = field.NewInt64(tableName, "tenant_id")
+	_sysUserTenant.SysTenant = sysUserTenantBelongsToSysTenant{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysTenant", "model.SysTenant"),
+	}
 
 	_sysUserTenant.fillFieldMap()
 
@@ -50,6 +55,7 @@ type sysUserTenant struct {
 	DeletedAt field.Field
 	UserID    field.Int64
 	TenantID  field.Int64
+	SysTenant sysUserTenantBelongsToSysTenant
 
 	fieldMap map[string]field.Expr
 }
@@ -88,13 +94,14 @@ func (s *sysUserTenant) GetFieldByName(fieldName string) (field.OrderExpr, bool)
 }
 
 func (s *sysUserTenant) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 6)
+	s.fieldMap = make(map[string]field.Expr, 7)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
 	s.fieldMap["user_id"] = s.UserID
 	s.fieldMap["tenant_id"] = s.TenantID
+
 }
 
 func (s sysUserTenant) clone(db *gorm.DB) sysUserTenant {
@@ -105,6 +112,77 @@ func (s sysUserTenant) clone(db *gorm.DB) sysUserTenant {
 func (s sysUserTenant) replaceDB(db *gorm.DB) sysUserTenant {
 	s.sysUserTenantDo.ReplaceDB(db)
 	return s
+}
+
+type sysUserTenantBelongsToSysTenant struct {
+	db *gorm.DB
+
+	field.RelationField
+}
+
+func (a sysUserTenantBelongsToSysTenant) Where(conds ...field.Expr) *sysUserTenantBelongsToSysTenant {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysUserTenantBelongsToSysTenant) WithContext(ctx context.Context) *sysUserTenantBelongsToSysTenant {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysUserTenantBelongsToSysTenant) Session(session *gorm.Session) *sysUserTenantBelongsToSysTenant {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysUserTenantBelongsToSysTenant) Model(m *model.SysUserTenant) *sysUserTenantBelongsToSysTenantTx {
+	return &sysUserTenantBelongsToSysTenantTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysUserTenantBelongsToSysTenantTx struct{ tx *gorm.Association }
+
+func (a sysUserTenantBelongsToSysTenantTx) Find() (result *model.SysTenant, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysUserTenantBelongsToSysTenantTx) Append(values ...*model.SysTenant) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysUserTenantBelongsToSysTenantTx) Replace(values ...*model.SysTenant) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysUserTenantBelongsToSysTenantTx) Delete(values ...*model.SysTenant) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysUserTenantBelongsToSysTenantTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysUserTenantBelongsToSysTenantTx) Count() int64 {
+	return a.tx.Count()
 }
 
 type sysUserTenantDo struct{ gen.DO }
@@ -171,7 +249,6 @@ type ISysUserTenantDo interface {
 
 	GetByID(id int64) (result model.SysUserTenant, err error)
 	DeleteRealByID(id int64) (err error)
-	GetByUserID(userID int64) (result model.SysUserTenant, err error)
 }
 
 // select * from @@table where id = @id
@@ -183,7 +260,7 @@ func (s sysUserTenantDo) GetByID(id int64) (result model.SysUserTenant, err erro
 	generateSQL.WriteString("select * from sys_user_tenant where id = ? ")
 
 	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
+	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return
@@ -199,21 +276,6 @@ func (s sysUserTenantDo) DeleteRealByID(id int64) (err error) {
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// select * from @@table where user_id = @userID
-func (s sysUserTenantDo) GetByUserID(userID int64) (result model.SysUserTenant, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, userID)
-	generateSQL.WriteString("select * from sys_user_tenant where user_id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return

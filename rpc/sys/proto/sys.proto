@@ -61,6 +61,7 @@ message RegisterResp {
   string AccessToken = 1;
   int64 AccessExpire = 2;
   int64 RefreshAfter = 3;
+  SysUserInfo SysUserInfo = 4;
 }
 message SysUserLoginReq {
   string Mobile = 1;
@@ -73,7 +74,7 @@ message SysUserLoginResp {
   string AccessToken = 1;
   int64 AccessExpire = 2;
   int64 RefreshAfter = 3;
-  SysUserInfo UserInfo = 4;
+  SysUserInfo SysUserInfo = 4;
 }
 message LoginXcxReq {
   string Code = 1;
@@ -83,6 +84,7 @@ message LoginXcxResp {
   string AccessToken = 1;
   int64 AccessExpire = 2;
   int64 RefreshAfter = 3;
+  SysUserInfo SysUserInfo = 4;
 }
 service SysUserService {
   //获取验证码

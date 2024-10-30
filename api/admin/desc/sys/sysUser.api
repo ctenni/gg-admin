@@ -98,6 +98,16 @@ type (
         RefreshAfter int64 `json:"refreshAfter"`
         SysUserInfo SysUserInfo `json:"sysUserInfo"`
     }
+    LoginXcxReq {
+        Code string `json:"code"`
+        SysType int64 `json:"sysType,options=3"`
+    }
+    LoginXcxResp {
+        AccessToken string `json:"accessToken"`
+        AccessExpire int64 `json:"accessExpire"`
+        RefreshAfter int64 `json:"refreshAfter"`
+        SysUserInfo SysUserInfo `json:"sysUserInfo"`
+    }
 )
 
 
@@ -129,5 +139,9 @@ service admin-api {
     @doc "login"
     @handler login
     post /login (LoginReq) returns (LoginResp)
+
+    @doc "xcx login"
+    @handler loginXcx
+    post /loginXcx (LoginXcxReq) returns (LoginXcxResp)
 }
 

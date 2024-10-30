@@ -38,7 +38,6 @@ func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.Reg
 	resp = &sysclient.RegisterResp{}
 	l.Logger.Debugf("l.ctx:%+v", l.ctx.Value("tenantID"))
 	m := query.SysUser
-	q := m.WithContext(l.ctx)
 
 	//校验验证码
 	redisCaptchaVal, err := l.svcCtx.CustomRedis.Redis.Get("gg-admin:login:captchaId:" + in.CaptchaId)
@@ -55,18 +54,14 @@ func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.Reg
 	}
 
 	//根据 手机号+sysType 查询用户
-	mobileUser, err := q.GetByMobileSysType(in.Mobile, in.SysType)
-	if err != nil {
-		if err == gorm.ErrRecordNotFound {
-
-		} else {
-			l.Logger.Errorf("根据手机号查询用户失败 err:%v", err)
-			err = errorx.DB_OPERATE_R_ERROR
-			return
-		}
+	mobileUser, err := m.Where(m.Mobile.Eq(in.Mobile), m.SysType.Eq(in.SysType)).First()
+	if err != nil && err != gorm.ErrRecordNotFound {
+		l.Logger.Errorf("根据手机号查询用户失败 ERR:%v", err)
+		err = errorx.DB_OPERATE_R_ERROR
+		return
 	}
-	if mobileUser.ID > 0 {
-		l.Logger.Errorf("根据手机号查询用户,手机号已存在!")
+	if mobileUser != nil {
+		l.Logger.Errorf("根据手机号查询用户,手机号已存在! movile:%+v", mobileUser.Mobile)
 		err = errorx.REGISTER_MOBILE_EXIST
 		return
 	}
@@ -75,15 +70,15 @@ func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.Reg
 	//in.Password = tool.Md5ByString(pwdMwStr)
 	password, err := encryptTool.BcryptashPassword(pwdMwStr)
 	if err != nil {
-		l.Logger.Errorf("encryptTool.BcryptashPassword err:%v", err)
+		l.Logger.Errorf("encryptTool.BcryptashPassword ERR:%v", err)
 		return
 	}
 	in.Password = password
 	newUser := &model.SysUser{}
 	_ = copier.Copy(newUser, in)
-	err = q.Create(newUser)
+	err = m.Create(newUser)
 	if err != nil {
-		l.Logger.Errorf("插入用户失败 err:%v", err)
+		l.Logger.Errorf("插入用户失败 ERR:%v", err)
 		err = errorx.DB_OPERATE_C_ERROR
 		return
 	}

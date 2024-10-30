@@ -13,31 +13,32 @@ import (
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
-
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.UserTenantMiddleWare},
-			[]rest.Route{
-				{
-					// 验证码
-					Method:  http.MethodPost,
-					Path:    "/captcha",
-					Handler: sysuser.CaptchaHandler(serverCtx),
-				},
-				{
-					// login
-					Method:  http.MethodPost,
-					Path:    "/login",
-					Handler: sysuser.LoginHandler(serverCtx),
-				},
-				{
-					// 注册
-					Method:  http.MethodPost,
-					Path:    "/register",
-					Handler: sysuser.RegisterHandler(serverCtx),
-				},
-			}...,
-		),
-
+		[]rest.Route{
+			{
+				// 验证码
+				Method:  http.MethodPost,
+				Path:    "/captcha",
+				Handler: sysuser.CaptchaHandler(serverCtx),
+			},
+			{
+				// login
+				Method:  http.MethodPost,
+				Path:    "/login",
+				Handler: sysuser.LoginHandler(serverCtx),
+			},
+			{
+				// xcx login
+				Method:  http.MethodPost,
+				Path:    "/loginXcx",
+				Handler: sysuser.LoginXcxHandler(serverCtx),
+			},
+			{
+				// 注册
+				Method:  http.MethodPost,
+				Path:    "/register",
+				Handler: sysuser.RegisterHandler(serverCtx),
+			},
+		},
 		rest.WithPrefix("/admin-api/sys/user"),
 	)
 

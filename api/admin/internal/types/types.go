@@ -26,6 +26,18 @@ type LoginResp struct {
 	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
 }
 
+type LoginXcxReq struct {
+	Code    string `json:"code"`
+	SysType int64  `json:"sysType,options=3"`
+}
+
+type LoginXcxResp struct {
+	AccessToken  string      `json:"accessToken"`
+	AccessExpire int64       `json:"accessExpire"`
+	RefreshAfter int64       `json:"refreshAfter"`
+	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
+}
+
 type RegisterReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`

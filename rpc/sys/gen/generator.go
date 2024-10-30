@@ -46,16 +46,25 @@ func generateFromStruct(g *gen.Generator) {
 	//通过struct生成 DAO interface
 	//g.ApplyBasic(model.SysTenant{})
 	//生成带dynamic sql interface func 的DAO
-	g.ApplyInterface(func(querier genInterface.QuerierBase) {}, model.SysUser{})
-	g.ApplyInterface(func(querier genInterface.QuerierForUser) {}, model.SysUser{})
+
+	g.ApplyInterface(func(genInterface.QuerierBase) {}, model.SysUser{}, model.SysUserInfo{}, model.SysUserTenant{}, model.SysAdminTenant{}, model.SysTenant{})
+
+	//sysUser表
+	g.ApplyBasic(model.SysUser{}, model.SysUserInfo{})
+	g.ApplyInterface(func(genInterface.QuerierForSysUser) {}, model.SysUser{})
 
 	//userInfo表
-	g.ApplyInterface(func(querier genInterface.QuerierBase) {}, model.SysUserInfo{})
-	g.ApplyInterface(func(querier genInterface.QuerierForUesrInfo) {}, model.SysUserInfo{})
+	g.ApplyInterface(func(genInterface.QuerierForSysUserInfo) {}, model.SysUserInfo{})
 
 	//userTenent表
-	g.ApplyInterface(func(qurier genInterface.QuerierBase) {}, model.SysUserTenant{})
-	g.ApplyInterface(func(qurier genInterface.QuerierForUserTenent) {}, model.SysUserTenant{})
+	g.ApplyBasic(model.SysUserTenant{}, model.SysTenant{})
+	g.ApplyInterface(func(genInterface.QuerierForSysUserTenent) {}, model.SysUserTenant{})
+
+	//SysAdminTenant
+	g.ApplyBasic(model.SysAdminTenant{}, model.SysTenant{})
+	g.ApplyInterface(func(genInterface.QuerierForSysAdminTenant) {}, model.SysAdminTenant{})
+
+	//SysTenant
 
 }
 
