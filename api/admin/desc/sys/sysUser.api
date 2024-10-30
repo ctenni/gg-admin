@@ -3,36 +3,6 @@ info(
     author: "liufeihua"
     email: "1002219331@qq.com"
 )
-
-//message SysUser {
-//  int64 ID = 1;
-//  string Mobile = 2;
-//  int64 SysType = 3;
-//  string OpenID = 4;
-//  string UnionID = 5;
-//  int64 IsFirstLogin = 6;
-//  int64 Status = 7;
-//  int64 DeptID = 8;
-//  string Remark = 9;
-//  string LoginTime = 10;
-//  string LoginIp = 11;
-//  string LoginOs = 12;
-//  string LoginBrowser = 13;
-//  string CreatedBy = 14;
-//  string UpdatedBy = 15;
-//  int64 IsDeleted = 16;
-//}
-//message SysUserInfo{
-//  int64 UserID = 1;
-//  string Nickname = 2;
-//  string MobileCountryCode = 3;
-//  string Email = 4;
-//  int64 Age = 5;
-//  int64 Sex = 6;
-//  string Avatar = 7;
-//}
-
-
 type (
     SysUser {
         ID int64 `json:"id"`
@@ -145,3 +115,21 @@ service admin-api {
     post /loginXcx (LoginXcxReq) returns (LoginXcxResp)
 }
 
+type (
+    //退出登录
+    LogoutReq {
+    }
+    LogoutResp {
+    }
+)
+
+@server(
+    prefix: /admin-api/sys/user
+    group: sys/user
+    jwt: Auth // 开启 jwt 认证
+)
+service admin-api {
+    @doc "退出登录"
+    @handler Logout
+    post /logout (LogoutReq) returns (LogoutResp)
+}

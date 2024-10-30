@@ -2,14 +2,14 @@ package middleware
 
 import "net/http"
 
-type CheckUrlMiddleware struct {
+type OperationLogMiddleware struct {
 }
 
-func NewCheckUrlMiddleware() *CheckUrlMiddleware {
-	return &CheckUrlMiddleware{}
+func NewOperationLogMiddleware() *OperationLogMiddleware {
+	return &OperationLogMiddleware{}
 }
 
-func (m *CheckUrlMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
+func (m *OperationLogMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		// TODO generate middleware implement function, delete after code implementation
 
