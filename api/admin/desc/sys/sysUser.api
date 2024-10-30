@@ -121,6 +121,13 @@ type (
     }
     LogoutResp {
     }
+        //修改密码
+    ChangePasswordReq {
+        OldPassword string `json:"oldPassword"`
+        NewPassword string `json:"newPassword"`
+    }
+    ChangePasswordResp {
+    }
 )
 
 @server(
@@ -132,4 +139,8 @@ service admin-api {
     @doc "退出登录"
     @handler Logout
     post /logout (LogoutReq) returns (LogoutResp)
+
+    @doc "修改密码"
+    @handler ChangePassword
+    post /changePassword (ChangePasswordReq) returns (ChangePasswordResp)
 }

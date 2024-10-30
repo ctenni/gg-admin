@@ -45,6 +45,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				// 修改密码
+				Method:  http.MethodPost,
+				Path:    "/changePassword",
+				Handler: sysuser.ChangePasswordHandler(serverCtx),
+			},
+			{
 				// 退出登录
 				Method:  http.MethodPost,
 				Path:    "/logout",
