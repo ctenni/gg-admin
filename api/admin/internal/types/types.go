@@ -11,6 +11,14 @@ type CaptchaResp struct {
 	OpenCaptcha   bool   `json:"openCaptcha"`
 }
 
+type ChangePasswordReq struct {
+	OldPassword string `json:"oldPassword"`
+	NewPassword string `json:"newPassword"`
+}
+
+type ChangePasswordResp struct {
+}
+
 type LoginReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`

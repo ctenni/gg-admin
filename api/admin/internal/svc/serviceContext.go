@@ -4,6 +4,7 @@ import (
 	"gg-admin/api/admin/internal/config"
 	"gg-admin/api/admin/internal/middleware"
 	"gg-admin/common/errorx"
+	"gg-admin/common/jwtTool"
 	"gg-admin/rpc/sys/client/sysuserservice"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
@@ -14,6 +15,7 @@ import (
 type ServiceContext struct {
 	Config         config.Config
 	CustomRedis    *CustomRedis
+	UserJwtInfo    *jwtTool.UserJwtInfo
 	CheckRBAC      rest.Middleware
 	CheckJwtBlack  rest.Middleware
 	UserTenant     rest.Middleware
@@ -28,6 +30,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	return &ServiceContext{
 		Config:         c,
 		CustomRedis:    newRedis,
+		UserJwtInfo:    &jwtTool.UserJwtInfo{},
 		CheckRBAC:      middleware.NewCheckRBACMiddleware().Handle,
 		CheckJwtBlack:  middleware.NewCheckJwtBlackMiddleware(newRedis.Redis).Handle,
 		UserTenant:     middleware.NewUserTenantMiddleware(c).Handle,
