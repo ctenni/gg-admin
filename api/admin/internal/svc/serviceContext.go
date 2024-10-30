@@ -12,22 +12,29 @@ import (
 )
 
 type ServiceContext struct {
-	Config               config.Config
-	CustomRedis          *CustomRedis
-	SysUserService       sysuserservice.SysUserService
-	CheckUrl             rest.Middleware
-	UserTenantMiddleWare rest.Middleware
+	Config         config.Config
+	CustomRedis    *CustomRedis
+	CheckRBAC      rest.Middleware
+	CheckJwtBlack  rest.Middleware
+	UserTenant     rest.Middleware
+	CheckUrl       rest.Middleware
+	OperationLog   rest.Middleware
+	SysUserService sysuserservice.SysUserService
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	newRedis := initRedisCache(c)
 	sysUserClient := zrpc.MustNewClient(c.SysRpc)
+
 	return &ServiceContext{
-		Config:               c,
-		SysUserService:       sysuserservice.NewSysUserService(sysUserClient),
-		CustomRedis:          newRedis,
-		CheckUrl:             middleware.NewCheckUrlMiddleware().Handle,
-		UserTenantMiddleWare: middleware.NewUserTenantMiddleWare(c).Handle,
+		Config:         c,
+		CustomRedis:    newRedis,
+		CheckRBAC:      middleware.NewCheckRBACMiddleware().Handle,
+		CheckJwtBlack:  middleware.NewCheckJwtBlackMiddleware().Handle,
+		UserTenant:     middleware.NewUserTenantMiddleware(c).Handle,
+		CheckUrl:       middleware.NewCheckUrlMiddleware().Handle,
+		OperationLog:   middleware.NewOperationLogMiddleware().Handle,
+		SysUserService: sysuserservice.NewSysUserService(sysUserClient),
 	}
 }
 

@@ -38,6 +38,12 @@ type LoginXcxResp struct {
 	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
 }
 
+type LogoutReq struct {
+}
+
+type LogoutResp struct {
+}
+
 type RegisterReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`

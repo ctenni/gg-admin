@@ -31,6 +31,15 @@ func main() {
 	defer server.Stop()
 
 	ctx := svc.NewServiceContext(c)
+
+	//添加全局中间件
+	//全局操作日志
+	server.Use(ctx.OperationLog)
+	//jwt黑名单校验
+	server.Use(ctx.CheckJwtBlack)
+	//权限校验
+	server.Use(ctx.CheckRBAC)
+
 	handler.RegisterHandlers(server, ctx)
 
 	httpx.SetErrorHandlerCtx(func(ctx context.Context, err error) (httpCodeResp int, errResp any) {
