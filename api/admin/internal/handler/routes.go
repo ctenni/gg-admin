@@ -56,17 +56,14 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckUrl},
-			[]rest.Route{
-				{
-					// 通过userID获取用户租户关联
-					Method:  http.MethodPost,
-					Path:    "/getByUserID",
-					Handler: sysuserTenant.GetByUserIDHandler(serverCtx),
-				},
-			}...,
-		),
+		[]rest.Route{
+			{
+				// 通过userID获取用户租户关联
+				Method:  http.MethodPost,
+				Path:    "/getByUserID",
+				Handler: sysuserTenant.GetByUserIDHandler(serverCtx),
+			},
+		},
 		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/userTenant"),
 	)

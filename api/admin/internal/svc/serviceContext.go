@@ -17,7 +17,6 @@ type ServiceContext struct {
 	CheckRBAC      rest.Middleware
 	CheckJwtBlack  rest.Middleware
 	UserTenant     rest.Middleware
-	CheckUrl       rest.Middleware
 	OperationLog   rest.Middleware
 	SysUserService sysuserservice.SysUserService
 }
@@ -30,9 +29,8 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		Config:         c,
 		CustomRedis:    newRedis,
 		CheckRBAC:      middleware.NewCheckRBACMiddleware().Handle,
-		CheckJwtBlack:  middleware.NewCheckJwtBlackMiddleware().Handle,
+		CheckJwtBlack:  middleware.NewCheckJwtBlackMiddleware(newRedis.Redis).Handle,
 		UserTenant:     middleware.NewUserTenantMiddleware(c).Handle,
-		CheckUrl:       middleware.NewCheckUrlMiddleware().Handle,
 		OperationLog:   middleware.NewOperationLogMiddleware().Handle,
 		SysUserService: sysuserservice.NewSysUserService(sysUserClient),
 	}

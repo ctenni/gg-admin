@@ -111,7 +111,4 @@ require (
 
 )
 
-replace (
-gg-admin/common => ../../common
-gorm.io/gen => D:\workspace\gc\gen
-)
+replace gg-admin/common => ../../common
