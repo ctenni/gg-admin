@@ -123,6 +123,7 @@ type (
     }
         //修改密码
     ChangePasswordReq {
+        UserID int64 `json:"userID,optional,"`
         OldPassword string `json:"oldPassword"`
         NewPassword string `json:"newPassword"`
     }
