@@ -99,6 +99,13 @@ type Meta struct {
 	CloseTab    int64  `json:"closeTab,options=1|2"`
 }
 
+type QueryRoleListReq struct {
+}
+
+type QueryRoleListResp struct {
+	List []*SysRole `json:"list"`
+}
+
 type RegisterReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`
@@ -125,6 +132,19 @@ type SysMenu struct {
 	Sort      int64     `json:"sort"`      // 排序标记
 	Meta      Meta      `json:"meta"`
 	Children  []SysMenu `json:"children"`
+}
+
+type SysRole struct {
+	ID            int64      `json:"id"`
+	CreatedAt     string     `json:"createdAt"`
+	UpdatedAt     string     `json:"updatedAt"`
+	DeletedAt     string     `json:"deletedAt"`
+	Name          string     `json:"name"`
+	ParentID      int64      `json:"parentId"`
+	DefaultRouter string     `json:"defaultRouter"`
+	Children      []*SysRole `json:"children"`
+	SysMenus      []*SysMenu `json:"sysMenus"`
+	SysUsers      []*SysUser `json:"sysUsers"`
 }
 
 type SysUser struct {

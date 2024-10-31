@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	sysmenu "gg-admin/api/admin/internal/handler/sys/menu"
+	sysrole "gg-admin/api/admin/internal/handler/sys/role"
 	sysuser "gg-admin/api/admin/internal/handler/sys/user"
 	sysuserTenant "gg-admin/api/admin/internal/handler/sys/userTenant"
 	"gg-admin/api/admin/internal/svc"
@@ -48,6 +49,19 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		},
 		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/menu"),
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
+				// 获取角色列表
+				Method:  http.MethodPost,
+				Path:    "/queryList",
+				Handler: sysrole.QueryRoleListHandler(serverCtx),
+			},
+		},
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
+		rest.WithPrefix("/admin-api/sys/role"),
 	)
 
 	server.AddRoutes(
