@@ -18,28 +18,89 @@ type (
         Component string `json:"component"`   // 对应前端文件路径
         Sort int64 `json:"sort"`              // 排序标记
         Meta Meta `json:"meta"`
+        Children []SysMenu `json:"children"`
     }
     Meta {
-        ActiveName string `json:"activeName"`
-        KeepAlive bool `json:"keepAlive"`
-        DefaultMenu bool `json:"defaultMenu"`
-        Title string `json:"title"`
-        Icon string `json:"icon"`
-        CloseTab bool `json:"closeTab"`
+        ActiveName string `json:"activeName,optional"`
+        KeepAlive int64 `json:"keepAlive,options=1|2"`
+        DefaultMenu int64 `json:"defaultMenu,options=1|2"`
+        Title string `json:"title,optional"`
+        Icon string `json:"icon,optional"`
+        CloseTab int64 `json:"closeTab,options=1|2"`
     }
+
     GetMenuListReq {
     }
     GetMenuListResp {
         List []SysMenu `json:"list"`
     }
+
+    AddMenuReq {
+        MenuLevel int64 `json:"menuLevel,optional,"`    // 菜单层级
+        ParentID int64 `json:"parentId"`                // 父菜单ID
+        Path string `json:"path"`                       // 路由path
+        Name string `json:"name"`                       // 路由name
+        Hidden int64 `json:"hidden"`                    // 是否在列表隐藏
+        Component string `json:"component"`             // 对应前端文件路径
+        Sort int64 `json:"sort"`                        // 排序标记
+        Meta Meta `json:"meta"`
+    }
+    AddMenuResp {
+        ID int64 `json:"id"`
+    }
+
+    UpdateMenuReq {
+        ID int64 `json:"id"`
+        MenuLevel int64 `json:"menuLevel,optional,"`    // 菜单层级
+        ParentID int64 `json:"parentId"`                // 父菜单ID
+        Path string `json:"path"`                       // 路由path
+        Name string `json:"name"`                       // 路由name
+        Hidden int64 `json:"hidden"`                    // 是否在列表隐藏
+        Component string `json:"component"`             // 对应前端文件路径
+        Sort int64 `json:"sort"`                        // 排序标记
+        Meta Meta `json:"meta"`
+    }
+    UpdateMenuResp {
+    }
+
+    DeleteMenuReq {
+        ID int64 `json:"id"`
+    }
+    DeleteMenuResp {
+    }
+
+    GetMenuReq{
+        ID int64 `json:"id"`
+    }
+    GetMenuResp{
+        SysMenu SysMenu `json:"menu"`
+    }
+
 )
-@server (
+@server(
     prefix: /admin-api/sys/menu
     group: sys/menu
+    jwt: Auth
 )
 service admin-api {
     @doc "获取菜单列表"
     @handler GetMenuList
     post /getMenuList (GetMenuListReq) returns (GetMenuListResp);
+
+    @doc "添加菜单"
+    @handler AddMenu
+    post /addMenu (AddMenuReq) returns (AddMenuResp);
+
+    @doc "更新菜单"
+    @handler UpdateMenu
+    post /updateMenu (UpdateMenuReq) returns (UpdateMenuResp);
+
+    @doc "删除菜单"
+    @handler DeleteMenu
+    post /deleteMenu (DeleteMenuReq) returns (DeleteMenuResp);
+
+    @doc "获取菜单"
+    @handler GetMenu
+    post /getMenu (GetMenuReq) returns (GetMenuResp);
 }
 

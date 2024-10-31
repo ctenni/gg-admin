@@ -16,12 +16,37 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				// 添加菜单
+				Method:  http.MethodPost,
+				Path:    "/addMenu",
+				Handler: sysmenu.AddMenuHandler(serverCtx),
+			},
+			{
+				// 删除菜单
+				Method:  http.MethodPost,
+				Path:    "/deleteMenu",
+				Handler: sysmenu.DeleteMenuHandler(serverCtx),
+			},
+			{
+				// 获取菜单
+				Method:  http.MethodPost,
+				Path:    "/getMenu",
+				Handler: sysmenu.GetMenuHandler(serverCtx),
+			},
+			{
 				// 获取菜单列表
 				Method:  http.MethodPost,
 				Path:    "/getMenuList",
 				Handler: sysmenu.GetMenuListHandler(serverCtx),
 			},
+			{
+				// 更新菜单
+				Method:  http.MethodPost,
+				Path:    "/updateMenu",
+				Handler: sysmenu.UpdateMenuHandler(serverCtx),
+			},
 		},
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/menu"),
 	)
 

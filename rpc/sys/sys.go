@@ -7,6 +7,7 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 
 	"gg-admin/rpc/sys/internal/config"
+	sysmenuserviceServer "gg-admin/rpc/sys/internal/server/sysmenuservice"
 	sysuserserviceServer "gg-admin/rpc/sys/internal/server/sysuserservice"
 	"gg-admin/rpc/sys/internal/svc"
 	"gg-admin/rpc/sys/pb/sysclient"
@@ -30,7 +31,7 @@ func main() {
 
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
 		sysclient.RegisterSysUserServiceServer(grpcServer, sysuserserviceServer.NewSysUserServiceServer(ctx))
-
+		sysclient.RegisterSysMenuServiceServer(grpcServer, sysmenuserviceServer.NewSysMenuServiceServer(ctx))
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
 			reflection.Register(grpcServer)
 		}

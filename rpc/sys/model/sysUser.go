@@ -27,7 +27,7 @@ type SysUser struct {
 	TenantID     int64      ` json:"tenantId" gorm:"column:tenant_id;comment:租户id"`
 
 	//SysUserInfo SysUserInfo `json:"sysUserInfo" gorm:"-;foreignKey:UserID;references:ID;comment:用户信息"`
-	SysUserInfo SysUserInfo `json:"sysUserInfo" gorm:"foreignKey:UserID;references:ID;comment:用户信息"`
+	SysUserInfo SysUserInfo `json:"sysUserInfo" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户信息"`
 }
 
 // TableName /*

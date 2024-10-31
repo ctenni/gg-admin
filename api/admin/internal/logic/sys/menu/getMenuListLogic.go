@@ -2,6 +2,11 @@ package menu
 
 import (
 	"context"
+	"fmt"
+	"gg-admin/common/jwtTool"
+	"gg-admin/rpc/sys/client/sysmenuservice"
+	"github.com/jinzhu/copier"
+	"github.com/zeromicro/go-zero/core/logc"
 
 	"gg-admin/api/admin/internal/svc"
 	"gg-admin/api/admin/internal/types"
@@ -35,10 +40,10 @@ func NewGetMenuListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMe
 }
 
 func (l *GetMenuListLogic) GetMenuList(req *types.GetMenuListReq) (resp *types.GetMenuListResp, err error) {
-	resp = &types
-	gReq :=
-		copier.Copy(gReq, req)
-	gResp, err := l.svcCtx
+	resp = &types.GetMenuListResp{}
+	gReq := &sysmenuservice.GetMenuListReq{}
+	copier.Copy(gReq, req)
+	gResp, err := l.svcCtx.SysMenuService.GetMenuList(l.ctx, gReq)
 	if err != nil {
 		l.Logger.Errorf("GetMenuListLogic GetMenuList,req:%+v ERR:%v", req, err)
 		return
