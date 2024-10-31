@@ -18,10 +18,14 @@ type (
 	CaptchaResp                   = sysclient.CaptchaResp
 	ChangePasswordReq             = sysclient.ChangePasswordReq
 	ChangePasswordResp            = sysclient.ChangePasswordResp
+	GetMenuListReq                = sysclient.GetMenuListReq
+	GetMenuListResp               = sysclient.GetMenuListResp
 	LoginXcxReq                   = sysclient.LoginXcxReq
 	LoginXcxResp                  = sysclient.LoginXcxResp
+	Meta                          = sysclient.Meta
 	RegisterReq                   = sysclient.RegisterReq
 	RegisterResp                  = sysclient.RegisterResp
+	SysMenu                       = sysclient.SysMenu
 	SysUser                       = sysclient.SysUser
 	SysUserInfo                   = sysclient.SysUserInfo
 	SysUserLoginReq               = sysclient.SysUserLoginReq

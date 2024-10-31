@@ -4,6 +4,7 @@ package handler
 import (
 	"net/http"
 
+	sysmenu "gg-admin/api/admin/internal/handler/sys/menu"
 	sysuser "gg-admin/api/admin/internal/handler/sys/user"
 	sysuserTenant "gg-admin/api/admin/internal/handler/sys/userTenant"
 	"gg-admin/api/admin/internal/svc"
@@ -12,6 +13,18 @@ import (
 )
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
+	server.AddRoutes(
+		[]rest.Route{
+			{
+				// 获取菜单列表
+				Method:  http.MethodPost,
+				Path:    "/getMenuList",
+				Handler: sysmenu.GetMenuListHandler(serverCtx),
+			},
+		},
+		rest.WithPrefix("/admin-api/sys/menu"),
+	)
+
 	server.AddRoutes(
 		[]rest.Route{
 			{

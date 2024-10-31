@@ -12,5 +12,6 @@ info (
 import (
 	"sys/sysUser.api"
 	"sys/sysUserTenant.api"
+	"sys/sysMenu.api"
 )
 

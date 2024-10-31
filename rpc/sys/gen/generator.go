@@ -47,7 +47,8 @@ func generateFromStruct(g *gen.Generator) {
 	//g.ApplyBasic(model.SysTenant{})
 	//生成带dynamic sql interface func 的DAO
 
-	g.ApplyInterface(func(genInterface.QuerierBase) {}, model.SysUser{}, model.SysUserInfo{}, model.SysUserTenant{}, model.SysAdminTenant{}, model.SysTenant{})
+	g.ApplyInterface(func(genInterface.QuerierBase) {}, model.SysUser{}, model.SysUserInfo{}, model.SysUserTenant{}, model.SysAdminTenant{}, model.SysTenant{},
+		model.SysMenu{})
 
 	//sysUser表
 	g.ApplyBasic(model.SysUser{}, model.SysUserInfo{})
@@ -63,9 +64,6 @@ func generateFromStruct(g *gen.Generator) {
 	//SysAdminTenant
 	g.ApplyBasic(model.SysAdminTenant{}, model.SysTenant{})
 	g.ApplyInterface(func(genInterface.QuerierForSysAdminTenant) {}, model.SysAdminTenant{})
-
-	//SysTenant
-
 }
 
 /*

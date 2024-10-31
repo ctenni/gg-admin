@@ -74,4 +74,8 @@ func init_table_gorm(db *gorm.DB) {
 	m6 := new(SysAdminTenant)
 	db.Exec(m6.TableComment())
 
+	db.AutoMigrate(&SysMenu{})
+	m7 := new(SysMenu)
+	db.Exec(m7.TableComment())
+
 }

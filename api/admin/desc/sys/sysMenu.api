@@ -1,0 +1,45 @@
+syntax = "v1"
+
+info(
+    title: "菜单"
+    desc: "type desc here"
+    author: "type author here"
+    email: "type email here"
+    version: "type version here"
+)
+type (
+    SysMenu {
+        ID int64 `json:"id"`
+        MenuLevel int64 `json:"menuLevel"`    // 菜单层级
+        ParentID int64 `json:"parentId"`      // 父菜单ID
+        Path string `json:"path"`             // 路由path
+        Name string `json:"name"`             // 路由name
+        Hidden int64 `json:"hidden"`          // 是否在列表隐藏
+        Component string `json:"component"`   // 对应前端文件路径
+        Sort int64 `json:"sort"`              // 排序标记
+        Meta Meta `json:"meta"`
+    }
+    Meta {
+        ActiveName string `json:"activeName"`
+        KeepAlive bool `json:"keepAlive"`
+        DefaultMenu bool `json:"defaultMenu"`
+        Title string `json:"title"`
+        Icon string `json:"icon"`
+        CloseTab bool `json:"closeTab"`
+    }
+    GetMenuListReq {
+    }
+    GetMenuListResp {
+        List []SysMenu `json:"list"`
+    }
+)
+@server (
+    prefix: /admin-api/sys/menu
+    group: sys/menu
+)
+service admin-api {
+    @doc "获取菜单列表"
+    @handler GetMenuList
+    post /getMenuList (GetMenuListReq) returns (GetMenuListResp);
+}
+

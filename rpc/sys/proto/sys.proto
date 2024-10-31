@@ -125,3 +125,63 @@ message SysUserTenantGetByUserIDReply{
 service SysUserTenantService{
   rpc GetByUserID(SysUserTenantGetByUserIDReq) returns (SysUserTenantGetByUserIDReply);
 }
+
+
+
+
+//============================================SysUserMenu================================================
+/*
+    SysMenu {
+        ID int64 `json:"id"`
+        MenuLevel int64 `json:"menuLevel"`    // 菜单层级
+        ParentID int64 `json:"parentId"`      // 父菜单ID
+        Path string `json:"path"`             // 路由path
+        Name string `json:"name"`             // 路由name
+        Hidden int64 `json:"hidden"`          // 是否在列表隐藏
+        Component string `json:"component"`   // 对应前端文件路径
+        Sort int64 `json:"sort"`              // 排序标记
+        Meta Meta `json:"meta"`
+    }
+    Meta {
+        ActiveName string `json:"activeName"`
+        KeepAlive bool `json:"keepAlive"`
+        DefaultMenu bool `json:"defaultMenu"`
+        Title string `json:"title"`
+        Icon string `json:"icon"`
+        CloseTab bool `json:"closeTab"`
+    }
+    GetMenuListReq {
+    }
+    GetMenuListResp {
+        List []SysMenu `json:"list"`
+    }
+)
+ */
+message SysMenu {
+  int64 ID = 1;
+  int64 MenuLevel = 2;
+  int64 ParentID = 3;
+  string Path = 4;
+  string Name = 5;
+  int64 Hidden = 6;
+  string Component = 7;
+  int64 Sort = 8;
+  Meta Meta = 9;
+}
+message Meta {
+  string ActiveName = 1;
+  bool KeepAlive = 2;
+  bool DefaultMenu = 3;
+  string Title = 4;
+  string Icon = 5;
+  bool CloseTab = 6;
+}
+message GetMenuListReq {
+}
+message GetMenuListResp {
+  repeated SysMenu List = 1;
+}
+
+service SysMenuService {
+  rpc GetMenuList(GetMenuListReq) returns (GetMenuListResp);
+}
