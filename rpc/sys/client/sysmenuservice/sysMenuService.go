@@ -14,12 +14,18 @@ import (
 )
 
 type (
+	AddMenuReq                    = sysclient.AddMenuReq
+	AddMenuResp                   = sysclient.AddMenuResp
 	CaptchaReq                    = sysclient.CaptchaReq
 	CaptchaResp                   = sysclient.CaptchaResp
 	ChangePasswordReq             = sysclient.ChangePasswordReq
 	ChangePasswordResp            = sysclient.ChangePasswordResp
+	DeleteMenuReq                 = sysclient.DeleteMenuReq
+	DeleteMenuResp                = sysclient.DeleteMenuResp
 	GetMenuListReq                = sysclient.GetMenuListReq
 	GetMenuListResp               = sysclient.GetMenuListResp
+	GetMenuReq                    = sysclient.GetMenuReq
+	GetMenuResp                   = sysclient.GetMenuResp
 	LoginXcxReq                   = sysclient.LoginXcxReq
 	LoginXcxResp                  = sysclient.LoginXcxResp
 	Meta                          = sysclient.Meta
@@ -33,11 +39,22 @@ type (
 	SysUserTenant                 = sysclient.SysUserTenant
 	SysUserTenantGetByUserIDReply = sysclient.SysUserTenantGetByUserIDReply
 	SysUserTenantGetByUserIDReq   = sysclient.SysUserTenantGetByUserIDReq
+	UpdateMenuReq                 = sysclient.UpdateMenuReq
+	UpdateMenuResp                = sysclient.UpdateMenuResp
 	VerifyCaptchaReq              = sysclient.VerifyCaptchaReq
 	VerifyCaptchaResp             = sysclient.VerifyCaptchaResp
 
 	SysMenuService interface {
+		// 获取菜单列表
 		GetMenuList(ctx context.Context, in *GetMenuListReq, opts ...grpc.CallOption) (*GetMenuListResp, error)
+		// 新增菜单
+		AddMenu(ctx context.Context, in *AddMenuReq, opts ...grpc.CallOption) (*AddMenuResp, error)
+		// 更新菜单
+		UpdateMenu(ctx context.Context, in *UpdateMenuReq, opts ...grpc.CallOption) (*UpdateMenuResp, error)
+		// 删除菜单
+		DeleteMenu(ctx context.Context, in *DeleteMenuReq, opts ...grpc.CallOption) (*DeleteMenuResp, error)
+		// 获取菜单
+		GetMenu(ctx context.Context, in *GetMenuReq, opts ...grpc.CallOption) (*GetMenuResp, error)
 	}
 
 	defaultSysMenuService struct {
@@ -51,7 +68,32 @@ func NewSysMenuService(cli zrpc.Client) SysMenuService {
 	}
 }
 
+// 获取菜单列表
 func (m *defaultSysMenuService) GetMenuList(ctx context.Context, in *GetMenuListReq, opts ...grpc.CallOption) (*GetMenuListResp, error) {
 	client := sysclient.NewSysMenuServiceClient(m.cli.Conn())
 	return client.GetMenuList(ctx, in, opts...)
+}
+
+// 新增菜单
+func (m *defaultSysMenuService) AddMenu(ctx context.Context, in *AddMenuReq, opts ...grpc.CallOption) (*AddMenuResp, error) {
+	client := sysclient.NewSysMenuServiceClient(m.cli.Conn())
+	return client.AddMenu(ctx, in, opts...)
+}
+
+// 更新菜单
+func (m *defaultSysMenuService) UpdateMenu(ctx context.Context, in *UpdateMenuReq, opts ...grpc.CallOption) (*UpdateMenuResp, error) {
+	client := sysclient.NewSysMenuServiceClient(m.cli.Conn())
+	return client.UpdateMenu(ctx, in, opts...)
+}
+
+// 删除菜单
+func (m *defaultSysMenuService) DeleteMenu(ctx context.Context, in *DeleteMenuReq, opts ...grpc.CallOption) (*DeleteMenuResp, error) {
+	client := sysclient.NewSysMenuServiceClient(m.cli.Conn())
+	return client.DeleteMenu(ctx, in, opts...)
+}
+
+// 获取菜单
+func (m *defaultSysMenuService) GetMenu(ctx context.Context, in *GetMenuReq, opts ...grpc.CallOption) (*GetMenuResp, error) {
+	client := sysclient.NewSysMenuServiceClient(m.cli.Conn())
+	return client.GetMenu(ctx, in, opts...)
 }

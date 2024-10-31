@@ -14,12 +14,18 @@ import (
 )
 
 type (
+	AddMenuReq                    = sysclient.AddMenuReq
+	AddMenuResp                   = sysclient.AddMenuResp
 	CaptchaReq                    = sysclient.CaptchaReq
 	CaptchaResp                   = sysclient.CaptchaResp
 	ChangePasswordReq             = sysclient.ChangePasswordReq
 	ChangePasswordResp            = sysclient.ChangePasswordResp
+	DeleteMenuReq                 = sysclient.DeleteMenuReq
+	DeleteMenuResp                = sysclient.DeleteMenuResp
 	GetMenuListReq                = sysclient.GetMenuListReq
 	GetMenuListResp               = sysclient.GetMenuListResp
+	GetMenuReq                    = sysclient.GetMenuReq
+	GetMenuResp                   = sysclient.GetMenuResp
 	LoginXcxReq                   = sysclient.LoginXcxReq
 	LoginXcxResp                  = sysclient.LoginXcxResp
 	Meta                          = sysclient.Meta
@@ -33,6 +39,8 @@ type (
 	SysUserTenant                 = sysclient.SysUserTenant
 	SysUserTenantGetByUserIDReply = sysclient.SysUserTenantGetByUserIDReply
 	SysUserTenantGetByUserIDReq   = sysclient.SysUserTenantGetByUserIDReq
+	UpdateMenuReq                 = sysclient.UpdateMenuReq
+	UpdateMenuResp                = sysclient.UpdateMenuResp
 	VerifyCaptchaReq              = sysclient.VerifyCaptchaReq
 	VerifyCaptchaResp             = sysclient.VerifyCaptchaResp
 

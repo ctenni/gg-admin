@@ -45,6 +45,16 @@ func newSysMenu(db *gorm.DB, opts ...gen.DOOption) sysMenu {
 	_sysMenu.Title = field.NewString(tableName, "title")
 	_sysMenu.Icon = field.NewString(tableName, "icon")
 	_sysMenu.CloseTab = field.NewInt64(tableName, "close_tab")
+	_sysMenu.Children = sysMenuHasManyChildren{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("Children", "model.SysMenu"),
+		Children: struct {
+			field.RelationField
+		}{
+			RelationField: field.NewRelation("Children.Children", "model.SysMenu"),
+		},
+	}
 
 	_sysMenu.fillFieldMap()
 
@@ -72,6 +82,7 @@ type sysMenu struct {
 	Title       field.String
 	Icon        field.String
 	CloseTab    field.Int64
+	Children    sysMenuHasManyChildren
 
 	fieldMap map[string]field.Expr
 }
@@ -121,7 +132,7 @@ func (s *sysMenu) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysMenu) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 17)
+	s.fieldMap = make(map[string]field.Expr, 18)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -139,6 +150,7 @@ func (s *sysMenu) fillFieldMap() {
 	s.fieldMap["title"] = s.Title
 	s.fieldMap["icon"] = s.Icon
 	s.fieldMap["close_tab"] = s.CloseTab
+
 }
 
 func (s sysMenu) clone(db *gorm.DB) sysMenu {
@@ -149,6 +161,81 @@ func (s sysMenu) clone(db *gorm.DB) sysMenu {
 func (s sysMenu) replaceDB(db *gorm.DB) sysMenu {
 	s.sysMenuDo.ReplaceDB(db)
 	return s
+}
+
+type sysMenuHasManyChildren struct {
+	db *gorm.DB
+
+	field.RelationField
+
+	Children struct {
+		field.RelationField
+	}
+}
+
+func (a sysMenuHasManyChildren) Where(conds ...field.Expr) *sysMenuHasManyChildren {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysMenuHasManyChildren) WithContext(ctx context.Context) *sysMenuHasManyChildren {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysMenuHasManyChildren) Session(session *gorm.Session) *sysMenuHasManyChildren {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysMenuHasManyChildren) Model(m *model.SysMenu) *sysMenuHasManyChildrenTx {
+	return &sysMenuHasManyChildrenTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysMenuHasManyChildrenTx struct{ tx *gorm.Association }
+
+func (a sysMenuHasManyChildrenTx) Find() (result []*model.SysMenu, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysMenuHasManyChildrenTx) Append(values ...*model.SysMenu) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysMenuHasManyChildrenTx) Replace(values ...*model.SysMenu) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysMenuHasManyChildrenTx) Delete(values ...*model.SysMenu) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysMenuHasManyChildrenTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysMenuHasManyChildrenTx) Count() int64 {
+	return a.tx.Count()
 }
 
 type sysMenuDo struct{ gen.DO }

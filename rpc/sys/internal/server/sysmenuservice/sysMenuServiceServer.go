@@ -23,7 +23,32 @@ func NewSysMenuServiceServer(svcCtx *svc.ServiceContext) *SysMenuServiceServer {
 	}
 }
 
+// 获取菜单列表
 func (s *SysMenuServiceServer) GetMenuList(ctx context.Context, in *sysclient.GetMenuListReq) (*sysclient.GetMenuListResp, error) {
 	l := sysmenuservicelogic.NewGetMenuListLogic(ctx, s.svcCtx)
 	return l.GetMenuList(in)
+}
+
+// 新增菜单
+func (s *SysMenuServiceServer) AddMenu(ctx context.Context, in *sysclient.AddMenuReq) (*sysclient.AddMenuResp, error) {
+	l := sysmenuservicelogic.NewAddMenuLogic(ctx, s.svcCtx)
+	return l.AddMenu(in)
+}
+
+// 更新菜单
+func (s *SysMenuServiceServer) UpdateMenu(ctx context.Context, in *sysclient.UpdateMenuReq) (*sysclient.UpdateMenuResp, error) {
+	l := sysmenuservicelogic.NewUpdateMenuLogic(ctx, s.svcCtx)
+	return l.UpdateMenu(in)
+}
+
+// 删除菜单
+func (s *SysMenuServiceServer) DeleteMenu(ctx context.Context, in *sysclient.DeleteMenuReq) (*sysclient.DeleteMenuResp, error) {
+	l := sysmenuservicelogic.NewDeleteMenuLogic(ctx, s.svcCtx)
+	return l.DeleteMenu(in)
+}
+
+// 获取菜单
+func (s *SysMenuServiceServer) GetMenu(ctx context.Context, in *sysclient.GetMenuReq) (*sysclient.GetMenuResp, error) {
+	l := sysmenuservicelogic.NewGetMenuLogic(ctx, s.svcCtx)
+	return l.GetMenu(in)
 }

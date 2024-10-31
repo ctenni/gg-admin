@@ -4,7 +4,7 @@ package sysclient;
 
 option go_package = "./sysclient";
 
-//======================sysUser======================
+//============================================ sysUser ============================================
 message SysUser {
   int64 ID = 1;
   string Mobile = 2;
@@ -110,7 +110,7 @@ service SysUserService {
   rpc ChangePassword(ChangePasswordReq) returns (ChangePasswordResp);
 }
 
-//====================SysUserTenant========================
+//============================================ SysUserTenant ============================================
 message SysUserTenant{
   int64 ID = 1;
   int64 UserID = 2;
@@ -129,34 +129,8 @@ service SysUserTenantService{
 
 
 
-//============================================SysUserMenu================================================
-/*
-    SysMenu {
-        ID int64 `json:"id"`
-        MenuLevel int64 `json:"menuLevel"`    // 菜单层级
-        ParentID int64 `json:"parentId"`      // 父菜单ID
-        Path string `json:"path"`             // 路由path
-        Name string `json:"name"`             // 路由name
-        Hidden int64 `json:"hidden"`          // 是否在列表隐藏
-        Component string `json:"component"`   // 对应前端文件路径
-        Sort int64 `json:"sort"`              // 排序标记
-        Meta Meta `json:"meta"`
-    }
-    Meta {
-        ActiveName string `json:"activeName"`
-        KeepAlive bool `json:"keepAlive"`
-        DefaultMenu bool `json:"defaultMenu"`
-        Title string `json:"title"`
-        Icon string `json:"icon"`
-        CloseTab bool `json:"closeTab"`
-    }
-    GetMenuListReq {
-    }
-    GetMenuListResp {
-        List []SysMenu `json:"list"`
-    }
-)
- */
+//============================================ SysUserMenu ============================================
+
 message SysMenu {
   int64 ID = 1;
   int64 MenuLevel = 2;
@@ -167,21 +141,74 @@ message SysMenu {
   string Component = 7;
   int64 Sort = 8;
   Meta Meta = 9;
+  repeated SysMenu Children = 10;
 }
 message Meta {
   string ActiveName = 1;
-  bool KeepAlive = 2;
-  bool DefaultMenu = 3;
+  int64 KeepAlive = 2;
+  int64 DefaultMenu = 3;
   string Title = 4;
   string Icon = 5;
-  bool CloseTab = 6;
+  int64 CloseTab = 6;
 }
+
 message GetMenuListReq {
 }
 message GetMenuListResp {
   repeated SysMenu List = 1;
 }
 
+message AddMenuReq {
+  int64 MenuLevel = 1;
+  int64 ParentID = 2;
+  string Path = 3;
+  string Name = 4;
+  int64 Hidden = 5;
+  string Component = 6;
+  int64 Sort = 7;
+  Meta Meta = 8;
+}
+message AddMenuResp {
+   int64 ID = 1;
+}
+
+message UpdateMenuReq {
+  int64 ID = 1;
+  int64 MenuLevel = 2;
+  int64 ParentID = 3;
+  string Path = 4;
+  string Name = 5;
+  int64 Hidden = 6;
+  string Component = 7;
+  int64 Sort = 8;
+  Meta Meta = 9;
+}
+message UpdateMenuResp {
+}
+
+message DeleteMenuReq {
+  int64 ID = 1;
+}
+message DeleteMenuResp {
+}
+
+message GetMenuReq {
+  int64 ID = 1;
+}
+message GetMenuResp {
+  SysMenu SysMenu = 1;
+}
+
+
 service SysMenuService {
+  // 获取菜单列表
   rpc GetMenuList(GetMenuListReq) returns (GetMenuListResp);
+  // 新增菜单
+  rpc AddMenu(AddMenuReq) returns (AddMenuResp);
+  // 更新菜单
+  rpc UpdateMenu(UpdateMenuReq) returns (UpdateMenuResp);
+  // 删除菜单
+  rpc DeleteMenu(DeleteMenuReq) returns (DeleteMenuResp);
+  // 获取菜单
+  rpc GetMenu(GetMenuReq) returns (GetMenuResp);
 }

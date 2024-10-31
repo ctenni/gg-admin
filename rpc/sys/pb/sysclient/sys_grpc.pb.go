@@ -426,13 +426,26 @@ var SysUserTenantService_ServiceDesc = grpc.ServiceDesc{
 
 const (
 	SysMenuService_GetMenuList_FullMethodName = "/sysclient.SysMenuService/GetMenuList"
+	SysMenuService_AddMenu_FullMethodName     = "/sysclient.SysMenuService/AddMenu"
+	SysMenuService_UpdateMenu_FullMethodName  = "/sysclient.SysMenuService/UpdateMenu"
+	SysMenuService_DeleteMenu_FullMethodName  = "/sysclient.SysMenuService/DeleteMenu"
+	SysMenuService_GetMenu_FullMethodName     = "/sysclient.SysMenuService/GetMenu"
 )
 
 // SysMenuServiceClient is the client API for SysMenuService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SysMenuServiceClient interface {
+	// 获取菜单列表
 	GetMenuList(ctx context.Context, in *GetMenuListReq, opts ...grpc.CallOption) (*GetMenuListResp, error)
+	// 新增菜单
+	AddMenu(ctx context.Context, in *AddMenuReq, opts ...grpc.CallOption) (*AddMenuResp, error)
+	// 更新菜单
+	UpdateMenu(ctx context.Context, in *UpdateMenuReq, opts ...grpc.CallOption) (*UpdateMenuResp, error)
+	// 删除菜单
+	DeleteMenu(ctx context.Context, in *DeleteMenuReq, opts ...grpc.CallOption) (*DeleteMenuResp, error)
+	// 获取菜单
+	GetMenu(ctx context.Context, in *GetMenuReq, opts ...grpc.CallOption) (*GetMenuResp, error)
 }
 
 type sysMenuServiceClient struct {
@@ -453,11 +466,60 @@ func (c *sysMenuServiceClient) GetMenuList(ctx context.Context, in *GetMenuListR
 	return out, nil
 }
 
+func (c *sysMenuServiceClient) AddMenu(ctx context.Context, in *AddMenuReq, opts ...grpc.CallOption) (*AddMenuResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AddMenuResp)
+	err := c.cc.Invoke(ctx, SysMenuService_AddMenu_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysMenuServiceClient) UpdateMenu(ctx context.Context, in *UpdateMenuReq, opts ...grpc.CallOption) (*UpdateMenuResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateMenuResp)
+	err := c.cc.Invoke(ctx, SysMenuService_UpdateMenu_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysMenuServiceClient) DeleteMenu(ctx context.Context, in *DeleteMenuReq, opts ...grpc.CallOption) (*DeleteMenuResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteMenuResp)
+	err := c.cc.Invoke(ctx, SysMenuService_DeleteMenu_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysMenuServiceClient) GetMenu(ctx context.Context, in *GetMenuReq, opts ...grpc.CallOption) (*GetMenuResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMenuResp)
+	err := c.cc.Invoke(ctx, SysMenuService_GetMenu_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SysMenuServiceServer is the server API for SysMenuService service.
 // All implementations must embed UnimplementedSysMenuServiceServer
 // for forward compatibility.
 type SysMenuServiceServer interface {
+	// 获取菜单列表
 	GetMenuList(context.Context, *GetMenuListReq) (*GetMenuListResp, error)
+	// 新增菜单
+	AddMenu(context.Context, *AddMenuReq) (*AddMenuResp, error)
+	// 更新菜单
+	UpdateMenu(context.Context, *UpdateMenuReq) (*UpdateMenuResp, error)
+	// 删除菜单
+	DeleteMenu(context.Context, *DeleteMenuReq) (*DeleteMenuResp, error)
+	// 获取菜单
+	GetMenu(context.Context, *GetMenuReq) (*GetMenuResp, error)
 	mustEmbedUnimplementedSysMenuServiceServer()
 }
 
@@ -470,6 +532,18 @@ type UnimplementedSysMenuServiceServer struct{}
 
 func (UnimplementedSysMenuServiceServer) GetMenuList(context.Context, *GetMenuListReq) (*GetMenuListResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMenuList not implemented")
+}
+func (UnimplementedSysMenuServiceServer) AddMenu(context.Context, *AddMenuReq) (*AddMenuResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddMenu not implemented")
+}
+func (UnimplementedSysMenuServiceServer) UpdateMenu(context.Context, *UpdateMenuReq) (*UpdateMenuResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateMenu not implemented")
+}
+func (UnimplementedSysMenuServiceServer) DeleteMenu(context.Context, *DeleteMenuReq) (*DeleteMenuResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteMenu not implemented")
+}
+func (UnimplementedSysMenuServiceServer) GetMenu(context.Context, *GetMenuReq) (*GetMenuResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetMenu not implemented")
 }
 func (UnimplementedSysMenuServiceServer) mustEmbedUnimplementedSysMenuServiceServer() {}
 func (UnimplementedSysMenuServiceServer) testEmbeddedByValue()                        {}
@@ -510,6 +584,78 @@ func _SysMenuService_GetMenuList_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SysMenuService_AddMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddMenuReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysMenuServiceServer).AddMenu(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysMenuService_AddMenu_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysMenuServiceServer).AddMenu(ctx, req.(*AddMenuReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysMenuService_UpdateMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateMenuReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysMenuServiceServer).UpdateMenu(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysMenuService_UpdateMenu_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysMenuServiceServer).UpdateMenu(ctx, req.(*UpdateMenuReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysMenuService_DeleteMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteMenuReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysMenuServiceServer).DeleteMenu(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysMenuService_DeleteMenu_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysMenuServiceServer).DeleteMenu(ctx, req.(*DeleteMenuReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysMenuService_GetMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMenuReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysMenuServiceServer).GetMenu(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysMenuService_GetMenu_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysMenuServiceServer).GetMenu(ctx, req.(*GetMenuReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SysMenuService_ServiceDesc is the grpc.ServiceDesc for SysMenuService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -520,6 +666,22 @@ var SysMenuService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMenuList",
 			Handler:    _SysMenuService_GetMenuList_Handler,
+		},
+		{
+			MethodName: "AddMenu",
+			Handler:    _SysMenuService_AddMenu_Handler,
+		},
+		{
+			MethodName: "UpdateMenu",
+			Handler:    _SysMenuService_UpdateMenu_Handler,
+		},
+		{
+			MethodName: "DeleteMenu",
+			Handler:    _SysMenuService_DeleteMenu_Handler,
+		},
+		{
+			MethodName: "GetMenu",
+			Handler:    _SysMenuService_GetMenu_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
