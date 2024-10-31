@@ -20,6 +20,13 @@ type ChangePasswordReq struct {
 type ChangePasswordResp struct {
 }
 
+type GetMenuListReq struct {
+}
+
+type GetMenuListResp struct {
+	List []SysMenu `json:"list"`
+}
+
 type LoginReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`
@@ -53,6 +60,15 @@ type LogoutReq struct {
 type LogoutResp struct {
 }
 
+type Meta struct {
+	ActiveName  string `json:"activeName"`
+	KeepAlive   bool   `json:"keepAlive"`
+	DefaultMenu bool   `json:"defaultMenu"`
+	Title       string `json:"title"`
+	Icon        string `json:"icon"`
+	CloseTab    bool   `json:"closeTab"`
+}
+
 type RegisterReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`
@@ -66,6 +82,18 @@ type RegisterResp struct {
 	AccessExpire int64       `json:"accessExpire"`
 	RefreshAfter int64       `json:"refreshAfter"`
 	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
+}
+
+type SysMenu struct {
+	ID        int64  `json:"id"`
+	MenuLevel int64  `json:"menuLevel"` // 菜单层级
+	ParentID  int64  `json:"parentId"`  // 父菜单ID
+	Path      string `json:"path"`      // 路由path
+	Name      string `json:"name"`      // 路由name
+	Hidden    int64  `json:"hidden"`    // 是否在列表隐藏
+	Component string `json:"component"` // 对应前端文件路径
+	Sort      int64  `json:"sort"`      // 排序标记
+	Meta      Meta   `json:"meta"`
 }
 
 type SysUser struct {

@@ -20,5 +20,5 @@ func (r SysTenant) TableName() string {
 	return "sys_tenant"
 }
 func (r SysTenant) TableComment() string {
-	return "ALTER TABLE " + r.TableName() + " COMMENT '租户'"
+	return "ALTER TABLE " + r.TableName() + " COMMENT '租户表'"
 }

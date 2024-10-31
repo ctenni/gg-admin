@@ -423,3 +423,105 @@ var SysUserTenantService_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "sys.proto",
 }
+
+const (
+	SysMenuService_GetMenuList_FullMethodName = "/sysclient.SysMenuService/GetMenuList"
+)
+
+// SysMenuServiceClient is the client API for SysMenuService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type SysMenuServiceClient interface {
+	GetMenuList(ctx context.Context, in *GetMenuListReq, opts ...grpc.CallOption) (*GetMenuListResp, error)
+}
+
+type sysMenuServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewSysMenuServiceClient(cc grpc.ClientConnInterface) SysMenuServiceClient {
+	return &sysMenuServiceClient{cc}
+}
+
+func (c *sysMenuServiceClient) GetMenuList(ctx context.Context, in *GetMenuListReq, opts ...grpc.CallOption) (*GetMenuListResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMenuListResp)
+	err := c.cc.Invoke(ctx, SysMenuService_GetMenuList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SysMenuServiceServer is the server API for SysMenuService service.
+// All implementations must embed UnimplementedSysMenuServiceServer
+// for forward compatibility.
+type SysMenuServiceServer interface {
+	GetMenuList(context.Context, *GetMenuListReq) (*GetMenuListResp, error)
+	mustEmbedUnimplementedSysMenuServiceServer()
+}
+
+// UnimplementedSysMenuServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedSysMenuServiceServer struct{}
+
+func (UnimplementedSysMenuServiceServer) GetMenuList(context.Context, *GetMenuListReq) (*GetMenuListResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetMenuList not implemented")
+}
+func (UnimplementedSysMenuServiceServer) mustEmbedUnimplementedSysMenuServiceServer() {}
+func (UnimplementedSysMenuServiceServer) testEmbeddedByValue()                        {}
+
+// UnsafeSysMenuServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to SysMenuServiceServer will
+// result in compilation errors.
+type UnsafeSysMenuServiceServer interface {
+	mustEmbedUnimplementedSysMenuServiceServer()
+}
+
+func RegisterSysMenuServiceServer(s grpc.ServiceRegistrar, srv SysMenuServiceServer) {
+	// If the following call pancis, it indicates UnimplementedSysMenuServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&SysMenuService_ServiceDesc, srv)
+}
+
+func _SysMenuService_GetMenuList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMenuListReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysMenuServiceServer).GetMenuList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysMenuService_GetMenuList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysMenuServiceServer).GetMenuList(ctx, req.(*GetMenuListReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// SysMenuService_ServiceDesc is the grpc.ServiceDesc for SysMenuService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var SysMenuService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "sysclient.SysMenuService",
+	HandlerType: (*SysMenuServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetMenuList",
+			Handler:    _SysMenuService_GetMenuList_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "sys.proto",
+}
