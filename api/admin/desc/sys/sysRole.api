@@ -1,0 +1,42 @@
+syntax = "v1"
+
+info(
+    title: "sysRole"
+    desc: "type desc here"
+    author: "type author here"
+    email: "type email here"
+    version: "type version here"
+)
+
+type (
+    SysRole {
+        ID int64 `json:"id"`
+        CreatedAt string `json:"createdAt"`
+        UpdatedAt string `json:"updatedAt"`
+        DeletedAt string `json:"deletedAt"`
+        Name string `json:"name"`
+        ParentID int64 `json:"parentId"`
+        DefaultRouter string `json:"defaultRouter"`
+        Children []*SysRole `json:"children"`
+        SysMenus []*SysMenu `json:"sysMenus"`
+        SysUsers []*SysUser `json:"sysUsers"`
+    }
+
+        //获取列表
+    QueryRoleListReq {
+    }
+    QueryRoleListResp {
+        List []*SysRole `json:"list"`
+    }
+)
+
+@server(
+    prefix: /admin-api/sys/role
+    group: sys/role
+    jwt: Auth
+)
+service admin-api {
+    @doc "获取角色列表"
+    @handler QueryRoleList
+    post /queryList (QueryRoleListReq) returns (QueryRoleListResp);
+}

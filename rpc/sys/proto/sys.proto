@@ -126,10 +126,7 @@ service SysUserTenantService{
   rpc GetByUserID(SysUserTenantGetByUserIDReq) returns (SysUserTenantGetByUserIDReply);
 }
 
-
-
-
-//============================================ SysUserMenu ============================================
+//============================================ SysMenu ============================================
 
 message SysMenu {
   int64 ID = 1;
@@ -211,4 +208,45 @@ service SysMenuService {
   rpc DeleteMenu(DeleteMenuReq) returns (DeleteMenuResp);
   // 获取菜单
   rpc GetMenu(GetMenuReq) returns (GetMenuResp);
+}
+
+
+//============================================ SysRole ============================================
+
+/*
+    SysRole {
+        ID int64 `json:"id"`
+        CreatedAt string `json:"createdAt"`
+        UpdatedAt string `json:"updatedAt"`
+        DeletedAt string `json:"deletedAt"`
+        Name string `json:"name"`
+        ParentID int64 `json:"parentId"`
+        DefaultRouter string `json:"defaultRouter"`
+        Children []*SysRole `json:"children"`
+        SysMenus []*sysMenu.SysMenu `json:"sysMenus"`
+        SysUsers []*sysUser.SysUser `json:"sysUsers"`
+    }
+ */
+message SysRole {
+  int64 ID = 1;
+  string CreatedAt = 2;
+  string UpdatedAt = 3;
+  string DeletedAt = 4;
+  string Name = 5;
+  int64 ParentID = 6;
+  string DefaultRouter = 7;
+  repeated SysRole Children = 8;
+  repeated SysMenu SysMenus = 9;
+  repeated SysUser SysUsers = 10;
+}
+
+//获取列表
+message GetRoleListReq {
+}
+message GetRoleListResp {
+  repeated SysRole List = 1;
+}
+service SysRoleService {
+  // 获取列表
+  rpc GetRoleList(GetRoleListReq) returns (GetRoleListResp);
 }

@@ -687,3 +687,107 @@ var SysMenuService_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "sys.proto",
 }
+
+const (
+	SysRoleService_GetRoleList_FullMethodName = "/sysclient.SysRoleService/GetRoleList"
+)
+
+// SysRoleServiceClient is the client API for SysRoleService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type SysRoleServiceClient interface {
+	// 获取列表
+	GetRoleList(ctx context.Context, in *GetRoleListReq, opts ...grpc.CallOption) (*GetRoleListResp, error)
+}
+
+type sysRoleServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewSysRoleServiceClient(cc grpc.ClientConnInterface) SysRoleServiceClient {
+	return &sysRoleServiceClient{cc}
+}
+
+func (c *sysRoleServiceClient) GetRoleList(ctx context.Context, in *GetRoleListReq, opts ...grpc.CallOption) (*GetRoleListResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetRoleListResp)
+	err := c.cc.Invoke(ctx, SysRoleService_GetRoleList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SysRoleServiceServer is the server API for SysRoleService service.
+// All implementations must embed UnimplementedSysRoleServiceServer
+// for forward compatibility.
+type SysRoleServiceServer interface {
+	// 获取列表
+	GetRoleList(context.Context, *GetRoleListReq) (*GetRoleListResp, error)
+	mustEmbedUnimplementedSysRoleServiceServer()
+}
+
+// UnimplementedSysRoleServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedSysRoleServiceServer struct{}
+
+func (UnimplementedSysRoleServiceServer) GetRoleList(context.Context, *GetRoleListReq) (*GetRoleListResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetRoleList not implemented")
+}
+func (UnimplementedSysRoleServiceServer) mustEmbedUnimplementedSysRoleServiceServer() {}
+func (UnimplementedSysRoleServiceServer) testEmbeddedByValue()                        {}
+
+// UnsafeSysRoleServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to SysRoleServiceServer will
+// result in compilation errors.
+type UnsafeSysRoleServiceServer interface {
+	mustEmbedUnimplementedSysRoleServiceServer()
+}
+
+func RegisterSysRoleServiceServer(s grpc.ServiceRegistrar, srv SysRoleServiceServer) {
+	// If the following call pancis, it indicates UnimplementedSysRoleServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&SysRoleService_ServiceDesc, srv)
+}
+
+func _SysRoleService_GetRoleList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRoleListReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysRoleServiceServer).GetRoleList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysRoleService_GetRoleList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysRoleServiceServer).GetRoleList(ctx, req.(*GetRoleListReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// SysRoleService_ServiceDesc is the grpc.ServiceDesc for SysRoleService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var SysRoleService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "sysclient.SysRoleService",
+	HandlerType: (*SysRoleServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetRoleList",
+			Handler:    _SysRoleService_GetRoleList_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "sys.proto",
+}

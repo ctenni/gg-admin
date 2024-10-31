@@ -6,6 +6,7 @@ import (
 	"gg-admin/common/errorx"
 	"gg-admin/common/jwtTool"
 	"gg-admin/rpc/sys/client/sysmenuservice"
+	"gg-admin/rpc/sys/client/sysroleservice"
 	"gg-admin/rpc/sys/client/sysuserservice"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
@@ -23,6 +24,7 @@ type ServiceContext struct {
 	OperationLog   rest.Middleware
 	SysUserService sysuserservice.SysUserService
 	SysMenuService sysmenuservice.SysMenuService
+	SysRoleService sysroleservice.SysRoleService
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -39,6 +41,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		OperationLog:   middleware.NewOperationLogMiddleware().Handle,
 		SysUserService: sysuserservice.NewSysUserService(sysUserClient),
 		SysMenuService: sysmenuservice.NewSysMenuService(sysUserClient),
+		SysRoleService: sysroleservice.NewSysRoleService(sysUserClient),
 	}
 }
 

@@ -26,12 +26,15 @@ type (
 	GetMenuListResp               = sysclient.GetMenuListResp
 	GetMenuReq                    = sysclient.GetMenuReq
 	GetMenuResp                   = sysclient.GetMenuResp
+	GetRoleListReq                = sysclient.GetRoleListReq
+	GetRoleListResp               = sysclient.GetRoleListResp
 	LoginXcxReq                   = sysclient.LoginXcxReq
 	LoginXcxResp                  = sysclient.LoginXcxResp
 	Meta                          = sysclient.Meta
 	RegisterReq                   = sysclient.RegisterReq
 	RegisterResp                  = sysclient.RegisterResp
 	SysMenu                       = sysclient.SysMenu
+	SysRole                       = sysclient.SysRole
 	SysUser                       = sysclient.SysUser
 	SysUserInfo                   = sysclient.SysUserInfo
 	SysUserLoginReq               = sysclient.SysUserLoginReq
