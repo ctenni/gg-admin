@@ -43,6 +43,7 @@ func (l *ChangePasswordLogic) ChangePassword(req *types.ChangePasswordReq) (resp
 	resp = &types.ChangePasswordResp{}
 	gReq := &sysclient.ChangePasswordReq{}
 	copier.Copy(gReq, req)
+	gReq.UserID = l.svcCtx.UserJwtInfo.ID
 	gResp, err := l.svcCtx.SysUserService.ChangePassword(l.ctx, gReq)
 	if err != nil {
 		l.Logger.Errorf("ChangePasswordLogic ChangePassword,req:%+v ERR:%v", req, err)

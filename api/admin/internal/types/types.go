@@ -12,6 +12,7 @@ type CaptchaResp struct {
 }
 
 type ChangePasswordReq struct {
+	UserID      int64  `json:"userID,optional,"`
 	OldPassword string `json:"oldPassword"`
 	NewPassword string `json:"newPassword"`
 }

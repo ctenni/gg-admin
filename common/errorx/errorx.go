@@ -43,7 +43,7 @@ var (
 	LOGIN_JWT_CREATE_ERROR                      = NewCustomError(102001005, "token生成失败")
 	LOGIN_MINIPROGRAM_HTTP_REQUEST_ERROR        = NewCustomError(102001006, "登录-调用小程序接口异常")
 	LOGIN_MINIPROGRAM_CODE_GET_SESSION_ERROR    = NewCustomError(102001007, "用户code获取用户session异常")
-	LOGIN_MINIPROGRAM_HTTP_RESPSONE_PARSE_ERROR = NewCustomError(102001007, "登录-调用小程序接口,相应数据解析异常")
+	LOGIN_MINIPROGRAM_HTTP_RESPSONE_PARSE_ERROR = NewCustomError(102001009, "登录-调用小程序接口,相应数据解析异常")
 
 	//==========注册 102002==========
 
@@ -54,10 +54,12 @@ var (
 	//用户角色菜单权限认证、授权 urmp 102003
 	//==========user 102003==========
 
-	URMP_TOKEN_EXPIRE_ERROR          = NewCustomError(102003001, "token失效，请重新登陆")
-	URMP_TOKEN_USERID_NO_EXIST_ERROR = NewCustomError(102003002, "token中无法获取到用户id")
-	URMP_USER_HAVE_NO_AUTH           = NewCustomError(102003003, "用户没有权限访问该资源")
-	URMP_USER_HAVE_NO_ANY_AUTH       = NewCustomError(102003003, "用户还没有分配角色或者还没有分配角色权限d")
+	URMP_TOKEN_EXPIRE_ERROR           = NewCustomError(102003001, "token失效，请重新登陆")
+	URMP_TOKEN_USERID_NO_EXIST_ERROR  = NewCustomError(102003002, "token中无法获取到用户id")
+	URMP_USER_HAVE_NO_AUTH            = NewCustomError(102003003, "用户没有权限访问该资源")
+	URMP_USER_HAVE_NO_ANY_AUTH        = NewCustomError(102003004, "用户还没有分配角色或者还没有分配角色权限d")
+	USER_OLD_PASSWORD_NOT_MATCH_ERROR = NewCustomError(102003005, "旧密码不正确")
+	USER_PASSWORD_ENCRYPT_ERROR       = NewCustomError(102003006, "密码加密失败")
 
 	//==========role AUTH 102004==========
 

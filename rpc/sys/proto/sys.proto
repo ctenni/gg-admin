@@ -88,8 +88,9 @@ message LoginXcxResp {
 }
 
 message ChangePasswordReq {
-  string OldPassword = 1;
-  string NewPassword = 2;
+  int64 UserID = 1;
+  string OldPassword = 2;
+  string NewPassword = 3;
 }
 message ChangePasswordResp {
 }
