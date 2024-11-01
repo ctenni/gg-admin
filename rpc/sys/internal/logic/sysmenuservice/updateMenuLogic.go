@@ -30,14 +30,12 @@ func NewUpdateMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Update
 func (l *UpdateMenuLogic) UpdateMenu(in *sysclient.UpdateMenuReq) (resp *sysclient.UpdateMenuResp, err error) {
 	resp = &sysclient.UpdateMenuResp{}
 
-	qm := query.SysMenu
-	qmb := query.SysMenuBtns
-
-	query.Use(l.svcCtx.Db)
-
 	sysMenu := &model.SysMenu{}
 	copier.Copy(sysMenu, in)
 	err = query.Q.Transaction(func(tx *query.Query) error {
+		qm := tx.SysMenu
+		qmb := tx.SysMenuBtns
+
 		//更新菜单
 		_, err1 := qm.Where(qm.ID.Eq(sysMenu.ID)).Updates(sysMenu)
 		if err1 != nil {

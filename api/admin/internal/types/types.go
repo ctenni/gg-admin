@@ -171,6 +171,22 @@ type SysRole struct {
 	SysUsers      []*SysUser `json:"sysUsers"`
 }
 
+type SysRoleBtns struct {
+	ID     int64 `json:"id,optional,"`
+	RoleID int64 `json:"roleId"`
+	MenuID int64 `json:"menuId"`
+	BtnID  int64 `json:"btnId"`
+}
+
+type SysRoleBtnsSetRoleBtnReq struct {
+	RoleID int64   `json:"roleId"`
+	MenuID int64   `json:"menuId"`
+	BtnIDs []int64 `json:"btnIds"`
+}
+
+type SysRoleBtnsSetRoleBtnResp struct {
+}
+
 type SysUser struct {
 	ID           int64  `json:"id"`
 	Mobile       string `json:"mobile"`

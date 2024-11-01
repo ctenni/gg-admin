@@ -30,10 +30,10 @@ func NewDeleteMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Delete
 func (l *DeleteMenuLogic) DeleteMenu(in *sysclient.DeleteMenuReq) (resp *sysclient.DeleteMenuResp, err error) {
 	resp = &sysclient.DeleteMenuResp{}
 
-	qm := query.SysMenu
-	qmb := query.SysMenuBtns
-
 	err = query.Q.Transaction(func(tx *query.Query) error {
+		qm := tx.SysMenu
+		qmb := tx.SysMenuBtns
+
 		//删除菜单
 		_, err1 := qm.Where(qm.ID.Eq(in.ID)).Delete(&model.SysMenu{})
 		if err1 != nil {
