@@ -26,8 +26,8 @@ func NewSetRoleBtnLogic(ctx context.Context, svcCtx *svc.ServiceContext) *SetRol
 	}
 }
 
-func (l *SetRoleBtnLogic) SetRoleBtn(in *sysclient.SysRoleBtnsSetRoleBtnReq) (resp *sysclient.SysRoleBtnsSetRoleBtnResp, err error) {
-	resp = &sysclient.SysRoleBtnsSetRoleBtnResp{}
+func (l *SetRoleBtnLogic) SetRoleBtn(in *sysclient.SetRoleBtnReq) (resp *sysclient.SetRoleBtnResp, err error) {
+	resp = &sysclient.SetRoleBtnResp{}
 
 	err = query.Q.Transaction(func(tx *query.Query) error {
 		//删除旧数据

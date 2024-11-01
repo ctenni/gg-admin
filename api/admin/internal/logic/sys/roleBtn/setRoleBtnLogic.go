@@ -1,4 +1,4 @@
-package roleBtns
+package roleBtn
 
 import (
 	"context"
@@ -39,11 +39,11 @@ func NewSetRoleBtnLogic(ctx context.Context, svcCtx *svc.ServiceContext) *SetRol
 	}
 }
 
-func (l *SetRoleBtnLogic) SetRoleBtn(req *types.SysRoleBtnsSetRoleBtnReq) (resp *types.SysRoleBtnsSetRoleBtnResp, err error) {
-	resp = &types.SysRoleBtnsSetRoleBtnResp{}
-	gReq := &sysclient.SysRoleBtnsSetRoleBtnReq{}
+func (l *SetRoleBtnLogic) SetRoleBtn(req *types.SetRoleBtnReq) (resp *types.SetRoleBtnResp, err error) {
+	resp = &types.SetRoleBtnResp{}
+	gReq := &sysclient.SetRoleBtnReq{}
 	copier.Copy(gReq, req)
-	gResp, err := l.svcCtx.SysRoleBtnsService.SetRoleBtn(l.ctx, gReq)
+	gResp, err := l.svcCtx.SysRoleBtnService.SetRoleBtn(l.ctx, gReq)
 	if err != nil {
 		l.Logger.Errorf("SetRoleBtnLogic SetRoleBtn,req:%+v ERR:%v", req, err)
 		return

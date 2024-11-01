@@ -949,90 +949,90 @@ var SysRoleService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	SysRoleBtnsService_SetRoleBtn_FullMethodName = "/sysclient.SysRoleBtnsService/SetRoleBtn"
+	SysRoleBtnService_SetRoleBtn_FullMethodName = "/sysclient.SysRoleBtnService/SetRoleBtn"
 )
 
-// SysRoleBtnsServiceClient is the client API for SysRoleBtnsService service.
+// SysRoleBtnServiceClient is the client API for SysRoleBtnService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type SysRoleBtnsServiceClient interface {
-	SetRoleBtn(ctx context.Context, in *SysRoleBtnsSetRoleBtnReq, opts ...grpc.CallOption) (*SysRoleBtnsSetRoleBtnResp, error)
+type SysRoleBtnServiceClient interface {
+	SetRoleBtn(ctx context.Context, in *SetRoleBtnReq, opts ...grpc.CallOption) (*SetRoleBtnResp, error)
 }
 
-type sysRoleBtnsServiceClient struct {
+type sysRoleBtnServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewSysRoleBtnsServiceClient(cc grpc.ClientConnInterface) SysRoleBtnsServiceClient {
-	return &sysRoleBtnsServiceClient{cc}
+func NewSysRoleBtnServiceClient(cc grpc.ClientConnInterface) SysRoleBtnServiceClient {
+	return &sysRoleBtnServiceClient{cc}
 }
 
-func (c *sysRoleBtnsServiceClient) SetRoleBtn(ctx context.Context, in *SysRoleBtnsSetRoleBtnReq, opts ...grpc.CallOption) (*SysRoleBtnsSetRoleBtnResp, error) {
+func (c *sysRoleBtnServiceClient) SetRoleBtn(ctx context.Context, in *SetRoleBtnReq, opts ...grpc.CallOption) (*SetRoleBtnResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SysRoleBtnsSetRoleBtnResp)
-	err := c.cc.Invoke(ctx, SysRoleBtnsService_SetRoleBtn_FullMethodName, in, out, cOpts...)
+	out := new(SetRoleBtnResp)
+	err := c.cc.Invoke(ctx, SysRoleBtnService_SetRoleBtn_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// SysRoleBtnsServiceServer is the server API for SysRoleBtnsService service.
-// All implementations must embed UnimplementedSysRoleBtnsServiceServer
+// SysRoleBtnServiceServer is the server API for SysRoleBtnService service.
+// All implementations must embed UnimplementedSysRoleBtnServiceServer
 // for forward compatibility
-type SysRoleBtnsServiceServer interface {
-	SetRoleBtn(context.Context, *SysRoleBtnsSetRoleBtnReq) (*SysRoleBtnsSetRoleBtnResp, error)
-	mustEmbedUnimplementedSysRoleBtnsServiceServer()
+type SysRoleBtnServiceServer interface {
+	SetRoleBtn(context.Context, *SetRoleBtnReq) (*SetRoleBtnResp, error)
+	mustEmbedUnimplementedSysRoleBtnServiceServer()
 }
 
-// UnimplementedSysRoleBtnsServiceServer must be embedded to have forward compatible implementations.
-type UnimplementedSysRoleBtnsServiceServer struct {
+// UnimplementedSysRoleBtnServiceServer must be embedded to have forward compatible implementations.
+type UnimplementedSysRoleBtnServiceServer struct {
 }
 
-func (UnimplementedSysRoleBtnsServiceServer) SetRoleBtn(context.Context, *SysRoleBtnsSetRoleBtnReq) (*SysRoleBtnsSetRoleBtnResp, error) {
+func (UnimplementedSysRoleBtnServiceServer) SetRoleBtn(context.Context, *SetRoleBtnReq) (*SetRoleBtnResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetRoleBtn not implemented")
 }
-func (UnimplementedSysRoleBtnsServiceServer) mustEmbedUnimplementedSysRoleBtnsServiceServer() {}
+func (UnimplementedSysRoleBtnServiceServer) mustEmbedUnimplementedSysRoleBtnServiceServer() {}
 
-// UnsafeSysRoleBtnsServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to SysRoleBtnsServiceServer will
+// UnsafeSysRoleBtnServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to SysRoleBtnServiceServer will
 // result in compilation errors.
-type UnsafeSysRoleBtnsServiceServer interface {
-	mustEmbedUnimplementedSysRoleBtnsServiceServer()
+type UnsafeSysRoleBtnServiceServer interface {
+	mustEmbedUnimplementedSysRoleBtnServiceServer()
 }
 
-func RegisterSysRoleBtnsServiceServer(s grpc.ServiceRegistrar, srv SysRoleBtnsServiceServer) {
-	s.RegisterService(&SysRoleBtnsService_ServiceDesc, srv)
+func RegisterSysRoleBtnServiceServer(s grpc.ServiceRegistrar, srv SysRoleBtnServiceServer) {
+	s.RegisterService(&SysRoleBtnService_ServiceDesc, srv)
 }
 
-func _SysRoleBtnsService_SetRoleBtn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SysRoleBtnsSetRoleBtnReq)
+func _SysRoleBtnService_SetRoleBtn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetRoleBtnReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SysRoleBtnsServiceServer).SetRoleBtn(ctx, in)
+		return srv.(SysRoleBtnServiceServer).SetRoleBtn(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SysRoleBtnsService_SetRoleBtn_FullMethodName,
+		FullMethod: SysRoleBtnService_SetRoleBtn_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysRoleBtnsServiceServer).SetRoleBtn(ctx, req.(*SysRoleBtnsSetRoleBtnReq))
+		return srv.(SysRoleBtnServiceServer).SetRoleBtn(ctx, req.(*SetRoleBtnReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// SysRoleBtnsService_ServiceDesc is the grpc.ServiceDesc for SysRoleBtnsService service.
+// SysRoleBtnService_ServiceDesc is the grpc.ServiceDesc for SysRoleBtnService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var SysRoleBtnsService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "sysclient.SysRoleBtnsService",
-	HandlerType: (*SysRoleBtnsServiceServer)(nil),
+var SysRoleBtnService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "sysclient.SysRoleBtnService",
+	HandlerType: (*SysRoleBtnServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "SetRoleBtn",
-			Handler:    _SysRoleBtnsService_SetRoleBtn_Handler,
+			Handler:    _SysRoleBtnService_SetRoleBtn_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

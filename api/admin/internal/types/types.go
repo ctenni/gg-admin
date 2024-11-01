@@ -154,6 +154,15 @@ type RegisterResp struct {
 	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
 }
 
+type SetRoleBtnReq struct {
+	RoleID int64   `json:"roleId"`
+	MenuID int64   `json:"menuId"`
+	BtnIDs []int64 `json:"btnIds"`
+}
+
+type SetRoleBtnResp struct {
+}
+
 type SysMenu struct {
 	ID          int64        `json:"id"`
 	MenuLevel   int64        `json:"menuLevel"` // 菜单层级
@@ -193,15 +202,6 @@ type SysRoleBtn struct {
 	RoleID int64 `json:"roleId"`
 	MenuID int64 `json:"menuId"`
 	BtnID  int64 `json:"btnId"`
-}
-
-type SysRoleBtnsSetRoleBtnReq struct {
-	RoleID int64   `json:"roleId"`
-	MenuID int64   `json:"menuId"`
-	BtnIDs []int64 `json:"btnIds"`
-}
-
-type SysRoleBtnsSetRoleBtnResp struct {
 }
 
 type SysUser struct {

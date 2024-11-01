@@ -291,20 +291,20 @@ service SysRoleService {
 }
 
 
-//=========================================== SysRoleBtns ============================================
-message SysRoleBtns {
+//=========================================== SysRoleBtn ============================================
+message SysRoleBtn {
   int64 ID = 1;
   int64 RoleID = 2;
   int64 MenuID = 3;
   int64 BtnID = 4;
 }
-message SysRoleBtnsSetRoleBtnReq {
+message SetRoleBtnReq {
   int64 RoleID = 1;
   int64 MenuID = 2;
   repeated int64 BtnIDs = 3;
 }
-message SysRoleBtnsSetRoleBtnResp {
+message SetRoleBtnResp {
 }
-service SysRoleBtnsService {
-  rpc SetRoleBtn(SysRoleBtnsSetRoleBtnReq) returns (SysRoleBtnsSetRoleBtnResp);
+service SysRoleBtnService {
+  rpc SetRoleBtn(SetRoleBtnReq) returns (SetRoleBtnResp);
 }

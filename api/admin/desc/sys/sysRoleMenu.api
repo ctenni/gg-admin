@@ -1,0 +1,39 @@
+syntax = "v1"
+
+info(
+    title: "sysRole"
+    desc: "type desc here"
+    author: "type author here"
+    email: "type email here"
+    version: "type version here"
+)
+
+type (
+    SysRoleMenu {
+        ID int64 `json:"id,optional,"`
+        RoleID int64 `json:"roleId"`
+        MenuID int64 `json:"menuId"`
+    }
+        // C
+    SetSysRoleMenuReq {
+        RoleID int64 `json:"roleId"`
+        MenuIDs []int64 `json:"menuIds"`
+    }
+    SetSysRoleMenuResp {
+    }
+    // R
+    // L
+    // U
+    // D
+)
+
+@server(
+    prefix: /admin-api/sys/roleBtns
+    group: sys/roleBtns
+    jwt: Auth
+)
+service admin-api {
+    @doc "设置角色菜单关联"
+    @handler SetRoleBtn
+    post /setRoleBtn (SetSysRoleMenuReq) returns (SetSysRoleMenuResp)
+}

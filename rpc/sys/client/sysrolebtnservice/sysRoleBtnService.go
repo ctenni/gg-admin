@@ -2,7 +2,7 @@
 // goctl 1.7.2
 // Source: sys.proto
 
-package sysrolebtnsservice
+package sysrolebtnservice
 
 import (
 	"context"
@@ -41,12 +41,12 @@ type (
 	Meta                          = sysclient.Meta
 	RegisterReq                   = sysclient.RegisterReq
 	RegisterResp                  = sysclient.RegisterResp
+	SetRoleBtnReq                 = sysclient.SetRoleBtnReq
+	SetRoleBtnResp                = sysclient.SetRoleBtnResp
 	SysMenu                       = sysclient.SysMenu
 	SysMenuBtn                    = sysclient.SysMenuBtn
 	SysRole                       = sysclient.SysRole
-	SysRoleBtns                   = sysclient.SysRoleBtns
-	SysRoleBtnsSetRoleBtnReq      = sysclient.SysRoleBtnsSetRoleBtnReq
-	SysRoleBtnsSetRoleBtnResp     = sysclient.SysRoleBtnsSetRoleBtnResp
+	SysRoleBtn                    = sysclient.SysRoleBtn
 	SysUser                       = sysclient.SysUser
 	SysUserInfo                   = sysclient.SysUserInfo
 	SysUserLoginReq               = sysclient.SysUserLoginReq
@@ -61,22 +61,22 @@ type (
 	VerifyCaptchaReq              = sysclient.VerifyCaptchaReq
 	VerifyCaptchaResp             = sysclient.VerifyCaptchaResp
 
-	SysRoleBtnsService interface {
-		SetRoleBtn(ctx context.Context, in *SysRoleBtnsSetRoleBtnReq, opts ...grpc.CallOption) (*SysRoleBtnsSetRoleBtnResp, error)
+	SysRoleBtnService interface {
+		SetRoleBtn(ctx context.Context, in *SetRoleBtnReq, opts ...grpc.CallOption) (*SetRoleBtnResp, error)
 	}
 
-	defaultSysRoleBtnsService struct {
+	defaultSysRoleBtnService struct {
 		cli zrpc.Client
 	}
 )
 
-func NewSysRoleBtnsService(cli zrpc.Client) SysRoleBtnsService {
-	return &defaultSysRoleBtnsService{
+func NewSysRoleBtnService(cli zrpc.Client) SysRoleBtnService {
+	return &defaultSysRoleBtnService{
 		cli: cli,
 	}
 }
 
-func (m *defaultSysRoleBtnsService) SetRoleBtn(ctx context.Context, in *SysRoleBtnsSetRoleBtnReq, opts ...grpc.CallOption) (*SysRoleBtnsSetRoleBtnResp, error) {
-	client := sysclient.NewSysRoleBtnsServiceClient(m.cli.Conn())
+func (m *defaultSysRoleBtnService) SetRoleBtn(ctx context.Context, in *SetRoleBtnReq, opts ...grpc.CallOption) (*SetRoleBtnResp, error) {
+	client := sysclient.NewSysRoleBtnServiceClient(m.cli.Conn())
 	return client.SetRoleBtn(ctx, in, opts...)
 }
