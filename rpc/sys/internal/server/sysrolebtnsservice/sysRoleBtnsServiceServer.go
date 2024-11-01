@@ -23,7 +23,7 @@ func NewSysRoleBtnsServiceServer(svcCtx *svc.ServiceContext) *SysRoleBtnsService
 	}
 }
 
-func (s *SysRoleBtnsServiceServer) SetRoleBtn(ctx context.Context, in *sysclient.SysRoleBtnsSetRoleBtnReq) (*sysclient.SysRoleBtnsSetRoleBtnResp, error) {
+func (s *SysRoleBtnsServiceServer) SetRoleBtn(ctx context.Context, in *sysclient.SetRoleBtnReq) (*sysclient.SetRoleBtnResp, error) {
 	l := sysrolebtnsservicelogic.NewSetRoleBtnLogic(ctx, s.svcCtx)
 	return l.SetRoleBtn(in)
 }

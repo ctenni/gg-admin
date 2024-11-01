@@ -41,12 +41,12 @@ type (
 	Meta                          = sysclient.Meta
 	RegisterReq                   = sysclient.RegisterReq
 	RegisterResp                  = sysclient.RegisterResp
+	SetRoleBtnReq                 = sysclient.SetRoleBtnReq
+	SetRoleBtnResp                = sysclient.SetRoleBtnResp
 	SysMenu                       = sysclient.SysMenu
 	SysMenuBtn                    = sysclient.SysMenuBtn
 	SysRole                       = sysclient.SysRole
-	SysRoleBtns                   = sysclient.SysRoleBtns
-	SysRoleBtnsSetRoleBtnReq      = sysclient.SysRoleBtnsSetRoleBtnReq
-	SysRoleBtnsSetRoleBtnResp     = sysclient.SysRoleBtnsSetRoleBtnResp
+	SysRoleBtn                    = sysclient.SysRoleBtn
 	SysUser                       = sysclient.SysUser
 	SysUserInfo                   = sysclient.SysUserInfo
 	SysUserLoginReq               = sysclient.SysUserLoginReq

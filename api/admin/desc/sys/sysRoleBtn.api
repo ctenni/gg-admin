@@ -16,12 +16,12 @@ type (
         BtnID int64 `json:"btnId"`
     }
         // C
-    SysRoleBtnsSetRoleBtnReq {
+    SetRoleBtnReq {
         RoleID int64 `json:"roleId"`
         MenuID int64 `json:"menuId"`
         BtnIDs []int64 `json:"btnIds"`
     }
-    SysRoleBtnsSetRoleBtnResp {
+    SetRoleBtnResp {
     }
     // R
     // L
@@ -30,12 +30,12 @@ type (
 )
 
 @server(
-    prefix: /admin-api/sys/roleBtns
-    group: sys/roleBtns
+    prefix: /admin-api/sys/roleBtn
+    group: sys/roleBtn
     jwt: Auth
 )
 service admin-api {
     @doc "设置角色按钮关联"
     @handler SetRoleBtn
-    post /setRoleBtn (SysRoleBtnsSetRoleBtnReq) returns (SysRoleBtnsSetRoleBtnResp)
+    post /setRoleBtn (SetRoleBtnReq) returns (SetRoleBtnResp)
 }
