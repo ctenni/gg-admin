@@ -67,6 +67,18 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: sysrole.DeleteRoleHandler(serverCtx),
 			},
 			{
+				// 获取角色菜单
+				Method:  http.MethodPost,
+				Path:    "/getRoleMenu",
+				Handler: sysrole.GetRoleMenuHandler(serverCtx),
+			},
+			{
+				// 获取角色菜单按钮权限
+				Method:  http.MethodPost,
+				Path:    "/getRoleMenuBtn",
+				Handler: sysrole.GetRoleMenuBtnHandler(serverCtx),
+			},
+			{
 				// 获取角色列表
 				Method:  http.MethodPost,
 				Path:    "/queryRoleList",
