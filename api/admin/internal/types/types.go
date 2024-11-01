@@ -35,11 +35,26 @@ type ChangePasswordReq struct {
 type ChangePasswordResp struct {
 }
 
+type CreateRoleReq struct {
+	Name     string `json:"name"`
+	ParentID int64  `json:"parentId"`
+}
+
+type CreateRoleResp struct {
+}
+
 type DeleteMenuReq struct {
 	ID int64 `json:"id"`
 }
 
 type DeleteMenuResp struct {
+}
+
+type DeleteRoleReq struct {
+	ID int64 `json:"id"`
+}
+
+type DeleteRoleResp struct {
 }
 
 type GetMenuListReq struct {
@@ -203,4 +218,12 @@ type UpdateMenuReq struct {
 }
 
 type UpdateMenuResp struct {
+}
+
+type UpdateRoleReq struct {
+	ID   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type UpdateRoleResp struct {
 }

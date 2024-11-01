@@ -20,8 +20,12 @@ type (
 	CaptchaResp                   = sysclient.CaptchaResp
 	ChangePasswordReq             = sysclient.ChangePasswordReq
 	ChangePasswordResp            = sysclient.ChangePasswordResp
+	CreateRoleReq                 = sysclient.CreateRoleReq
+	CreateRoleResp                = sysclient.CreateRoleResp
 	DeleteMenuReq                 = sysclient.DeleteMenuReq
 	DeleteMenuResp                = sysclient.DeleteMenuResp
+	DeleteRoleReq                 = sysclient.DeleteRoleReq
+	DeleteRoleResp                = sysclient.DeleteRoleResp
 	GetMenuListReq                = sysclient.GetMenuListReq
 	GetMenuListResp               = sysclient.GetMenuListResp
 	GetMenuReq                    = sysclient.GetMenuReq
@@ -44,6 +48,8 @@ type (
 	SysUserTenantGetByUserIDReq   = sysclient.SysUserTenantGetByUserIDReq
 	UpdateMenuReq                 = sysclient.UpdateMenuReq
 	UpdateMenuResp                = sysclient.UpdateMenuResp
+	UpdateRoleReq                 = sysclient.UpdateRoleReq
+	UpdateRoleResp                = sysclient.UpdateRoleResp
 	VerifyCaptchaReq              = sysclient.VerifyCaptchaReq
 	VerifyCaptchaResp             = sysclient.VerifyCaptchaResp
 

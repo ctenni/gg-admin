@@ -690,6 +690,9 @@ var SysMenuService_ServiceDesc = grpc.ServiceDesc{
 
 const (
 	SysRoleService_GetRoleList_FullMethodName = "/sysclient.SysRoleService/GetRoleList"
+	SysRoleService_CreateRole_FullMethodName  = "/sysclient.SysRoleService/CreateRole"
+	SysRoleService_UpdateRole_FullMethodName  = "/sysclient.SysRoleService/UpdateRole"
+	SysRoleService_DeleteRole_FullMethodName  = "/sysclient.SysRoleService/DeleteRole"
 )
 
 // SysRoleServiceClient is the client API for SysRoleService service.
@@ -698,6 +701,12 @@ const (
 type SysRoleServiceClient interface {
 	// 获取列表
 	GetRoleList(ctx context.Context, in *GetRoleListReq, opts ...grpc.CallOption) (*GetRoleListResp, error)
+	// 新增
+	CreateRole(ctx context.Context, in *CreateRoleReq, opts ...grpc.CallOption) (*CreateRoleResp, error)
+	// 更新
+	UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error)
+	// 删除
+	DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error)
 }
 
 type sysRoleServiceClient struct {
@@ -718,12 +727,48 @@ func (c *sysRoleServiceClient) GetRoleList(ctx context.Context, in *GetRoleListR
 	return out, nil
 }
 
+func (c *sysRoleServiceClient) CreateRole(ctx context.Context, in *CreateRoleReq, opts ...grpc.CallOption) (*CreateRoleResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateRoleResp)
+	err := c.cc.Invoke(ctx, SysRoleService_CreateRole_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysRoleServiceClient) UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateRoleResp)
+	err := c.cc.Invoke(ctx, SysRoleService_UpdateRole_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysRoleServiceClient) DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteRoleResp)
+	err := c.cc.Invoke(ctx, SysRoleService_DeleteRole_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SysRoleServiceServer is the server API for SysRoleService service.
 // All implementations must embed UnimplementedSysRoleServiceServer
 // for forward compatibility.
 type SysRoleServiceServer interface {
 	// 获取列表
 	GetRoleList(context.Context, *GetRoleListReq) (*GetRoleListResp, error)
+	// 新增
+	CreateRole(context.Context, *CreateRoleReq) (*CreateRoleResp, error)
+	// 更新
+	UpdateRole(context.Context, *UpdateRoleReq) (*UpdateRoleResp, error)
+	// 删除
+	DeleteRole(context.Context, *DeleteRoleReq) (*DeleteRoleResp, error)
 	mustEmbedUnimplementedSysRoleServiceServer()
 }
 
@@ -736,6 +781,15 @@ type UnimplementedSysRoleServiceServer struct{}
 
 func (UnimplementedSysRoleServiceServer) GetRoleList(context.Context, *GetRoleListReq) (*GetRoleListResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetRoleList not implemented")
+}
+func (UnimplementedSysRoleServiceServer) CreateRole(context.Context, *CreateRoleReq) (*CreateRoleResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateRole not implemented")
+}
+func (UnimplementedSysRoleServiceServer) UpdateRole(context.Context, *UpdateRoleReq) (*UpdateRoleResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateRole not implemented")
+}
+func (UnimplementedSysRoleServiceServer) DeleteRole(context.Context, *DeleteRoleReq) (*DeleteRoleResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteRole not implemented")
 }
 func (UnimplementedSysRoleServiceServer) mustEmbedUnimplementedSysRoleServiceServer() {}
 func (UnimplementedSysRoleServiceServer) testEmbeddedByValue()                        {}
@@ -776,6 +830,60 @@ func _SysRoleService_GetRoleList_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SysRoleService_CreateRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateRoleReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysRoleServiceServer).CreateRole(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysRoleService_CreateRole_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysRoleServiceServer).CreateRole(ctx, req.(*CreateRoleReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysRoleService_UpdateRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateRoleReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysRoleServiceServer).UpdateRole(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysRoleService_UpdateRole_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysRoleServiceServer).UpdateRole(ctx, req.(*UpdateRoleReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysRoleService_DeleteRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteRoleReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysRoleServiceServer).DeleteRole(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysRoleService_DeleteRole_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysRoleServiceServer).DeleteRole(ctx, req.(*DeleteRoleReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SysRoleService_ServiceDesc is the grpc.ServiceDesc for SysRoleService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -786,6 +894,18 @@ var SysRoleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetRoleList",
 			Handler:    _SysRoleService_GetRoleList_Handler,
+		},
+		{
+			MethodName: "CreateRole",
+			Handler:    _SysRoleService_CreateRole_Handler,
+		},
+		{
+			MethodName: "UpdateRole",
+			Handler:    _SysRoleService_UpdateRole_Handler,
+		},
+		{
+			MethodName: "DeleteRole",
+			Handler:    _SysRoleService_DeleteRole_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

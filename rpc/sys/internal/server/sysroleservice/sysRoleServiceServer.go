@@ -28,3 +28,21 @@ func (s *SysRoleServiceServer) GetRoleList(ctx context.Context, in *sysclient.Ge
 	l := sysroleservicelogic.NewGetRoleListLogic(ctx, s.svcCtx)
 	return l.GetRoleList(in)
 }
+
+// 新增
+func (s *SysRoleServiceServer) CreateRole(ctx context.Context, in *sysclient.CreateRoleReq) (*sysclient.CreateRoleResp, error) {
+	l := sysroleservicelogic.NewCreateRoleLogic(ctx, s.svcCtx)
+	return l.CreateRole(in)
+}
+
+// 更新
+func (s *SysRoleServiceServer) UpdateRole(ctx context.Context, in *sysclient.UpdateRoleReq) (*sysclient.UpdateRoleResp, error) {
+	l := sysroleservicelogic.NewUpdateRoleLogic(ctx, s.svcCtx)
+	return l.UpdateRole(in)
+}
+
+// 删除
+func (s *SysRoleServiceServer) DeleteRole(ctx context.Context, in *sysclient.DeleteRoleReq) (*sysclient.DeleteRoleResp, error) {
+	l := sysroleservicelogic.NewDeleteRoleLogic(ctx, s.svcCtx)
+	return l.DeleteRole(in)
+}

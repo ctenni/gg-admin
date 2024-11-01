@@ -20,8 +20,12 @@ type (
 	CaptchaResp                   = sysclient.CaptchaResp
 	ChangePasswordReq             = sysclient.ChangePasswordReq
 	ChangePasswordResp            = sysclient.ChangePasswordResp
+	CreateRoleReq                 = sysclient.CreateRoleReq
+	CreateRoleResp                = sysclient.CreateRoleResp
 	DeleteMenuReq                 = sysclient.DeleteMenuReq
 	DeleteMenuResp                = sysclient.DeleteMenuResp
+	DeleteRoleReq                 = sysclient.DeleteRoleReq
+	DeleteRoleResp                = sysclient.DeleteRoleResp
 	GetMenuListReq                = sysclient.GetMenuListReq
 	GetMenuListResp               = sysclient.GetMenuListResp
 	GetMenuReq                    = sysclient.GetMenuReq
@@ -44,12 +48,20 @@ type (
 	SysUserTenantGetByUserIDReq   = sysclient.SysUserTenantGetByUserIDReq
 	UpdateMenuReq                 = sysclient.UpdateMenuReq
 	UpdateMenuResp                = sysclient.UpdateMenuResp
+	UpdateRoleReq                 = sysclient.UpdateRoleReq
+	UpdateRoleResp                = sysclient.UpdateRoleResp
 	VerifyCaptchaReq              = sysclient.VerifyCaptchaReq
 	VerifyCaptchaResp             = sysclient.VerifyCaptchaResp
 
 	SysRoleService interface {
 		// 获取列表
 		GetRoleList(ctx context.Context, in *GetRoleListReq, opts ...grpc.CallOption) (*GetRoleListResp, error)
+		// 新增
+		CreateRole(ctx context.Context, in *CreateRoleReq, opts ...grpc.CallOption) (*CreateRoleResp, error)
+		// 更新
+		UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error)
+		// 删除
+		DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error)
 	}
 
 	defaultSysRoleService struct {
@@ -67,4 +79,22 @@ func NewSysRoleService(cli zrpc.Client) SysRoleService {
 func (m *defaultSysRoleService) GetRoleList(ctx context.Context, in *GetRoleListReq, opts ...grpc.CallOption) (*GetRoleListResp, error) {
 	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
 	return client.GetRoleList(ctx, in, opts...)
+}
+
+// 新增
+func (m *defaultSysRoleService) CreateRole(ctx context.Context, in *CreateRoleReq, opts ...grpc.CallOption) (*CreateRoleResp, error) {
+	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
+	return client.CreateRole(ctx, in, opts...)
+}
+
+// 更新
+func (m *defaultSysRoleService) UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error) {
+	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
+	return client.UpdateRole(ctx, in, opts...)
+}
+
+// 删除
+func (m *defaultSysRoleService) DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error) {
+	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
+	return client.DeleteRole(ctx, in, opts...)
 }
