@@ -28,6 +28,27 @@ type (
     QueryRoleListResp {
         List []*SysRole `json:"list"`
     }
+        //C
+    CreateRoleReq {
+        Name string `json:"name"`
+        ParentID int64 `json:"parentId"`
+    }
+    CreateRoleResp {
+    }
+        //U
+    UpdateRoleReq {
+        ID int64 `json:"id"`
+        Name string `json:"name"`
+        //        ParentID int64 `json:"parentId"`
+    }
+    UpdateRoleResp {
+    }
+        //D
+    DeleteRoleReq {
+        ID int64 `json:"id"`
+    }
+    DeleteRoleResp {
+    }
 )
 
 @server(
@@ -38,5 +59,17 @@ type (
 service admin-api {
     @doc "获取角色列表"
     @handler QueryRoleList
-    post /queryList (QueryRoleListReq) returns (QueryRoleListResp);
+    post /queryRoleList (QueryRoleListReq) returns (QueryRoleListResp);
+
+    @doc "创建角色"
+    @handler CreateRole
+    post /createRole (CreateRoleReq) returns (CreateRoleResp);
+
+    @doc "更新角色"
+    @handler UpdateRole
+    post /updateRole (UpdateRoleReq) returns (UpdateRoleResp);
+
+    @doc "删除角色"
+    @handler DeleteRole
+    post /deleteRole (DeleteRoleReq) returns (DeleteRoleResp);
 }

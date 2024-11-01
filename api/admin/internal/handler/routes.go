@@ -54,10 +54,28 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				// 创建角色
+				Method:  http.MethodPost,
+				Path:    "/createRole",
+				Handler: sysrole.CreateRoleHandler(serverCtx),
+			},
+			{
+				// 删除角色
+				Method:  http.MethodPost,
+				Path:    "/deleteRole",
+				Handler: sysrole.DeleteRoleHandler(serverCtx),
+			},
+			{
 				// 获取角色列表
 				Method:  http.MethodPost,
-				Path:    "/queryList",
+				Path:    "/queryRoleList",
 				Handler: sysrole.QueryRoleListHandler(serverCtx),
+			},
+			{
+				// 更新角色
+				Method:  http.MethodPost,
+				Path:    "/updateRole",
+				Handler: sysrole.UpdateRoleHandler(serverCtx),
 			},
 		},
 		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),

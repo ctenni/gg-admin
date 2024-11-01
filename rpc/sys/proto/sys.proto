@@ -166,7 +166,7 @@ message AddMenuReq {
   Meta Meta = 8;
 }
 message AddMenuResp {
-   int64 ID = 1;
+  int64 ID = 1;
 }
 
 message UpdateMenuReq {
@@ -246,7 +246,32 @@ message GetRoleListReq {
 message GetRoleListResp {
   repeated SysRole List = 1;
 }
+
+message CreateRoleReq {
+  string Name = 1;
+  int64 ParentID = 2;
+}
+message CreateRoleResp {
+}
+message UpdateRoleReq {
+  int64 ID = 1;
+  string Name = 2;
+}
+message UpdateRoleResp {
+}
+message DeleteRoleReq {
+  int64 ID = 1;
+}
+message DeleteRoleResp {
+}
+
 service SysRoleService {
   // 获取列表
   rpc GetRoleList(GetRoleListReq) returns (GetRoleListResp);
+  // 新增
+  rpc CreateRole(CreateRoleReq) returns (CreateRoleResp);
+  // 更新
+  rpc UpdateRole(UpdateRoleReq) returns (UpdateRoleResp);
+  // 删除
+  rpc DeleteRole(DeleteRoleReq) returns (DeleteRoleResp);
 }
