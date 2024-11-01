@@ -308,3 +308,19 @@ message SetRoleBtnResp {
 service SysRoleBtnService {
   rpc SetRoleBtn(SetRoleBtnReq) returns (SetRoleBtnResp);
 }
+
+//=========================================== SysRoleMenu ============================================
+message SysRoleMenu {
+  int64 ID = 1;
+  int64 RoleID = 2;
+  int64 MenuID = 3;
+}
+message SetRoleMenuReq {
+  int64 RoleID = 1;
+  repeated int64 MenuIDs = 2;
+}
+message SetRoleMenuResp {
+}
+service SysRoleMenuService {
+  rpc SetRoleMenu(SetRoleMenuReq) returns (SetRoleMenuResp);
+}
