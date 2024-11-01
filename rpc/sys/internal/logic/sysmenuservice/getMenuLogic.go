@@ -2,6 +2,7 @@ package sysmenuservicelogic
 
 import (
 	"context"
+	"gg-admin/common/errorx"
 	"gg-admin/rpc/sys/gen/query"
 	"github.com/jinzhu/copier"
 
@@ -28,14 +29,20 @@ func NewGetMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMenuLo
 // 获取菜单
 func (l *GetMenuLogic) GetMenu(in *sysclient.GetMenuReq) (resp *sysclient.GetMenuResp, err error) {
 	resp = &sysclient.GetMenuResp{
-		SysMenu: &sysclient.SysMenu{},
+		SysMenu: &sysclient.SysMenu{
+			SysMenuBtns: make([]*sysclient.SysMenuBtns, 0),
+		},
 	}
-	m := query.SysMenu
-	rst, err := m.Where(m.ID.Eq(in.ID)).First()
+	qm := query.SysMenu
+	rst, err := qm.Where(qm.ID.Eq(in.ID)).First()
 	if err != nil {
 		l.Logger.Errorf("GetMenuLogic GetMenu,获取菜单失败: ERR:%v", err)
+		err = errorx.DB_OPERATE_R_ERROR
 		return
 	}
+	//获取菜单下级按钮
+	rst2, err := qm.SysMenuBtns.Model(rst).Find()
 	copier.Copy(resp.SysMenu, rst)
+	copier.Copy(&resp.SysMenu.SysMenuBtns, rst2)
 	return
 }

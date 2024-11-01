@@ -139,6 +139,7 @@ message SysMenu {
   int64 Sort = 8;
   Meta Meta = 9;
   repeated SysMenu Children = 10;
+  repeated SysMenuBtns SysMenuBtns = 11;
 }
 message Meta {
   string ActiveName = 1;
@@ -149,6 +150,12 @@ message Meta {
   int64 CloseTab = 6;
 }
 
+message SysMenuBtns{
+  int64 ID = 1;
+  int64 MenuID = 2;
+  string Name = 3;
+  string Desc = 4;
+}
 message GetMenuListReq {
 }
 message GetMenuListResp {
@@ -164,6 +171,7 @@ message AddMenuReq {
   string Component = 6;
   int64 Sort = 7;
   Meta Meta = 8;
+  repeated SysMenuBtns SysMenuBtns = 9;
 }
 message AddMenuResp {
   int64 ID = 1;
@@ -179,6 +187,7 @@ message UpdateMenuReq {
   string Component = 7;
   int64 Sort = 8;
   Meta Meta = 9;
+  repeated SysMenuBtns SysMenuBtns = 10;
 }
 message UpdateMenuResp {
 }

@@ -71,3 +71,8 @@ type QuerierForSysAdminTenant interface {
 	////select * from @@table where tenant_id = @tenantID
 	//GetByTenantID(tenantID int64) ([]gen.T, error)
 }
+
+type QuerierForSysMenuBtns interface {
+	//delete from @@table where menu_id is null
+	DeleteRealMenuIDNoExist() error
+}

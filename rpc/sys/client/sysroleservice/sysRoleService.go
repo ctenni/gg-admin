@@ -38,6 +38,7 @@ type (
 	RegisterReq                   = sysclient.RegisterReq
 	RegisterResp                  = sysclient.RegisterResp
 	SysMenu                       = sysclient.SysMenu
+	SysMenuBtns                   = sysclient.SysMenuBtns
 	SysRole                       = sysclient.SysRole
 	SysUser                       = sysclient.SysUser
 	SysUserInfo                   = sysclient.SysUserInfo

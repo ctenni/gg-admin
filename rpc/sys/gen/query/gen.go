@@ -19,6 +19,7 @@ var (
 	Q              = new(Query)
 	SysAdminTenant *sysAdminTenant
 	SysMenu        *sysMenu
+	SysMenuBtns    *sysMenuBtns
 	SysRole        *sysRole
 	SysTenant      *sysTenant
 	SysUser        *sysUser
@@ -30,6 +31,7 @@ func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 	*Q = *Use(db, opts...)
 	SysAdminTenant = &Q.SysAdminTenant
 	SysMenu = &Q.SysMenu
+	SysMenuBtns = &Q.SysMenuBtns
 	SysRole = &Q.SysRole
 	SysTenant = &Q.SysTenant
 	SysUser = &Q.SysUser
@@ -42,6 +44,7 @@ func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 		db:             db,
 		SysAdminTenant: newSysAdminTenant(db, opts...),
 		SysMenu:        newSysMenu(db, opts...),
+		SysMenuBtns:    newSysMenuBtns(db, opts...),
 		SysRole:        newSysRole(db, opts...),
 		SysTenant:      newSysTenant(db, opts...),
 		SysUser:        newSysUser(db, opts...),
@@ -55,6 +58,7 @@ type Query struct {
 
 	SysAdminTenant sysAdminTenant
 	SysMenu        sysMenu
+	SysMenuBtns    sysMenuBtns
 	SysRole        sysRole
 	SysTenant      sysTenant
 	SysUser        sysUser
@@ -69,6 +73,7 @@ func (q *Query) clone(db *gorm.DB) *Query {
 		db:             db,
 		SysAdminTenant: q.SysAdminTenant.clone(db),
 		SysMenu:        q.SysMenu.clone(db),
+		SysMenuBtns:    q.SysMenuBtns.clone(db),
 		SysRole:        q.SysRole.clone(db),
 		SysTenant:      q.SysTenant.clone(db),
 		SysUser:        q.SysUser.clone(db),
@@ -90,6 +95,7 @@ func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 		db:             db,
 		SysAdminTenant: q.SysAdminTenant.replaceDB(db),
 		SysMenu:        q.SysMenu.replaceDB(db),
+		SysMenuBtns:    q.SysMenuBtns.replaceDB(db),
 		SysRole:        q.SysRole.replaceDB(db),
 		SysTenant:      q.SysTenant.replaceDB(db),
 		SysUser:        q.SysUser.replaceDB(db),
@@ -101,6 +107,7 @@ func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 type queryCtx struct {
 	SysAdminTenant ISysAdminTenantDo
 	SysMenu        ISysMenuDo
+	SysMenuBtns    ISysMenuBtnsDo
 	SysRole        ISysRoleDo
 	SysTenant      ISysTenantDo
 	SysUser        ISysUserDo
@@ -112,6 +119,7 @@ func (q *Query) WithContext(ctx context.Context) *queryCtx {
 	return &queryCtx{
 		SysAdminTenant: q.SysAdminTenant.WithContext(ctx),
 		SysMenu:        q.SysMenu.WithContext(ctx),
+		SysMenuBtns:    q.SysMenuBtns.WithContext(ctx),
 		SysRole:        q.SysRole.WithContext(ctx),
 		SysTenant:      q.SysTenant.WithContext(ctx),
 		SysUser:        q.SysUser.WithContext(ctx),

@@ -19,6 +19,7 @@ type (
         Sort int64 `json:"sort"`              // 排序标记
         Meta Meta `json:"meta"`
         Children []SysMenu `json:"children"`
+        SysMenuBtns []SysMenuBtns `json:"sysMenuBtns"`
     }
     Meta {
         ActiveName string `json:"activeName,optional"`
@@ -28,7 +29,12 @@ type (
         Icon string `json:"icon,optional"`
         CloseTab int64 `json:"closeTab,options=1|2"`
     }
-
+    SysMenuBtns{
+        ID int64 `json:"id,optional,"`
+        MenuID int64 `json:"menuId"`
+        Name string `json:"name"`
+        Desc string `json:"desc,optional,"`
+    }
     GetMenuListReq {
     }
     GetMenuListResp {
@@ -44,6 +50,7 @@ type (
         Component string `json:"component"`             // 对应前端文件路径
         Sort int64 `json:"sort"`                        // 排序标记
         Meta Meta `json:"meta"`
+        SysMenuBtns []SysMenuBtns `json:"sysMenuBtns"`
     }
     AddMenuResp {
         ID int64 `json:"id"`
@@ -59,6 +66,7 @@ type (
         Component string `json:"component"`             // 对应前端文件路径
         Sort int64 `json:"sort"`                        // 排序标记
         Meta Meta `json:"meta"`
+        SysMenuBtns []SysMenuBtns `json:"sysMenuBtns"`
     }
     UpdateMenuResp {
     }
