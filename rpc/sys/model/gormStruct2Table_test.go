@@ -94,4 +94,8 @@ func init_table_gorm(db *gorm.DB) {
 	m11 := new(SysUserRole)
 	db.Exec(m11.TableComment())
 
+	db.AutoMigrate(&SysRoleBtns{})
+	m12 := new(SysRoleBtns)
+	db.Exec(m12.TableComment())
+
 }

@@ -6,6 +6,7 @@ import (
 	"gg-admin/common/errorx"
 	"gg-admin/common/jwtTool"
 	"gg-admin/rpc/sys/client/sysmenuservice"
+	"gg-admin/rpc/sys/client/sysrolebtnsservice"
 	"gg-admin/rpc/sys/client/sysroleservice"
 	"gg-admin/rpc/sys/client/sysuserservice"
 	"github.com/zeromicro/go-zero/core/logx"
@@ -15,16 +16,17 @@ import (
 )
 
 type ServiceContext struct {
-	Config         config.Config
-	CustomRedis    *CustomRedis
-	UserJwtInfo    *jwtTool.UserJwtInfo
-	CheckRBAC      rest.Middleware
-	CheckJwtBlack  rest.Middleware
-	UserTenant     rest.Middleware
-	OperationLog   rest.Middleware
-	SysUserService sysuserservice.SysUserService
-	SysMenuService sysmenuservice.SysMenuService
-	SysRoleService sysroleservice.SysRoleService
+	Config             config.Config
+	CustomRedis        *CustomRedis
+	UserJwtInfo        *jwtTool.UserJwtInfo
+	CheckRBAC          rest.Middleware
+	CheckJwtBlack      rest.Middleware
+	UserTenant         rest.Middleware
+	OperationLog       rest.Middleware
+	SysUserService     sysuserservice.SysUserService
+	SysMenuService     sysmenuservice.SysMenuService
+	SysRoleService     sysroleservice.SysRoleService
+	SysRoleBtnsService sysrolebtnsservice.SysRoleBtnsService
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -32,16 +34,17 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	sysUserClient := zrpc.MustNewClient(c.SysRpc)
 
 	return &ServiceContext{
-		Config:         c,
-		CustomRedis:    newRedis,
-		UserJwtInfo:    &jwtTool.UserJwtInfo{},
-		CheckRBAC:      middleware.NewCheckRBACMiddleware().Handle,
-		CheckJwtBlack:  middleware.NewCheckJwtBlackMiddleware(newRedis.Redis).Handle,
-		UserTenant:     middleware.NewUserTenantMiddleware(c).Handle,
-		OperationLog:   middleware.NewOperationLogMiddleware().Handle,
-		SysUserService: sysuserservice.NewSysUserService(sysUserClient),
-		SysMenuService: sysmenuservice.NewSysMenuService(sysUserClient),
-		SysRoleService: sysroleservice.NewSysRoleService(sysUserClient),
+		Config:             c,
+		CustomRedis:        newRedis,
+		UserJwtInfo:        &jwtTool.UserJwtInfo{},
+		CheckRBAC:          middleware.NewCheckRBACMiddleware().Handle,
+		CheckJwtBlack:      middleware.NewCheckJwtBlackMiddleware(newRedis.Redis).Handle,
+		UserTenant:         middleware.NewUserTenantMiddleware(c).Handle,
+		OperationLog:       middleware.NewOperationLogMiddleware().Handle,
+		SysUserService:     sysuserservice.NewSysUserService(sysUserClient),
+		SysMenuService:     sysmenuservice.NewSysMenuService(sysUserClient),
+		SysRoleService:     sysroleservice.NewSysRoleService(sysUserClient),
+		SysRoleBtnsService: sysrolebtnsservice.NewSysRoleBtnsService(sysUserClient),
 	}
 }
 

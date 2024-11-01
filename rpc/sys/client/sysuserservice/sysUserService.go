@@ -40,6 +40,9 @@ type (
 	SysMenu                       = sysclient.SysMenu
 	SysMenuBtns                   = sysclient.SysMenuBtns
 	SysRole                       = sysclient.SysRole
+	SysRoleBtns                   = sysclient.SysRoleBtns
+	SysRoleBtnsSetRoleBtnReq      = sysclient.SysRoleBtnsSetRoleBtnReq
+	SysRoleBtnsSetRoleBtnResp     = sysclient.SysRoleBtnsSetRoleBtnResp
 	SysUser                       = sysclient.SysUser
 	SysUserInfo                   = sysclient.SysUserInfo
 	SysUserLoginReq               = sysclient.SysUserLoginReq

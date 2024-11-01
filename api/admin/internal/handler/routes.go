@@ -6,6 +6,7 @@ import (
 
 	sysmenu "gg-admin/api/admin/internal/handler/sys/menu"
 	sysrole "gg-admin/api/admin/internal/handler/sys/role"
+	sysroleBtns "gg-admin/api/admin/internal/handler/sys/roleBtns"
 	sysuser "gg-admin/api/admin/internal/handler/sys/user"
 	sysuserTenant "gg-admin/api/admin/internal/handler/sys/userTenant"
 	"gg-admin/api/admin/internal/svc"
@@ -80,6 +81,19 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		},
 		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/role"),
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
+				// 设置角色按钮关联
+				Method:  http.MethodPost,
+				Path:    "/setRoleBtn",
+				Handler: sysroleBtns.SetRoleBtnHandler(serverCtx),
+			},
+		},
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
+		rest.WithPrefix("/admin-api/sys/roleBtns"),
 	)
 
 	server.AddRoutes(
