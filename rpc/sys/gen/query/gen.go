@@ -22,6 +22,7 @@ var (
 	SysMenuBtn     *sysMenuBtn
 	SysRole        *sysRole
 	SysRoleBtn     *sysRoleBtn
+	SysRoleMenu    *sysRoleMenu
 	SysTenant      *sysTenant
 	SysUser        *sysUser
 	SysUserInfo    *sysUserInfo
@@ -35,6 +36,7 @@ func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 	SysMenuBtn = &Q.SysMenuBtn
 	SysRole = &Q.SysRole
 	SysRoleBtn = &Q.SysRoleBtn
+	SysRoleMenu = &Q.SysRoleMenu
 	SysTenant = &Q.SysTenant
 	SysUser = &Q.SysUser
 	SysUserInfo = &Q.SysUserInfo
@@ -49,6 +51,7 @@ func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 		SysMenuBtn:     newSysMenuBtn(db, opts...),
 		SysRole:        newSysRole(db, opts...),
 		SysRoleBtn:     newSysRoleBtn(db, opts...),
+		SysRoleMenu:    newSysRoleMenu(db, opts...),
 		SysTenant:      newSysTenant(db, opts...),
 		SysUser:        newSysUser(db, opts...),
 		SysUserInfo:    newSysUserInfo(db, opts...),
@@ -64,6 +67,7 @@ type Query struct {
 	SysMenuBtn     sysMenuBtn
 	SysRole        sysRole
 	SysRoleBtn     sysRoleBtn
+	SysRoleMenu    sysRoleMenu
 	SysTenant      sysTenant
 	SysUser        sysUser
 	SysUserInfo    sysUserInfo
@@ -80,6 +84,7 @@ func (q *Query) clone(db *gorm.DB) *Query {
 		SysMenuBtn:     q.SysMenuBtn.clone(db),
 		SysRole:        q.SysRole.clone(db),
 		SysRoleBtn:     q.SysRoleBtn.clone(db),
+		SysRoleMenu:    q.SysRoleMenu.clone(db),
 		SysTenant:      q.SysTenant.clone(db),
 		SysUser:        q.SysUser.clone(db),
 		SysUserInfo:    q.SysUserInfo.clone(db),
@@ -103,6 +108,7 @@ func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 		SysMenuBtn:     q.SysMenuBtn.replaceDB(db),
 		SysRole:        q.SysRole.replaceDB(db),
 		SysRoleBtn:     q.SysRoleBtn.replaceDB(db),
+		SysRoleMenu:    q.SysRoleMenu.replaceDB(db),
 		SysTenant:      q.SysTenant.replaceDB(db),
 		SysUser:        q.SysUser.replaceDB(db),
 		SysUserInfo:    q.SysUserInfo.replaceDB(db),
@@ -116,6 +122,7 @@ type queryCtx struct {
 	SysMenuBtn     ISysMenuBtnDo
 	SysRole        ISysRoleDo
 	SysRoleBtn     ISysRoleBtnDo
+	SysRoleMenu    ISysRoleMenuDo
 	SysTenant      ISysTenantDo
 	SysUser        ISysUserDo
 	SysUserInfo    ISysUserInfoDo
@@ -129,6 +136,7 @@ func (q *Query) WithContext(ctx context.Context) *queryCtx {
 		SysMenuBtn:     q.SysMenuBtn.WithContext(ctx),
 		SysRole:        q.SysRole.WithContext(ctx),
 		SysRoleBtn:     q.SysRoleBtn.WithContext(ctx),
+		SysRoleMenu:    q.SysRoleMenu.WithContext(ctx),
 		SysTenant:      q.SysTenant.WithContext(ctx),
 		SysUser:        q.SysUser.WithContext(ctx),
 		SysUserInfo:    q.SysUserInfo.WithContext(ctx),

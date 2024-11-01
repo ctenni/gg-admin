@@ -15,5 +15,6 @@ import (
 	"sys/sysMenu.api"
 	"sys/sysRole.api"
 	"sys/SysRoleBtn.api"
+	"sys/sysRoleMenu.api"
 )
 

@@ -1038,3 +1038,94 @@ var SysRoleBtnService_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "sys.proto",
 }
+
+const (
+	SysRoleMenuService_SetRoleMenu_FullMethodName = "/sysclient.SysRoleMenuService/SetRoleMenu"
+)
+
+// SysRoleMenuServiceClient is the client API for SysRoleMenuService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type SysRoleMenuServiceClient interface {
+	SetRoleMenu(ctx context.Context, in *SetRoleMenuReq, opts ...grpc.CallOption) (*SetRoleMenuResp, error)
+}
+
+type sysRoleMenuServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewSysRoleMenuServiceClient(cc grpc.ClientConnInterface) SysRoleMenuServiceClient {
+	return &sysRoleMenuServiceClient{cc}
+}
+
+func (c *sysRoleMenuServiceClient) SetRoleMenu(ctx context.Context, in *SetRoleMenuReq, opts ...grpc.CallOption) (*SetRoleMenuResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetRoleMenuResp)
+	err := c.cc.Invoke(ctx, SysRoleMenuService_SetRoleMenu_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SysRoleMenuServiceServer is the server API for SysRoleMenuService service.
+// All implementations must embed UnimplementedSysRoleMenuServiceServer
+// for forward compatibility
+type SysRoleMenuServiceServer interface {
+	SetRoleMenu(context.Context, *SetRoleMenuReq) (*SetRoleMenuResp, error)
+	mustEmbedUnimplementedSysRoleMenuServiceServer()
+}
+
+// UnimplementedSysRoleMenuServiceServer must be embedded to have forward compatible implementations.
+type UnimplementedSysRoleMenuServiceServer struct {
+}
+
+func (UnimplementedSysRoleMenuServiceServer) SetRoleMenu(context.Context, *SetRoleMenuReq) (*SetRoleMenuResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetRoleMenu not implemented")
+}
+func (UnimplementedSysRoleMenuServiceServer) mustEmbedUnimplementedSysRoleMenuServiceServer() {}
+
+// UnsafeSysRoleMenuServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to SysRoleMenuServiceServer will
+// result in compilation errors.
+type UnsafeSysRoleMenuServiceServer interface {
+	mustEmbedUnimplementedSysRoleMenuServiceServer()
+}
+
+func RegisterSysRoleMenuServiceServer(s grpc.ServiceRegistrar, srv SysRoleMenuServiceServer) {
+	s.RegisterService(&SysRoleMenuService_ServiceDesc, srv)
+}
+
+func _SysRoleMenuService_SetRoleMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetRoleMenuReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysRoleMenuServiceServer).SetRoleMenu(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysRoleMenuService_SetRoleMenu_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysRoleMenuServiceServer).SetRoleMenu(ctx, req.(*SetRoleMenuReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// SysRoleMenuService_ServiceDesc is the grpc.ServiceDesc for SysRoleMenuService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var SysRoleMenuService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "sysclient.SysRoleMenuService",
+	HandlerType: (*SysRoleMenuServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SetRoleMenu",
+			Handler:    _SysRoleMenuService_SetRoleMenu_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "sys.proto",
+}

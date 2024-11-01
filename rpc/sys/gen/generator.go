@@ -52,6 +52,7 @@ func generateFromStruct(g *gen.Generator) {
 		model.SysMenuBtn{},
 		model.SysRole{},
 		model.SysRoleBtn{},
+		model.SysRoleMenu{},
 	)
 
 	//sysUser表

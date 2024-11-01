@@ -2,9 +2,9 @@ package model
 
 type SysRoleBtn struct {
 	BmsBaseModel
-	RoleID int64 `json:"roleId" gorm:"comment:角色ID"`
+	RoleID int64 `json:"roleId" gorm:"comment:角色ID;uniqueIndex:un_roleid_btnid;"`
 	MenuID int64 `json:"menuId" gorm:"comment:菜单ID"`
-	BtnID  int64 `json:"btnId" gorm:"comment:按钮ID"`
+	BtnID  int64 `json:"btnId" gorm:"comment:按钮ID;uniqueIndex:un_roleid_btnid;"`
 }
 
 func (m SysRoleBtn) TableName() string {

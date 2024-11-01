@@ -43,10 +43,13 @@ type (
 	RegisterResp                  = sysclient.RegisterResp
 	SetRoleBtnReq                 = sysclient.SetRoleBtnReq
 	SetRoleBtnResp                = sysclient.SetRoleBtnResp
+	SetRoleMenuReq                = sysclient.SetRoleMenuReq
+	SetRoleMenuResp               = sysclient.SetRoleMenuResp
 	SysMenu                       = sysclient.SysMenu
 	SysMenuBtn                    = sysclient.SysMenuBtn
 	SysRole                       = sysclient.SysRole
 	SysRoleBtn                    = sysclient.SysRoleBtn
+	SysRoleMenu                   = sysclient.SysRoleMenu
 	SysUser                       = sysclient.SysUser
 	SysUserInfo                   = sysclient.SysUserInfo
 	SysUserLoginReq               = sysclient.SysUserLoginReq

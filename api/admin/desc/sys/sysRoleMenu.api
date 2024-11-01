@@ -28,12 +28,12 @@ type (
 )
 
 @server(
-    prefix: /admin-api/sys/roleBtns
-    group: sys/roleBtns
+    prefix: /admin-api/sys/roleMenu
+    group: sys/roleMenu
     jwt: Auth
 )
 service admin-api {
     @doc "设置角色菜单关联"
-    @handler SetRoleBtn
-    post /setRoleBtn (SetSysRoleMenuReq) returns (SetSysRoleMenuResp)
+    @handler SetRoleMenu
+    post /setRoleMenu (SetSysRoleMenuReq) returns (SetSysRoleMenuResp)
 }
