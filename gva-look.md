@@ -80,15 +80,120 @@ http://localhost:8080/api/menu/updateBaseMenu
 # 角色管理
 
 ## 角色菜单
-### 获取角色菜单权限
-http://localhost:8080/api/casbin/getPolicyPathByAuthorityId
+
+#### 获取角色菜单权限数据
+http://localhost:8080/api/menu/getMenuAuthority
 - req
-```json
-{"authorityId":888}
-```
 - resp
 ```json
-{"code":0,"data":{"paths":[{"path":"/2024-10-23","method":"POST"},{"path":"/sysParams/getSysParam","method":"GET"},{"path":"/sysParams/getSysParamsList","method":"GET"},{"path":"/sysParams/findSysParams","method":"GET"},{"path":"/sysParams/updateSysParams","method":"PUT"},{"path":"/sysParams/deleteSysParamsByIds","method":"DELETE"},{"path":"/sysParams/deleteSysParams","method":"DELETE"},{"path":"/sysParams/createSysParams","method":"POST"},{"path":"/info/getInfoList","method":"GET"},{"path":"/info/findInfo","method":"GET"},{"path":"/info/updateInfo","method":"PUT"},{"path":"/info/deleteInfoByIds","method":"DELETE"},{"path":"/info/deleteInfo","method":"DELETE"},{"path":"/info/createInfo","method":"POST"},{"path":"/sysExportTemplate/importExcel","method":"POST"},{"path":"/sysExportTemplate/exportTemplate","method":"GET"},{"path":"/sysExportTemplate/exportExcel","method":"GET"},{"path":"/sysExportTemplate/getSysExportTemplateList","method":"GET"},{"path":"/sysExportTemplate/findSysExportTemplate","method":"GET"},{"path":"/sysExportTemplate/updateSysExportTemplate","method":"PUT"},{"path":"/sysExportTemplate/deleteSysExportTemplateByIds","method":"DELETE"},{"path":"/sysExportTemplate/deleteSysExportTemplate","method":"DELETE"},{"path":"/sysExportTemplate/createSysExportTemplate","method":"POST"},{"path":"/authorityBtn/canRemoveAuthorityBtn","method":"POST"},{"path":"/authorityBtn/getAuthorityBtn","method":"POST"},{"path":"/authorityBtn/setAuthorityBtn","method":"POST"},{"path":"/email/sendEmail","method":"POST"},{"path":"/email/emailTest","method":"POST"},{"path":"/simpleUploader/mergeFileMd5","method":"GET"},{"path":"/simpleUploader/checkFileMd5","method":"GET"},{"path":"/simpleUploader/upload","method":"POST"},{"path":"/sysOperationRecord/deleteSysOperationRecordByIds","method":"DELETE"},{"path":"/sysOperationRecord/deleteSysOperationRecord","method":"DELETE"},{"path":"/sysOperationRecord/getSysOperationRecordList","method":"GET"},{"path":"/sysOperationRecord/findSysOperationRecord","method":"GET"},{"path":"/sysOperationRecord/createSysOperationRecord","method":"POST"},{"path":"/sysDictionary/getSysDictionaryList","method":"GET"},{"path":"/sysDictionary/findSysDictionary","method":"GET"},{"path":"/sysDictionary/updateSysDictionary","method":"PUT"},{"path":"/sysDictionary/deleteSysDictionary","method":"DELETE"},{"path":"/sysDictionary/createSysDictionary","method":"POST"},{"path":"/sysDictionaryDetail/getSysDictionaryDetailList","method":"GET"},{"path":"/sysDictionaryDetail/findSysDictionaryDetail","method":"GET"},{"path":"/sysDictionaryDetail/deleteSysDictionaryDetail","method":"DELETE"},{"path":"/sysDictionaryDetail/createSysDictionaryDetail","method":"POST"},{"path":"/sysDictionaryDetail/updateSysDictionaryDetail","method":"PUT"},{"path":"/autoCode/addFunc","method":"POST"},{"path":"/autoCode/delSysHistory","method":"POST"},{"path":"/autoCode/getSysHistory","method":"POST"},{"path":"/autoCode/rollback","method":"POST"},{"path":"/autoCode/getMeta","method":"POST"},{"path":"/autoCode/delPackage","method":"POST"},{"path":"/autoCode/getPackage","method":"POST"},{"path":"/autoCode/getTemplates","method":"GET"},{"path":"/autoCode/createPackage","method":"POST"},{"path":"/autoCode/pubPlug","method":"POST"},{"path":"/autoCode/installPlugin","method":"POST"},{"path":"/autoCode/getColumn","method":"GET"},{"path":"/autoCode/preview","method":"POST"},{"path":"/autoCode/createTemp","method":"POST"},{"path":"/autoCode/getTables","method":"GET"},{"path":"/autoCode/getDB","method":"GET"},{"path":"/customer/customerList","method":"GET"},{"path":"/customer/customer","method":"GET"},{"path":"/customer/customer","method":"DELETE"},{"path":"/customer/customer","method":"POST"},{"path":"/customer/customer","method":"PUT"},{"path":"/system/setSystemConfig","method":"POST"},{"path":"/system/getSystemConfig","method":"POST"},{"path":"/system/getServerInfo","method":"POST"},{"path":"/fileUploadAndDownload/importURL","method":"POST"},{"path":"/fileUploadAndDownload/getFileList","method":"POST"},{"path":"/fileUploadAndDownload/editFileName","method":"POST"},{"path":"/fileUploadAndDownload/deleteFile","method":"POST"},{"path":"/fileUploadAndDownload/upload","method":"POST"},{"path":"/fileUploadAndDownload/removeChunk","method":"POST"},{"path":"/fileUploadAndDownload/breakpointContinueFinish","method":"POST"},{"path":"/fileUploadAndDownload/breakpointContinue","method":"POST"},{"path":"/fileUploadAndDownload/findFile","method":"GET"},{"path":"/menu/addMenuAuthority","method":"POST"},{"path":"/menu/getMenuAuthority","method":"POST"},{"path":"/menu/getBaseMenuTree","method":"POST"},{"path":"/menu/getMenuList","method":"POST"},{"path":"/menu/getBaseMenuById","method":"POST"},{"path":"/menu/updateBaseMenu","method":"POST"},{"path":"/menu/deleteBaseMenu","method":"POST"},{"path":"/menu/getMenu","method":"POST"},{"path":"/menu/addBaseMenu","method":"POST"},{"path":"/casbin/getPolicyPathByAuthorityId","method":"POST"},{"path":"/casbin/updateCasbin","method":"POST"},{"path":"/authority/setDataAuthority","method":"POST"},{"path":"/authority/getAuthorityList","method":"POST"},{"path":"/authority/updateAuthority","method":"PUT"},{"path":"/authority/deleteAuthority","method":"POST"},{"path":"/authority/createAuthority","method":"POST"},{"path":"/authority/copyAuthority","method":"POST"},{"path":"/api/ignoreApi","method":"POST"},{"path":"/api/enterSyncApi","method":"POST"},{"path":"/api/getApiGroups","method":"GET"},{"path":"/api/syncApi","method":"GET"},{"path":"/api/deleteApisByIds","method":"DELETE"},{"path":"/api/getApiById","method":"POST"},{"path":"/api/getAllApis","method":"POST"},{"path":"/api/getApiList","method":"POST"},{"path":"/api/updateApi","method":"POST"},{"path":"/api/deleteApi","method":"POST"},{"path":"/api/createApi","method":"POST"},{"path":"/user/setSelfSetting","method":"PUT"},{"path":"/user/resetPassword","method":"POST"},{"path":"/user/setUserAuthority","method":"POST"},{"path":"/user/changePassword","method":"POST"},{"path":"/user/setUserAuthorities","method":"POST"},{"path":"/user/getUserInfo","method":"GET"},{"path":"/user/setSelfInfo","method":"PUT"},{"path":"/user/setUserInfo","method":"PUT"},{"path":"/user/getUserList","method":"POST"},{"path":"/user/admin_register","method":"POST"},{"path":"/user/deleteUser","method":"DELETE"},{"path":"/jwt/jsonInBlacklist","method":"POST"}]},"msg":"获取成功"}
+{
+  "code": 0,
+  "data": {
+    "menus": [
+      {
+        "ID": 1,
+        "CreatedAt": "2024-10-23T22:28:36.643+08:00",
+        "UpdatedAt": "2024-10-23T22:28:36.643+08:00",
+        "parentId": 0,
+        "path": "dashboard",
+        "name": "dashboard",
+        "hidden": false,
+        "component": "view/dashboard/index.vue",
+        "sort": 1,
+        "meta": {
+          "activeName": "",
+          "keepAlive": false,
+          "defaultMenu": false,
+          "title": "仪表盘",
+          "icon": "odometer",
+          "closeTab": false
+        },
+        "authoritys": null,
+        "menuBtn": null,
+        "menuId": 1,
+        "children": null,
+        "parameters": null,
+        "btns": null
+      },
+      {
+        "ID": 3,
+        "CreatedAt": "2024-10-23T22:28:36.643+08:00",
+        "UpdatedAt": "2024-10-23T22:28:36.643+08:00",
+        "parentId": 0,
+        "path": "admin",
+        "name": "superAdmin",
+        "hidden": false,
+        "component": "view/superAdmin/index.vue",
+        "sort": 3,
+        "meta": {
+          "activeName": "",
+          "keepAlive": false,
+          "defaultMenu": false,
+          "title": "超级管理员",
+          "icon": "user",
+          "closeTab": false
+        },
+        "authoritys": null,
+        "menuBtn": null,
+        "menuId": 3,
+        "children": null,
+        "parameters": null,
+        "btns": null
+      },
+      {
+        "ID": 8,
+        "CreatedAt": "2024-10-23T22:28:36.643+08:00",
+        "UpdatedAt": "2024-10-23T22:28:36.643+08:00",
+        "parentId": 3,
+        "path": "dictionary",
+        "name": "dictionary",
+        "hidden": false,
+        "component": "view/superAdmin/dictionary/sysDictionary.vue",
+        "sort": 5,
+        "meta": {
+          "activeName": "",
+          "keepAlive": false,
+          "defaultMenu": false,
+          "title": "字典管理",
+          "icon": "notebook",
+          "closeTab": false
+        },
+        "authoritys": null,
+        "menuBtn": null,
+        "menuId": 8,
+        "children": null,
+        "parameters": null,
+        "btns": null
+      },
+      {
+        "ID": 2,
+        "CreatedAt": "2024-10-23T22:28:36.643+08:00",
+        "UpdatedAt": "2024-10-23T22:28:36.643+08:00",
+        "parentId": 0,
+        "path": "about",
+        "name": "about",
+        "hidden": false,
+        "component": "view/about/index.vue",
+        "sort": 9,
+        "meta": {
+          "activeName": "",
+          "keepAlive": false,
+          "defaultMenu": false,
+          "title": "关于我们",
+          "icon": "info-filled",
+          "closeTab": false
+        },
+        "authoritys": null,
+        "menuBtn": null,
+        "menuId": 2,
+        "children": null,
+        "parameters": null,
+        "btns": null
+      }
+    ]
+  },
+  "msg": "获取成功"
+}
 ```
 
 ### 获取菜单tree形数据
@@ -109,7 +214,6 @@ http://localhost:8080/api/authorityBtn/getAuthorityBtn
 ```json
 {"menuID":33,"authorityId":888}
 ```
-
 - resp
 ```json
 {"code":0,"data":{"selected":[1,7,5,3]},"msg":"查询成功"}
@@ -140,6 +244,8 @@ http://localhost:8080/api/authority/updateAuthority
 ```json
 {"authorityId":9528,"AuthorityName":"测试角色","parentId":0,"defaultRouter":"dictionary"}
 ```
+
+
 ## 角色api
 ### 获取角色api列表
 http://localhost:8080/api/casbin/getPolicyPathByAuthorityId

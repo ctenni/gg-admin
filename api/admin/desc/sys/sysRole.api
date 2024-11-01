@@ -7,6 +7,9 @@ info(
     email: "type email here"
     version: "type version here"
 )
+import (
+    "sysMenu.api"
+)
 
 type (
     SysRole {
@@ -49,6 +52,13 @@ type (
     }
     DeleteRoleResp {
     }
+    //GetRoleMenuReq
+    GetRoleMenuReq {
+        RoleID int64 `json:"roleId,optional"`
+    }
+    GetRoleMenuResp {
+        SysMenus []*SysMenu `json:"sysMenus"`
+    }
 )
 
 @server(
@@ -72,4 +82,8 @@ service admin-api {
     @doc "删除角色"
     @handler DeleteRole
     post /deleteRole (DeleteRoleReq) returns (DeleteRoleResp);
+
+    @doc "获取角色菜单"
+    @handler GetRoleMenu
+    post /getRoleMenu (GetRoleMenuReq) returns (GetRoleMenuResp);
 }

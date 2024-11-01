@@ -23,7 +23,7 @@ type (
         IsDeleted int64 `json:"isDeleted"`
     }
     SysUserInfo {
-        UserID int64 `json:"userID"`
+        UserID int64 `json:"userId"`
         Nickname string `json:"nickname"`
         MobileCountryCode string `json:"mobileCountryCode"`
         Email string `json:"email"`

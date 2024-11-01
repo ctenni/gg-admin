@@ -222,20 +222,6 @@ service SysMenuService {
 
 //============================================ SysRole ============================================
 
-/*
-    SysRole {
-        ID int64 `json:"id"`
-        CreatedAt string `json:"createdAt"`
-        UpdatedAt string `json:"updatedAt"`
-        DeletedAt string `json:"deletedAt"`
-        Name string `json:"name"`
-        ParentID int64 `json:"parentId"`
-        DefaultRouter string `json:"defaultRouter"`
-        Children []*SysRole `json:"children"`
-        SysMenus []*sysMenu.SysMenu `json:"sysMenus"`
-        SysUsers []*sysUser.SysUser `json:"sysUsers"`
-    }
- */
 message SysRole {
   int64 ID = 1;
   string CreatedAt = 2;
@@ -272,6 +258,13 @@ message DeleteRoleReq {
   int64 ID = 1;
 }
 message DeleteRoleResp {
+}
+
+message GetRoleMenuReq {
+  int64 RoleID = 1;
+}
+message GetRoleMenuResp {
+  repeated SysMenu SysMenus = 1;
 }
 
 service SysRoleService {

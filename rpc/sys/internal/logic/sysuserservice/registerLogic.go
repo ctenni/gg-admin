@@ -4,16 +4,13 @@ import (
 	"context"
 	"fmt"
 	"gg-admin/common/errorx"
-	"gg-admin/common/jwtTool"
 	"gg-admin/common/tool/encryptTool"
 	"gg-admin/rpc/sys/gen/query"
+	"gg-admin/rpc/sys/internal/svc"
 	"gg-admin/rpc/sys/model"
+	"gg-admin/rpc/sys/pb/sysclient"
 	"github.com/jinzhu/copier"
 	"gorm.io/gorm"
-	"time"
-
-	"gg-admin/rpc/sys/internal/svc"
-	"gg-admin/rpc/sys/pb/sysclient"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
@@ -83,25 +80,25 @@ func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.Reg
 		return
 	}
 
-	now := time.Now().Unix()
-	//生成token
-	accessSecret := l.svcCtx.Config.JWT.AccessSecret
-	accessExpire := l.svcCtx.Config.JWT.AccessExpire
-	//slog.Info("", "accessSecret", accessSecret, "accessExpire", accessExpire)
-
-	userJwtInfo := &jwtTool.UserJwtInfo{}
-	_ = copier.Copy(userJwtInfo, newUser)
-
-	tokenStr, err := jwtTool.GetJwtToken(accessSecret, now, accessExpire, userJwtInfo, "userId", newUser.ID)
-	resp.AccessToken = tokenStr
-	resp.AccessExpire = now + accessExpire
-	if accessExpire <= 0 {
-		//resp.AccessExpire = accessExpire
-		//resp.RefreshAfter = accessExpire
-	} else {
-		resp.AccessExpire = now + accessExpire
-		//resp.RefreshAfter = now + accessExpire/2
-	}
+	//now := time.Now().Unix()
+	////生成token
+	//accessSecret := l.svcCtx.Config.JWT.AccessSecret
+	//accessExpire := l.svcCtx.Config.JWT.AccessExpire
+	////slog.Info("", "accessSecret", accessSecret, "accessExpire", accessExpire)
+	//
+	//userJwtInfo := &jwtTool.UserJwtInfo{}
+	//_ = copier.Copy(userJwtInfo, newUser)
+	//
+	//tokenStr, err := jwtTool.GetJwtToken(accessSecret, now, accessExpire, userJwtInfo, "userId", newUser.ID)
+	//resp.AccessToken = tokenStr
+	//resp.AccessExpire = now + accessExpire
+	//if accessExpire <= 0 {
+	//	//resp.AccessExpire = accessExpire
+	//	//resp.RefreshAfter = accessExpire
+	//} else {
+	//	resp.AccessExpire = now + accessExpire
+	//	//resp.RefreshAfter = now + accessExpire/2
+	//}
 
 	return
 }

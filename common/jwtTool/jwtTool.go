@@ -59,7 +59,7 @@ type UserJwtInfo struct {
 	ID         int64  `json:"id"`
 	Mobile     string `json:"mobile"`
 	Status     int64  `json:"status"`
-	Roles      string `json:"roles"`
+	RoleID     int64  `json:"roleId"`
 	SysType    int64  `json:"sysType"`
 	TenantID   int64  `json:"tenantId"`
 	TenantName string `json:"tenantName"`
