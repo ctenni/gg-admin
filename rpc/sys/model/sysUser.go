@@ -25,6 +25,7 @@ type SysUser struct {
 	UpdatedBy    string     `json:"updatedBy" gorm:"size:50;comment:更新者"`
 	IsDeleted    int64      ` json:"isDeleted" gorm:"column:is_deleted;not null;comment:是否删除 1：是 2：否  " json:"is_deleted"` // 是否删除  2：否  1：是
 	TenantID     int64      ` json:"tenantId" gorm:"column:tenant_id;comment:租户id"`
+	RoleID       int64      ` json:"roleId" gorm:"column:role_id;comment:当前角色ID,多角色切换时修改此值"`
 
 	//SysUserInfo SysUserInfo `json:"sysUserInfo" gorm:"-;foreignKey:UserID;references:ID;comment:用户信息"`
 	SysUserInfo *SysUserInfo `json:"sysUserInfo" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户信息"`
