@@ -8,7 +8,9 @@ info(
     version: "type version here"
 )
 import (
+    "sysUser.api"
     "sysMenu.api"
+    "sysMenuBtn.api"
 )
 
 type (
@@ -52,12 +54,20 @@ type (
     }
     DeleteRoleResp {
     }
-    //GetRoleMenuReq
+        //GetRoleMenuReq
     GetRoleMenuReq {
-        RoleID int64 `json:"roleId,optional"`
+        RoleID int64 `json:"roleId"`
     }
     GetRoleMenuResp {
         SysMenus []*SysMenu `json:"sysMenus"`
+    }
+        //获取角色某个菜单下的按钮权限列表
+    GetRoleMenuBtnReq {
+        RoleID int64 `json:"roleId"`
+        MenuID int64 `json:"menuId"`
+    }
+    GetRoleMenuBtnResp {
+        SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
     }
 )
 
@@ -86,4 +96,8 @@ service admin-api {
     @doc "获取角色菜单"
     @handler GetRoleMenu
     post /getRoleMenu (GetRoleMenuReq) returns (GetRoleMenuResp);
+
+    @doc "获取角色菜单按钮权限"
+    @handler GetRoleMenuBtn
+    post /getRoleMenuBtn (GetRoleMenuBtnReq) returns (GetRoleMenuBtnResp);
 }

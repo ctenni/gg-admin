@@ -139,7 +139,7 @@ message SysMenu {
   int64 Sort = 8;
   Meta Meta = 9;
   repeated SysMenu Children = 10;
-  repeated SysMenuBtns SysMenuBtns = 11;
+  repeated SysMenuBtn SysMenuBtns = 11;
 }
 message Meta {
   string ActiveName = 1;
@@ -150,7 +150,7 @@ message Meta {
   int64 CloseTab = 6;
 }
 
-message SysMenuBtns{
+message SysMenuBtn{
   int64 ID = 1;
   int64 MenuID = 2;
   string Name = 3;
@@ -171,7 +171,7 @@ message AddMenuReq {
   string Component = 6;
   int64 Sort = 7;
   Meta Meta = 8;
-  repeated SysMenuBtns SysMenuBtns = 9;
+  repeated SysMenuBtn SysMenuBtns = 9;
 }
 message AddMenuResp {
   int64 ID = 1;
@@ -187,7 +187,7 @@ message UpdateMenuReq {
   string Component = 7;
   int64 Sort = 8;
   Meta Meta = 9;
-  repeated SysMenuBtns SysMenuBtns = 10;
+  repeated SysMenuBtn SysMenuBtns = 10;
 }
 message UpdateMenuResp {
 }
@@ -267,6 +267,14 @@ message GetRoleMenuResp {
   repeated SysMenu SysMenus = 1;
 }
 
+message GetRoleMenuBtnReq {
+  int64 RoleID = 1;
+  int64 MenuID = 2;
+}
+message GetRoleMenuBtnResp {
+  repeated SysMenuBtn SysMenuBtns = 1;
+}
+
 service SysRoleService {
   // 获取列表
   rpc GetRoleList(GetRoleListReq) returns (GetRoleListResp);
@@ -276,6 +284,10 @@ service SysRoleService {
   rpc UpdateRole(UpdateRoleReq) returns (UpdateRoleResp);
   // 删除
   rpc DeleteRole(DeleteRoleReq) returns (DeleteRoleResp);
+  // 获取角色菜单
+  rpc GetRoleMenu(GetRoleMenuReq) returns (GetRoleMenuResp);
+  // 获取角色按钮
+  rpc GetRoleMenuBtn(GetRoleMenuBtnReq) returns (GetRoleMenuBtnResp);
 }
 
 

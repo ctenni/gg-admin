@@ -50,6 +50,7 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 	_sysUser.UpdatedBy = field.NewString(tableName, "updated_by")
 	_sysUser.IsDeleted = field.NewInt64(tableName, "is_deleted")
 	_sysUser.TenantID = field.NewInt64(tableName, "tenant_id")
+	_sysUser.RoleID = field.NewInt64(tableName, "role_id")
 	_sysUser.SysUserInfo = sysUserHasOneSysUserInfo{
 		db: db.Session(&gorm.Session{}),
 
@@ -87,6 +88,7 @@ type sysUser struct {
 	UpdatedBy    field.String
 	IsDeleted    field.Int64
 	TenantID     field.Int64
+	RoleID       field.Int64
 	SysUserInfo  sysUserHasOneSysUserInfo
 
 	fieldMap map[string]field.Expr
@@ -126,6 +128,7 @@ func (s *sysUser) updateTableName(table string) *sysUser {
 	s.UpdatedBy = field.NewString(table, "updated_by")
 	s.IsDeleted = field.NewInt64(table, "is_deleted")
 	s.TenantID = field.NewInt64(table, "tenant_id")
+	s.RoleID = field.NewInt64(table, "role_id")
 
 	s.fillFieldMap()
 
@@ -142,7 +145,7 @@ func (s *sysUser) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysUser) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 23)
+	s.fieldMap = make(map[string]field.Expr, 24)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -165,6 +168,7 @@ func (s *sysUser) fillFieldMap() {
 	s.fieldMap["updated_by"] = s.UpdatedBy
 	s.fieldMap["is_deleted"] = s.IsDeleted
 	s.fieldMap["tenant_id"] = s.TenantID
+	s.fieldMap["role_id"] = s.RoleID
 
 }
 

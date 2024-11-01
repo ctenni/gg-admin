@@ -30,7 +30,7 @@ func NewGetMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMenuLo
 func (l *GetMenuLogic) GetMenu(in *sysclient.GetMenuReq) (resp *sysclient.GetMenuResp, err error) {
 	resp = &sysclient.GetMenuResp{
 		SysMenu: &sysclient.SysMenu{
-			SysMenuBtns: make([]*sysclient.SysMenuBtns, 0),
+			SysMenuBtns: make([]*sysclient.SysMenuBtn, 0),
 		},
 	}
 	qm := query.SysMenu

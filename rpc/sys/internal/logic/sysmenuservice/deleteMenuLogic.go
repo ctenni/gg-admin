@@ -32,7 +32,7 @@ func (l *DeleteMenuLogic) DeleteMenu(in *sysclient.DeleteMenuReq) (resp *sysclie
 
 	err = query.Q.Transaction(func(tx *query.Query) error {
 		qm := tx.SysMenu
-		qmb := tx.SysMenuBtns
+		qmb := tx.SysMenuBtn
 
 		//删除菜单
 		_, err1 := qm.Where(qm.ID.Eq(in.ID)).Delete(&model.SysMenu{})

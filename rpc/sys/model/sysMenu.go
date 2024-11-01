@@ -10,8 +10,8 @@ type SysMenu struct {
 	Component   string `json:"component" gorm:"size:191;comment:对应前端文件路径"`
 	Sort        int64  `json:"sort" gorm:"comment:排序标记"`
 	Meta        `json:"meta"`
-	Children    []*SysMenu     `json:"children" gorm:"-:migration;foreignKey:ParentID;references:ID"`
-	SysMenuBtns []*SysMenuBtns `json:"sysMenuBtns" gorm:"-:migration;foreignKey:MenuID;References:ID;"`
+	Children    []*SysMenu    `json:"children" gorm:"-:migration;foreignKey:ParentID;references:ID"`
+	SysMenuBtns []*SysMenuBtn `json:"sysMenuBtns" gorm:"-:migration;foreignKey:MenuID;References:ID;"`
 }
 
 type Meta struct {

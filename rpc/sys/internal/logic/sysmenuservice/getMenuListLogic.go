@@ -30,7 +30,7 @@ func (l *GetMenuListLogic) GetMenuList(in *sysclient.GetMenuListReq) (resp *sysc
 		List: make([]*sysclient.SysMenu, 0),
 	}
 	qm := query.SysMenu
-	list, err := qm.Order(qm.Sort).Where(qm.ParentID.Eq(0)).Preload(qm.Children.Order(qm.Sort)).Preload(qm.SysMenuBtns.Order(query.SysMenuBtns.CreatedAt)).Preload(qm.Children.SysMenuBtns.Order(query.SysMenuBtns.CreatedAt)).Find()
+	list, err := qm.Order(qm.Sort).Where(qm.ParentID.Eq(0)).Preload(qm.Children.Order(qm.Sort)).Preload(qm.SysMenuBtns.Order(query.SysMenuBtn.CreatedAt)).Preload(qm.Children.SysMenuBtns.Order(query.SysMenuBtn.CreatedAt)).Find()
 	copier.Copy(&resp.List, list)
 	return
 }
