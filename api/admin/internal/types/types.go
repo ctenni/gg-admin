@@ -2,14 +2,15 @@
 package types
 
 type AddMenuReq struct {
-	MenuLevel int64  `json:"menuLevel,optional,"` // 菜单层级
-	ParentID  int64  `json:"parentId"`            // 父菜单ID
-	Path      string `json:"path"`                // 路由path
-	Name      string `json:"name"`                // 路由name
-	Hidden    int64  `json:"hidden"`              // 是否在列表隐藏
-	Component string `json:"component"`           // 对应前端文件路径
-	Sort      int64  `json:"sort"`                // 排序标记
-	Meta      Meta   `json:"meta"`
+	MenuLevel   int64         `json:"menuLevel,optional,"` // 菜单层级
+	ParentID    int64         `json:"parentId"`            // 父菜单ID
+	Path        string        `json:"path"`                // 路由path
+	Name        string        `json:"name"`                // 路由name
+	Hidden      int64         `json:"hidden"`              // 是否在列表隐藏
+	Component   string        `json:"component"`           // 对应前端文件路径
+	Sort        int64         `json:"sort"`                // 排序标记
+	Meta        Meta          `json:"meta"`
+	SysMenuBtns []SysMenuBtns `json:"sysMenuBtns"`
 }
 
 type AddMenuResp struct {
@@ -137,16 +138,24 @@ type RegisterResp struct {
 }
 
 type SysMenu struct {
-	ID        int64     `json:"id"`
-	MenuLevel int64     `json:"menuLevel"` // 菜单层级
-	ParentID  int64     `json:"parentId"`  // 父菜单ID
-	Path      string    `json:"path"`      // 路由path
-	Name      string    `json:"name"`      // 路由name
-	Hidden    int64     `json:"hidden"`    // 是否在列表隐藏
-	Component string    `json:"component"` // 对应前端文件路径
-	Sort      int64     `json:"sort"`      // 排序标记
-	Meta      Meta      `json:"meta"`
-	Children  []SysMenu `json:"children"`
+	ID          int64         `json:"id"`
+	MenuLevel   int64         `json:"menuLevel"` // 菜单层级
+	ParentID    int64         `json:"parentId"`  // 父菜单ID
+	Path        string        `json:"path"`      // 路由path
+	Name        string        `json:"name"`      // 路由name
+	Hidden      int64         `json:"hidden"`    // 是否在列表隐藏
+	Component   string        `json:"component"` // 对应前端文件路径
+	Sort        int64         `json:"sort"`      // 排序标记
+	Meta        Meta          `json:"meta"`
+	Children    []SysMenu     `json:"children"`
+	SysMenuBtns []SysMenuBtns `json:"sysMenuBtns"`
+}
+
+type SysMenuBtns struct {
+	ID     int64  `json:"id,optional,"`
+	MenuID int64  `json:"menuId"`
+	Name   string `json:"name"`
+	Desc   string `json:"desc,optional,"`
 }
 
 type SysRole struct {
@@ -206,15 +215,16 @@ type SysUserTenantGetByUserIDResp struct {
 }
 
 type UpdateMenuReq struct {
-	ID        int64  `json:"id"`
-	MenuLevel int64  `json:"menuLevel,optional,"` // 菜单层级
-	ParentID  int64  `json:"parentId"`            // 父菜单ID
-	Path      string `json:"path"`                // 路由path
-	Name      string `json:"name"`                // 路由name
-	Hidden    int64  `json:"hidden"`              // 是否在列表隐藏
-	Component string `json:"component"`           // 对应前端文件路径
-	Sort      int64  `json:"sort"`                // 排序标记
-	Meta      Meta   `json:"meta"`
+	ID          int64         `json:"id"`
+	MenuLevel   int64         `json:"menuLevel,optional,"` // 菜单层级
+	ParentID    int64         `json:"parentId"`            // 父菜单ID
+	Path        string        `json:"path"`                // 路由path
+	Name        string        `json:"name"`                // 路由name
+	Hidden      int64         `json:"hidden"`              // 是否在列表隐藏
+	Component   string        `json:"component"`           // 对应前端文件路径
+	Sort        int64         `json:"sort"`                // 排序标记
+	Meta        Meta          `json:"meta"`
+	SysMenuBtns []SysMenuBtns `json:"sysMenuBtns"`
 }
 
 type UpdateMenuResp struct {

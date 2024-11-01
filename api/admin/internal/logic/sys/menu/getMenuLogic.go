@@ -40,7 +40,11 @@ func NewGetMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMenuLo
 }
 
 func (l *GetMenuLogic) GetMenu(req *types.GetMenuReq) (resp *types.GetMenuResp, err error) {
-	resp = &types.GetMenuResp{}
+	resp = &types.GetMenuResp{
+		SysMenu: types.SysMenu{
+			SysMenuBtns: make([]types.SysMenuBtns, 0),
+		},
+	}
 	gReq := &sysclient.GetMenuReq{}
 	copier.Copy(gReq, req)
 	gResp, err := l.svcCtx.SysMenuService.GetMenu(l.ctx, gReq)
@@ -48,6 +52,6 @@ func (l *GetMenuLogic) GetMenu(req *types.GetMenuReq) (resp *types.GetMenuResp, 
 		l.Logger.Errorf("GetMenuLogic GetMenu,req:%+v ERR:%v", req, err)
 		return
 	}
-	copier.Copy(resp, gResp)
+	copier.Copy(&resp.SysMenu, gResp.SysMenu)
 	return
 }

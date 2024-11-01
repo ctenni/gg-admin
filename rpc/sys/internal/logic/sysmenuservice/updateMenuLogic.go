@@ -2,6 +2,7 @@ package sysmenuservicelogic
 
 import (
 	"context"
+	"gg-admin/common/errorx"
 	"gg-admin/rpc/sys/gen/query"
 	"gg-admin/rpc/sys/internal/svc"
 	"gg-admin/rpc/sys/model"
@@ -29,12 +30,38 @@ func NewUpdateMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Update
 func (l *UpdateMenuLogic) UpdateMenu(in *sysclient.UpdateMenuReq) (resp *sysclient.UpdateMenuResp, err error) {
 	resp = &sysclient.UpdateMenuResp{}
 
-	m := query.SysMenu
+	qm := query.SysMenu
+	qmb := query.SysMenuBtns
+
+	query.Use(l.svcCtx.Db)
+
 	sysMenu := &model.SysMenu{}
 	copier.Copy(sysMenu, in)
-	_, err = m.Where(m.ID.Eq(sysMenu.ID)).Updates(sysMenu)
+	err = query.Q.Transaction(func(tx *query.Query) error {
+		//更新菜单
+		_, err1 := qm.Where(qm.ID.Eq(sysMenu.ID)).Updates(sysMenu)
+		if err1 != nil {
+			l.Logger.Errorf("UpdateMenuLogic UpdateMenu, 更新菜单失败: ERR:%v", err)
+			return err1
+		}
+		//替换菜单按钮关联数据
+		err1 = qm.SysMenuBtns.Model(sysMenu).Replace(sysMenu.SysMenuBtns...)
+		if err1 != nil {
+			l.Logger.Errorf("UpdateMenuLogic UpdateMenu, 清除旧-菜单按钮-关联关系失败: ERR:%v", err)
+			return err1
+		}
+		//真实删除没有关联菜单id的数据
+		err1 = qmb.DeleteRealMenuIDNoExist()
+		if err1 != nil {
+			l.Logger.Errorf("UpdateMenuLogic UpdateMenu, 删除旧-菜单按钮-关联关系失败: ERR:%v", err)
+			return err1
+		}
+		return nil
+	})
+
 	if err != nil {
 		l.Logger.Errorf("UpdateMenuLogic UpdateMenu, 更新菜单失败: ERR:%v", err)
+		err = errorx.DB_OPERATE_U_ERROR
 		return
 	}
 	return

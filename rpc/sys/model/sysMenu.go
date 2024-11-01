@@ -2,15 +2,16 @@ package model
 
 type SysMenu struct {
 	BmsBaseModel
-	MenuLevel int64  `json:"menuLevel" gorm:"comment:菜单层级"`
-	ParentID  int64  `json:"parentId" gorm:"comment:父菜单ID"`
-	Path      string `json:"path" gorm:"size:191;comment:路由path"`
-	Name      string `json:"name" gorm:"size:191;comment:路由name"`
-	Hidden    int64  `json:"hidden" gorm:"size:1;comment:是否在列表隐藏 1是 2否"`
-	Component string `json:"component" gorm:"size:191;comment:对应前端文件路径"`
-	Sort      int64  `json:"sort" gorm:"comment:排序标记"`
-	Meta      `json:"meta"`
-	Children  []SysMenu `json:"children" gorm:"-:migration;foreignKey:ParentID;references:ID"`
+	MenuLevel   int64  `json:"menuLevel" gorm:"comment:菜单层级"`
+	ParentID    int64  `json:"parentId" gorm:"comment:父菜单ID"`
+	Path        string `json:"path" gorm:"size:191;comment:路由path"`
+	Name        string `json:"name" gorm:"size:191;comment:路由name"`
+	Hidden      int64  `json:"hidden" gorm:"size:1;comment:是否在列表隐藏 1是 2否"`
+	Component   string `json:"component" gorm:"size:191;comment:对应前端文件路径"`
+	Sort        int64  `json:"sort" gorm:"comment:排序标记"`
+	Meta        `json:"meta"`
+	Children    []*SysMenu     `json:"children" gorm:"-:migration;foreignKey:ParentID;references:ID"`
+	SysMenuBtns []*SysMenuBtns `json:"sysMenuBtns" gorm:"-:migration;foreignKey:MenuID;References:ID;"`
 }
 
 type Meta struct {

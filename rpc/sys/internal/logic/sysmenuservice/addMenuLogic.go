@@ -2,6 +2,7 @@ package sysmenuservicelogic
 
 import (
 	"context"
+	"gg-admin/common/errorx"
 	"gg-admin/rpc/sys/gen/query"
 	"gg-admin/rpc/sys/model"
 	"github.com/jinzhu/copier"
@@ -39,6 +40,11 @@ func (l *AddMenuLogic) AddMenu(in *sysclient.AddMenuReq) (resp *sysclient.AddMen
 		}
 		return nil
 	})
+	if err != nil {
+		logx.Errorf("AddMenuLogic AddMenu, 新增菜单失败: ERR:%v", err)
+		err = errorx.DB_OPERATE_C_ERROR
+		return
+	}
 	copier.Copy(resp, sysMenu)
 	return
 }

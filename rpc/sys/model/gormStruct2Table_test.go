@@ -86,7 +86,12 @@ func init_table_gorm(db *gorm.DB) {
 	m9 := new(SysRoleMenu)
 	db.Exec(m9.TableComment())
 
-	db.AutoMigrate(&SysUserRole{})
-	m10 := new(SysUserRole)
+	db.AutoMigrate(&SysMenuBtns{})
+	m10 := new(SysMenuBtns)
 	db.Exec(m10.TableComment())
+
+	db.AutoMigrate(&SysUserRole{})
+	m11 := new(SysUserRole)
+	db.Exec(m11.TableComment())
+
 }
