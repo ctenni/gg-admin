@@ -89,7 +89,7 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 			//创建用户
 			err1 = qm.Create(user)
 			if err1 != nil {
-				l.Logger.Errorf("UpdateLogic Update,in:%+v ERR:%v", in, err)
+				l.Logger.Errorf("UpdateLogic Update ,in:%+v ERR:%v", in, err)
 				err1 = errorx.DB_OPERATE_U_ERROR
 				return err1
 			}
