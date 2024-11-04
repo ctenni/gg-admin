@@ -3,13 +3,13 @@ package menu
 import (
 	"context"
 	"fmt"
+	"gg-admin/api/admin/internal/types"
 	"gg-admin/common/jwtTool"
 	"gg-admin/rpc/sys/pb/sysclient"
 	"github.com/jinzhu/copier"
 	"github.com/zeromicro/go-zero/core/logc"
 
 	"gg-admin/api/admin/internal/svc"
-	"gg-admin/api/admin/internal/types"
 
 	"encoding/json"
 	"github.com/zeromicro/go-zero/core/logx"

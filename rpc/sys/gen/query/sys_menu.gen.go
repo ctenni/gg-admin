@@ -57,14 +57,14 @@ func newSysMenu(db *gorm.DB, opts ...gen.DOOption) sysMenu {
 		SysMenuBtns: struct {
 			field.RelationField
 		}{
-			RelationField: field.NewRelation("Children.SysMenuBtns", "model.SysMenuBtns"),
+			RelationField: field.NewRelation("Children.SysMenuBtns", "model.SysMenuBtn"),
 		},
 	}
 
 	_sysMenu.SysMenuBtns = sysMenuHasManySysMenuBtns{
 		db: db.Session(&gorm.Session{}),
 
-		RelationField: field.NewRelation("SysMenuBtns", "model.SysMenuBtns"),
+		RelationField: field.NewRelation("SysMenuBtns", "model.SysMenuBtn"),
 	}
 
 	_sysMenu.fillFieldMap()
@@ -289,11 +289,11 @@ func (a sysMenuHasManySysMenuBtns) Model(m *model.SysMenu) *sysMenuHasManySysMen
 
 type sysMenuHasManySysMenuBtnsTx struct{ tx *gorm.Association }
 
-func (a sysMenuHasManySysMenuBtnsTx) Find() (result []*model.SysMenuBtns, err error) {
+func (a sysMenuHasManySysMenuBtnsTx) Find() (result []*model.SysMenuBtn, err error) {
 	return result, a.tx.Find(&result)
 }
 
-func (a sysMenuHasManySysMenuBtnsTx) Append(values ...*model.SysMenuBtns) (err error) {
+func (a sysMenuHasManySysMenuBtnsTx) Append(values ...*model.SysMenuBtn) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
 		targetValues[i] = v
@@ -301,7 +301,7 @@ func (a sysMenuHasManySysMenuBtnsTx) Append(values ...*model.SysMenuBtns) (err e
 	return a.tx.Append(targetValues...)
 }
 
-func (a sysMenuHasManySysMenuBtnsTx) Replace(values ...*model.SysMenuBtns) (err error) {
+func (a sysMenuHasManySysMenuBtnsTx) Replace(values ...*model.SysMenuBtn) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
 		targetValues[i] = v
@@ -309,7 +309,7 @@ func (a sysMenuHasManySysMenuBtnsTx) Replace(values ...*model.SysMenuBtns) (err 
 	return a.tx.Replace(targetValues...)
 }
 
-func (a sysMenuHasManySysMenuBtnsTx) Delete(values ...*model.SysMenuBtns) (err error) {
+func (a sysMenuHasManySysMenuBtnsTx) Delete(values ...*model.SysMenuBtn) (err error) {
 	targetValues := make([]interface{}, len(values))
 	for i, v := range values {
 		targetValues[i] = v

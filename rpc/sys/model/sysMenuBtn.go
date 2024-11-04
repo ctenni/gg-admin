@@ -1,6 +1,6 @@
 package model
 
-type SysMenuBtns struct {
+type SysMenuBtn struct {
 	BmsBaseModel
 	Name   string `json:"name" gorm:"size:191;comment:按钮名称"`
 	Desc   string `json:"desc" gorm:"size:191;comment:按钮描述"`
@@ -8,9 +8,9 @@ type SysMenuBtns struct {
 	MenuID int64  `json:"menuId" gorm:"size:191;comment:菜单ID"`
 }
 
-func (s SysMenuBtns) TableName() string {
-	return "sys_menu_btns"
+func (s SysMenuBtn) TableName() string {
+	return "sys_menu_btn"
 }
-func (s SysMenuBtns) TableComment() string {
+func (s SysMenuBtn) TableComment() string {
 	return "ALTER TABLE " + s.TableName() + " COMMENT '菜单-按钮'"
 }

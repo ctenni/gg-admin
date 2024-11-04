@@ -34,7 +34,7 @@ func (l *UpdateMenuLogic) UpdateMenu(in *sysclient.UpdateMenuReq) (resp *sysclie
 	copier.Copy(sysMenu, in)
 	err = query.Q.Transaction(func(tx *query.Query) error {
 		qm := tx.SysMenu
-		qmb := tx.SysMenuBtns
+		qmb := tx.SysMenuBtn
 
 		//更新菜单
 		_, err1 := qm.Where(qm.ID.Eq(sysMenu.ID)).Updates(sysMenu)

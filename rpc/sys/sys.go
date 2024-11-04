@@ -7,7 +7,8 @@ import (
 
 	"gg-admin/rpc/sys/internal/config"
 	sysmenuserviceServer "gg-admin/rpc/sys/internal/server/sysmenuservice"
-	sysrolebtnsserviceServer "gg-admin/rpc/sys/internal/server/sysrolebtnsservice"
+	sysrolebtnserviceServer "gg-admin/rpc/sys/internal/server/sysrolebtnservice"
+	sysrolemenuserviceServer "gg-admin/rpc/sys/internal/server/sysrolemenuservice"
 	sysroleserviceServer "gg-admin/rpc/sys/internal/server/sysroleservice"
 	sysuserserviceServer "gg-admin/rpc/sys/internal/server/sysuserservice"
 	sysusertenantserviceServer "gg-admin/rpc/sys/internal/server/sysusertenantservice"
@@ -35,7 +36,8 @@ func main() {
 		sysclient.RegisterSysUserTenantServiceServer(grpcServer, sysusertenantserviceServer.NewSysUserTenantServiceServer(ctx))
 		sysclient.RegisterSysMenuServiceServer(grpcServer, sysmenuserviceServer.NewSysMenuServiceServer(ctx))
 		sysclient.RegisterSysRoleServiceServer(grpcServer, sysroleserviceServer.NewSysRoleServiceServer(ctx))
-		sysclient.RegisterSysRoleBtnsServiceServer(grpcServer, sysrolebtnsserviceServer.NewSysRoleBtnsServiceServer(ctx))
+		sysclient.RegisterSysRoleBtnServiceServer(grpcServer, sysrolebtnserviceServer.NewSysRoleBtnServiceServer(ctx))
+		sysclient.RegisterSysRoleMenuServiceServer(grpcServer, sysrolemenuserviceServer.NewSysRoleMenuServiceServer(ctx))
 
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
 			reflection.Register(grpcServer)

@@ -19,9 +19,10 @@ var (
 	Q              = new(Query)
 	SysAdminTenant *sysAdminTenant
 	SysMenu        *sysMenu
-	SysMenuBtns    *sysMenuBtns
+	SysMenuBtn     *sysMenuBtn
 	SysRole        *sysRole
-	SysRoleBtns    *sysRoleBtns
+	SysRoleBtn     *sysRoleBtn
+	SysRoleMenu    *sysRoleMenu
 	SysTenant      *sysTenant
 	SysUser        *sysUser
 	SysUserInfo    *sysUserInfo
@@ -32,9 +33,10 @@ func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 	*Q = *Use(db, opts...)
 	SysAdminTenant = &Q.SysAdminTenant
 	SysMenu = &Q.SysMenu
-	SysMenuBtns = &Q.SysMenuBtns
+	SysMenuBtn = &Q.SysMenuBtn
 	SysRole = &Q.SysRole
-	SysRoleBtns = &Q.SysRoleBtns
+	SysRoleBtn = &Q.SysRoleBtn
+	SysRoleMenu = &Q.SysRoleMenu
 	SysTenant = &Q.SysTenant
 	SysUser = &Q.SysUser
 	SysUserInfo = &Q.SysUserInfo
@@ -46,9 +48,10 @@ func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 		db:             db,
 		SysAdminTenant: newSysAdminTenant(db, opts...),
 		SysMenu:        newSysMenu(db, opts...),
-		SysMenuBtns:    newSysMenuBtns(db, opts...),
+		SysMenuBtn:     newSysMenuBtn(db, opts...),
 		SysRole:        newSysRole(db, opts...),
-		SysRoleBtns:    newSysRoleBtns(db, opts...),
+		SysRoleBtn:     newSysRoleBtn(db, opts...),
+		SysRoleMenu:    newSysRoleMenu(db, opts...),
 		SysTenant:      newSysTenant(db, opts...),
 		SysUser:        newSysUser(db, opts...),
 		SysUserInfo:    newSysUserInfo(db, opts...),
@@ -61,9 +64,10 @@ type Query struct {
 
 	SysAdminTenant sysAdminTenant
 	SysMenu        sysMenu
-	SysMenuBtns    sysMenuBtns
+	SysMenuBtn     sysMenuBtn
 	SysRole        sysRole
-	SysRoleBtns    sysRoleBtns
+	SysRoleBtn     sysRoleBtn
+	SysRoleMenu    sysRoleMenu
 	SysTenant      sysTenant
 	SysUser        sysUser
 	SysUserInfo    sysUserInfo
@@ -77,9 +81,10 @@ func (q *Query) clone(db *gorm.DB) *Query {
 		db:             db,
 		SysAdminTenant: q.SysAdminTenant.clone(db),
 		SysMenu:        q.SysMenu.clone(db),
-		SysMenuBtns:    q.SysMenuBtns.clone(db),
+		SysMenuBtn:     q.SysMenuBtn.clone(db),
 		SysRole:        q.SysRole.clone(db),
-		SysRoleBtns:    q.SysRoleBtns.clone(db),
+		SysRoleBtn:     q.SysRoleBtn.clone(db),
+		SysRoleMenu:    q.SysRoleMenu.clone(db),
 		SysTenant:      q.SysTenant.clone(db),
 		SysUser:        q.SysUser.clone(db),
 		SysUserInfo:    q.SysUserInfo.clone(db),
@@ -100,9 +105,10 @@ func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 		db:             db,
 		SysAdminTenant: q.SysAdminTenant.replaceDB(db),
 		SysMenu:        q.SysMenu.replaceDB(db),
-		SysMenuBtns:    q.SysMenuBtns.replaceDB(db),
+		SysMenuBtn:     q.SysMenuBtn.replaceDB(db),
 		SysRole:        q.SysRole.replaceDB(db),
-		SysRoleBtns:    q.SysRoleBtns.replaceDB(db),
+		SysRoleBtn:     q.SysRoleBtn.replaceDB(db),
+		SysRoleMenu:    q.SysRoleMenu.replaceDB(db),
 		SysTenant:      q.SysTenant.replaceDB(db),
 		SysUser:        q.SysUser.replaceDB(db),
 		SysUserInfo:    q.SysUserInfo.replaceDB(db),
@@ -113,9 +119,10 @@ func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 type queryCtx struct {
 	SysAdminTenant ISysAdminTenantDo
 	SysMenu        ISysMenuDo
-	SysMenuBtns    ISysMenuBtnsDo
+	SysMenuBtn     ISysMenuBtnDo
 	SysRole        ISysRoleDo
-	SysRoleBtns    ISysRoleBtnsDo
+	SysRoleBtn     ISysRoleBtnDo
+	SysRoleMenu    ISysRoleMenuDo
 	SysTenant      ISysTenantDo
 	SysUser        ISysUserDo
 	SysUserInfo    ISysUserInfoDo
@@ -126,9 +133,10 @@ func (q *Query) WithContext(ctx context.Context) *queryCtx {
 	return &queryCtx{
 		SysAdminTenant: q.SysAdminTenant.WithContext(ctx),
 		SysMenu:        q.SysMenu.WithContext(ctx),
-		SysMenuBtns:    q.SysMenuBtns.WithContext(ctx),
+		SysMenuBtn:     q.SysMenuBtn.WithContext(ctx),
 		SysRole:        q.SysRole.WithContext(ctx),
-		SysRoleBtns:    q.SysRoleBtns.WithContext(ctx),
+		SysRoleBtn:     q.SysRoleBtn.WithContext(ctx),
+		SysRoleMenu:    q.SysRoleMenu.WithContext(ctx),
 		SysTenant:      q.SysTenant.WithContext(ctx),
 		SysUser:        q.SysUser.WithContext(ctx),
 		SysUserInfo:    q.SysUserInfo.WithContext(ctx),

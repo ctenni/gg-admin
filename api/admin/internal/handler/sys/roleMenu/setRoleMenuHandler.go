@@ -1,7 +1,7 @@
-package roleBtns
+package roleMenu
 
 import (
-	"gg-admin/api/admin/internal/logic/sys/roleBtns"
+	"gg-admin/api/admin/internal/logic/sys/roleMenu"
 	"gg-admin/api/admin/internal/svc"
 	"gg-admin/api/admin/internal/types"
 	"gg-admin/common/result"
@@ -10,17 +10,17 @@ import (
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
-// 设置角色按钮关联
-func SetRoleBtnHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+// 设置角色菜单关联
+func SetRoleMenuHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.SysRoleBtnsSetRoleBtnReq
+		var req types.SetSysRoleMenuReq
 		if err := httpx.Parse(r, &req); err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
 
-		l := roleBtns.NewSetRoleBtnLogic(r.Context(), svcCtx)
-		resp, err := l.SetRoleBtn(&req)
+		l := roleMenu.NewSetRoleMenuLogic(r.Context(), svcCtx)
+		resp, err := l.SetRoleMenu(&req)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

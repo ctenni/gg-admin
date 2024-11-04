@@ -95,33 +95,6 @@ message ChangePasswordReq {
 message ChangePasswordResp {
 }
 
-
-/*
-    //修改信息
-    SysuserUpdateReq {
-        Nickname string `json:"nickname"`
-        Email string `json:"email,optional,"`
-        Age int64 `json:"age,optional,`
-        Sex int64 `json:"sex,optional,"`
-        Avatar string `json:"avatar,optional,"`
-        RoleIDS []int64 `json:"roleIDS"`
-    }
-    SysuserUpdateResp {
-    }
- */
-message SysUserUpdateReq {
-  int64 ID = 1;
-  string Nickname = 2;
-  string Email = 3;
-  int64 Age = 4;
-  int64 Sex = 5;
-  string Avatar = 6;
-  repeated int64 RoleIDS = 7;
-  int64 status = 8;
-}
-message SysUserUpdateResp {
-}
-
 service SysUserService {
   //获取验证码
   rpc Captcha(CaptchaReq) returns (CaptchaResp);
@@ -135,9 +108,6 @@ service SysUserService {
   rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
   //修改密码
   rpc ChangePassword(ChangePasswordReq) returns (ChangePasswordResp);
-
-  //修改信息
-  rpc Update(SysUserUpdateReq) returns (SysUserUpdateResp);
 }
 
 //============================================ SysUserTenant ============================================
@@ -169,7 +139,7 @@ message SysMenu {
   int64 Sort = 8;
   Meta Meta = 9;
   repeated SysMenu Children = 10;
-  repeated SysMenuBtns SysMenuBtns = 11;
+  repeated SysMenuBtn SysMenuBtns = 11;
 }
 message Meta {
   string ActiveName = 1;
@@ -180,7 +150,7 @@ message Meta {
   int64 CloseTab = 6;
 }
 
-message SysMenuBtns{
+message SysMenuBtn{
   int64 ID = 1;
   int64 MenuID = 2;
   string Name = 3;
@@ -201,7 +171,7 @@ message AddMenuReq {
   string Component = 6;
   int64 Sort = 7;
   Meta Meta = 8;
-  repeated SysMenuBtns SysMenuBtns = 9;
+  repeated SysMenuBtn SysMenuBtns = 9;
 }
 message AddMenuResp {
   int64 ID = 1;
@@ -217,7 +187,7 @@ message UpdateMenuReq {
   string Component = 7;
   int64 Sort = 8;
   Meta Meta = 9;
-  repeated SysMenuBtns SysMenuBtns = 10;
+  repeated SysMenuBtn SysMenuBtns = 10;
 }
 message UpdateMenuResp {
 }
@@ -297,6 +267,14 @@ message GetRoleMenuResp {
   repeated SysMenu SysMenus = 1;
 }
 
+message GetRoleMenuBtnReq {
+  int64 RoleID = 1;
+  int64 MenuID = 2;
+}
+message GetRoleMenuBtnResp {
+  repeated SysMenuBtn SysMenuBtns = 1;
+}
+
 service SysRoleService {
   // 获取列表
   rpc GetRoleList(GetRoleListReq) returns (GetRoleListResp);
@@ -306,26 +284,43 @@ service SysRoleService {
   rpc UpdateRole(UpdateRoleReq) returns (UpdateRoleResp);
   // 删除
   rpc DeleteRole(DeleteRoleReq) returns (DeleteRoleResp);
-
   // 获取角色菜单
   rpc GetRoleMenu(GetRoleMenuReq) returns (GetRoleMenuResp);
+  // 获取角色按钮
+  rpc GetRoleMenuBtn(GetRoleMenuBtnReq) returns (GetRoleMenuBtnResp);
 }
 
 
-//=========================================== SysRoleBtns ============================================
-message SysRoleBtns {
+//=========================================== SysRoleBtn ============================================
+message SysRoleBtn {
   int64 ID = 1;
   int64 RoleID = 2;
   int64 MenuID = 3;
   int64 BtnID = 4;
 }
-message SysRoleBtnsSetRoleBtnReq {
+message SetRoleBtnReq {
   int64 RoleID = 1;
   int64 MenuID = 2;
   repeated int64 BtnIDs = 3;
 }
-message SysRoleBtnsSetRoleBtnResp {
+message SetRoleBtnResp {
 }
-service SysRoleBtnsService {
-  rpc SetRoleBtn(SysRoleBtnsSetRoleBtnReq) returns (SysRoleBtnsSetRoleBtnResp);
+service SysRoleBtnService {
+  rpc SetRoleBtn(SetRoleBtnReq) returns (SetRoleBtnResp);
+}
+
+//=========================================== SysRoleMenu ============================================
+message SysRoleMenu {
+  int64 ID = 1;
+  int64 RoleID = 2;
+  int64 MenuID = 3;
+}
+message SetRoleMenuReq {
+  int64 RoleID = 1;
+  repeated int64 MenuIDs = 2;
+}
+message SetRoleMenuResp {
+}
+service SysRoleMenuService {
+  rpc SetRoleMenu(SetRoleMenuReq) returns (SetRoleMenuResp);
 }
