@@ -261,6 +261,20 @@ type SysUserTenantGetByUserIDResp struct {
 	SysUserTenant SysUserTenant `json:"sysUserTenant"`
 }
 
+type SysuserUpdateReq struct {
+	ID       int64   `json:"id"`
+	Nickname string  `json:"nickname"`
+	Email    string  `json:"email,optional,"`
+	Age      int64   `json:"age,optional,`
+	Sex      int64   `json:"sex,optional,"`
+	Avatar   string  `json:"avatar,optional,"`
+	RoleIDS  []int64 `json:"roleIds"`
+	Status   int64   `json:"status"`
+}
+
+type SysuserUpdateResp struct {
+}
+
 type UpdateMenuReq struct {
 	ID          int64        `json:"id"`
 	MenuLevel   int64        `json:"menuLevel,optional,"` // 菜单层级
