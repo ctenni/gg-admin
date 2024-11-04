@@ -47,7 +47,7 @@ var (
 
 	//==========注册 102002==========
 
-	REGISTER_MOBILE_EXIST      = NewCustomError(102002001, "手机号已存在")
+	REGISTER_MOBILE_EXIST      = NewCustomError(102002001, "手机号账号已存在")
 	REGISTER_USER_LOCK_ERROR   = NewCustomError(102002002, "注册功能锁定，稍后尝试！")
 	REGISTER_USER_UNLOCK_ERROR = NewCustomError(102002003, "注册功能，释放redis锁，失败！")
 

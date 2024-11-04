@@ -25,7 +25,12 @@ const (
 	SysUserService_Login_FullMethodName          = "/sysclient.SysUserService/Login"
 	SysUserService_LoginXcx_FullMethodName       = "/sysclient.SysUserService/LoginXcx"
 	SysUserService_ChangePassword_FullMethodName = "/sysclient.SysUserService/ChangePassword"
+	SysUserService_Create_FullMethodName         = "/sysclient.SysUserService/Create"
+	SysUserService_List_FullMethodName           = "/sysclient.SysUserService/List"
+	SysUserService_Get_FullMethodName            = "/sysclient.SysUserService/Get"
 	SysUserService_Update_FullMethodName         = "/sysclient.SysUserService/Update"
+	SysUserService_Delete_FullMethodName         = "/sysclient.SysUserService/Delete"
+	SysUserService_ResetPassword_FullMethodName  = "/sysclient.SysUserService/ResetPassword"
 )
 
 // SysUserServiceClient is the client API for SysUserService service.
@@ -44,8 +49,18 @@ type SysUserServiceClient interface {
 	LoginXcx(ctx context.Context, in *LoginXcxReq, opts ...grpc.CallOption) (*LoginXcxResp, error)
 	// 修改密码
 	ChangePassword(ctx context.Context, in *ChangePasswordReq, opts ...grpc.CallOption) (*ChangePasswordResp, error)
+	// 创建
+	Create(ctx context.Context, in *SysUserCreateReq, opts ...grpc.CallOption) (*SysUserCreateResp, error)
+	// 获取列表
+	List(ctx context.Context, in *SysUserListReq, opts ...grpc.CallOption) (*SysUserListResp, error)
+	// 获取详情
+	Get(ctx context.Context, in *SysUserGetReq, opts ...grpc.CallOption) (*SysUserGetResp, error)
 	// 修改信息
 	Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error)
+	// 删除
+	Delete(ctx context.Context, in *SysUserDeleteReq, opts ...grpc.CallOption) (*SysUserDeleteResp, error)
+	// 重置密码
+	ResetPassword(ctx context.Context, in *SysUserResetPasswordReq, opts ...grpc.CallOption) (*SysUserResetPasswordResp, error)
 }
 
 type sysUserServiceClient struct {
@@ -116,10 +131,60 @@ func (c *sysUserServiceClient) ChangePassword(ctx context.Context, in *ChangePas
 	return out, nil
 }
 
+func (c *sysUserServiceClient) Create(ctx context.Context, in *SysUserCreateReq, opts ...grpc.CallOption) (*SysUserCreateResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysUserCreateResp)
+	err := c.cc.Invoke(ctx, SysUserService_Create_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysUserServiceClient) List(ctx context.Context, in *SysUserListReq, opts ...grpc.CallOption) (*SysUserListResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysUserListResp)
+	err := c.cc.Invoke(ctx, SysUserService_List_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysUserServiceClient) Get(ctx context.Context, in *SysUserGetReq, opts ...grpc.CallOption) (*SysUserGetResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysUserGetResp)
+	err := c.cc.Invoke(ctx, SysUserService_Get_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sysUserServiceClient) Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SysUserUpdateResp)
 	err := c.cc.Invoke(ctx, SysUserService_Update_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysUserServiceClient) Delete(ctx context.Context, in *SysUserDeleteReq, opts ...grpc.CallOption) (*SysUserDeleteResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysUserDeleteResp)
+	err := c.cc.Invoke(ctx, SysUserService_Delete_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysUserServiceClient) ResetPassword(ctx context.Context, in *SysUserResetPasswordReq, opts ...grpc.CallOption) (*SysUserResetPasswordResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysUserResetPasswordResp)
+	err := c.cc.Invoke(ctx, SysUserService_ResetPassword_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -142,8 +207,18 @@ type SysUserServiceServer interface {
 	LoginXcx(context.Context, *LoginXcxReq) (*LoginXcxResp, error)
 	// 修改密码
 	ChangePassword(context.Context, *ChangePasswordReq) (*ChangePasswordResp, error)
+	// 创建
+	Create(context.Context, *SysUserCreateReq) (*SysUserCreateResp, error)
+	// 获取列表
+	List(context.Context, *SysUserListReq) (*SysUserListResp, error)
+	// 获取详情
+	Get(context.Context, *SysUserGetReq) (*SysUserGetResp, error)
 	// 修改信息
 	Update(context.Context, *SysUserUpdateReq) (*SysUserUpdateResp, error)
+	// 删除
+	Delete(context.Context, *SysUserDeleteReq) (*SysUserDeleteResp, error)
+	// 重置密码
+	ResetPassword(context.Context, *SysUserResetPasswordReq) (*SysUserResetPasswordResp, error)
 	mustEmbedUnimplementedSysUserServiceServer()
 }
 
@@ -172,8 +247,23 @@ func (UnimplementedSysUserServiceServer) LoginXcx(context.Context, *LoginXcxReq)
 func (UnimplementedSysUserServiceServer) ChangePassword(context.Context, *ChangePasswordReq) (*ChangePasswordResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ChangePassword not implemented")
 }
+func (UnimplementedSysUserServiceServer) Create(context.Context, *SysUserCreateReq) (*SysUserCreateResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
+}
+func (UnimplementedSysUserServiceServer) List(context.Context, *SysUserListReq) (*SysUserListResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedSysUserServiceServer) Get(context.Context, *SysUserGetReq) (*SysUserGetResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
+}
 func (UnimplementedSysUserServiceServer) Update(context.Context, *SysUserUpdateReq) (*SysUserUpdateResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
+}
+func (UnimplementedSysUserServiceServer) Delete(context.Context, *SysUserDeleteReq) (*SysUserDeleteResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
+}
+func (UnimplementedSysUserServiceServer) ResetPassword(context.Context, *SysUserResetPasswordReq) (*SysUserResetPasswordResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResetPassword not implemented")
 }
 func (UnimplementedSysUserServiceServer) mustEmbedUnimplementedSysUserServiceServer() {}
 func (UnimplementedSysUserServiceServer) testEmbeddedByValue()                        {}
@@ -304,6 +394,60 @@ func _SysUserService_ChangePassword_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SysUserService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysUserCreateReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysUserServiceServer).Create(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysUserService_Create_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysUserServiceServer).Create(ctx, req.(*SysUserCreateReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysUserService_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysUserListReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysUserServiceServer).List(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysUserService_List_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysUserServiceServer).List(ctx, req.(*SysUserListReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysUserService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysUserGetReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysUserServiceServer).Get(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysUserService_Get_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysUserServiceServer).Get(ctx, req.(*SysUserGetReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SysUserService_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SysUserUpdateReq)
 	if err := dec(in); err != nil {
@@ -318,6 +462,42 @@ func _SysUserService_Update_Handler(srv interface{}, ctx context.Context, dec fu
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SysUserServiceServer).Update(ctx, req.(*SysUserUpdateReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysUserService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysUserDeleteReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysUserServiceServer).Delete(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysUserService_Delete_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysUserServiceServer).Delete(ctx, req.(*SysUserDeleteReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysUserService_ResetPassword_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysUserResetPasswordReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysUserServiceServer).ResetPassword(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysUserService_ResetPassword_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysUserServiceServer).ResetPassword(ctx, req.(*SysUserResetPasswordReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -354,8 +534,28 @@ var SysUserService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SysUserService_ChangePassword_Handler,
 		},
 		{
+			MethodName: "Create",
+			Handler:    _SysUserService_Create_Handler,
+		},
+		{
+			MethodName: "List",
+			Handler:    _SysUserService_List_Handler,
+		},
+		{
+			MethodName: "Get",
+			Handler:    _SysUserService_Get_Handler,
+		},
+		{
 			MethodName: "Update",
 			Handler:    _SysUserService_Update_Handler,
+		},
+		{
+			MethodName: "Delete",
+			Handler:    _SysUserService_Delete_Handler,
+		},
+		{
+			MethodName: "ResetPassword",
+			Handler:    _SysUserService_ResetPassword_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

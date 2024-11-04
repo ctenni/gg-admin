@@ -57,6 +57,64 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 		RelationField: field.NewRelation("SysUserInfo", "model.SysUserInfo"),
 	}
 
+	_sysUser.SysRoles = sysUserManyToManySysRoles{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysRoles", "model.SysRole"),
+		Children: struct {
+			field.RelationField
+		}{
+			RelationField: field.NewRelation("SysRoles.Children", "model.SysRole"),
+		},
+		SysMenus: struct {
+			field.RelationField
+			Children struct {
+				field.RelationField
+			}
+			SysMenuBtns struct {
+				field.RelationField
+			}
+		}{
+			RelationField: field.NewRelation("SysRoles.SysMenus", "model.SysMenu"),
+			Children: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRoles.SysMenus.Children", "model.SysMenu"),
+			},
+			SysMenuBtns: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRoles.SysMenus.SysMenuBtns", "model.SysMenuBtn"),
+			},
+		},
+		SysUsers: struct {
+			field.RelationField
+			SysUserInfo struct {
+				field.RelationField
+			}
+			SysRoles struct {
+				field.RelationField
+			}
+		}{
+			RelationField: field.NewRelation("SysRoles.SysUsers", "model.SysUser"),
+			SysUserInfo: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRoles.SysUsers.SysUserInfo", "model.SysUserInfo"),
+			},
+			SysRoles: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRoles.SysUsers.SysRoles", "model.SysRole"),
+			},
+		},
+		SysMenuBtns: struct {
+			field.RelationField
+		}{
+			RelationField: field.NewRelation("SysRoles.SysMenuBtns", "model.SysMenuBtn"),
+		},
+	}
+
 	_sysUser.fillFieldMap()
 
 	return _sysUser
@@ -90,6 +148,8 @@ type sysUser struct {
 	TenantID     field.Int64
 	RoleID       field.Int64
 	SysUserInfo  sysUserHasOneSysUserInfo
+
+	SysRoles sysUserManyToManySysRoles
 
 	fieldMap map[string]field.Expr
 }
@@ -145,7 +205,7 @@ func (s *sysUser) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysUser) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 24)
+	s.fieldMap = make(map[string]field.Expr, 25)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -250,6 +310,102 @@ func (a sysUserHasOneSysUserInfoTx) Clear() error {
 }
 
 func (a sysUserHasOneSysUserInfoTx) Count() int64 {
+	return a.tx.Count()
+}
+
+type sysUserManyToManySysRoles struct {
+	db *gorm.DB
+
+	field.RelationField
+
+	Children struct {
+		field.RelationField
+	}
+	SysMenus struct {
+		field.RelationField
+		Children struct {
+			field.RelationField
+		}
+		SysMenuBtns struct {
+			field.RelationField
+		}
+	}
+	SysUsers struct {
+		field.RelationField
+		SysUserInfo struct {
+			field.RelationField
+		}
+		SysRoles struct {
+			field.RelationField
+		}
+	}
+	SysMenuBtns struct {
+		field.RelationField
+	}
+}
+
+func (a sysUserManyToManySysRoles) Where(conds ...field.Expr) *sysUserManyToManySysRoles {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysUserManyToManySysRoles) WithContext(ctx context.Context) *sysUserManyToManySysRoles {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysUserManyToManySysRoles) Session(session *gorm.Session) *sysUserManyToManySysRoles {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysUserManyToManySysRoles) Model(m *model.SysUser) *sysUserManyToManySysRolesTx {
+	return &sysUserManyToManySysRolesTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysUserManyToManySysRolesTx struct{ tx *gorm.Association }
+
+func (a sysUserManyToManySysRolesTx) Find() (result []*model.SysRole, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysUserManyToManySysRolesTx) Append(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysUserManyToManySysRolesTx) Replace(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysUserManyToManySysRolesTx) Delete(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysUserManyToManySysRolesTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysUserManyToManySysRolesTx) Count() int64 {
 	return a.tx.Count()
 }
 

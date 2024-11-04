@@ -29,6 +29,7 @@ type SysUser struct {
 
 	//SysUserInfo SysUserInfo `json:"sysUserInfo" gorm:"-;foreignKey:UserID;references:ID;comment:用户信息"`
 	SysUserInfo *SysUserInfo `json:"sysUserInfo" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户信息"`
+	SysRoles    []*SysRole   `json:"sysRoles" gorm:"-:migration;many2many:sys_user_role;foreignKey:ID;joinForeignKey:UserID;References:ID;JoinReferences:RoleID;comment:用户角色"`
 }
 
 // TableName /*

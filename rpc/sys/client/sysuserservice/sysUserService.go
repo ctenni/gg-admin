@@ -51,9 +51,19 @@ type (
 	SysRoleBtn                    = sysclient.SysRoleBtn
 	SysRoleMenu                   = sysclient.SysRoleMenu
 	SysUser                       = sysclient.SysUser
+	SysUserCreateReq              = sysclient.SysUserCreateReq
+	SysUserCreateResp             = sysclient.SysUserCreateResp
+	SysUserDeleteReq              = sysclient.SysUserDeleteReq
+	SysUserDeleteResp             = sysclient.SysUserDeleteResp
+	SysUserGetReq                 = sysclient.SysUserGetReq
+	SysUserGetResp                = sysclient.SysUserGetResp
 	SysUserInfo                   = sysclient.SysUserInfo
+	SysUserListReq                = sysclient.SysUserListReq
+	SysUserListResp               = sysclient.SysUserListResp
 	SysUserLoginReq               = sysclient.SysUserLoginReq
 	SysUserLoginResp              = sysclient.SysUserLoginResp
+	SysUserResetPasswordReq       = sysclient.SysUserResetPasswordReq
+	SysUserResetPasswordResp      = sysclient.SysUserResetPasswordResp
 	SysUserTenant                 = sysclient.SysUserTenant
 	SysUserTenantGetByUserIDReply = sysclient.SysUserTenantGetByUserIDReply
 	SysUserTenantGetByUserIDReq   = sysclient.SysUserTenantGetByUserIDReq
@@ -79,8 +89,18 @@ type (
 		LoginXcx(ctx context.Context, in *LoginXcxReq, opts ...grpc.CallOption) (*LoginXcxResp, error)
 		// 修改密码
 		ChangePassword(ctx context.Context, in *ChangePasswordReq, opts ...grpc.CallOption) (*ChangePasswordResp, error)
+		// 创建
+		Create(ctx context.Context, in *SysUserCreateReq, opts ...grpc.CallOption) (*SysUserCreateResp, error)
+		// 获取列表
+		List(ctx context.Context, in *SysUserListReq, opts ...grpc.CallOption) (*SysUserListResp, error)
+		// 获取详情
+		Get(ctx context.Context, in *SysUserGetReq, opts ...grpc.CallOption) (*SysUserGetResp, error)
 		// 修改信息
 		Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error)
+		// 删除
+		Delete(ctx context.Context, in *SysUserDeleteReq, opts ...grpc.CallOption) (*SysUserDeleteResp, error)
+		// 重置密码
+		ResetPassword(ctx context.Context, in *SysUserResetPasswordReq, opts ...grpc.CallOption) (*SysUserResetPasswordResp, error)
 	}
 
 	defaultSysUserService struct {
@@ -130,8 +150,38 @@ func (m *defaultSysUserService) ChangePassword(ctx context.Context, in *ChangePa
 	return client.ChangePassword(ctx, in, opts...)
 }
 
+// 创建
+func (m *defaultSysUserService) Create(ctx context.Context, in *SysUserCreateReq, opts ...grpc.CallOption) (*SysUserCreateResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.Create(ctx, in, opts...)
+}
+
+// 获取列表
+func (m *defaultSysUserService) List(ctx context.Context, in *SysUserListReq, opts ...grpc.CallOption) (*SysUserListResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.List(ctx, in, opts...)
+}
+
+// 获取详情
+func (m *defaultSysUserService) Get(ctx context.Context, in *SysUserGetReq, opts ...grpc.CallOption) (*SysUserGetResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.Get(ctx, in, opts...)
+}
+
 // 修改信息
 func (m *defaultSysUserService) Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error) {
 	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
 	return client.Update(ctx, in, opts...)
+}
+
+// 删除
+func (m *defaultSysUserService) Delete(ctx context.Context, in *SysUserDeleteReq, opts ...grpc.CallOption) (*SysUserDeleteResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.Delete(ctx, in, opts...)
+}
+
+// 重置密码
+func (m *defaultSysUserService) ResetPassword(ctx context.Context, in *SysUserResetPasswordReq, opts ...grpc.CallOption) (*SysUserResetPasswordResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.ResetPassword(ctx, in, opts...)
 }
