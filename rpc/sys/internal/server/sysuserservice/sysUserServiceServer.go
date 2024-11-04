@@ -59,8 +59,38 @@ func (s *SysUserServiceServer) ChangePassword(ctx context.Context, in *sysclient
 	return l.ChangePassword(in)
 }
 
+// 创建
+func (s *SysUserServiceServer) Create(ctx context.Context, in *sysclient.SysUserCreateReq) (*sysclient.SysUserCreateResp, error) {
+	l := sysuserservicelogic.NewCreateLogic(ctx, s.svcCtx)
+	return l.Create(in)
+}
+
+// 获取列表
+func (s *SysUserServiceServer) List(ctx context.Context, in *sysclient.SysUserListReq) (*sysclient.SysUserListResp, error) {
+	l := sysuserservicelogic.NewListLogic(ctx, s.svcCtx)
+	return l.List(in)
+}
+
+// 获取详情
+func (s *SysUserServiceServer) Get(ctx context.Context, in *sysclient.SysUserGetReq) (*sysclient.SysUserGetResp, error) {
+	l := sysuserservicelogic.NewGetLogic(ctx, s.svcCtx)
+	return l.Get(in)
+}
+
 // 修改信息
 func (s *SysUserServiceServer) Update(ctx context.Context, in *sysclient.SysUserUpdateReq) (*sysclient.SysUserUpdateResp, error) {
 	l := sysuserservicelogic.NewUpdateLogic(ctx, s.svcCtx)
 	return l.Update(in)
+}
+
+// 删除
+func (s *SysUserServiceServer) Delete(ctx context.Context, in *sysclient.SysUserDeleteReq) (*sysclient.SysUserDeleteResp, error) {
+	l := sysuserservicelogic.NewDeleteLogic(ctx, s.svcCtx)
+	return l.Delete(in)
+}
+
+// 重置密码
+func (s *SysUserServiceServer) ResetPassword(ctx context.Context, in *sysclient.SysUserResetPasswordReq) (*sysclient.SysUserResetPasswordResp, error) {
+	l := sysuserservicelogic.NewResetPasswordLogic(ctx, s.svcCtx)
+	return l.ResetPassword(in)
 }

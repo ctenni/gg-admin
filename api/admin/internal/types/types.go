@@ -219,22 +219,31 @@ type SysRoleMenu struct {
 }
 
 type SysUser struct {
-	ID           int64  `json:"id"`
-	Mobile       string `json:"mobile"`
-	SysType      int64  `json:"sysType"`
-	OpenID       string `json:"openID"`
-	UnionID      string `json:"unionID"`
-	IsFirstLogin int64  `json:"isFirstLogin"`
-	Status       int64  `json:"status"`
-	DeptID       int64  `json:"deptID"`
-	Remark       string `json:"remark"`
-	LoginTime    string `json:"loginTime"`
-	LoginIp      string `json:"loginIp"`
-	LoginOs      string `json:"loginOs"`
-	LoginBrowser string `json:"loginBrowser"`
-	CreatedBy    string `json:"createdBy"`
-	UpdatedBy    string `json:"updatedBy"`
-	IsDeleted    int64  `json:"isDeleted"`
+	ID           int64     `json:"id"`
+	Mobile       string    `json:"mobile"`
+	SysType      int64     `json:"sysType"`
+	OpenID       string    `json:"openID"`
+	UnionID      string    `json:"unionID"`
+	IsFirstLogin int64     `json:"isFirstLogin"`
+	Status       int64     `json:"status"`
+	DeptID       int64     `json:"deptID"`
+	Remark       string    `json:"remark"`
+	LoginTime    string    `json:"loginTime"`
+	LoginIp      string    `json:"loginIp"`
+	LoginOs      string    `json:"loginOs"`
+	LoginBrowser string    `json:"loginBrowser"`
+	CreatedBy    string    `json:"createdBy"`
+	UpdatedBy    string    `json:"updatedBy"`
+	IsDeleted    int64     `json:"isDeleted"`
+	SysRoles     []SysRole `json:"sysRoles"`
+}
+
+type SysUserGetReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysUserGetResp struct {
+	SysUser SysUser `json:"sysUser"`
 }
 
 type SysUserInfo struct {
@@ -245,6 +254,20 @@ type SysUserInfo struct {
 	Age               int64  `json:"age"`
 	Sex               int64  `json:"sex"`
 	Avatar            string `json:"avatar"`
+}
+
+type SysUserListReq struct {
+	PageNum  int64  `json:"pageNum"`
+	PageSize int64  `json:"pageSize"`
+	Mobile   string `json:"mobile,optional,"`
+	Nickname string `json:"nickname,optional,"`
+	Email    string `json:"email,optional,"`
+	Status   int64  `json:"status,options=1|2"`
+}
+
+type SysUserListResp struct {
+	List  []SysUser `json:"list"`
+	Total int64     `json:"total"`
 }
 
 type SysUserTenant struct {
@@ -259,6 +282,36 @@ type SysUserTenantGetByUserIDReq struct {
 
 type SysUserTenantGetByUserIDResp struct {
 	SysUserTenant SysUserTenant `json:"sysUserTenant"`
+}
+
+type SysuserCreateReq struct {
+	Mobile   string  `json:"mobile"`
+	Password string  `json:"password"`
+	Nickname string  `json:"nickname"`
+	Email    string  `json:"email,optional,"`
+	Age      int64   `json:"age,optional,"`
+	Sex      int64   `json:"sex,optional,"`
+	Avatar   string  `json:"avatar,optional,"`
+	RoleIDS  []int64 `json:"roleIds,optional,"`
+	Satus    int64   `json:"status"`
+	SysType  int64   `json:"sysType"`
+}
+
+type SysuserCreateResp struct {
+}
+
+type SysuserDeleteReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysuserDeleteResp struct {
+}
+
+type SysuserResetPasswordReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysuserResetPasswordResp struct {
 }
 
 type SysuserUpdateReq struct {

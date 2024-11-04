@@ -131,6 +131,30 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: sysuser.CaptchaHandler(serverCtx),
 			},
 			{
+				// 新增信息
+				Method:  http.MethodPost,
+				Path:    "/create",
+				Handler: sysuser.CreateHandler(serverCtx),
+			},
+			{
+				// 删除
+				Method:  http.MethodPost,
+				Path:    "/delete",
+				Handler: sysuser.DeleteHandler(serverCtx),
+			},
+			{
+				// 获取信息
+				Method:  http.MethodPost,
+				Path:    "/get",
+				Handler: sysuser.GetHandler(serverCtx),
+			},
+			{
+				// 获取用户列表
+				Method:  http.MethodPost,
+				Path:    "/list",
+				Handler: sysuser.ListHandler(serverCtx),
+			},
+			{
 				// login
 				Method:  http.MethodPost,
 				Path:    "/login",
@@ -147,6 +171,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Method:  http.MethodPost,
 				Path:    "/register",
 				Handler: sysuser.RegisterHandler(serverCtx),
+			},
+			{
+				// 重置密码
+				Method:  http.MethodPost,
+				Path:    "/resetPassword",
+				Handler: sysuser.ResetPasswordHandler(serverCtx),
 			},
 			{
 				// 修改信息

@@ -21,6 +21,7 @@ type (
         CreatedBy string `json:"createdBy"`
         UpdatedBy string `json:"updatedBy"`
         IsDeleted int64 `json:"isDeleted"`
+        SysRoles []SysRole `json:"sysRoles"`
     }
     SysUserInfo {
         UserID int64 `json:"userId"`
@@ -79,6 +80,41 @@ type (
         SysUserInfo SysUserInfo `json:"sysUserInfo"`
     }
 
+        //新增信息
+    SysuserCreateReq {
+        Mobile string `json:"mobile"`
+        Password string `json:"password"`
+        Nickname string `json:"nickname"`
+        Email string `json:"email,optional,"`
+        Age int64 `json:"age,optional,"`
+        Sex int64 `json:"sex,optional,"`
+        Avatar string `json:"avatar,optional,"`
+        RoleIDS []int64 `json:"roleIds,optional,"`
+        Satus int64 `json:"status"`
+        SysType int64 `json:"sysType"`
+    }
+    SysuserCreateResp {
+    }
+
+    SysUserListReq {
+        PageNum int64 `json:"pageNum"`
+        PageSize int64 `json:"pageSize"`
+        Mobile string `json:"mobile,optional,"`
+        Nickname string `json:"nickname,optional,"`
+        Email string `json:"email,optional,"`
+        Status int64 `json:"status,options=1|2"`
+    }
+    SysUserListResp {
+        List []SysUser `json:"list"`
+        Total int64 `json:"total"`
+    }
+
+    SysUserGetReq {
+        ID int64 `json:"id"`
+    }
+    SysUserGetResp {
+        SysUser SysUser `json:"sysUser"`
+    }
         //修改信息
     SysuserUpdateReq {
         ID int64 `json:"id"`
@@ -91,6 +127,19 @@ type (
         status int64 `json:"status"`
     }
     SysuserUpdateResp {
+    }
+
+        //删除
+    SysuserDeleteReq {
+        ID int64 `json:"id"`
+    }
+    SysuserDeleteResp {
+    }
+        //重置密码
+    SysuserResetPasswordReq {
+        ID int64 `json:"id"`
+    }
+    SysuserResetPasswordResp {
     }
 )
 
@@ -128,9 +177,29 @@ service admin-api {
     @handler loginXcx
     post /loginXcx (LoginXcxReq) returns (LoginXcxResp)
 
+    @doc "新增信息"
+    @handler Create
+    post /create (SysuserCreateReq) returns (SysuserCreateResp)
+
+    @doc "获取用户列表"
+    @handler List
+    post /list (SysUserListReq) returns (SysUserListResp)
+
+    @doc "获取信息"
+    @handler Get
+    post /get (SysUserGetReq) returns (SysUserGetResp)
+
     @doc "修改信息"
-    @handler update
+    @handler Update
     post /update (SysuserUpdateReq) returns (SysuserUpdateResp)
+
+    @doc "删除"
+    @handler Delete
+    post /delete (SysuserDeleteReq) returns (SysuserDeleteResp)
+
+    @doc "重置密码"
+    @handler ResetPassword
+    post /resetPassword (SysuserResetPasswordReq) returns (SysuserResetPasswordResp)
 }
 
 type (

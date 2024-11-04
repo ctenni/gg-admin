@@ -70,12 +70,20 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 			SysUserInfo struct {
 				field.RelationField
 			}
+			SysRoles struct {
+				field.RelationField
+			}
 		}{
 			RelationField: field.NewRelation("Children.SysUsers", "model.SysUser"),
 			SysUserInfo: struct {
 				field.RelationField
 			}{
 				RelationField: field.NewRelation("Children.SysUsers.SysUserInfo", "model.SysUserInfo"),
+			},
+			SysRoles: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("Children.SysUsers.SysRoles", "model.SysRole"),
 			},
 		},
 		SysMenuBtns: struct {
@@ -206,6 +214,9 @@ type sysRoleHasManyChildren struct {
 	SysUsers struct {
 		field.RelationField
 		SysUserInfo struct {
+			field.RelationField
+		}
+		SysRoles struct {
 			field.RelationField
 		}
 	}

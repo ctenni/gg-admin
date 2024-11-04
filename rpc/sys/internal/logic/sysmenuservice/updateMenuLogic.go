@@ -36,16 +36,17 @@ func (l *UpdateMenuLogic) UpdateMenu(in *sysclient.UpdateMenuReq) (resp *sysclie
 		qm := tx.SysMenu
 		qmb := tx.SysMenuBtn
 
-		//更新菜单
-		_, err1 := qm.Where(qm.ID.Eq(sysMenu.ID)).Updates(sysMenu)
-		if err1 != nil {
-			l.Logger.Errorf("UpdateMenuLogic UpdateMenu, 更新菜单失败: ERR:%v", err)
-			return err1
-		}
 		//替换菜单按钮关联数据
-		err1 = qm.SysMenuBtns.Model(sysMenu).Replace(sysMenu.SysMenuBtns...)
+		err1 := qm.SysMenuBtns.Model(sysMenu).Replace(sysMenu.SysMenuBtns...)
 		if err1 != nil {
 			l.Logger.Errorf("UpdateMenuLogic UpdateMenu, 清除旧-菜单按钮-关联关系失败: ERR:%v", err)
+			return err1
+		}
+
+		//更新菜单
+		_, err1 = qm.Where(qm.ID.Eq(sysMenu.ID)).Updates(sysMenu)
+		if err1 != nil {
+			l.Logger.Errorf("UpdateMenuLogic UpdateMenu, 更新菜单失败: ERR:%v", err)
 			return err1
 		}
 		//真实删除没有关联菜单id的数据

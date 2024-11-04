@@ -39,7 +39,6 @@ func (l *UpdateLogic) Update(in *sysclient.SysUserUpdateReq) (resp *sysclient.Sy
 	case model.SysTypePlatform:
 		err = query.Q.Transaction(func(tx *query.Query) error {
 			//更新用户信息
-			//更新用户角色
 			//设置用户信息表的数据
 			oldUserInfo, err1 := qmUserInfo.Where(qmUserInfo.UserID.Eq(in.ID)).First()
 			if err1 != nil {

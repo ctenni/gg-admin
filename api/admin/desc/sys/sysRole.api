@@ -7,12 +7,6 @@ info(
     email: "type email here"
     version: "type version here"
 )
-import (
-    "sysUser.api"
-    "sysMenu.api"
-    "sysMenuBtn.api"
-)
-
 type (
     SysRole {
         ID int64 `json:"id"`
