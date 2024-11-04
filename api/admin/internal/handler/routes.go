@@ -148,6 +148,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Path:    "/register",
 				Handler: sysuser.RegisterHandler(serverCtx),
 			},
+			{
+				// 修改信息
+				Method:  http.MethodPost,
+				Path:    "/update",
+				Handler: sysuser.UpdateHandler(serverCtx),
+			},
 		},
 		rest.WithPrefix("/admin-api/sys/user"),
 	)
