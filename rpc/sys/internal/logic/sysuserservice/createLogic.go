@@ -9,9 +9,9 @@ import (
 	"gg-admin/rpc/sys/internal/svc"
 	"gg-admin/rpc/sys/model"
 	"gg-admin/rpc/sys/pb/sysclient"
-	"gorm.io/gorm"
-
 	"github.com/zeromicro/go-zero/core/logx"
+	"gorm.io/gorm"
+	"time"
 )
 
 type CreateLogic struct {
@@ -48,7 +48,7 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 				err1 = errorx.DB_OPERATE_R_ERROR
 				return err1
 			}
-
+			//判断此系统类型的mobile账户是否存在
 			if oldUser != nil && oldUser.ID > 0 {
 				err1 = errorx.REGISTER_MOBILE_EXIST
 				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, err1)
@@ -56,38 +56,53 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 			} else {
 				oldUser = &model.SysUser{}
 			}
-			//设置用户信息表的数据
-			oldUserInfo := &model.SysUserInfo{}
-			oldUserInfo.Nickname = in.Nickname
-			oldUserInfo.Age = in.Age
-			oldUserInfo.Sex = in.Sex
-			oldUserInfo.Avatar = in.Avatar
-			oldUserInfo.Email = in.Email
-			qmUserInfo.Create(oldUserInfo)
+			user := &model.SysUser{}
+			//=====创建用户信息表的数据
+			userInfo := &model.SysUserInfo{}
+			userInfo.Nickname = in.Nickname
+			userInfo.Age = in.Age
+			userInfo.Sex = in.Sex
+			userInfo.Avatar = in.Avatar
+			userInfo.Email = in.Email
+			qmUserInfo.Create(userInfo)
 
+			//=====创建用户主表数据
 			//设置系统类型
-			oldUser.SysType = in.SysType
-			oldUser.Mobile = in.Mobile
+			user.SysType = in.SysType
+			user.Mobile = in.Mobile
 			//设置密码
 			pwdMwStr := in.Mobile + in.Password + "gg-admin" + fmt.Sprintf("%d", in.SysType)
-			oldUser.Password, err1 = encryptTool.BcryptashPassword(pwdMwStr)
+			user.Password, err1 = encryptTool.BcryptashPassword(pwdMwStr)
 			if err1 != nil {
 				l.Logger.Errorf("encryptTool.BcryptashPassword ERR:%v", err)
 				return err1
 			}
+			//=====新的用户角色关联数据列表
+			newUserRoles := make([]*model.SysRole, 0)
+
 			//设置用户默认角色，角色ids中的第1个
 			if len(in.RoleIDS) > 0 {
-				oldUser.RoleID = in.RoleIDS[0]
+				user.RoleID = in.RoleIDS[0]
+				for _, roleID := range in.RoleIDS {
+					userRole := &model.SysRole{}
+					userRole.CreatedAt = time.Now()
+					userRole.UpdatedAt = time.Now()
+					userRole.ID = roleID
+					newUserRoles = append(newUserRoles, userRole)
+				}
 			}
 			//设置用户状态
-			oldUser.Status = in.Status
+			user.Status = in.Status
+			//设置用户角色关联关系
+			user.SysRoles = newUserRoles
 			//创建用户
-			err1 = qm.Create(oldUser)
+			err1 = qm.Create(user)
 			if err1 != nil {
 				l.Logger.Errorf("UpdateLogic Update,in:%+v ERR:%v", in, err)
 				err1 = errorx.DB_OPERATE_U_ERROR
 				return err1
 			}
+
 			return nil
 		})
 
