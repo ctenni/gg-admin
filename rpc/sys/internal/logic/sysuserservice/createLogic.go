@@ -56,17 +56,8 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 			} else {
 				oldUser = &model.SysUser{}
 			}
-			user := &model.SysUser{}
-			//=====创建用户信息表的数据
-			userInfo := &model.SysUserInfo{}
-			userInfo.Nickname = in.Nickname
-			userInfo.Age = in.Age
-			userInfo.Sex = in.Sex
-			userInfo.Avatar = in.Avatar
-			userInfo.Email = in.Email
-			qmUserInfo.Create(userInfo)
-
 			//=====创建用户主表数据
+			user := &model.SysUser{}
 			//设置系统类型
 			user.SysType = in.SysType
 			user.Mobile = in.Mobile
@@ -102,6 +93,16 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 				err1 = errorx.DB_OPERATE_U_ERROR
 				return err1
 			}
+
+			//=====创建用户信息表的数据
+			userInfo := &model.SysUserInfo{}
+			userInfo.UserID = user.ID
+			userInfo.Nickname = in.Nickname
+			userInfo.Age = in.Age
+			userInfo.Sex = in.Sex
+			userInfo.Avatar = in.Avatar
+			userInfo.Email = in.Email
+			qmUserInfo.Create(userInfo)
 
 			return nil
 		})
