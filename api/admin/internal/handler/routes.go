@@ -67,6 +67,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: sysrole.DeleteRoleHandler(serverCtx),
 			},
 			{
+				// 获取角色菜单
+				Method:  http.MethodPost,
+				Path:    "/getRoleMenu",
+				Handler: sysrole.GetRoleMenuHandler(serverCtx),
+			},
+			{
 				// 获取角色列表
 				Method:  http.MethodPost,
 				Path:    "/queryRoleList",
@@ -121,6 +127,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Method:  http.MethodPost,
 				Path:    "/register",
 				Handler: sysuser.RegisterHandler(serverCtx),
+			},
+			{
+				// 修改信息
+				Method:  http.MethodPost,
+				Path:    "/update",
+				Handler: sysuser.UpdateHandler(serverCtx),
 			},
 		},
 		rest.WithPrefix("/admin-api/sys/user"),

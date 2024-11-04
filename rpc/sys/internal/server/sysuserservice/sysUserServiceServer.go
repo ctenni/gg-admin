@@ -58,3 +58,9 @@ func (s *SysUserServiceServer) ChangePassword(ctx context.Context, in *sysclient
 	l := sysuserservicelogic.NewChangePasswordLogic(ctx, s.svcCtx)
 	return l.ChangePassword(in)
 }
+
+// 修改信息
+func (s *SysUserServiceServer) Update(ctx context.Context, in *sysclient.SysUserUpdateReq) (*sysclient.SysUserUpdateResp, error) {
+	l := sysuserservicelogic.NewUpdateLogic(ctx, s.svcCtx)
+	return l.Update(in)
+}

@@ -32,6 +32,8 @@ type (
 	GetMenuResp                   = sysclient.GetMenuResp
 	GetRoleListReq                = sysclient.GetRoleListReq
 	GetRoleListResp               = sysclient.GetRoleListResp
+	GetRoleMenuReq                = sysclient.GetRoleMenuReq
+	GetRoleMenuResp               = sysclient.GetRoleMenuResp
 	LoginXcxReq                   = sysclient.LoginXcxReq
 	LoginXcxResp                  = sysclient.LoginXcxResp
 	Meta                          = sysclient.Meta
@@ -50,6 +52,8 @@ type (
 	SysUserTenant                 = sysclient.SysUserTenant
 	SysUserTenantGetByUserIDReply = sysclient.SysUserTenantGetByUserIDReply
 	SysUserTenantGetByUserIDReq   = sysclient.SysUserTenantGetByUserIDReq
+	SysUserUpdateReq              = sysclient.SysUserUpdateReq
+	SysUserUpdateResp             = sysclient.SysUserUpdateResp
 	UpdateMenuReq                 = sysclient.UpdateMenuReq
 	UpdateMenuResp                = sysclient.UpdateMenuResp
 	UpdateRoleReq                 = sysclient.UpdateRoleReq

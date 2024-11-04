@@ -95,6 +95,33 @@ message ChangePasswordReq {
 message ChangePasswordResp {
 }
 
+
+/*
+    //修改信息
+    SysuserUpdateReq {
+        Nickname string `json:"nickname"`
+        Email string `json:"email,optional,"`
+        Age int64 `json:"age,optional,`
+        Sex int64 `json:"sex,optional,"`
+        Avatar string `json:"avatar,optional,"`
+        RoleIDS []int64 `json:"roleIDS"`
+    }
+    SysuserUpdateResp {
+    }
+ */
+message SysUserUpdateReq {
+  int64 ID = 1;
+  string Nickname = 2;
+  string Email = 3;
+  int64 Age = 4;
+  int64 Sex = 5;
+  string Avatar = 6;
+  repeated int64 RoleIDS = 7;
+  int64 status = 8;
+}
+message SysUserUpdateResp {
+}
+
 service SysUserService {
   //获取验证码
   rpc Captcha(CaptchaReq) returns (CaptchaResp);
@@ -108,6 +135,9 @@ service SysUserService {
   rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
   //修改密码
   rpc ChangePassword(ChangePasswordReq) returns (ChangePasswordResp);
+
+  //修改信息
+  rpc Update(SysUserUpdateReq) returns (SysUserUpdateResp);
 }
 
 //============================================ SysUserTenant ============================================
@@ -276,6 +306,9 @@ service SysRoleService {
   rpc UpdateRole(UpdateRoleReq) returns (UpdateRoleResp);
   // 删除
   rpc DeleteRole(DeleteRoleReq) returns (DeleteRoleResp);
+
+  // 获取角色菜单
+  rpc GetRoleMenu(GetRoleMenuReq) returns (GetRoleMenuResp);
 }
 
 

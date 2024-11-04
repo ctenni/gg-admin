@@ -78,6 +78,20 @@ type (
         RefreshAfter int64 `json:"refreshAfter"`
         SysUserInfo SysUserInfo `json:"sysUserInfo"`
     }
+
+        //修改信息
+    SysuserUpdateReq {
+        ID int64 `json:"id"`
+        Nickname string `json:"nickname"`
+        Email string `json:"email,optional,"`
+        Age int64 `json:"age,optional,`
+        Sex int64 `json:"sex,optional,"`
+        Avatar string `json:"avatar,optional,"`
+        RoleIDS []int64 `json:"roleIds"`
+        status int64 `json:"status"`
+    }
+    SysuserUpdateResp {
+    }
 )
 
 
@@ -113,6 +127,10 @@ service admin-api {
     @doc "xcx login"
     @handler loginXcx
     post /loginXcx (LoginXcxReq) returns (LoginXcxResp)
+
+    @doc "修改信息"
+    @handler update
+    post /update (SysuserUpdateReq) returns (SysuserUpdateResp)
 }
 
 type (

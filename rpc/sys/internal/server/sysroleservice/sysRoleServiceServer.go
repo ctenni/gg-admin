@@ -46,3 +46,9 @@ func (s *SysRoleServiceServer) DeleteRole(ctx context.Context, in *sysclient.Del
 	l := sysroleservicelogic.NewDeleteRoleLogic(ctx, s.svcCtx)
 	return l.DeleteRole(in)
 }
+
+// 获取角色菜单
+func (s *SysRoleServiceServer) GetRoleMenu(ctx context.Context, in *sysclient.GetRoleMenuReq) (*sysclient.GetRoleMenuResp, error) {
+	l := sysroleservicelogic.NewGetRoleMenuLogic(ctx, s.svcCtx)
+	return l.GetRoleMenu(in)
+}

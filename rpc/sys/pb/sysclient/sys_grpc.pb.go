@@ -25,6 +25,7 @@ const (
 	SysUserService_Login_FullMethodName          = "/sysclient.SysUserService/Login"
 	SysUserService_LoginXcx_FullMethodName       = "/sysclient.SysUserService/LoginXcx"
 	SysUserService_ChangePassword_FullMethodName = "/sysclient.SysUserService/ChangePassword"
+	SysUserService_Update_FullMethodName         = "/sysclient.SysUserService/Update"
 )
 
 // SysUserServiceClient is the client API for SysUserService service.
@@ -43,6 +44,8 @@ type SysUserServiceClient interface {
 	LoginXcx(ctx context.Context, in *LoginXcxReq, opts ...grpc.CallOption) (*LoginXcxResp, error)
 	// 修改密码
 	ChangePassword(ctx context.Context, in *ChangePasswordReq, opts ...grpc.CallOption) (*ChangePasswordResp, error)
+	// 修改信息
+	Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error)
 }
 
 type sysUserServiceClient struct {
@@ -113,6 +116,16 @@ func (c *sysUserServiceClient) ChangePassword(ctx context.Context, in *ChangePas
 	return out, nil
 }
 
+func (c *sysUserServiceClient) Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysUserUpdateResp)
+	err := c.cc.Invoke(ctx, SysUserService_Update_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SysUserServiceServer is the server API for SysUserService service.
 // All implementations must embed UnimplementedSysUserServiceServer
 // for forward compatibility.
@@ -129,6 +142,8 @@ type SysUserServiceServer interface {
 	LoginXcx(context.Context, *LoginXcxReq) (*LoginXcxResp, error)
 	// 修改密码
 	ChangePassword(context.Context, *ChangePasswordReq) (*ChangePasswordResp, error)
+	// 修改信息
+	Update(context.Context, *SysUserUpdateReq) (*SysUserUpdateResp, error)
 	mustEmbedUnimplementedSysUserServiceServer()
 }
 
@@ -156,6 +171,9 @@ func (UnimplementedSysUserServiceServer) LoginXcx(context.Context, *LoginXcxReq)
 }
 func (UnimplementedSysUserServiceServer) ChangePassword(context.Context, *ChangePasswordReq) (*ChangePasswordResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ChangePassword not implemented")
+}
+func (UnimplementedSysUserServiceServer) Update(context.Context, *SysUserUpdateReq) (*SysUserUpdateResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
 }
 func (UnimplementedSysUserServiceServer) mustEmbedUnimplementedSysUserServiceServer() {}
 func (UnimplementedSysUserServiceServer) testEmbeddedByValue()                        {}
@@ -286,6 +304,24 @@ func _SysUserService_ChangePassword_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SysUserService_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysUserUpdateReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysUserServiceServer).Update(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysUserService_Update_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysUserServiceServer).Update(ctx, req.(*SysUserUpdateReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SysUserService_ServiceDesc is the grpc.ServiceDesc for SysUserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -316,6 +352,10 @@ var SysUserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ChangePassword",
 			Handler:    _SysUserService_ChangePassword_Handler,
+		},
+		{
+			MethodName: "Update",
+			Handler:    _SysUserService_Update_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -693,6 +733,7 @@ const (
 	SysRoleService_CreateRole_FullMethodName  = "/sysclient.SysRoleService/CreateRole"
 	SysRoleService_UpdateRole_FullMethodName  = "/sysclient.SysRoleService/UpdateRole"
 	SysRoleService_DeleteRole_FullMethodName  = "/sysclient.SysRoleService/DeleteRole"
+	SysRoleService_GetRoleMenu_FullMethodName = "/sysclient.SysRoleService/GetRoleMenu"
 )
 
 // SysRoleServiceClient is the client API for SysRoleService service.
@@ -707,6 +748,8 @@ type SysRoleServiceClient interface {
 	UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error)
 	// 删除
 	DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error)
+	// 获取角色菜单
+	GetRoleMenu(ctx context.Context, in *GetRoleMenuReq, opts ...grpc.CallOption) (*GetRoleMenuResp, error)
 }
 
 type sysRoleServiceClient struct {
@@ -757,6 +800,16 @@ func (c *sysRoleServiceClient) DeleteRole(ctx context.Context, in *DeleteRoleReq
 	return out, nil
 }
 
+func (c *sysRoleServiceClient) GetRoleMenu(ctx context.Context, in *GetRoleMenuReq, opts ...grpc.CallOption) (*GetRoleMenuResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetRoleMenuResp)
+	err := c.cc.Invoke(ctx, SysRoleService_GetRoleMenu_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SysRoleServiceServer is the server API for SysRoleService service.
 // All implementations must embed UnimplementedSysRoleServiceServer
 // for forward compatibility.
@@ -769,6 +822,8 @@ type SysRoleServiceServer interface {
 	UpdateRole(context.Context, *UpdateRoleReq) (*UpdateRoleResp, error)
 	// 删除
 	DeleteRole(context.Context, *DeleteRoleReq) (*DeleteRoleResp, error)
+	// 获取角色菜单
+	GetRoleMenu(context.Context, *GetRoleMenuReq) (*GetRoleMenuResp, error)
 	mustEmbedUnimplementedSysRoleServiceServer()
 }
 
@@ -790,6 +845,9 @@ func (UnimplementedSysRoleServiceServer) UpdateRole(context.Context, *UpdateRole
 }
 func (UnimplementedSysRoleServiceServer) DeleteRole(context.Context, *DeleteRoleReq) (*DeleteRoleResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteRole not implemented")
+}
+func (UnimplementedSysRoleServiceServer) GetRoleMenu(context.Context, *GetRoleMenuReq) (*GetRoleMenuResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetRoleMenu not implemented")
 }
 func (UnimplementedSysRoleServiceServer) mustEmbedUnimplementedSysRoleServiceServer() {}
 func (UnimplementedSysRoleServiceServer) testEmbeddedByValue()                        {}
@@ -884,6 +942,24 @@ func _SysRoleService_DeleteRole_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SysRoleService_GetRoleMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRoleMenuReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysRoleServiceServer).GetRoleMenu(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysRoleService_GetRoleMenu_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysRoleServiceServer).GetRoleMenu(ctx, req.(*GetRoleMenuReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SysRoleService_ServiceDesc is the grpc.ServiceDesc for SysRoleService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -906,6 +982,10 @@ var SysRoleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteRole",
 			Handler:    _SysRoleService_DeleteRole_Handler,
+		},
+		{
+			MethodName: "GetRoleMenu",
+			Handler:    _SysRoleService_GetRoleMenu_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -43,7 +43,7 @@ func (r SysUser) TableComment() string {
 const (
 	//SysType常量
 	SysTypePlatform int64 = 1
-	SysTempBusiness int64 = 2
+	SysTypeBusiness int64 = 2
 	SysTypeUser     int64 = 3
 	//是否是首次登录常量
 	IsFirstLoginYes int64 = 1

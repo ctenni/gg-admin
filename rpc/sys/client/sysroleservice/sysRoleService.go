@@ -32,6 +32,8 @@ type (
 	GetMenuResp                   = sysclient.GetMenuResp
 	GetRoleListReq                = sysclient.GetRoleListReq
 	GetRoleListResp               = sysclient.GetRoleListResp
+	GetRoleMenuReq                = sysclient.GetRoleMenuReq
+	GetRoleMenuResp               = sysclient.GetRoleMenuResp
 	LoginXcxReq                   = sysclient.LoginXcxReq
 	LoginXcxResp                  = sysclient.LoginXcxResp
 	Meta                          = sysclient.Meta
@@ -50,6 +52,8 @@ type (
 	SysUserTenant                 = sysclient.SysUserTenant
 	SysUserTenantGetByUserIDReply = sysclient.SysUserTenantGetByUserIDReply
 	SysUserTenantGetByUserIDReq   = sysclient.SysUserTenantGetByUserIDReq
+	SysUserUpdateReq              = sysclient.SysUserUpdateReq
+	SysUserUpdateResp             = sysclient.SysUserUpdateResp
 	UpdateMenuReq                 = sysclient.UpdateMenuReq
 	UpdateMenuResp                = sysclient.UpdateMenuResp
 	UpdateRoleReq                 = sysclient.UpdateRoleReq
@@ -66,6 +70,8 @@ type (
 		UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error)
 		// 删除
 		DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error)
+		// 获取角色菜单
+		GetRoleMenu(ctx context.Context, in *GetRoleMenuReq, opts ...grpc.CallOption) (*GetRoleMenuResp, error)
 	}
 
 	defaultSysRoleService struct {
@@ -101,4 +107,10 @@ func (m *defaultSysRoleService) UpdateRole(ctx context.Context, in *UpdateRoleRe
 func (m *defaultSysRoleService) DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error) {
 	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
 	return client.DeleteRole(ctx, in, opts...)
+}
+
+// 获取角色菜单
+func (m *defaultSysRoleService) GetRoleMenu(ctx context.Context, in *GetRoleMenuReq, opts ...grpc.CallOption) (*GetRoleMenuResp, error) {
+	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
+	return client.GetRoleMenu(ctx, in, opts...)
 }
