@@ -73,6 +73,14 @@ type GetMenuResp struct {
 	SysMenu SysMenu `json:"menu"`
 }
 
+type GetRoleMenuReq struct {
+	RoleID int64 `json:"roleId,optional"`
+}
+
+type GetRoleMenuResp struct {
+	SysMenus []*SysMenu `json:"sysMenus"`
+}
+
 type LoginReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`
@@ -207,7 +215,7 @@ type SysUser struct {
 }
 
 type SysUserInfo struct {
-	UserID            int64  `json:"userID"`
+	UserID            int64  `json:"userId"`
 	Nickname          string `json:"nickname"`
 	MobileCountryCode string `json:"mobileCountryCode"`
 	Email             string `json:"email"`
@@ -228,6 +236,20 @@ type SysUserTenantGetByUserIDReq struct {
 
 type SysUserTenantGetByUserIDResp struct {
 	SysUserTenant SysUserTenant `json:"sysUserTenant"`
+}
+
+type SysuserUpdateReq struct {
+	ID       int64   `json:"id"`
+	Nickname string  `json:"nickname"`
+	Email    string  `json:"email,optional,"`
+	Age      int64   `json:"age,optional,`
+	Sex      int64   `json:"sex,optional,"`
+	Avatar   string  `json:"avatar,optional,"`
+	RoleIDS  []int64 `json:"roleIds"`
+	Status   int64   `json:"status"`
+}
+
+type SysuserUpdateResp struct {
 }
 
 type UpdateMenuReq struct {

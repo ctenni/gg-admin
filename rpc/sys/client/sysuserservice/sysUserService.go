@@ -32,6 +32,8 @@ type (
 	GetMenuResp                   = sysclient.GetMenuResp
 	GetRoleListReq                = sysclient.GetRoleListReq
 	GetRoleListResp               = sysclient.GetRoleListResp
+	GetRoleMenuReq                = sysclient.GetRoleMenuReq
+	GetRoleMenuResp               = sysclient.GetRoleMenuResp
 	LoginXcxReq                   = sysclient.LoginXcxReq
 	LoginXcxResp                  = sysclient.LoginXcxResp
 	Meta                          = sysclient.Meta
@@ -50,6 +52,8 @@ type (
 	SysUserTenant                 = sysclient.SysUserTenant
 	SysUserTenantGetByUserIDReply = sysclient.SysUserTenantGetByUserIDReply
 	SysUserTenantGetByUserIDReq   = sysclient.SysUserTenantGetByUserIDReq
+	SysUserUpdateReq              = sysclient.SysUserUpdateReq
+	SysUserUpdateResp             = sysclient.SysUserUpdateResp
 	UpdateMenuReq                 = sysclient.UpdateMenuReq
 	UpdateMenuResp                = sysclient.UpdateMenuResp
 	UpdateRoleReq                 = sysclient.UpdateRoleReq
@@ -70,6 +74,8 @@ type (
 		LoginXcx(ctx context.Context, in *LoginXcxReq, opts ...grpc.CallOption) (*LoginXcxResp, error)
 		// 修改密码
 		ChangePassword(ctx context.Context, in *ChangePasswordReq, opts ...grpc.CallOption) (*ChangePasswordResp, error)
+		// 修改信息
+		Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error)
 	}
 
 	defaultSysUserService struct {
@@ -117,4 +123,10 @@ func (m *defaultSysUserService) LoginXcx(ctx context.Context, in *LoginXcxReq, o
 func (m *defaultSysUserService) ChangePassword(ctx context.Context, in *ChangePasswordReq, opts ...grpc.CallOption) (*ChangePasswordResp, error) {
 	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
 	return client.ChangePassword(ctx, in, opts...)
+}
+
+// 修改信息
+func (m *defaultSysUserService) Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.Update(ctx, in, opts...)
 }
