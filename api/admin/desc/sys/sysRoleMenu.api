@@ -9,19 +9,17 @@ info(
 )
 
 type (
-    SysRoleBtns {
+    SysRoleMenu {
         ID int64 `json:"id,optional,"`
         RoleID int64 `json:"roleId"`
         MenuID int64 `json:"menuId"`
-        BtnID int64 `json:"btnId"`
     }
         // C
-    SysRoleBtnsSetRoleBtnReq {
+    SetSysRoleMenuReq {
         RoleID int64 `json:"roleId"`
-        MenuID int64 `json:"menuId"`
-        BtnIDs []int64 `json:"btnIds"`
+        MenuIDs []int64 `json:"menuIds"`
     }
-    SysRoleBtnsSetRoleBtnResp {
+    SetSysRoleMenuResp {
     }
     // R
     // L
@@ -30,12 +28,12 @@ type (
 )
 
 @server(
-    prefix: /admin-api/sys/roleBtns
-    group: sys/roleBtns
+    prefix: /admin-api/sys/roleMenu
+    group: sys/roleMenu
     jwt: Auth
 )
 service admin-api {
-    @doc "设置角色按钮关联"
-    @handler SetRoleBtn
-    post /setRoleBtn (SysRoleBtnsSetRoleBtnReq) returns (SysRoleBtnsSetRoleBtnResp)
+    @doc "设置角色菜单关联"
+    @handler SetRoleMenu
+    post /setRoleMenu (SetSysRoleMenuReq) returns (SetSysRoleMenuResp)
 }

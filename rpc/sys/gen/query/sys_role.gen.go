@@ -62,7 +62,7 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 			SysMenuBtns: struct {
 				field.RelationField
 			}{
-				RelationField: field.NewRelation("Children.SysMenus.SysMenuBtns", "model.SysMenuBtns"),
+				RelationField: field.NewRelation("Children.SysMenus.SysMenuBtns", "model.SysMenuBtn"),
 			},
 		},
 		SysUsers: struct {
@@ -78,6 +78,11 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 				RelationField: field.NewRelation("Children.SysUsers.SysUserInfo", "model.SysUserInfo"),
 			},
 		},
+		SysMenuBtns: struct {
+			field.RelationField
+		}{
+			RelationField: field.NewRelation("Children.SysMenuBtns", "model.SysMenuBtn"),
+		},
 	}
 
 	_sysRole.SysMenus = sysRoleManyToManySysMenus{
@@ -90,6 +95,12 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 		db: db.Session(&gorm.Session{}),
 
 		RelationField: field.NewRelation("SysUsers", "model.SysUser"),
+	}
+
+	_sysRole.SysMenuBtns = sysRoleManyToManySysMenuBtns{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysMenuBtns", "model.SysMenuBtn"),
 	}
 
 	_sysRole.fillFieldMap()
@@ -113,6 +124,8 @@ type sysRole struct {
 	SysMenus sysRoleManyToManySysMenus
 
 	SysUsers sysRoleManyToManySysUsers
+
+	SysMenuBtns sysRoleManyToManySysMenuBtns
 
 	fieldMap map[string]field.Expr
 }
@@ -152,7 +165,7 @@ func (s *sysRole) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysRole) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 10)
+	s.fieldMap = make(map[string]field.Expr, 11)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -195,6 +208,9 @@ type sysRoleHasManyChildren struct {
 		SysUserInfo struct {
 			field.RelationField
 		}
+	}
+	SysMenuBtns struct {
+		field.RelationField
 	}
 }
 
@@ -402,6 +418,77 @@ func (a sysRoleManyToManySysUsersTx) Clear() error {
 }
 
 func (a sysRoleManyToManySysUsersTx) Count() int64 {
+	return a.tx.Count()
+}
+
+type sysRoleManyToManySysMenuBtns struct {
+	db *gorm.DB
+
+	field.RelationField
+}
+
+func (a sysRoleManyToManySysMenuBtns) Where(conds ...field.Expr) *sysRoleManyToManySysMenuBtns {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysRoleManyToManySysMenuBtns) WithContext(ctx context.Context) *sysRoleManyToManySysMenuBtns {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysRoleManyToManySysMenuBtns) Session(session *gorm.Session) *sysRoleManyToManySysMenuBtns {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysRoleManyToManySysMenuBtns) Model(m *model.SysRole) *sysRoleManyToManySysMenuBtnsTx {
+	return &sysRoleManyToManySysMenuBtnsTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysRoleManyToManySysMenuBtnsTx struct{ tx *gorm.Association }
+
+func (a sysRoleManyToManySysMenuBtnsTx) Find() (result []*model.SysMenuBtn, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysRoleManyToManySysMenuBtnsTx) Append(values ...*model.SysMenuBtn) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysRoleManyToManySysMenuBtnsTx) Replace(values ...*model.SysMenuBtn) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysRoleManyToManySysMenuBtnsTx) Delete(values ...*model.SysMenuBtn) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysRoleManyToManySysMenuBtnsTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysRoleManyToManySysMenuBtnsTx) Count() int64 {
 	return a.tx.Count()
 }
 

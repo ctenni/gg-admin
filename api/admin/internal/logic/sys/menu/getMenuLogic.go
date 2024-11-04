@@ -42,7 +42,7 @@ func NewGetMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMenuLo
 func (l *GetMenuLogic) GetMenu(req *types.GetMenuReq) (resp *types.GetMenuResp, err error) {
 	resp = &types.GetMenuResp{
 		SysMenu: types.SysMenu{
-			SysMenuBtns: make([]types.SysMenuBtns, 0),
+			SysMenuBtns: make([]types.SysMenuBtn, 0),
 		},
 	}
 	gReq := &sysclient.GetMenuReq{}

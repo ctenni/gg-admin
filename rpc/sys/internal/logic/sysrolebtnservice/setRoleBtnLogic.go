@@ -1,4 +1,4 @@
-package sysrolebtnsservicelogic
+package sysrolebtnservicelogic
 
 import (
 	"context"
@@ -26,12 +26,12 @@ func NewSetRoleBtnLogic(ctx context.Context, svcCtx *svc.ServiceContext) *SetRol
 	}
 }
 
-func (l *SetRoleBtnLogic) SetRoleBtn(in *sysclient.SysRoleBtnsSetRoleBtnReq) (resp *sysclient.SysRoleBtnsSetRoleBtnResp, err error) {
-	resp = &sysclient.SysRoleBtnsSetRoleBtnResp{}
+func (l *SetRoleBtnLogic) SetRoleBtn(in *sysclient.SetRoleBtnReq) (resp *sysclient.SetRoleBtnResp, err error) {
+	resp = &sysclient.SetRoleBtnResp{}
 
 	err = query.Q.Transaction(func(tx *query.Query) error {
 		//删除旧数据
-		qm := tx.SysRoleBtns
+		qm := tx.SysRoleBtn
 		oldList, err1 := qm.Where(qm.RoleID.Eq(in.RoleID)).Find()
 		if err1 != nil {
 			l.Logger.Errorf("SetRoleBtnLogic SetRoleBtn,删除旧角色按钮失败: ERR:%v", err)
@@ -48,7 +48,7 @@ func (l *SetRoleBtnLogic) SetRoleBtn(in *sysclient.SysRoleBtnsSetRoleBtnReq) (re
 		//插入新的角色按钮数据
 		if len(in.BtnIDs) > 0 {
 			for _, btnId := range in.BtnIDs {
-				sysRoleBtn := model.SysRoleBtns{
+				sysRoleBtn := model.SysRoleBtn{
 					MenuID: in.MenuID,
 					RoleID: in.RoleID,
 					BtnID:  btnId,
@@ -67,5 +67,6 @@ func (l *SetRoleBtnLogic) SetRoleBtn(in *sysclient.SysRoleBtnsSetRoleBtnReq) (re
 		err = errorx.DB_OPERATE_U_ERROR
 		return
 	}
+
 	return
 }
