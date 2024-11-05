@@ -47,34 +47,40 @@ func generateFromStruct(g *gen.Generator) {
 	//g.ApplyBasic(model.SysTenant{})
 	//生成带dynamic sql interface func 的DAO
 
-	g.ApplyInterface(func(genInterface.QuerierBase) {}, model.SysUser{}, model.SysUserInfo{}, model.SysUserTenant{}, model.SysAdminTenant{}, model.SysTenant{},
+	g.ApplyInterface(func(genInterface.QuerierBase) {},
+		model.SysArea{},
 		model.SysMenu{},
 		model.SysMenuBtn{},
 		model.SysRole{},
 		model.SysRoleBtn{},
 		model.SysRoleMenu{},
+		model.SysUser{},
+		model.SysUserInfo{},
+		model.SysTenant{},
+		model.SysUserRole{},
+		model.SysUserToken{},
 	)
 
 	//sysUser表
-	g.ApplyBasic(model.SysUser{}, model.SysUserInfo{})
-	g.ApplyInterface(func(genInterface.QuerierForSysUser) {}, model.SysUser{})
-
-	//userInfo表
-	g.ApplyInterface(func(genInterface.QuerierForSysUserInfo) {}, model.SysUserInfo{})
-
-	//userTenent表
-	g.ApplyBasic(model.SysUserTenant{}, model.SysTenant{})
-	g.ApplyInterface(func(genInterface.QuerierForSysUserTenent) {}, model.SysUserTenant{})
-
-	//SysAdminTenant
-	g.ApplyBasic(model.SysAdminTenant{}, model.SysTenant{})
-	g.ApplyInterface(func(genInterface.QuerierForSysAdminTenant) {}, model.SysAdminTenant{})
+	g.ApplyBasic(model.SysUser{}, model.SysUserInfo{}, model.SysRole{}, model.SysTenant{}, model.SysUserToken{})
 
 	//SysMenu
 	g.ApplyBasic(model.SysMenu{}, model.SysMenuBtn{})
 
 	//SysMenuBtns
 	g.ApplyInterface(func(genInterface.QuerierForSysMenuBtns) {}, model.SysMenuBtn{})
+
+	//SysRole
+	/*
+		SysMenus      []*SysMenu    `json:"sysMenus" gorm:"-:migration;many2many:sys_role_menu;foreignKey:ID;joinForeignKey:RoleID;References:ID;joinReferences:MenuID"`
+		SysUsers      []*SysUser    `json:"sysUsers" gorm:"-:migration;many2many:sys_user_role;foreignKey:ID;joinForeignKey:RoleID;References:ID;joinReferences:UserID"`
+		SysMenuBtns   []*SysMenuBtn
+	*/
+	g.ApplyBasic(model.SysRole{}, model.SysMenu{}, model.SysUser{}, model.SysMenuBtn{})
+
+	//SysTenant
+	g.ApplyBasic(model.SysTenant{}, model.SysRole{})
+
 }
 
 /*

@@ -28,50 +28,6 @@ type QuerierBase interface {
 	DeleteRealByID(id int64) error
 }
 
-// SysUser
-type QuerierForSysUser interface {
-	////select * from @@table where mobile = @mobile
-	//GetByMobile(mobile string) (gen.T, error)
-	////根据手机号 sysType查询
-	//
-	////select * from @@table where mobile = @mobile and sys_type = @sysType
-	//GetByMobileSysType(mobile string, sysType int64) (gen.T, error)
-	////根据OpenID查询
-	//
-	////select * from @@table where open_id = @openID
-	//GetByOpenID(openID string) (gen.T, error)
-}
-
-// SysUserInfo
-type QuerierForSysUserInfo interface {
-	//根据userID获取用户信息
-
-	////select * from @@table where user_id = @userID
-	//GetByuserID(userID int64) (gen.T, error)
-}
-
-// SysUserTenent
-type QuerierForSysUserTenent interface {
-	//根据userID获取用户学校信息
-
-	////select * from @@table where user_id = @userID
-	//GetByUserID(userID int64) (gen.T, error)
-
-	////select * from @@table where tenant_id = @tenantID
-	//GetByTenantID(tenantID int64) ([]gen.T, error)
-}
-
-// SysAdminTenant
-type QuerierForSysAdminTenant interface {
-	//根据userID获取用户学校信息
-
-	////select * from @@table where user_id = @userID
-	//GetByUserID(userID int64) (gen.T, error)
-
-	////select * from @@table where tenant_id = @tenantID
-	//GetByTenantID(tenantID int64) ([]gen.T, error)
-}
-
 type QuerierForSysMenuBtns interface {
 	//delete from @@table where menu_id is null
 	DeleteRealMenuIDNoExist() error

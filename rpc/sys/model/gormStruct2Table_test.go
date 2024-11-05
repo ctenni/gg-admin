@@ -49,53 +49,48 @@ func Test_gormStruct2Table(t *testing.T) {
 }
 func init_table_gorm(db *gorm.DB) {
 	//同步表结构
-
-	db.AutoMigrate(&SysUser{})
-	m1 := new(SysUser)
+	db.AutoMigrate(&SysArea{})
+	m1 := new(SysArea)
 	db.Exec(m1.TableComment())
 
-	db.AutoMigrate(&SysUserInfo{})
-	m2 := new(SysUserInfo)
+	db.AutoMigrate(&SysUser{})
+	m2 := new(SysUser)
 	db.Exec(m2.TableComment())
 
-	db.AutoMigrate(&SysTenant{})
-	m3 := new(SysTenant)
+	db.AutoMigrate(&SysUserInfo{})
+	m3 := new(SysUserInfo)
 	db.Exec(m3.TableComment())
 
-	db.AutoMigrate(&SysUserTenant{})
-	m4 := new(SysUserTenant)
+	db.AutoMigrate(&SysTenant{})
+	m4 := new(SysTenant)
 	db.Exec(m4.TableComment())
 
-	db.AutoMigrate(&SysTenant{})
-	m5 := new(SysTenant)
+	db.AutoMigrate(&SysMenu{})
+	m5 := new(SysMenu)
 	db.Exec(m5.TableComment())
 
-	db.AutoMigrate(&SysAdminTenant{})
-	m6 := new(SysAdminTenant)
+	db.AutoMigrate(&SysMenuBtn{})
+	m6 := new(SysMenuBtn)
 	db.Exec(m6.TableComment())
 
-	db.AutoMigrate(&SysMenu{})
-	m7 := new(SysMenu)
+	db.AutoMigrate(&SysRole{})
+	m7 := new(SysRole)
 	db.Exec(m7.TableComment())
 
-	db.AutoMigrate(&SysRole{})
-	m8 := new(SysRole)
+	db.AutoMigrate(&SysRoleMenu{})
+	m8 := new(SysRoleMenu)
 	db.Exec(m8.TableComment())
 
-	db.AutoMigrate(&SysRoleMenu{})
-	m9 := new(SysRoleMenu)
+	db.AutoMigrate(&SysRoleBtn{})
+	m9 := new(SysRoleBtn)
 	db.Exec(m9.TableComment())
 
-	db.AutoMigrate(&SysMenuBtn{})
-	m10 := new(SysMenuBtn)
+	db.AutoMigrate(&SysUserRole{})
+	m10 := new(SysUserRole)
 	db.Exec(m10.TableComment())
 
-	db.AutoMigrate(&SysUserRole{})
-	m11 := new(SysUserRole)
+	db.AutoMigrate(&SysUserToken{})
+	m11 := new(SysUserToken)
 	db.Exec(m11.TableComment())
-
-	db.AutoMigrate(&SysRoleBtn{})
-	m12 := new(SysRoleBtn)
-	db.Exec(m12.TableComment())
 
 }

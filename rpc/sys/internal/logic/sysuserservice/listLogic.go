@@ -31,19 +31,24 @@ func (l *ListLogic) List(in *sysclient.SysUserListReq) (resp *sysclient.SysUserL
 		List: make([]*sysclient.SysUser, 0),
 	}
 	qm := query.SysUser
+	qmDo := qm.WithContext(l.ctx)
 	if in.Mobile != "" {
-		qm.Where(qm.Mobile.Like("%" + in.Mobile + "%"))
+		qmDo = qmDo.Where(qm.Mobile.Like("%" + in.Mobile + "%"))
 	}
 	if in.Status != 0 {
-		qm.Where(qm.Status.Eq(in.Status))
+		qmDo = qmDo.Where(qm.Status.Eq(in.Status))
 	}
-	if in.Nickname != "" {
-		qm.Where(query.SysUserInfo.Nickname.Like("%" + in.Nickname + "%"))
+	//右联查询用户信息表，模糊查询用户昵称和邮箱
+	if in.Nickname != "" && in.Email != "" {
+		qmDo = qmDo.RightJoin(query.SysUserInfo, query.SysUserInfo.UserID.EqCol(query.SysUser.ID), query.SysUserInfo.Nickname.Like("%"+in.Nickname+"%"), query.SysUserInfo.Email.Like("%"+in.Email+"%"))
+	} else if in.Nickname != "" {
+		qmDo = qmDo.RightJoin(query.SysUserInfo, query.SysUserInfo.UserID.EqCol(query.SysUser.ID), query.SysUserInfo.Nickname.Like("%"+in.Nickname+"%"))
+	} else if in.Email != "" {
+		qmDo = qmDo.RightJoin(query.SysUserInfo, query.SysUserInfo.UserID.EqCol(query.SysUser.ID), query.SysUserInfo.Email.Like("%"+in.Nickname+"%"))
 	}
-	if in.Email != "" {
-		qm.Where(query.SysUserInfo.Email.Like("%" + in.Email + "%"))
-	}
-	list, err := qm.Preload(qm.SysRoles).Find()
+	//分页获取数据
+	list, count, err := qmDo.Preload(qm.SysUserInfo).Preload(qm.SysRoles).FindByPage(int((in.PageNum-1)*in.PageSize), int(in.PageSize))
 	copier.Copy(&resp.List, list)
+	resp.Total = count
 	return
 }

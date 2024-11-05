@@ -76,7 +76,7 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 
 			//设置用户默认角色，角色ids中的第1个
 			if len(in.RoleIDS) > 0 {
-				user.CurrentRoleID = in.RoleIDS[0]
+				user.RoleID = in.RoleIDS[0]
 				for _, roleID := range in.RoleIDS {
 					userRole := &model.SysRole{}
 					userRole.CreatedAt = time.Now()

@@ -35,6 +35,7 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 	_sysRole.Name = field.NewString(tableName, "name")
 	_sysRole.ParentID = field.NewInt64(tableName, "parent_id")
 	_sysRole.DefaultRouter = field.NewString(tableName, "default_router")
+	_sysRole.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysRole.Children = sysRoleHasManyChildren{
 		db: db.Session(&gorm.Session{}),
 
@@ -70,6 +71,15 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 			SysUserInfo struct {
 				field.RelationField
 			}
+			SysTenant struct {
+				field.RelationField
+				SysRoles struct {
+					field.RelationField
+				}
+			}
+			SysUserTokens struct {
+				field.RelationField
+			}
 			SysRoles struct {
 				field.RelationField
 			}
@@ -79,6 +89,24 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 				field.RelationField
 			}{
 				RelationField: field.NewRelation("Children.SysUsers.SysUserInfo", "model.SysUserInfo"),
+			},
+			SysTenant: struct {
+				field.RelationField
+				SysRoles struct {
+					field.RelationField
+				}
+			}{
+				RelationField: field.NewRelation("Children.SysUsers.SysTenant", "model.SysTenant"),
+				SysRoles: struct {
+					field.RelationField
+				}{
+					RelationField: field.NewRelation("Children.SysUsers.SysTenant.SysRoles", "model.SysRole"),
+				},
+			},
+			SysUserTokens: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("Children.SysUsers.SysUserTokens", "model.SysUserToken"),
 			},
 			SysRoles: struct {
 				field.RelationField
@@ -127,6 +155,7 @@ type sysRole struct {
 	Name          field.String
 	ParentID      field.Int64
 	DefaultRouter field.String
+	TenantID      field.Int64
 	Children      sysRoleHasManyChildren
 
 	SysMenus sysRoleManyToManySysMenus
@@ -157,6 +186,7 @@ func (s *sysRole) updateTableName(table string) *sysRole {
 	s.Name = field.NewString(table, "name")
 	s.ParentID = field.NewInt64(table, "parent_id")
 	s.DefaultRouter = field.NewString(table, "default_router")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -173,7 +203,7 @@ func (s *sysRole) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysRole) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 11)
+	s.fieldMap = make(map[string]field.Expr, 12)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -181,6 +211,7 @@ func (s *sysRole) fillFieldMap() {
 	s.fieldMap["name"] = s.Name
 	s.fieldMap["parent_id"] = s.ParentID
 	s.fieldMap["default_router"] = s.DefaultRouter
+	s.fieldMap["tenant_id"] = s.TenantID
 
 }
 
@@ -214,6 +245,15 @@ type sysRoleHasManyChildren struct {
 	SysUsers struct {
 		field.RelationField
 		SysUserInfo struct {
+			field.RelationField
+		}
+		SysTenant struct {
+			field.RelationField
+			SysRoles struct {
+				field.RelationField
+			}
+		}
+		SysUserTokens struct {
 			field.RelationField
 		}
 		SysRoles struct {

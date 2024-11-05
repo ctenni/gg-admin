@@ -27,9 +27,9 @@ func GetJwtToken(secretKey string, iat, seconds int64, userJwtInfo *UserJwtInfo,
 		return "", err
 	}
 	claims["userJwtInfo"] = string(swjiBytes)
-	if len(customKey) > 0 {
-		claims[customKey] = customVal
-	}
+	//if len(customKey) > 0 {
+	//	claims[customKey] = customVal
+	//}
 	token := jwt.New(jwt.SigningMethodHS256)
 	token.Claims = claims
 	return token.SignedString([]byte(secretKey))
