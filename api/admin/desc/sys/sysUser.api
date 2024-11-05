@@ -21,6 +21,7 @@ type (
         CreatedBy string `json:"createdBy"`
         UpdatedBy string `json:"updatedBy"`
         IsDeleted int64 `json:"isDeleted"`
+        SysUserInfo SysUserInfo `json:"sysUserInfo"`
         SysRoles []SysRole `json:"sysRoles"`
     }
     SysUserInfo {
@@ -89,7 +90,7 @@ type (
         Age int64 `json:"age,optional,"`
         Sex int64 `json:"sex,optional,"`
         Avatar string `json:"avatar,optional,"`
-        RoleIDS []int64 `json:"roleIds,optional,"`
+        RoleIDS []int64 `json:"roleIds,optional"`
         Satus int64 `json:"status"`
         SysType int64 `json:"sysType"`
     }
@@ -123,7 +124,7 @@ type (
         Age int64 `json:"age,optional,`
         Sex int64 `json:"sex,optional,"`
         Avatar string `json:"avatar,optional,"`
-        RoleIDS []int64 `json:"roleIds"`
+        RoleIDS []int64 `json:"roleIds,optional"`
         status int64 `json:"status"`
     }
     SysuserUpdateResp {
@@ -176,7 +177,14 @@ service admin-api {
     @doc "xcx login"
     @handler loginXcx
     post /loginXcx (LoginXcxReq) returns (LoginXcxResp)
+}
 
+@server(
+    prefix: /admin-api/sys/user
+    group: sys/user
+    jwt: Auth
+)
+service admin-api {
     @doc "新增信息"
     @handler Create
     post /create (SysuserCreateReq) returns (SysuserCreateResp)
@@ -201,6 +209,7 @@ service admin-api {
     @handler ResetPassword
     post /resetPassword (SysuserResetPasswordReq) returns (SysuserResetPasswordResp)
 }
+
 
 type (
     //退出登录

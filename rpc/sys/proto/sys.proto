@@ -22,7 +22,8 @@ message SysUser {
   string CreatedBy = 14;
   string UpdatedBy = 15;
   int64 IsDeleted = 16;
-  repeated SysRole SysRoles = 17;
+  SysUserInfo SysUserInfo =17;
+  repeated SysRole SysRoles = 18;
 }
 message SysUserInfo{
   int64 UserID = 1;

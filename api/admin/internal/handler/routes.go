@@ -131,6 +131,30 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: sysuser.CaptchaHandler(serverCtx),
 			},
 			{
+				// login
+				Method:  http.MethodPost,
+				Path:    "/login",
+				Handler: sysuser.LoginHandler(serverCtx),
+			},
+			{
+				// xcx login
+				Method:  http.MethodPost,
+				Path:    "/loginXcx",
+				Handler: sysuser.LoginXcxHandler(serverCtx),
+			},
+			{
+				// 注册
+				Method:  http.MethodPost,
+				Path:    "/register",
+				Handler: sysuser.RegisterHandler(serverCtx),
+			},
+		},
+		rest.WithPrefix("/admin-api/sys/user"),
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
 				// 新增信息
 				Method:  http.MethodPost,
 				Path:    "/create",
@@ -155,24 +179,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: sysuser.ListHandler(serverCtx),
 			},
 			{
-				// login
-				Method:  http.MethodPost,
-				Path:    "/login",
-				Handler: sysuser.LoginHandler(serverCtx),
-			},
-			{
-				// xcx login
-				Method:  http.MethodPost,
-				Path:    "/loginXcx",
-				Handler: sysuser.LoginXcxHandler(serverCtx),
-			},
-			{
-				// 注册
-				Method:  http.MethodPost,
-				Path:    "/register",
-				Handler: sysuser.RegisterHandler(serverCtx),
-			},
-			{
 				// 重置密码
 				Method:  http.MethodPost,
 				Path:    "/resetPassword",
@@ -185,6 +191,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: sysuser.UpdateHandler(serverCtx),
 			},
 		},
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/user"),
 	)
 

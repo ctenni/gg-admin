@@ -63,7 +63,8 @@ var (
 
 	//==========role AUTH 102004==========
 
-	URMP_AUTH_NO_ERROR = NewCustomError(102004001, "没有权限")
+	URMP_ROLE_AUTH_NO_ERROR       = NewCustomError(102004001, "没有权限")
+	URMP_ROLE_MORE_THAN_ONE_ERROR = NewCustomError(102004002, "角色超过1个!")
 
 	//==========menu 102005==========
 
