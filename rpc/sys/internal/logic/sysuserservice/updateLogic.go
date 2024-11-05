@@ -45,7 +45,7 @@ func (l *UpdateLogic) Update(in *sysclient.SysUserUpdateReq) (resp *sysclient.Sy
 				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, "控制只能添加1个角色")
 				return errorx.URMP_ROLE_MORE_THAN_ONE_ERROR
 			}
-			
+
 			//=====这里先删除就的用户角色关联数据
 			//再append
 			err1 := qm.SysRoles.Model(oldUser).Delete(oldUserRoles...)
@@ -66,7 +66,7 @@ func (l *UpdateLogic) Update(in *sysclient.SysUserUpdateReq) (resp *sysclient.Sy
 				userRole.UpdatedAt = time.Now()
 				userRole.ID = roleID
 				newUserRoles = append(newUserRoles, userRole)
-				if roleID == oldUser.CurrentRoleID {
+				if roleID == oldUser.RoleID {
 					isHasRoleID = true
 				}
 			}
@@ -77,7 +77,7 @@ func (l *UpdateLogic) Update(in *sysclient.SysUserUpdateReq) (resp *sysclient.Sy
 
 			//=====更新用户数据，及用户信息数据,及用户角色关联数据
 			//设置用户默认角色，角色ids中的第1个
-			oldUser.CurrentRoleID = in.RoleIDS[0]
+			oldUser.RoleID = in.RoleIDS[0]
 			oldUser.Status = in.Status
 			_, err1 = qm.Select(qm.RoleID, qm.Status).Preload(qm.SysUserInfo).Updates(oldUser)
 			//更新用户信息表的数据

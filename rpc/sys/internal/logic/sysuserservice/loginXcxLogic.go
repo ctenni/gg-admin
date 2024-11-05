@@ -9,7 +9,6 @@ import (
 	"gg-admin/rpc/sys/model"
 	"github.com/jinzhu/copier"
 	"github.com/zeromicro/go-zero/core/logc"
-	"gorm.io/gorm"
 	"io"
 	"net/http"
 	"time"
@@ -93,16 +92,6 @@ func (l *LoginXcxLogic) LoginXcx(in *sysclient.LoginXcxReq) (resp *sysclient.Log
 
 	//设置token中用户信息
 	userJwtInfo := &jwtTool.UserJwtInfo{}
-	//获取用户关联租户信息
-	userTenantQ := query.SysUserTenant
-	sysUserTenant, err := userTenantQ.Preload(userTenantQ.SysTenant).Where(userTenantQ.UserID.Eq(openIDUser.ID)).First()
-	if err != nil && err != gorm.ErrRecordNotFound {
-		logc.Errorf(l.ctx, "获取用户关联租户信息失败,ERR:%+v", err)
-		err = errorx.DB_OPERATE_R_ERROR
-		return
-	}
-	userJwtInfo.TenantID = sysUserTenant.SysTenant.ID
-	userJwtInfo.TenantName = sysUserTenant.SysTenant.Name
 
 	copier.Copy(userJwtInfo, openIDUser)
 
