@@ -219,23 +219,24 @@ type SysRoleMenu struct {
 }
 
 type SysUser struct {
-	ID           int64     `json:"id"`
-	Mobile       string    `json:"mobile"`
-	SysType      int64     `json:"sysType"`
-	OpenID       string    `json:"openID"`
-	UnionID      string    `json:"unionID"`
-	IsFirstLogin int64     `json:"isFirstLogin"`
-	Status       int64     `json:"status"`
-	DeptID       int64     `json:"deptID"`
-	Remark       string    `json:"remark"`
-	LoginTime    string    `json:"loginTime"`
-	LoginIp      string    `json:"loginIp"`
-	LoginOs      string    `json:"loginOs"`
-	LoginBrowser string    `json:"loginBrowser"`
-	CreatedBy    string    `json:"createdBy"`
-	UpdatedBy    string    `json:"updatedBy"`
-	IsDeleted    int64     `json:"isDeleted"`
-	SysRoles     []SysRole `json:"sysRoles"`
+	ID           int64       `json:"id"`
+	Mobile       string      `json:"mobile"`
+	SysType      int64       `json:"sysType"`
+	OpenID       string      `json:"openID"`
+	UnionID      string      `json:"unionID"`
+	IsFirstLogin int64       `json:"isFirstLogin"`
+	Status       int64       `json:"status"`
+	DeptID       int64       `json:"deptID"`
+	Remark       string      `json:"remark"`
+	LoginTime    string      `json:"loginTime"`
+	LoginIp      string      `json:"loginIp"`
+	LoginOs      string      `json:"loginOs"`
+	LoginBrowser string      `json:"loginBrowser"`
+	CreatedBy    string      `json:"createdBy"`
+	UpdatedBy    string      `json:"updatedBy"`
+	IsDeleted    int64       `json:"isDeleted"`
+	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
+	SysRoles     []SysRole   `json:"sysRoles"`
 }
 
 type SysUserGetReq struct {
@@ -292,7 +293,7 @@ type SysuserCreateReq struct {
 	Age      int64   `json:"age,optional,"`
 	Sex      int64   `json:"sex,optional,"`
 	Avatar   string  `json:"avatar,optional,"`
-	RoleIDS  []int64 `json:"roleIds,optional,"`
+	RoleIDS  []int64 `json:"roleIds,optional"`
 	Satus    int64   `json:"status"`
 	SysType  int64   `json:"sysType"`
 }
@@ -321,7 +322,7 @@ type SysuserUpdateReq struct {
 	Age      int64   `json:"age,optional,`
 	Sex      int64   `json:"sex,optional,"`
 	Avatar   string  `json:"avatar,optional,"`
-	RoleIDS  []int64 `json:"roleIds"`
+	RoleIDS  []int64 `json:"roleIds,optional"`
 	Status   int64   `json:"status"`
 }
 

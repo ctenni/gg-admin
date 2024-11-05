@@ -10,10 +10,11 @@ package model
 */
 type SysTenant struct {
 	BmsBaseModel
-	Name   string `json:"name" gorm:"type:varchar(255);not null;comment:租户名称;"`
-	Code   string `json:"code" gorm:"type:varchar(255);not null;comment:租户代码;"`
-	AreaID int64  `json:"areaId" gorm:"not null;comment:地区id;"`
-	Addr   string `json:"addr" gorm:"type:varchar(255);not null;comment:地址;"`
+	Name     string     `json:"name" gorm:"type:varchar(255);not null;comment:租户名称;"`
+	Code     string     `json:"code" gorm:"type:varchar(255);not null;unique;comment:租户代码;"`
+	AreaID   int64      `json:"areaId" gorm:"not null;comment:地区id;"`
+	Addr     string     `json:"addr" gorm:"type:varchar(255);not null;comment:地址;"`
+	SysRoles []*SysRole `json:"sysRoles" gorm:"-:migration;foreignKey:TenantID;References:ID;"`
 }
 
 func (r SysTenant) TableName() string {

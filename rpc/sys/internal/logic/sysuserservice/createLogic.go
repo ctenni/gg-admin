@@ -38,6 +38,11 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 		err = query.Q.Transaction(func(tx *query.Query) error {
 			qm := tx.SysUser
 			qmUserInfo := tx.SysUserInfo
+			//控制只能添加1个角色
+			if len(in.RoleIDS) > 1 {
+				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, "控制只能添加1个角色")
+				return errorx.URMP_ROLE_MORE_THAN_ONE_ERROR
+			}
 
 			//根据系统类型和用户名查询用户数据，确保唯一性
 			oldUser, err1 := qm.Where(qm.SysType.Eq(in.SysType), qm.Mobile.Eq(in.Mobile)).First()
@@ -45,14 +50,12 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 
 			} else if err1 != nil {
 				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, err)
-				err1 = errorx.DB_OPERATE_R_ERROR
-				return err1
+				return errorx.DB_OPERATE_R_ERROR
 			}
 			//判断此系统类型的mobile账户是否存在
 			if oldUser != nil && oldUser.ID > 0 {
-				err1 = errorx.REGISTER_MOBILE_EXIST
-				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, err1)
-				return err1
+				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, errorx.REGISTER_MOBILE_EXIST)
+				return errorx.REGISTER_MOBILE_EXIST
 			} else {
 				oldUser = &model.SysUser{}
 			}
@@ -73,7 +76,7 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 
 			//设置用户默认角色，角色ids中的第1个
 			if len(in.RoleIDS) > 0 {
-				user.RoleID = in.RoleIDS[0]
+				user.CurrentRoleID = in.RoleIDS[0]
 				for _, roleID := range in.RoleIDS {
 					userRole := &model.SysRole{}
 					userRole.CreatedAt = time.Now()

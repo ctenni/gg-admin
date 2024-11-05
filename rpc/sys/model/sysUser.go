@@ -17,19 +17,22 @@ type SysUser struct {
 	DeptID       int64  `json:"deptId" gorm:"comment:部门id"`
 	Remark       string `json:"remark" gorm:"size:255;comment:备注信息"`
 
-	LoginTime    *time.Time `json:"loginTime" gorm:"comment:登录时间"`
-	LoginIp      string     `json:"loginIp" gorm:"size:64;comment:登录ip"`
-	LoginOs      string     `json:"loginOs" gorm:"size:64;comment:登录os"`
-	LoginBrowser string     `json:"loginBrowser" gorm:"size:64;comment:登录浏览器"`
-	CreatedBy    string     `json:"createdBy" gorm:"size:50;comment:创建者"`
-	UpdatedBy    string     `json:"updatedBy" gorm:"size:50;comment:更新者"`
-	IsDeleted    int64      ` json:"isDeleted" gorm:"column:is_deleted;not null;comment:是否删除 1：是 2：否  " json:"is_deleted"` // 是否删除  2：否  1：是
-	TenantID     int64      ` json:"tenantId" gorm:"column:tenant_id;comment:租户id"`
-	RoleID       int64      ` json:"roleId" gorm:"column:role_id;comment:当前角色ID,多角色切换时修改此值"`
+	LoginTime       *time.Time `json:"loginTime" gorm:"comment:登录时间"`
+	LoginIp         string     `json:"loginIp" gorm:"size:64;comment:登录ip"`
+	LoginOs         string     `json:"loginOs" gorm:"size:64;comment:登录os"`
+	LoginBrowser    string     `json:"loginBrowser" gorm:"size:64;comment:登录浏览器"`
+	CreatedBy       string     `json:"createdBy" gorm:"size:50;comment:创建者"`
+	UpdatedBy       string     `json:"updatedBy" gorm:"size:50;comment:更新者"`
+	IsDeleted       int64      ` json:"isDeleted" gorm:"column:is_deleted;not null;comment:是否删除 1：是 2：否  " json:"is_deleted"` // 是否删除  2：否  1：是
+	TenantID        int64      ` json:"tenantId" gorm:"column:tenant_id;comment:用户所属租户id"`
+	CurrentRoleID   int64      ` json:"currentRoleID" gorm:"column:role_id;comment:当前角色ID,多角色切换时修改此值"`
+	CurrentTenantID int64      ` json:"currentTenantID" gorm:"column:tenant_code;comment:当前租户ID,多角色切换时,角色归属的租户"`
 
 	//SysUserInfo SysUserInfo `json:"sysUserInfo" gorm:"-;foreignKey:UserID;references:ID;comment:用户信息"`
-	SysUserInfo *SysUserInfo `json:"sysUserInfo" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户信息"`
-	SysRoles    []*SysRole   `json:"sysRoles" gorm:"-:migration;many2many:sys_user_role;foreignKey:ID;joinForeignKey:UserID;References:ID;JoinReferences:RoleID;comment:用户角色"`
+	SysUserInfo   *SysUserInfo    `json:"sysUserInfo" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户信息"`
+	SysRoles      []*SysRole      `json:"sysRoles" gorm:"-:migration;many2many:sys_user_role;foreignKey:ID;joinForeignKey:UserID;References:ID;JoinReferences:RoleID;comment:用户角色列表"`
+	SysTenants    []*SysTenant    `json:"sysTenants" gorm:"-:migration;many2many:sys_user_tenant;foreignKey:ID;joinForeignKey:UserID;References:ID;JoinReferences:TenantCode;comment:用户租户列表(数据权限范围)"`
+	SysUserTokens []*SysUserToken `json:"sysUserTokens" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户token列表"`
 }
 
 // TableName /*

@@ -2,6 +2,10 @@ package sysuserservicelogic
 
 import (
 	"context"
+	"gg-admin/common/errorx"
+	"gg-admin/rpc/sys/gen/query"
+	"github.com/jinzhu/copier"
+	"gorm.io/gorm"
 
 	"gg-admin/rpc/sys/internal/svc"
 	"gg-admin/rpc/sys/pb/sysclient"
@@ -25,6 +29,19 @@ func NewGetLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetLogic {
 
 // 获取详情
 func (l *GetLogic) Get(in *sysclient.SysUserGetReq) (resp *sysclient.SysUserGetResp, err error) {
-	resp = &sysclient.SysUserGetResp{}
+	resp = &sysclient.SysUserGetResp{
+		SysUser: &sysclient.SysUser{},
+	}
+	qm := query.SysUser
+	sysUser, err := qm.Where(qm.ID.Eq(in.ID)).Preload(qm.SysUserInfo).Preload(qm.SysRoles).First()
+	if err != nil {
+		if err == gorm.ErrRecordNotFound {
+			return
+		}
+		l.Logger.Errorf("GetLogic.Get err:%v", err)
+		err = errorx.DB_OPERATE_R_ERROR
+		return
+	}
+	copier.Copy(&resp.SysUser, sysUser)
 	return
 }
