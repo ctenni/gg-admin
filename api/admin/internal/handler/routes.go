@@ -8,8 +8,8 @@ import (
 	sysrole "gg-admin/api/admin/internal/handler/sys/role"
 	sysroleBtn "gg-admin/api/admin/internal/handler/sys/roleBtn"
 	sysroleMenu "gg-admin/api/admin/internal/handler/sys/roleMenu"
+	systenant "gg-admin/api/admin/internal/handler/sys/tenant"
 	sysuser "gg-admin/api/admin/internal/handler/sys/user"
-	sysuserTenant "gg-admin/api/admin/internal/handler/sys/userTenant"
 	"gg-admin/api/admin/internal/svc"
 
 	"github.com/zeromicro/go-zero/rest"
@@ -125,6 +125,49 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				// 租户新增
+				Method:  http.MethodPost,
+				Path:    "/create",
+				Handler: systenant.CreateHandler(serverCtx),
+			},
+			{
+				// 租户删除
+				Method:  http.MethodPost,
+				Path:    "/delete",
+				Handler: systenant.DeleteHandler(serverCtx),
+			},
+			{
+				// 租户详情
+				Method:  http.MethodPost,
+				Path:    "/get",
+				Handler: systenant.GetHandler(serverCtx),
+			},
+			{
+				// 租户列表
+				Method:  http.MethodPost,
+				Path:    "/list",
+				Handler: systenant.ListHandler(serverCtx),
+			},
+			{
+				// 租户分页
+				Method:  http.MethodPost,
+				Path:    "/page",
+				Handler: systenant.PageHandler(serverCtx),
+			},
+			{
+				// 租户更新
+				Method:  http.MethodPost,
+				Path:    "/update",
+				Handler: systenant.UpdateHandler(serverCtx),
+			},
+		},
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
+		rest.WithPrefix("/admin-api/sys/tenant"),
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
 				// 验证码
 				Method:  http.MethodPost,
 				Path:    "/captcha",
@@ -212,18 +255,5 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		},
 		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/user"),
-	)
-
-	server.AddRoutes(
-		[]rest.Route{
-			{
-				// 通过userID获取用户租户关联
-				Method:  http.MethodPost,
-				Path:    "/getByUserID",
-				Handler: sysuserTenant.GetByUserIDHandler(serverCtx),
-			},
-		},
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-		rest.WithPrefix("/admin-api/sys/userTenant"),
 	)
 }

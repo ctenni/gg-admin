@@ -10,8 +10,8 @@ info (
 )
 
 import (
+	"sys/sysTenant.api"
 	"sys/sysUser.api"
-	"sys/sysUserTenant.api"
 	"sys/sysMenu.api"
 	"sys/sysRole.api"
 	"sys/SysRoleBtn.api"

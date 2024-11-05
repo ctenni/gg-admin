@@ -10,6 +10,7 @@ import (
 	sysrolebtnserviceServer "gg-admin/rpc/sys/internal/server/sysrolebtnservice"
 	sysrolemenuserviceServer "gg-admin/rpc/sys/internal/server/sysrolemenuservice"
 	sysroleserviceServer "gg-admin/rpc/sys/internal/server/sysroleservice"
+	systenantserviceServer "gg-admin/rpc/sys/internal/server/systenantservice"
 	sysuserserviceServer "gg-admin/rpc/sys/internal/server/sysuserservice"
 	sysusertenantserviceServer "gg-admin/rpc/sys/internal/server/sysusertenantservice"
 	"gg-admin/rpc/sys/internal/svc"
@@ -32,6 +33,7 @@ func main() {
 	ctx := svc.NewServiceContext(c)
 
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
+		sysclient.RegisterSysTenantServiceServer(grpcServer, systenantserviceServer.NewSysTenantServiceServer(ctx))
 		sysclient.RegisterSysUserServiceServer(grpcServer, sysuserserviceServer.NewSysUserServiceServer(ctx))
 		sysclient.RegisterSysUserTenantServiceServer(grpcServer, sysusertenantserviceServer.NewSysUserTenantServiceServer(ctx))
 		sysclient.RegisterSysMenuServiceServer(grpcServer, sysmenuserviceServer.NewSysMenuServiceServer(ctx))
@@ -47,7 +49,7 @@ func main() {
 
 	s.AddUnaryInterceptors(rpcserver.LoggerInterceptor)
 	//s.AddUnaryInterceptors(rpcserver.ContextInterceptor)
-
+	
 	fmt.Printf("Starting rpc server at %s...\n", c.ListenOn)
 	s.Start()
 }

@@ -4,6 +4,94 @@ package sysclient;
 
 option go_package = "./sysclient";
 
+//============================================ sysTenant ============================================
+/*
+    SysTenant {
+        ID int64 `json:"id"`
+        Name string `json:"name"`
+        SysRoles []*SysRole `json:"sysRoles"`
+    }
+    SysTenantCreateReq {
+        Name string `json:"name"`
+    }
+    SysTenantCreateResp{
+    }
+    SysTenantUpdateReq {
+        ID int64 `json:"id"`
+        Name string `json:"name"`
+    }
+    SysTenantUpdateResp{
+    }
+    SysTenantDeleteReq {
+        IDs []int64 `json:"ids"`
+    }
+    SysTenantDeleteResp{
+    }
+    SysTenantGetReq {
+        ID int64 `json:"id"`
+    }
+    SysTenantGetResp {
+        SysTenant
+    }
+ */
+message SysTenant {
+  int64 ID = 1;
+  string Name = 2;
+  repeated SysRole SysRoles = 3;
+}
+message SysTenantCreateReq {
+  string Name = 1;
+}
+message SysTenantCreateResp{
+}
+
+message SysTenantDeleteReq {
+  repeated int64 IDs = 1;
+}
+message SysTenantDeleteResp{
+}
+message SysTenantUpdateReq {
+  int64 ID = 1;
+  string Name = 2;
+}
+message SysTenantUpdateResp{
+}
+message SysTenantGetReq {
+  int64 ID = 1;
+}
+message SysTenantGetResp {
+  SysTenant SysTenant = 1;
+}
+message SysTenantPageReq{
+  int64 PageNum = 1;
+  int64 PageSize = 2;
+  string Name = 3;
+}
+message SysTenantPageResp {
+  repeated SysTenant List = 1;
+  int64 Total = 2;
+}
+message SysTenantListReq{
+}
+message SysTenantListResp {
+  repeated SysTenant List = 1;
+}
+
+service SysTenantService {
+  //增
+  rpc Create(SysTenantCreateReq) returns (SysTenantCreateResp);
+  //删
+  rpc Delete(SysTenantDeleteReq) returns (SysTenantDeleteResp);
+  //改
+  rpc Update(SysTenantUpdateReq) returns (SysTenantUpdateResp);
+  //查
+  rpc Get(SysTenantGetReq) returns (SysTenantGetResp);
+  //分页
+  rpc Page(SysTenantPageReq) returns (SysTenantPageResp);
+  //列表
+  rpc List(SysTenantListReq) returns (SysTenantListResp);
+}
+
 //============================================ sysUser ============================================
 message SysUser {
   int64 ID = 1;

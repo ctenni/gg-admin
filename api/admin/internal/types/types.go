@@ -218,6 +218,60 @@ type SysRoleMenu struct {
 	MenuID int64 `json:"menuId"`
 }
 
+type SysTenant struct {
+	ID       int64      `json:"id"`
+	Name     string     `json:"name"`
+	SysRoles []*SysRole `json:"sysRoles"`
+}
+
+type SysTenantCreateReq struct {
+	Name string `json:"name"`
+}
+
+type SysTenantCreateResp struct {
+}
+
+type SysTenantDeleteReq struct {
+	IDs []int64 `json:"ids"`
+}
+
+type SysTenantDeleteResp struct {
+}
+
+type SysTenantGetReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysTenantGetResp struct {
+	SysTenant
+}
+
+type SysTenantListReq struct {
+}
+
+type SysTenantListResp struct {
+	List []*SysTenant `json:"list"`
+}
+
+type SysTenantPageReq struct {
+	PageNum  int    `json:"pageNum"`
+	PageSize int    `json:"pageSize"`
+	Name     string `json:"name"`
+}
+
+type SysTenantPageResp struct {
+	List  []*SysTenant `json:"list"`
+	Total int64        `json:"total"`
+}
+
+type SysTenantUpdateReq struct {
+	ID   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type SysTenantUpdateResp struct {
+}
+
 type SysUser struct {
 	ID           int64       `json:"id"`
 	Mobile       string      `json:"mobile"`
@@ -234,8 +288,11 @@ type SysUser struct {
 	LoginBrowser string      `json:"loginBrowser"`
 	CreatedBy    string      `json:"createdBy"`
 	UpdatedBy    string      `json:"updatedBy"`
-	IsDeleted    int64       `json:"isDeleted"`
+	TenantID     int64       `json:"tenantId" gorm:"comment:用户所属租户id"`
+	RoleID       int64       `json:"roleID"`
 	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
+	SysTenant    SysTenant   `json:"sysTenant"`
+	SysRole      SysRole     `json:"sysRole"`
 	SysRoles     []SysRole   `json:"sysRoles"`
 }
 
@@ -269,20 +326,6 @@ type SysUserListReq struct {
 type SysUserListResp struct {
 	List  []SysUser `json:"list"`
 	Total int64     `json:"total"`
-}
-
-type SysUserTenant struct {
-	ID       int64 `json:"id"`
-	UserID   int64 `json:"userId"`
-	TenantId int64 `json:"tenantId"`
-}
-
-type SysUserTenantGetByUserIDReq struct {
-	UserID int64 `json:"userId"`
-}
-
-type SysUserTenantGetByUserIDResp struct {
-	SysUserTenant SysUserTenant `json:"sysUserTenant"`
 }
 
 type SysuserCreateReq struct {

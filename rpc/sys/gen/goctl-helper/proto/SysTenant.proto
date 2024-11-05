@@ -6,44 +6,38 @@ option go_package = "./proto";
 
 // 添加租户
 message AddSysTenantReq {
-  int64 id = 1; //主键ID
-  string created_at = 2; //created_at
-  string deleted_at = 4; //deleted_at
-  string name = 5; //租户名称
-  string code = 6; //租户代码
-  int64 area_id = 7; //地区id
-  string addr = 8; //地址
+    int64 id = 1; //主键ID
+    string created_at = 2; //created_at
+    string deleted_at = 4; //deleted_at
+    string name = 5; //租户名称
 }
 
 message AddSysTenantResp {
-  int32 code = 1;
-  string message = 2;
+    int32 code = 1;
+    string message = 2;
 }
 
 // 删除租户
 message DeleteSysTenantReq {
-  repeated int64 ids = 1;
+    repeated int64 ids = 1;
 }
 
 message DeleteSysTenantResp {
-  int32 code = 1;
-  string message = 2;
+    int32 code = 1;
+    string message = 2;
 }
 
 // 更新租户
 message UpdateSysTenantReq {
-  int64 id = 1; //主键ID
-  string updated_at = 3; //updated_at
-  string deleted_at = 4; //deleted_at
-  string name = 5; //租户名称
-  string code = 6; //租户代码
-  int64 area_id = 7; //地区id
-  string addr = 8; //地址
+    int64 id = 1; //主键ID
+    string updated_at = 3; //updated_at
+    string deleted_at = 4; //deleted_at
+    string name = 5; //租户名称
 }
 
 message UpdateSysTenantResp {
-  int32 code = 1;
-  string message = 2;
+    int32 code = 1;
+    string message = 2;
 }
 
 // 更新租户状态
@@ -52,94 +46,79 @@ message UpdateSysTenantStatusReq {
 }
 
 message UpdateSysTenantStatusResp {
-  int32 code = 1;
-  string message = 2;
+    int32 code = 1;
+    string message = 2;
 }
 
 // 查询租户详情
 message QuerySysTenantDetailReq {
-  int64 id = 1;
+    int64 id = 1;
 }
 
 message QuerySysTenantDetailResp {
-  int64 id = 1; //主键ID
-  string created_at = 2; //created_at
-  string updated_at = 3; //updated_at
-  string deleted_at = 4; //deleted_at
-  string name = 5; //租户名称
-  string code = 6; //租户代码
-  int64 area_id = 7; //地区id
-  string addr = 8; //地址
+    int64 id = 1; //主键ID
+    string created_at = 2; //created_at
+    string updated_at = 3; //updated_at
+    string deleted_at = 4; //deleted_at
+    string name = 5; //租户名称
 }
 
 // 分页查询租户列表
 message QueryPageSysTenantListReq {
-  int64 id = 1; //主键ID
-  string deleted_at = 2; //deleted_at
-  string name = 3; //租户名称
-  string code = 4; //租户代码
-  int64 area_id = 5; //地区id
-  string addr = 6; //地址
-  int64 page_num = 7; //第几页
-  int64 page_size = 8; //每页的数量
+    int64 id = 1; //主键ID
+    string deleted_at = 2; //deleted_at
+    string name = 3; //租户名称
+    int64 page_num = 4; //第几页
+    int64 page_size = 5; //每页的数量
 }
 
 message PageSysTenantListData {
-  int64 id = 1; //主键ID
-  string created_at = 2; //created_at
-  string updated_at = 3; //updated_at
-  string deleted_at = 4; //deleted_at
-  string name = 5; //租户名称
-  string code = 6; //租户代码
-  int64 area_id = 7; //地区id
-  string addr = 8; //地址
+    int64 id = 1; //主键ID
+    string created_at = 2; //created_at
+    string updated_at = 3; //updated_at
+    string deleted_at = 4; //deleted_at
+    string name = 5; //租户名称
 }
 
 message QueryPageSysTenantListResp {
-  int64 total = 1;
-  repeated  PageSysTenantListData list = 2;
+    int64 total = 1;
+    repeated PageSysTenantListData list = 2;
 }
 
 // 查询租户列表
 message QuerySysTenantListReq {
-  int64 id = 1; //主键ID
-  string deleted_at = 4; //deleted_at
-  string name = 5; //租户名称
-  string code = 6; //租户代码
-  int64 area_id = 7; //地区id
-  string addr = 8; //地址
+    int64 id = 1; //主键ID
+    string deleted_at = 4; //deleted_at
+    string name = 5; //租户名称
 }
 
 message SysTenantListData {
-  int64 id = 1; //主键ID
-  string created_at = 2; //created_at
-  string updated_at = 3; //updated_at
-  string deleted_at = 4; //deleted_at
-  string name = 5; //租户名称
-  string code = 6; //租户代码
-  int64 area_id = 7; //地区id
-  string addr = 8; //地址
+    int64 id = 1; //主键ID
+    string created_at = 2; //created_at
+    string updated_at = 3; //updated_at
+    string deleted_at = 4; //deleted_at
+    string name = 5; //租户名称
 }
 
 message QuerySysTenantListResp {
-  repeated  SysTenantListData list = 1;
+    repeated SysTenantListData list = 1;
 }
 
 // 租户
 service SysTenantService {
-  // 添加租户
-  rpc AddSysTenant(AddSysTenantReq) returns (AddSysTenantResp){}
-  // 删除租户
-  rpc DeleteSysTenant(DeleteSysTenantReq) returns (DeleteSysTenantResp){}
-  // 更新租户
-  rpc UpdateSysTenant(UpdateSysTenantReq) returns (UpdateSysTenantResp){}
-  // 更新租户状态
-  rpc UpdateSysTenantStatus(UpdateSysTenantStatusReq) returns (UpdateSysTenantStatusResp){}
-  // 查询租户详情
-  rpc QuerySysTenantDetail(QuerySysTenantDetailReq) returns (QuerySysTenantDetailResp){}
-  // 查询租户分页列表
-  rpc QueryPageSysTenantList(QueryPageSysTenantListReq) returns (QueryPageSysTenantListResp){}
-  // 查询租户所有列表
-  rpc QuerySysTenantList(QuerySysTenantListReq) returns (QuerySysTenantListResp){}
+    // 添加租户
+    rpc AddSysTenant (AddSysTenantReq) returns (AddSysTenantResp) {}
+    // 删除租户
+    rpc DeleteSysTenant (DeleteSysTenantReq) returns (DeleteSysTenantResp) {}
+    // 更新租户
+    rpc UpdateSysTenant (UpdateSysTenantReq) returns (UpdateSysTenantResp) {}
+    // 更新租户状态
+    rpc UpdateSysTenantStatus (UpdateSysTenantStatusReq) returns (UpdateSysTenantStatusResp) {}
+    // 查询租户详情
+    rpc QuerySysTenantDetail (QuerySysTenantDetailReq) returns (QuerySysTenantDetailResp) {}
+    // 查询租户分页列表
+    rpc QueryPageSysTenantList (QueryPageSysTenantListReq) returns (QueryPageSysTenantListResp) {}
+    // 查询租户所有列表
+    rpc QuerySysTenantList (QuerySysTenantListReq) returns (QuerySysTenantListResp) {}
 
 }

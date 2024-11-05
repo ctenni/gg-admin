@@ -9,6 +9,7 @@ import (
 	"gg-admin/rpc/sys/client/sysrolebtnservice"
 	"gg-admin/rpc/sys/client/sysrolemenuservice"
 	"gg-admin/rpc/sys/client/sysroleservice"
+	"gg-admin/rpc/sys/client/systenantservice"
 	"gg-admin/rpc/sys/client/sysuserservice"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
@@ -24,6 +25,7 @@ type ServiceContext struct {
 	CheckJwtBlack      rest.Middleware
 	UserTenant         rest.Middleware
 	OperationLog       rest.Middleware
+	SysTenantService   systenantservice.SysTenantService
 	SysUserService     sysuserservice.SysUserService
 	SysMenuService     sysmenuservice.SysMenuService
 	SysRoleService     sysroleservice.SysRoleService
@@ -43,6 +45,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		CheckJwtBlack:      middleware.NewCheckJwtBlackMiddleware(newRedis.Redis).Handle,
 		UserTenant:         middleware.NewUserTenantMiddleware(c).Handle,
 		OperationLog:       middleware.NewOperationLogMiddleware().Handle,
+		SysTenantService:   systenantservice.NewSysTenantService(sysUserClient),
 		SysUserService:     sysuserservice.NewSysUserService(sysUserClient),
 		SysMenuService:     sysmenuservice.NewSysMenuService(sysUserClient),
 		SysRoleService:     sysroleservice.NewSysRoleService(sysUserClient),
