@@ -32,7 +32,13 @@ var (
 	//biZ
 	BIZ_UPLOAD_FILE_URL_HTTP_START_ERROR = NewCustomError(101001008, "文件url格式，要以http/https开头!")
 
-	//====================user服务 102====================
+	//====================sys服务 102====================
+
+	//==========tenant 租户102000 ==========
+	TENANT_NOT_EXIST_ERROR = NewCustomError(102000001, "租户不存在")
+	TENANT_NOT_AUTH_ERROR  = NewCustomError(102000002, "租户未授权")
+	//租户下存在角色
+	TENANT_HAS_ROLE_ERROR = NewCustomError(102000003, "该租户下存在角色，请先删除角色")
 
 	//==========登录 102001==========
 

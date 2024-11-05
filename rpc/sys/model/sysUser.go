@@ -20,16 +20,20 @@ type SysUser struct {
 	LoginIp      string     `json:"loginIp" gorm:"size:64;comment:登录ip"`
 	LoginOs      string     `json:"loginOs" gorm:"size:64;comment:登录os"`
 	LoginBrowser string     `json:"loginBrowser" gorm:"size:64;comment:登录浏览器"`
-	CreatedBy    string     `json:"createdBy" gorm:"size:50;comment:创建者"`
-	UpdatedBy    string     `json:"updatedBy" gorm:"size:50;comment:更新者"`
-	IsDeleted    int64      `json:"isDeleted" gorm:"column:is_deleted;not null;comment:是否删除 1：是 2：否  " json:"is_deleted"` // 是否删除  2：否  1：是
-	TenantID     int64      `json:"tenantId" gorm:"column:tenant_id;comment:用户所属租户id"`
-	RoleID       int64      `json:"RoleID" gorm:"column:role_id;comment:当前角色ID,考虑用户多角色时切换的逻辑。目前多租户1个用户控制只有一1个角色，此字目前不用！"`
+
+	CreatedBy string `json:"createdBy" gorm:"size:50;comment:创建者"`
+	UpdatedBy string `json:"updatedBy" gorm:"size:50;comment:更新者"`
+	//IsDeleted    int64      `json:"isDeleted" gorm:"column:is_deleted;not null;comment:是否删除 1：是 2：否  " json:"is_deleted"` // 是否删除  2：否  1：是
+
+	TenantID int64 `json:"tenantId" gorm:"comment:用户所属租户id"`
+	RoleID   int64 `json:"RoleID" gorm:"column:role_id;comment:当前角色ID"`
 
 	//SysUserInfo SysUserInfo `json:"sysUserInfo" gorm:"-;foreignKey:UserID;references:ID;comment:用户信息"`
-	SysUserInfo   *SysUserInfo    `json:"sysUserInfo" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户信息"`
-	SysRoles      []*SysRole      `json:"sysRoles" gorm:"-:migration;many2many:sys_user_role;foreignKey:ID;joinForeignKey:UserID;References:ID;JoinReferences:RoleID;comment:用户角色列表"`
-	SysTenant     *SysTenant      `json:"sysTenant" gorm:"-:migration;foreignKey:ID;References:TenantID;comment:用户所属租户"`
+	SysUserInfo *SysUserInfo `json:"sysUserInfo" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户信息"`
+	SysTenant   *SysTenant   `json:"sysTenant" gorm:"-:migration;foreignKey:ID;References:TenantID;comment:用户所属租户"`
+	SysRole     *SysRole     `json:"sysRole" gorm:"-:migration;foreignKey:ID;references:RoleID;comment:角色"`
+
+	SysRoles      []*SysRole      `json:"sysRoles" gorm:"-:migration;many2many:sys_user_role;foreignKey:ID;joinForeignKey:UserID;References:ID;JoinReferences:RoleID;comment:用户分配角色列表"`
 	SysUserTokens []*SysUserToken `json:"sysUserTokens" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户token列表"`
 }
 

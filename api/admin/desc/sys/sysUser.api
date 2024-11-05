@@ -14,15 +14,26 @@ type (
         Status int64 `json:"status"`
         DeptID int64 `json:"deptID"`
         Remark string `json:"remark"`
+
         LoginTime string `json:"loginTime"`
         LoginIp string `json:"loginIp"`
         LoginOs string `json:"loginOs"`
         LoginBrowser string `json:"loginBrowser"`
+
         CreatedBy string `json:"createdBy"`
         UpdatedBy string `json:"updatedBy"`
-        IsDeleted int64 `json:"isDeleted"`
+    //	TenantID int64 `json:"tenantId" gorm:"comment:用户所属租户id"`
+    //	RoleID   int64 `json:"RoleID" gorm:"column:role_id;comment:当前角色ID"`
+    //
+        TenantID int64 `json:"tenantId" gorm:"comment:用户所属租户id"`
+        RoleID int64 `json:"roleID"`
+
         SysUserInfo SysUserInfo `json:"sysUserInfo"`
+        SysTenant SysTenant `json:"sysTenant"`
+        SysRole SysRole `json:"sysRole"`
+
         SysRoles []SysRole `json:"sysRoles"`
+//        SysUserTokens []SysUserToken `json:"sysUserTokens"`
     }
     SysUserInfo {
         UserID int64 `json:"userId"`

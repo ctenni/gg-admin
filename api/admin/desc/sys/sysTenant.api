@@ -1,0 +1,77 @@
+//	Name     string     `json:"name" gorm:"type:varchar(255);not null;comment:租户名称;"`
+    //	Code     string     `json:"code" gorm:"type:varchar(255);not null;unique;comment:租户代码;"`
+    //	SysRoles []*SysRole `json:"sysRoles" gorm:"-:migration;foreignKey:TenantID;references:ID;"`
+//
+type (
+    SysTenant {
+        ID int64 `json:"id"`
+        Name string `json:"name"`
+        SysRoles []*SysRole `json:"sysRoles"`
+    }
+    SysTenantCreateReq {
+        Name string `json:"name"`
+    }
+    SysTenantCreateResp{
+    }
+    SysTenantUpdateReq {
+        ID int64 `json:"id"`
+        Name string `json:"name"`
+    }
+    SysTenantUpdateResp{
+    }
+    SysTenantDeleteReq {
+        IDs []int64 `json:"ids"`
+    }
+    SysTenantDeleteResp{
+    }
+    SysTenantGetReq {
+        ID int64 `json:"id"`
+    }
+    SysTenantGetResp {
+        SysTenant
+    }
+    SysTenantPageReq{
+        PageNum int `json:"pageNum"`
+        PageSize int `json:"pageSize"`
+        Name string `json:"name"`
+    }
+    SysTenantPageResp {
+        List []*SysTenant `json:"list"`
+        Total int64 `json:"total"`
+    }
+    SysTenantListReq{
+    }
+    SysTenantListResp {
+        List []*SysTenant `json:"list"`
+    }
+)
+@server(
+    prefix: /admin-api/sys/tenant
+    group: sys/tenant
+    jwt: Auth
+)
+service admin-api {
+    @doc "租户新增"
+    @handler Create
+    post /create (SysTenantCreateReq) returns (SysTenantCreateResp);
+
+    @doc "租户更新"
+    @handler Update
+    post /update (SysTenantUpdateReq) returns (SysTenantUpdateResp);
+
+    @doc "租户删除"
+    @handler Delete
+    post /delete (SysTenantDeleteReq) returns (SysTenantDeleteResp);
+
+    @doc "租户详情"
+    @handler Get
+    post /get (SysTenantGetReq) returns (SysTenantGetResp);
+
+    @doc "租户分页"
+    @handler Page
+    post /page (SysTenantPageReq) returns (SysTenantPageResp);
+
+    @doc "租户列表"
+    @handler List
+    post /list (SysTenantListReq) returns (SysTenantListResp);
+}
