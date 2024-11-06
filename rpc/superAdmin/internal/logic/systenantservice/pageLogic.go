@@ -28,9 +28,11 @@ func NewPageLogic(ctx context.Context, svcCtx *svc.ServiceContext) *PageLogic {
 
 // 分页
 func (l *PageLogic) Page(in *superAdminclient.SysTenantPageReq) (resp *superAdminclient.SysTenantPageResp, err error) {
-	resp = &superAdminclient.SysTenantPageResp{}
+	resp = &superAdminclient.SysTenantPageResp{
+		List: make([]*superAdminclient.SysTenant, 0),
+	}
 	qm := query.SysTenant
-	list, count, err := qm.Where(qm.Name.Like("%"+in.Name+"%")).FindByPage(int((in.PageNum-1)*in.PageSize), int(in.PageSize))
+	list, count, err := qm.Where(qm.Name.Like("%"+in.Name+"%")).Order(qm.CreatedAt.Desc()).FindByPage(int((in.PageNum-1)*in.PageSize), int(in.PageSize))
 	if err != nil {
 		l.Logger.Errorf("ListLogic List,查询租户列表失败:in:%+v ERR:%v", in, err)
 		err = errorx.DB_OPERATE_R_ERROR

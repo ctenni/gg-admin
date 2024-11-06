@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="rpc/superAdmin/gen" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="gg-admin" />
+    <working_directory value="$PROJECT_DIR$/rpc/superAdmin" />
+    <kind value="PACKAGE" />
+    <package value="gg-admin/rpc/superAdmin/gen" />
+    <directory value="$PROJECT_DIR$" />
+    <filePath value="$PROJECT_DIR$/rpc/superAdmin/gen/generator.go" />
+    <method v="2" />
+  </configuration>
+</component>
