@@ -5,6 +5,7 @@ import (
 	"gg-admin/common/errorx"
 	"gg-admin/rpc/superAdmin/gen/query"
 	"github.com/jinzhu/copier"
+	"gorm.io/gorm"
 
 	"gg-admin/rpc/superAdmin/internal/svc"
 	"gg-admin/rpc/superAdmin/pb/superAdminclient"
@@ -28,10 +29,15 @@ func NewGetLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetLogic {
 
 // 查
 func (l *GetLogic) Get(in *superAdminclient.SysTenantGetReq) (resp *superAdminclient.SysTenantGetResp, err error) {
-	resp = &superAdminclient.SysTenantGetResp{}
+	resp = &superAdminclient.SysTenantGetResp{
+		SysTenant: &superAdminclient.SysTenant{},
+	}
 	qm := query.SysTenant
 	sysTenant, err := qm.Where(qm.ID.Eq(in.ID)).First()
 	if err != nil {
+		if err == gorm.ErrRecordNotFound {
+			return
+		}
 		l.Logger.Errorf("GetLogin Get in:%+v err:%v", in, err)
 		err = errorx.DB_OPERATE_R_ERROR
 		return

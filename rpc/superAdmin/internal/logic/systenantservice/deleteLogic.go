@@ -7,7 +7,6 @@ import (
 	"gg-admin/rpc/superAdmin/internal/svc"
 	"gg-admin/rpc/superAdmin/pb/superAdminclient"
 	"gg-admin/rpc/sys/pb/sysclient"
-
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
@@ -32,7 +31,7 @@ func (l *DeleteLogic) Delete(in *superAdminclient.SysTenantDeleteReq) (resp *sup
 
 	//如果租户下存在角色，则不允许删除
 	sysTenants, err := qm.Where(qm.ID.In(in.IDs...)).Find()
-	if err != nil {
+	if err != nil || len(sysTenants) == 0 {
 		l.Logger.Errorf("DeleteLogic Delete,获取租户失败: ERR:%v", err)
 		err = errorx.DB_OPERATE_R_ERROR
 		return
@@ -47,7 +46,7 @@ func (l *DeleteLogic) Delete(in *superAdminclient.SysTenantDeleteReq) (resp *sup
 		}
 		if gResp.List != nil && len(gResp.List) > 0 {
 			l.Logger.Errorf("DeleteLogic Delete,租户下存在角色,ID:%v", sysTenant.ID)
-			err = errorx.NewCustomError(errorx.TENANT_HAS_ROLE_ERROR.Code, errorx.TENANT_HAS_ROLE_ERROR.Msg+"-"+sysTenant.Name)
+			err = errorx.NewCustomError(errorx.TENANT_HAS_ROLE_ERROR.Code, sysTenant.Name+" "+errorx.TENANT_HAS_ROLE_ERROR.Msg+"《"+gResp.List[0].Name+"》")
 			return
 		}
 	}
