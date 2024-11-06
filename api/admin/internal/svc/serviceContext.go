@@ -5,6 +5,7 @@ import (
 	"gg-admin/api/admin/internal/middleware"
 	"gg-admin/common/errorx"
 	"gg-admin/common/jwtTool"
+	"gg-admin/rpc/superAdmin/client/sysapiservice"
 	"gg-admin/rpc/superAdmin/client/sysmenuservice"
 	"gg-admin/rpc/superAdmin/client/systenantservice"
 	"gg-admin/rpc/sys/client/sysrolebtnservice"
@@ -18,9 +19,10 @@ import (
 )
 
 type ServiceContext struct {
-	Config        config.Config
-	CustomRedis   *CustomRedis
-	UserJwtInfo   *jwtTool.UserJwtInfo
+	Config      config.Config
+	CustomRedis *CustomRedis
+	UserJwtInfo *jwtTool.UserJwtInfo
+
 	CheckRBAC     rest.Middleware
 	CheckJwtBlack rest.Middleware
 	UserTenant    rest.Middleware
@@ -29,6 +31,7 @@ type ServiceContext struct {
 	//超管独用
 	SysTenantService systenantservice.SysTenantService
 	SysMenuService   sysmenuservice.SysMenuService
+	SysApiService    sysapiservice.SysApiService
 
 	SysUserService     sysuserservice.SysUserService
 	SysRoleService     sysroleservice.SysRoleService
@@ -55,6 +58,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		//超管独用
 		SysTenantService: systenantservice.NewSysTenantService(superAdminRpcClient),
 		SysMenuService:   sysmenuservice.NewSysMenuService(superAdminRpcClient),
+		SysApiService:    sysapiservice.NewSysApiService(superAdminRpcClient),
 
 		SysUserService:     sysuserservice.NewSysUserService(sysUserClient),
 		SysRoleService:     sysroleservice.NewSysRoleService(sysUserClient),

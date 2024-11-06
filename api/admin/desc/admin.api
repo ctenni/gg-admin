@@ -11,7 +11,7 @@ info (
 
 import (
 	//超管独有api
-	"sys/superAdmin.api"
+	"superAdmin/superAdmin.api"
 	"sys/sysUser.api"
 	"sys/sysRole.api"
 	"sys/SysRoleBtn.api"

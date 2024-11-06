@@ -4,6 +4,7 @@ package handler
 import (
 	"net/http"
 
+	superAdminapi "gg-admin/api/admin/internal/handler/superAdmin/api"
 	superAdminmenu "gg-admin/api/admin/internal/handler/superAdmin/menu"
 	superAdmintenant "gg-admin/api/admin/internal/handler/superAdmin/tenant"
 	sysrole "gg-admin/api/admin/internal/handler/sys/role"
@@ -16,6 +17,61 @@ import (
 )
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
+	server.AddRoutes(
+		[]rest.Route{
+			{
+				// api创建
+				Method:  http.MethodPost,
+				Path:    "/create",
+				Handler: superAdminapi.CreateHandler(serverCtx),
+			},
+			{
+				// api父级创建
+				Method:  http.MethodPost,
+				Path:    "/createParent",
+				Handler: superAdminapi.CreateParentHandler(serverCtx),
+			},
+			{
+				// api删除
+				Method:  http.MethodPost,
+				Path:    "/delete",
+				Handler: superAdminapi.DeleteHandler(serverCtx),
+			},
+			{
+				// api获取
+				Method:  http.MethodPost,
+				Path:    "/get",
+				Handler: superAdminapi.GetHandler(serverCtx),
+			},
+			{
+				// api列表
+				Method:  http.MethodPost,
+				Path:    "/list",
+				Handler: superAdminapi.ListHandler(serverCtx),
+			},
+			{
+				// api父级列表获取
+				Method:  http.MethodPost,
+				Path:    "/listParent",
+				Handler: superAdminapi.ListParentHandler(serverCtx),
+			},
+			{
+				// api分页列表
+				Method:  http.MethodPost,
+				Path:    "/page",
+				Handler: superAdminapi.PageHandler(serverCtx),
+			},
+			{
+				// api修改
+				Method:  http.MethodPost,
+				Path:    "/update",
+				Handler: superAdminapi.UpdateHandler(serverCtx),
+			},
+		},
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
+		rest.WithPrefix("/admin-api/superAdmin/api"),
+	)
+
 	server.AddRoutes(
 		[]rest.Route{
 			{

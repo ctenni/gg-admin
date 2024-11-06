@@ -171,6 +171,91 @@ type SetSysRoleMenuReq struct {
 type SetSysRoleMenuResp struct {
 }
 
+type SysApi struct {
+	ID       int64  `json:"id"`
+	ParentID int64  `json:"parentId"`
+	Name     string `json:"name"`
+	Path     string `json:"path,options=POST|GET|DELETE|PUT"`
+	Desc     string `json:"desc"`
+	Method   string `json:"method"`
+}
+
+type SysApiCreatReq struct {
+	ParentID int64  `json:"parentId"`
+	Name     string `json:"name"`
+	Path     string `json:"path"`
+	Desc     string `json:"desc"`
+	Method   string `json:"method,options=POST|GET|DELETE|PUT"`
+}
+
+type SysApiCreateParentReq struct {
+	ParentID int64  `json:"parentId,options=0"`
+	Name     string `json:"name"`
+}
+
+type SysApiCreateParentResp struct {
+	ID   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type SysApiCreateResp struct {
+	ID uint `json:"id"`
+}
+
+type SysApiDeleteReq struct {
+	IDs []int64 `json:"ids"`
+}
+
+type SysApiDeleteResp struct {
+}
+
+type SysApiGetReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysApiGetResp struct {
+	SysApi SysApi `json:"sysApi"`
+}
+
+type SysApiListParentReq struct {
+}
+
+type SysApiListParentResp struct {
+	List []SysApi `json:"list"`
+}
+
+type SysApiListReq struct {
+}
+
+type SysApiListResp struct {
+	List []SysApi `json:"list"`
+}
+
+type SysApiPageReq struct {
+	PageNum  int    `json:"pageNum"`
+	PageSize int    `json:"pageSize"`
+	Desc     string `json:"desc"`
+	Path     string `json:"path"`
+	Method   string `json:"method,options=POST|GET|DELETE|PUT"`
+}
+
+type SysApiPageResp struct {
+	List  []SysApi `json:"list"`
+	Total int64    `json:"total"`
+}
+
+type SysApiUpdateReq struct {
+	ID       int64  `json:"id"`
+	ParentID int64  `json:"parentId"`
+	Name     string `json:"name"`
+	Path     string `json:"path"`
+	Desc     string `json:"desc"`
+	Method   string `json:"method,options=POST|GET|DELETE|PUT"`
+}
+
+type SysApiUpdateResp struct {
+}
+
 type SysMenu struct {
 	ID          int64        `json:"id"`
 	MenuLevel   int64        `json:"menuLevel"` // 菜单层级

@@ -1,0 +1,117 @@
+/**
+	ParentID int64  `json:"parentId" gorm:"default:0;comment:父ID"`
+	Name     string `json:"name" gorm:"size:500;comment:api父级名称"`
+	Path     string `json:"path" gorm:"size:500;comment:api路径"`
+	Desc     string `json:"desc" gorm:"size:500;comment:api描述"`
+	Method   string `json:"method" gorm:"size:255;default:POST;comment:方法"`
+*/
+type (
+    SysApi {
+        ID int64 `json:"id"`
+        ParentID int64  `json:"parentId"`
+        Name string `json:"name"`
+        Path string `json:"path,options=POST|GET|DELETE|PUT"`
+        Desc string `json:"desc"`
+        Method string `json:"method"`
+    }
+    SysApiCreateParentReq{
+        ParentID int64  `json:"parentId,options=0"`
+        Name string `json:"name"`
+    }
+    SysApiCreateParentResp{
+        ID int64 `json:"id"`
+        Name string `json:"name"`
+    }
+    SysApiListParentReq{
+
+    }
+    SysApiListParentResp{
+        List []SysApi `json:"list"`
+    }
+    SysApiCreatReq {
+        ParentID int64  `json:"parentId"`
+        Name string `json:"name"`
+        Path string `json:"path"`
+        Desc string `json:"desc"`
+        Method string `json:"method,options=POST|GET|DELETE|PUT"`
+    }
+    SysApiCreateResp{
+        ID uint `json:"id"`
+    }
+    SysApiDeleteReq {
+        IDs []int64 `json:"ids"`
+    }
+    SysApiDeleteResp{
+    }
+
+    SysApiUpdateReq {
+        ID int64 `json:"id"`
+        ParentID int64  `json:"parentId"`
+        Name string `json:"name"`
+        Path string `json:"path"`
+        Desc string `json:"desc"`
+        Method string `json:"method,options=POST|GET|DELETE|PUT"`
+    }
+    SysApiUpdateResp{
+    }
+    SysApiGetReq{
+        ID int64 `json:"id"`
+    }
+    SysApiGetResp{
+        SysApi SysApi `json:"sysApi"`
+    }
+    SysApiPageReq{
+        PageNum int `json:"pageNum"`
+        PageSize int `json:"pageSize"`
+        Desc string `json:"desc"`
+        Path string `json:"path"`
+        Method string `json:"method,options=POST|GET|DELETE|PUT"`
+    }
+    SysApiPageResp{
+        List []SysApi `json:"list"`
+        Total int64 `json:"total"`
+    }
+    SysApiListReq{
+    }
+    SysApiListResp{
+        List []SysApi `json:"list"`
+    }
+)
+@server (
+    prefix: /admin-api/superAdmin/api
+    group: superAdmin/api
+    jwt: Auth
+)
+service admin-api{
+    @doc "api父级创建"
+    @handler CreateParent
+    post /createParent (SysApiCreateParentReq) returns  (SysApiCreateParentResp)
+
+    @doc "api父级列表获取"
+    @handler ListParent
+    post /listParent (SysApiListParentReq) returns (SysApiListParentResp)
+
+    @doc "api创建"
+    @handler Create
+    post /create (SysApiCreatReq) returns  (SysApiCreateResp)
+
+    @doc "api删除"
+    @handler Delete
+    post /delete (SysApiDeleteReq) returns  (SysApiDeleteResp)
+
+    @doc "api修改"
+    @handler Update
+    post /update (SysApiUpdateReq) returns  (SysApiUpdateResp)
+
+    @doc "api获取"
+    @handler Get
+    post /get (SysApiGetReq) returns  (SysApiGetResp)
+
+    @doc "api分页列表"
+    @handler Page
+    post /page (SysApiPageReq) returns  (SysApiPageResp)
+
+    @doc "api列表"
+    @handler List
+    post /list (SysApiListReq) returns  (SysApiListResp)
+}

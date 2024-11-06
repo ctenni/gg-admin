@@ -6,6 +6,7 @@ import (
 	"gg-admin/common/interceptor/rpcserver"
 
 	"gg-admin/rpc/superAdmin/internal/config"
+	sysapiserviceServer "gg-admin/rpc/superAdmin/internal/server/sysapiservice"
 	sysmenuserviceServer "gg-admin/rpc/superAdmin/internal/server/sysmenuservice"
 	systenantserviceServer "gg-admin/rpc/superAdmin/internal/server/systenantservice"
 	"gg-admin/rpc/superAdmin/internal/svc"
@@ -30,6 +31,7 @@ func main() {
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
 		superAdminclient.RegisterSysTenantServiceServer(grpcServer, systenantserviceServer.NewSysTenantServiceServer(ctx))
 		superAdminclient.RegisterSysMenuServiceServer(grpcServer, sysmenuserviceServer.NewSysMenuServiceServer(ctx))
+		superAdminclient.RegisterSysApiServiceServer(grpcServer, sysapiserviceServer.NewSysApiServiceServer(ctx))
 
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
 			reflection.Register(grpcServer)

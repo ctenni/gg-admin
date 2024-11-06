@@ -51,6 +51,7 @@ func generateFromStruct(g *gen.Generator) {
 		model.SysMenu{},
 		model.SysMenuBtn{},
 		model.SysTenant{},
+		model.SysApi{},
 	)
 
 	//SysMenu

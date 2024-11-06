@@ -1,7 +1,7 @@
 package model
 
 type SysMenu struct {
-	GGABaseModel
+	BaseModel
 	MenuLevel   int64  `json:"menuLevel" gorm:"comment:菜单层级"`
 	ParentID    int64  `json:"parentId" gorm:"comment:父菜单ID"`
 	Path        string `json:"path" gorm:"size:191;comment:路由path"`
@@ -23,7 +23,7 @@ type Meta struct {
 	CloseTab    int64  `json:"closeTab" gorm:"size:1;comment:附加属性，1是 2否"`
 }
 
-func (SysMenu) TableName() string {
+func (s SysMenu) TableName() string {
 	return "sys_menu"
 }
 func (s SysMenu) TableComment() string {
