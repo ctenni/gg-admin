@@ -1,7 +1,7 @@
 package model
 
 type SysTenant struct {
-	GGABaseModel
+	BaseModel
 	Name string `json:"name" gorm:"type:varchar(255);not null;comment:租户名称;"`
 }
 

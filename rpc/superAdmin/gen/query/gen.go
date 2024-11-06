@@ -17,6 +17,7 @@ import (
 
 var (
 	Q          = new(Query)
+	SysApi     *sysApi
 	SysMenu    *sysMenu
 	SysMenuBtn *sysMenuBtn
 	SysTenant  *sysTenant
@@ -24,6 +25,7 @@ var (
 
 func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 	*Q = *Use(db, opts...)
+	SysApi = &Q.SysApi
 	SysMenu = &Q.SysMenu
 	SysMenuBtn = &Q.SysMenuBtn
 	SysTenant = &Q.SysTenant
@@ -32,6 +34,7 @@ func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 	return &Query{
 		db:         db,
+		SysApi:     newSysApi(db, opts...),
 		SysMenu:    newSysMenu(db, opts...),
 		SysMenuBtn: newSysMenuBtn(db, opts...),
 		SysTenant:  newSysTenant(db, opts...),
@@ -41,6 +44,7 @@ func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 type Query struct {
 	db *gorm.DB
 
+	SysApi     sysApi
 	SysMenu    sysMenu
 	SysMenuBtn sysMenuBtn
 	SysTenant  sysTenant
@@ -51,6 +55,7 @@ func (q *Query) Available() bool { return q.db != nil }
 func (q *Query) clone(db *gorm.DB) *Query {
 	return &Query{
 		db:         db,
+		SysApi:     q.SysApi.clone(db),
 		SysMenu:    q.SysMenu.clone(db),
 		SysMenuBtn: q.SysMenuBtn.clone(db),
 		SysTenant:  q.SysTenant.clone(db),
@@ -68,6 +73,7 @@ func (q *Query) WriteDB() *Query {
 func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 	return &Query{
 		db:         db,
+		SysApi:     q.SysApi.replaceDB(db),
 		SysMenu:    q.SysMenu.replaceDB(db),
 		SysMenuBtn: q.SysMenuBtn.replaceDB(db),
 		SysTenant:  q.SysTenant.replaceDB(db),
@@ -75,6 +81,7 @@ func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 }
 
 type queryCtx struct {
+	SysApi     ISysApiDo
 	SysMenu    ISysMenuDo
 	SysMenuBtn ISysMenuBtnDo
 	SysTenant  ISysTenantDo
@@ -82,6 +89,7 @@ type queryCtx struct {
 
 func (q *Query) WithContext(ctx context.Context) *queryCtx {
 	return &queryCtx{
+		SysApi:     q.SysApi.WithContext(ctx),
 		SysMenu:    q.SysMenu.WithContext(ctx),
 		SysMenuBtn: q.SysMenuBtn.WithContext(ctx),
 		SysTenant:  q.SysTenant.WithContext(ctx),

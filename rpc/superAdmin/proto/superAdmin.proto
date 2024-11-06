@@ -200,3 +200,156 @@ service SysMenuService {
   // 获取菜单
   rpc GetMenu(GetMenuReq) returns (GetMenuResp);
 }
+
+
+//=========================================== SysApi ============================================
+/**
+    SysApi {
+        ID int64 `json:"id"`
+        ParentID int64  `json:"parentId"`
+        Name string `json:"name"`
+        Path string `json:"path"`
+        Desc string `json:"desc"`
+        Method string `json:"method"`
+    }
+    SysApiListParentReq{
+
+    }
+    SysApiListParentResp{
+        List []SysApi `json:"list"`
+    }
+    SysApiCreatReq {
+        ParentID int64  `json:"parentId"`
+        Name string `json:"name"`
+        Path string `json:"path"`
+        Desc string `json:"desc"`
+        Method string `json:"method"`
+    }
+    SysApiCreateResp{
+        ID uint `json:"id"`
+    }
+    SysApiDeleteReq {
+        ID int64 `json:"id"`
+    }
+    SysApiDeleteResp{
+    }
+
+    SysApiUpdateReq {
+        ID int64 `json:"id"`
+        ParentID int64  `json:"parentId"`
+        Name string `json:"name"`
+        Path string `json:"path"`
+        Desc string `json:"desc"`
+        Method string `json:"method"`
+    }
+    SysApiUpdateResp{
+    }
+    SysApiGetReq{
+        ID int64 `json:"id"`
+    }
+    SysApiGetResp{
+        SysApi SysApi `json:"sysApi"`
+    }
+    SysApiPageReq{
+        PageNum int `json:"pageNum"`
+        PageSize int `json:"pageSize"`
+        Desc string `json:"desc"`
+        Path string `json:"path"`
+    }
+    SysApiPageResp{
+        List []SysApi `json:"list"`
+        Total int64 `json:"total"`
+    }
+    SysApiListReq{
+    }
+    SysApiListResp{
+        List []SysApi `json:"list"`
+    }
+ */
+
+message SysApi {
+  int64 ID = 1;
+  int64 ParentID = 2;
+  string Name = 3;
+  string Path = 4;
+  string Desc = 5;
+  string Method = 6;
+}
+message SysApiCreateParentReq{
+  int64 ParentID = 1;
+  string Name = 2;
+}
+message SysApiCreateParentResp{
+  int64 ID = 1;
+  string Name = 2;
+}
+message SysApiListParentReq{
+}
+message SysApiListParentResp{
+  repeated SysApi List = 1;
+}
+message SysApiCreatReq {
+  int64 ParentID = 1;
+  string Name = 2;
+  string Path = 3;
+  string Desc = 4;
+  string Method = 5;
+}
+message SysApiCreateResp{
+  int64 ID = 1;
+}
+message SysApiDeleteReq {
+  repeated int64 IDs = 1;
+}
+message SysApiDeleteResp{
+}
+message SysApiUpdateReq {
+  int64 ID = 1;
+  int64 ParentID = 2;
+  string Name = 3;
+  string Path = 4;
+  string Desc = 5;
+  string Method = 6;
+}
+message SysApiUpdateResp{
+}
+message SysApiGetReq {
+  int64 ID = 1;
+}
+message SysApiGetResp {
+  SysApi SysApi = 1;
+}
+message SysApiPageReq{
+  int64 PageNum = 1;
+  int64 PageSize = 2;
+  string Desc = 3;
+  string Path = 4;
+  string Method = 5;
+}
+message SysApiPageResp {
+  repeated SysApi List = 1;
+  int64 Total = 2;
+}
+message SysApiListReq{
+}
+message SysApiListResp {
+  repeated SysApi List = 1;
+}
+service SysApiService {
+  //新增api父级
+  rpc CreateParent(SysApiCreateParentReq) returns (SysApiCreateParentResp);
+  // 获取api父级列表
+  rpc ListParent(SysApiListParentReq) returns (SysApiListParentResp);
+  // 新增api
+  rpc Create(SysApiCreatReq) returns (SysApiCreateResp);
+  // 删除api
+  rpc Delete(SysApiDeleteReq) returns (SysApiDeleteResp);
+  // 更新api
+  rpc Update(SysApiUpdateReq) returns (SysApiUpdateResp);
+  // 获取api
+  rpc Get(SysApiGetReq) returns (SysApiGetResp);
+  // 分页api
+  rpc Page(SysApiPageReq) returns (SysApiPageResp);
+  // 列表api
+  rpc List(SysApiListReq) returns (SysApiListResp);
+}

@@ -1,7 +1,7 @@
 package model
 
 type SysUserInfo struct {
-	GGABaseModel
+	BaseModel
 	UserID            int64  `json:"userId" gorm:"comment:userID"`
 	Nickname          string `json:"nickname" gorm:"comment:用户昵称"`                                                                         // 用户昵称
 	MobileCountryCode string `json:"mobileCountryCode"  gorm:"size:255;default:86;comment:手机号国家代码"`                                        // 手机号国家代码

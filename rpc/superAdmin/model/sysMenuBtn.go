@@ -1,7 +1,7 @@
 package model
 
 type SysMenuBtn struct {
-	GGABaseModel
+	BaseModel
 	Name   string `json:"name" gorm:"size:191;comment:按钮名称"`
 	Desc   string `json:"desc" gorm:"size:191;comment:按钮描述"`
 	Type   int64  `json:"type" gorm:"size:1;default:1;comment:按钮类型 1 按钮"`

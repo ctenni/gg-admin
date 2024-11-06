@@ -51,15 +51,18 @@ func init_table_gorm(db *gorm.DB) {
 	//同步表结构
 
 	db.AutoMigrate(&SysTenant{})
-	m4 := new(SysTenant)
-	db.Exec(m4.TableComment())
+	m1 := new(SysTenant)
+	db.Exec(m1.TableComment())
 
 	db.AutoMigrate(&SysMenu{})
-	m5 := new(SysMenu)
-	db.Exec(m5.TableComment())
+	m2 := new(SysMenu)
+	db.Exec(m2.TableComment())
 
 	db.AutoMigrate(&SysMenuBtn{})
-	m6 := new(SysMenuBtn)
-	db.Exec(m6.TableComment())
+	m3 := new(SysMenuBtn)
+	db.Exec(m3.TableComment())
 
+	db.AutoMigrate(&SysApi{})
+	m4 := new(SysApi)
+	db.Exec(m4.TableComment())
 }
