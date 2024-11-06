@@ -177,39 +177,7 @@ type ISysMenuBtnDo interface {
 	UnderlyingDB() *gorm.DB
 	schema.Tabler
 
-	GetByID(id int64) (result model.SysMenuBtn, err error)
-	DeleteRealByID(id int64) (err error)
 	DeleteRealMenuIDNoExist() (err error)
-}
-
-// select * from @@table where id = @id
-func (s sysMenuBtnDo) GetByID(id int64) (result model.SysMenuBtn, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, id)
-	generateSQL.WriteString("select * from sys_menu_btn where id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// delete from @@table where id = @id
-func (s sysMenuBtnDo) DeleteRealByID(id int64) (err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, id)
-	generateSQL.WriteString("delete from sys_menu_btn where id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
 }
 
 // delete from @@table where menu_id is null

@@ -6,7 +6,6 @@ package query
 
 import (
 	"context"
-	"strings"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -33,93 +32,6 @@ func newSysTenant(db *gorm.DB, opts ...gen.DOOption) sysTenant {
 	_sysTenant.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysTenant.DeletedAt = field.NewField(tableName, "deleted_at")
 	_sysTenant.Name = field.NewString(tableName, "name")
-	_sysTenant.Code = field.NewString(tableName, "code")
-	_sysTenant.AreaID = field.NewInt64(tableName, "area_id")
-	_sysTenant.Addr = field.NewString(tableName, "addr")
-	_sysTenant.SysRoles = sysTenantHasManySysRoles{
-		db: db.Session(&gorm.Session{}),
-
-		RelationField: field.NewRelation("SysRoles", "model.SysRole"),
-		Children: struct {
-			field.RelationField
-		}{
-			RelationField: field.NewRelation("SysRoles.Children", "model.SysRole"),
-		},
-		SysMenus: struct {
-			field.RelationField
-			Children struct {
-				field.RelationField
-			}
-			SysMenuBtns struct {
-				field.RelationField
-			}
-		}{
-			RelationField: field.NewRelation("SysRoles.SysMenus", "model.SysMenu"),
-			Children: struct {
-				field.RelationField
-			}{
-				RelationField: field.NewRelation("SysRoles.SysMenus.Children", "model.SysMenu"),
-			},
-			SysMenuBtns: struct {
-				field.RelationField
-			}{
-				RelationField: field.NewRelation("SysRoles.SysMenus.SysMenuBtns", "model.SysMenuBtn"),
-			},
-		},
-		SysUsers: struct {
-			field.RelationField
-			SysUserInfo struct {
-				field.RelationField
-			}
-			SysTenant struct {
-				field.RelationField
-				SysRoles struct {
-					field.RelationField
-				}
-			}
-			SysUserTokens struct {
-				field.RelationField
-			}
-			SysRoles struct {
-				field.RelationField
-			}
-		}{
-			RelationField: field.NewRelation("SysRoles.SysUsers", "model.SysUser"),
-			SysUserInfo: struct {
-				field.RelationField
-			}{
-				RelationField: field.NewRelation("SysRoles.SysUsers.SysUserInfo", "model.SysUserInfo"),
-			},
-			SysTenant: struct {
-				field.RelationField
-				SysRoles struct {
-					field.RelationField
-				}
-			}{
-				RelationField: field.NewRelation("SysRoles.SysUsers.SysTenant", "model.SysTenant"),
-				SysRoles: struct {
-					field.RelationField
-				}{
-					RelationField: field.NewRelation("SysRoles.SysUsers.SysTenant.SysRoles", "model.SysRole"),
-				},
-			},
-			SysUserTokens: struct {
-				field.RelationField
-			}{
-				RelationField: field.NewRelation("SysRoles.SysUsers.SysUserTokens", "model.SysUserToken"),
-			},
-			SysRoles: struct {
-				field.RelationField
-			}{
-				RelationField: field.NewRelation("SysRoles.SysUsers.SysRoles", "model.SysRole"),
-			},
-		},
-		SysMenuBtns: struct {
-			field.RelationField
-		}{
-			RelationField: field.NewRelation("SysRoles.SysMenuBtns", "model.SysMenuBtn"),
-		},
-	}
 
 	_sysTenant.fillFieldMap()
 
@@ -135,10 +47,6 @@ type sysTenant struct {
 	UpdatedAt field.Time
 	DeletedAt field.Field
 	Name      field.String
-	Code      field.String
-	AreaID    field.Int64
-	Addr      field.String
-	SysRoles  sysTenantHasManySysRoles
 
 	fieldMap map[string]field.Expr
 }
@@ -160,9 +68,6 @@ func (s *sysTenant) updateTableName(table string) *sysTenant {
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
 	s.Name = field.NewString(table, "name")
-	s.Code = field.NewString(table, "code")
-	s.AreaID = field.NewInt64(table, "area_id")
-	s.Addr = field.NewString(table, "addr")
 
 	s.fillFieldMap()
 
@@ -179,16 +84,12 @@ func (s *sysTenant) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysTenant) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 9)
+	s.fieldMap = make(map[string]field.Expr, 5)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
 	s.fieldMap["name"] = s.Name
-	s.fieldMap["code"] = s.Code
-	s.fieldMap["area_id"] = s.AreaID
-	s.fieldMap["addr"] = s.Addr
-
 }
 
 func (s sysTenant) clone(db *gorm.DB) sysTenant {
@@ -199,111 +100,6 @@ func (s sysTenant) clone(db *gorm.DB) sysTenant {
 func (s sysTenant) replaceDB(db *gorm.DB) sysTenant {
 	s.sysTenantDo.ReplaceDB(db)
 	return s
-}
-
-type sysTenantHasManySysRoles struct {
-	db *gorm.DB
-
-	field.RelationField
-
-	Children struct {
-		field.RelationField
-	}
-	SysMenus struct {
-		field.RelationField
-		Children struct {
-			field.RelationField
-		}
-		SysMenuBtns struct {
-			field.RelationField
-		}
-	}
-	SysUsers struct {
-		field.RelationField
-		SysUserInfo struct {
-			field.RelationField
-		}
-		SysTenant struct {
-			field.RelationField
-			SysRoles struct {
-				field.RelationField
-			}
-		}
-		SysUserTokens struct {
-			field.RelationField
-		}
-		SysRoles struct {
-			field.RelationField
-		}
-	}
-	SysMenuBtns struct {
-		field.RelationField
-	}
-}
-
-func (a sysTenantHasManySysRoles) Where(conds ...field.Expr) *sysTenantHasManySysRoles {
-	if len(conds) == 0 {
-		return &a
-	}
-
-	exprs := make([]clause.Expression, 0, len(conds))
-	for _, cond := range conds {
-		exprs = append(exprs, cond.BeCond().(clause.Expression))
-	}
-	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
-	return &a
-}
-
-func (a sysTenantHasManySysRoles) WithContext(ctx context.Context) *sysTenantHasManySysRoles {
-	a.db = a.db.WithContext(ctx)
-	return &a
-}
-
-func (a sysTenantHasManySysRoles) Session(session *gorm.Session) *sysTenantHasManySysRoles {
-	a.db = a.db.Session(session)
-	return &a
-}
-
-func (a sysTenantHasManySysRoles) Model(m *model.SysTenant) *sysTenantHasManySysRolesTx {
-	return &sysTenantHasManySysRolesTx{a.db.Model(m).Association(a.Name())}
-}
-
-type sysTenantHasManySysRolesTx struct{ tx *gorm.Association }
-
-func (a sysTenantHasManySysRolesTx) Find() (result []*model.SysRole, err error) {
-	return result, a.tx.Find(&result)
-}
-
-func (a sysTenantHasManySysRolesTx) Append(values ...*model.SysRole) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Append(targetValues...)
-}
-
-func (a sysTenantHasManySysRolesTx) Replace(values ...*model.SysRole) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Replace(targetValues...)
-}
-
-func (a sysTenantHasManySysRolesTx) Delete(values ...*model.SysRole) (err error) {
-	targetValues := make([]interface{}, len(values))
-	for i, v := range values {
-		targetValues[i] = v
-	}
-	return a.tx.Delete(targetValues...)
-}
-
-func (a sysTenantHasManySysRolesTx) Clear() error {
-	return a.tx.Clear()
-}
-
-func (a sysTenantHasManySysRolesTx) Count() int64 {
-	return a.tx.Count()
 }
 
 type sysTenantDo struct{ gen.DO }
@@ -367,39 +163,6 @@ type ISysTenantDo interface {
 	Returning(value interface{}, columns ...string) ISysTenantDo
 	UnderlyingDB() *gorm.DB
 	schema.Tabler
-
-	GetByID(id int64) (result model.SysTenant, err error)
-	DeleteRealByID(id int64) (err error)
-}
-
-// select * from @@table where id = @id
-func (s sysTenantDo) GetByID(id int64) (result model.SysTenant, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, id)
-	generateSQL.WriteString("select * from sys_tenant where id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// delete from @@table where id = @id
-func (s sysTenantDo) DeleteRealByID(id int64) (err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, id)
-	generateSQL.WriteString("delete from sys_tenant where id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
 }
 
 func (s sysTenantDo) Debug() ISysTenantDo {

@@ -49,14 +49,11 @@ func generateFromStruct(g *gen.Generator) {
 
 	g.ApplyInterface(func(genInterface.QuerierBase) {},
 		model.SysArea{},
-		model.SysMenu{},
-		model.SysMenuBtn{},
 		model.SysRole{},
 		model.SysRoleBtn{},
 		model.SysRoleMenu{},
 		model.SysUser{},
 		model.SysUserInfo{},
-		model.SysTenant{},
 		model.SysUserRole{},
 		model.SysUserToken{},
 	)
@@ -64,22 +61,11 @@ func generateFromStruct(g *gen.Generator) {
 	//sysUser表
 	g.ApplyBasic(model.SysUser{}, model.SysUserInfo{}, model.SysRole{}, model.SysTenant{}, model.SysUserToken{})
 
-	//SysMenu
-	g.ApplyBasic(model.SysMenu{}, model.SysMenuBtn{})
-
 	//SysMenuBtns
 	g.ApplyInterface(func(genInterface.QuerierForSysMenuBtns) {}, model.SysMenuBtn{})
 
 	//SysRole
-	/*
-		SysMenus      []*SysMenu    `json:"sysMenus" gorm:"-:migration;many2many:sys_role_menu;foreignKey:ID;joinForeignKey:RoleID;References:ID;joinReferences:MenuID"`
-		SysUsers      []*SysUser    `json:"sysUsers" gorm:"-:migration;many2many:sys_user_role;foreignKey:ID;joinForeignKey:RoleID;References:ID;joinReferences:UserID"`
-		SysMenuBtns   []*SysMenuBtn
-	*/
 	g.ApplyBasic(model.SysRole{}, model.SysMenu{}, model.SysUser{}, model.SysMenuBtn{})
-
-	//SysTenant
-	g.ApplyBasic(model.SysTenant{}, model.SysRole{})
 
 }
 

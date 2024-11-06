@@ -83,8 +83,8 @@ type (
     }
 )
 @server(
-    prefix: /admin-api/sys/menu
-    group: sys/menu
+    prefix: /admin-api/superAdmin/menu
+    group: superAdmin/menu
     jwt: Auth
 )
 service admin-api {

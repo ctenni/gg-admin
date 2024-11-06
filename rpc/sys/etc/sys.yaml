@@ -1,5 +1,5 @@
 Name: gg-admin-sys.rpc
-ListenOn: 0.0.0.0:8020
+ListenOn: 0.0.0.0:7020
 Timeout: 30000
 Etcd:
   Hosts:
@@ -18,12 +18,12 @@ Jwt:
   AccessExpire: 86400 # 24小时
 #  AccessExpire: 30
 Log:
-  ServiceName: sys8020
+  ServiceName: sys7020
   #  Mode: file
   #  Encoding: json
   Mode: console
   Encoding: plain
-  Path: ./logs/sys8020/
+  Path: ./logs/sys7020/
   Stat: false
   Level: debug
   KeepDays: 7

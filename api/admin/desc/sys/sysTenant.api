@@ -46,8 +46,8 @@ type (
     }
 )
 @server(
-    prefix: /admin-api/sys/tenant
-    group: sys/tenant
+    prefix: /admin-api/superAdmin/tenant
+    group: superAdmin/tenant
     jwt: Auth
 )
 service admin-api {

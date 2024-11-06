@@ -6,7 +6,6 @@ package query
 
 import (
 	"context"
-	"strings"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -386,39 +385,6 @@ type ISysMenuDo interface {
 	Returning(value interface{}, columns ...string) ISysMenuDo
 	UnderlyingDB() *gorm.DB
 	schema.Tabler
-
-	GetByID(id int64) (result model.SysMenu, err error)
-	DeleteRealByID(id int64) (err error)
-}
-
-// select * from @@table where id = @id
-func (s sysMenuDo) GetByID(id int64) (result model.SysMenu, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, id)
-	generateSQL.WriteString("select * from sys_menu where id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// delete from @@table where id = @id
-func (s sysMenuDo) DeleteRealByID(id int64) (err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, id)
-	generateSQL.WriteString("delete from sys_menu where id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
 }
 
 func (s sysMenuDo) Debug() ISysMenuDo {

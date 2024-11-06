@@ -10,9 +10,9 @@ info (
 )
 
 import (
-	"sys/sysTenant.api"
+	//超管独有api
+	"sys/superAdmin.api"
 	"sys/sysUser.api"
-	"sys/sysMenu.api"
 	"sys/sysRole.api"
 	"sys/SysRoleBtn.api"
 	"sys/sysRoleMenu.api"

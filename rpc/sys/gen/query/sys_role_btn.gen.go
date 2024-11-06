@@ -35,6 +35,7 @@ func newSysRoleBtn(db *gorm.DB, opts ...gen.DOOption) sysRoleBtn {
 	_sysRoleBtn.RoleID = field.NewInt64(tableName, "role_id")
 	_sysRoleBtn.MenuID = field.NewInt64(tableName, "menu_id")
 	_sysRoleBtn.BtnID = field.NewInt64(tableName, "btn_id")
+	_sysRoleBtn.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysRoleBtn.fillFieldMap()
 
@@ -52,6 +53,7 @@ type sysRoleBtn struct {
 	RoleID    field.Int64
 	MenuID    field.Int64
 	BtnID     field.Int64
+	TenantID  field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -75,6 +77,7 @@ func (s *sysRoleBtn) updateTableName(table string) *sysRoleBtn {
 	s.RoleID = field.NewInt64(table, "role_id")
 	s.MenuID = field.NewInt64(table, "menu_id")
 	s.BtnID = field.NewInt64(table, "btn_id")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -91,7 +94,7 @@ func (s *sysRoleBtn) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysRoleBtn) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 7)
+	s.fieldMap = make(map[string]field.Expr, 8)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -99,6 +102,7 @@ func (s *sysRoleBtn) fillFieldMap() {
 	s.fieldMap["role_id"] = s.RoleID
 	s.fieldMap["menu_id"] = s.MenuID
 	s.fieldMap["btn_id"] = s.BtnID
+	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysRoleBtn) clone(db *gorm.DB) sysRoleBtn {

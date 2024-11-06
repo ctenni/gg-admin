@@ -12,6 +12,7 @@ type Config struct {
 	CustomRedis    CustomRedisConf
 	ImportExcelCtl ImportExcelCtlConf
 	SysRpc         zrpc.RpcClientConf
+	SuperAdminRpc  zrpc.RpcClientConf
 }
 
 type JwtAuthConf struct {

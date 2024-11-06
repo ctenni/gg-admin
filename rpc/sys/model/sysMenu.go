@@ -1,7 +1,7 @@
 package model
 
 type SysMenu struct {
-	BmsBaseModel
+	GGABaseModel
 	MenuLevel   int64  `json:"menuLevel" gorm:"comment:菜单层级"`
 	ParentID    int64  `json:"parentId" gorm:"comment:父菜单ID"`
 	Path        string `json:"path" gorm:"size:191;comment:路由path"`

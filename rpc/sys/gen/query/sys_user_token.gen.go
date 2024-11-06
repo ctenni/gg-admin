@@ -35,6 +35,7 @@ func newSysUserToken(db *gorm.DB, opts ...gen.DOOption) sysUserToken {
 	_sysUserToken.UserID = field.NewInt64(tableName, "user_id")
 	_sysUserToken.Token = field.NewString(tableName, "token")
 	_sysUserToken.TokenType = field.NewInt64(tableName, "token_type")
+	_sysUserToken.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysUserToken.fillFieldMap()
 
@@ -52,6 +53,7 @@ type sysUserToken struct {
 	UserID    field.Int64
 	Token     field.String
 	TokenType field.Int64
+	TenantID  field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -75,6 +77,7 @@ func (s *sysUserToken) updateTableName(table string) *sysUserToken {
 	s.UserID = field.NewInt64(table, "user_id")
 	s.Token = field.NewString(table, "token")
 	s.TokenType = field.NewInt64(table, "token_type")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -91,7 +94,7 @@ func (s *sysUserToken) GetFieldByName(fieldName string) (field.OrderExpr, bool) 
 }
 
 func (s *sysUserToken) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 7)
+	s.fieldMap = make(map[string]field.Expr, 8)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -99,6 +102,7 @@ func (s *sysUserToken) fillFieldMap() {
 	s.fieldMap["user_id"] = s.UserID
 	s.fieldMap["token"] = s.Token
 	s.fieldMap["token_type"] = s.TokenType
+	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysUserToken) clone(db *gorm.DB) sysUserToken {

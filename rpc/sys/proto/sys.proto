@@ -4,94 +4,6 @@ package sysclient;
 
 option go_package = "./sysclient";
 
-//============================================ sysTenant ============================================
-/*
-    SysTenant {
-        ID int64 `json:"id"`
-        Name string `json:"name"`
-        SysRoles []*SysRole `json:"sysRoles"`
-    }
-    SysTenantCreateReq {
-        Name string `json:"name"`
-    }
-    SysTenantCreateResp{
-    }
-    SysTenantUpdateReq {
-        ID int64 `json:"id"`
-        Name string `json:"name"`
-    }
-    SysTenantUpdateResp{
-    }
-    SysTenantDeleteReq {
-        IDs []int64 `json:"ids"`
-    }
-    SysTenantDeleteResp{
-    }
-    SysTenantGetReq {
-        ID int64 `json:"id"`
-    }
-    SysTenantGetResp {
-        SysTenant
-    }
- */
-message SysTenant {
-  int64 ID = 1;
-  string Name = 2;
-  repeated SysRole SysRoles = 3;
-}
-message SysTenantCreateReq {
-  string Name = 1;
-}
-message SysTenantCreateResp{
-}
-
-message SysTenantDeleteReq {
-  repeated int64 IDs = 1;
-}
-message SysTenantDeleteResp{
-}
-message SysTenantUpdateReq {
-  int64 ID = 1;
-  string Name = 2;
-}
-message SysTenantUpdateResp{
-}
-message SysTenantGetReq {
-  int64 ID = 1;
-}
-message SysTenantGetResp {
-  SysTenant SysTenant = 1;
-}
-message SysTenantPageReq{
-  int64 PageNum = 1;
-  int64 PageSize = 2;
-  string Name = 3;
-}
-message SysTenantPageResp {
-  repeated SysTenant List = 1;
-  int64 Total = 2;
-}
-message SysTenantListReq{
-}
-message SysTenantListResp {
-  repeated SysTenant List = 1;
-}
-
-service SysTenantService {
-  //增
-  rpc Create(SysTenantCreateReq) returns (SysTenantCreateResp);
-  //删
-  rpc Delete(SysTenantDeleteReq) returns (SysTenantDeleteResp);
-  //改
-  rpc Update(SysTenantUpdateReq) returns (SysTenantUpdateResp);
-  //查
-  rpc Get(SysTenantGetReq) returns (SysTenantGetResp);
-  //分页
-  rpc Page(SysTenantPageReq) returns (SysTenantPageResp);
-  //列表
-  rpc List(SysTenantListReq) returns (SysTenantListResp);
-}
-
 //============================================ sysUser ============================================
 message SysUser {
   int64 ID = 1;
@@ -281,22 +193,6 @@ service SysUserService {
   rpc ResetPassword(SysUserResetPasswordReq) returns (SysUserResetPasswordResp);
 }
 
-//============================================ SysUserTenant ============================================
-message SysUserTenant{
-  int64 ID = 1;
-  int64 UserID = 2;
-  int64 TenantID = 3;
-}
-message SysUserTenantGetByUserIDReq{
-  int64 UserID = 1;
-}
-message SysUserTenantGetByUserIDReply{
-  SysUserTenant SysUserTenant = 1;
-}
-service SysUserTenantService{
-  rpc GetByUserID(SysUserTenantGetByUserIDReq) returns (SysUserTenantGetByUserIDReply);
-}
-
 //============================================ SysMenu ============================================
 
 message SysMenu {
@@ -320,76 +216,12 @@ message Meta {
   string Icon = 5;
   int64 CloseTab = 6;
 }
-
 message SysMenuBtn{
   int64 ID = 1;
   int64 MenuID = 2;
   string Name = 3;
   string Desc = 4;
 }
-message GetMenuListReq {
-}
-message GetMenuListResp {
-  repeated SysMenu List = 1;
-}
-
-message AddMenuReq {
-  int64 MenuLevel = 1;
-  int64 ParentID = 2;
-  string Path = 3;
-  string Name = 4;
-  int64 Hidden = 5;
-  string Component = 6;
-  int64 Sort = 7;
-  Meta Meta = 8;
-  repeated SysMenuBtn SysMenuBtns = 9;
-}
-message AddMenuResp {
-  int64 ID = 1;
-}
-
-message UpdateMenuReq {
-  int64 ID = 1;
-  int64 MenuLevel = 2;
-  int64 ParentID = 3;
-  string Path = 4;
-  string Name = 5;
-  int64 Hidden = 6;
-  string Component = 7;
-  int64 Sort = 8;
-  Meta Meta = 9;
-  repeated SysMenuBtn SysMenuBtns = 10;
-}
-message UpdateMenuResp {
-}
-
-message DeleteMenuReq {
-  int64 ID = 1;
-}
-message DeleteMenuResp {
-}
-
-message GetMenuReq {
-  int64 ID = 1;
-}
-message GetMenuResp {
-  SysMenu SysMenu = 1;
-}
-
-
-service SysMenuService {
-  // 获取菜单列表
-  rpc GetMenuList(GetMenuListReq) returns (GetMenuListResp);
-  // 新增菜单
-  rpc AddMenu(AddMenuReq) returns (AddMenuResp);
-  // 更新菜单
-  rpc UpdateMenu(UpdateMenuReq) returns (UpdateMenuResp);
-  // 删除菜单
-  rpc DeleteMenu(DeleteMenuReq) returns (DeleteMenuResp);
-  // 获取菜单
-  rpc GetMenu(GetMenuReq) returns (GetMenuResp);
-}
-
 
 //============================================ SysRole ============================================
 
@@ -446,6 +278,13 @@ message GetRoleMenuBtnResp {
   repeated SysMenuBtn SysMenuBtns = 1;
 }
 
+//根据tenantId获取角色列表
+message SysRoleGetListByTenantIdReq {
+  int64 TenantId = 1;
+}
+message SysRoleGetListByTenantIdResp {
+  repeated SysRole List = 1;
+}
 service SysRoleService {
   // 获取列表
   rpc GetRoleList(GetRoleListReq) returns (GetRoleListResp);
@@ -459,6 +298,8 @@ service SysRoleService {
   rpc GetRoleMenu(GetRoleMenuReq) returns (GetRoleMenuResp);
   // 获取角色按钮
   rpc GetRoleMenuBtn(GetRoleMenuBtnReq) returns (GetRoleMenuBtnResp);
+  // 根据tenantId获取角色列表
+  rpc GetRoleListByTenantId(SysRoleGetListByTenantIdReq) returns (SysRoleGetListByTenantIdResp);
 }
 
 

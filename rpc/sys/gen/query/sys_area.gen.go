@@ -35,6 +35,7 @@ func newSysArea(db *gorm.DB, opts ...gen.DOOption) sysArea {
 	_sysArea.Name = field.NewString(tableName, "name")
 	_sysArea.ParentID = field.NewInt64(tableName, "parent_id")
 	_sysArea.Level = field.NewInt64(tableName, "level")
+	_sysArea.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysArea.fillFieldMap()
 
@@ -52,6 +53,7 @@ type sysArea struct {
 	Name      field.String
 	ParentID  field.Int64
 	Level     field.Int64
+	TenantID  field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -75,6 +77,7 @@ func (s *sysArea) updateTableName(table string) *sysArea {
 	s.Name = field.NewString(table, "name")
 	s.ParentID = field.NewInt64(table, "parent_id")
 	s.Level = field.NewInt64(table, "level")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -91,7 +94,7 @@ func (s *sysArea) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysArea) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 7)
+	s.fieldMap = make(map[string]field.Expr, 8)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -99,6 +102,7 @@ func (s *sysArea) fillFieldMap() {
 	s.fieldMap["name"] = s.Name
 	s.fieldMap["parent_id"] = s.ParentID
 	s.fieldMap["level"] = s.Level
+	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysArea) clone(db *gorm.DB) sysArea {
