@@ -1,0 +1,143 @@
+info(
+    desc: "租户"
+    author: "cte"
+    email: "cte@qq.com"
+)
+
+type (
+    // 添加租户请求参数
+    AddSysTenantReq {
+        Id int64 `json:"id"`                            //主键ID
+        DeletedAt time.Time `json:"deletedAt,optional"` //deleted_at
+        Name string `json:"name"`                       //租户名称
+    }
+    AddSysTenantResp {
+        Code string `json:"code"`
+        Message string `json:"message"`
+    }
+
+        // 删除租户请求参数
+    DeleteSysTenantReq {
+        Ids []int64 `form:"ids"`
+    }
+    DeleteSysTenantResp {
+        Code string `json:"code"`
+        Message string `json:"message"`
+    }
+
+        // 更新租户请求参数
+    UpdateSysTenantReq {
+        Id int64 `json:"id"`                            //主键ID
+        DeletedAt time.Time `json:"deletedAt,optional"` //deleted_at
+        Name string `json:"name"`                       //租户名称
+    }
+    UpdateSysTenantResp {
+        Code string `json:"code"`
+        Message string `json:"message"`
+    }
+
+        // 更新租户状态请求参数
+    UpdateSysTenantStatusReq {
+
+    }
+    UpdateSysTenantStatusResp {
+        Code string `json:"code"`
+        Message string `json:"message"`
+    }
+
+        // 查询租户详情请求参数
+    QuerySysTenantDetailReq {
+        Id int64 `form:"id"`
+    }
+    QuerySysTenantDetailData {
+        Id int64 `json:"id"`                //主键ID
+        CreatedAt string `json:"createdAt"` //created_at
+        UpdatedAt string `json:"updatedAt"` //updated_at
+        DeletedAt string `json:"deletedAt"` //deleted_at
+        Name string `json:"name"`           //租户名称
+    }
+    QuerySysTenantDetailResp {
+        Code string `json:"code"`
+        Message string `json:"message"`
+        Data QuerySysTenantDetailData `json:"data"`
+    }
+
+        // 分页查询租户列表请求参数
+    QueryPageSysTenantListReq {
+        Current int64 `form:"current,default=1"`        //第几页
+        PageSize int64 `form:"pageSize,default=20"`     //每页的数量
+        Id int64 `json:"id,optional"`                   //主键ID
+        DeletedAt time.Time `json:"deletedAt,optional"` //deleted_at
+        Name string `json:"name,optional"`              //租户名称
+    }
+    QueryPageSysTenantListData {
+        Id int64 `json:"id"`                //主键ID
+        CreatedAt string `json:"createdAt"` //created_at
+        UpdatedAt string `json:"updatedAt"` //updated_at
+        DeletedAt string `json:"deletedAt"` //deleted_at
+        Name string `json:"name"`           //租户名称
+    }
+    QueryPageSysTenantListResp {
+        Code string `json:"code"`
+        Message string `json:"message"`
+        Current int64 `json:"current,default=1"`
+        Data []*QueryPageSysTenantListData `json:"data"`
+        PageSize int64 `json:"pageSize,default=20"`
+        Success bool `json:"success"`
+        Total int64 `json:"total"`
+    }
+
+        // 查询租户所有列表请求参数
+    QuerySysTenantListReq {
+        Id int64 `json:"id,optional"`                   //主键ID
+        DeletedAt time.Time `json:"deletedAt,optional"` //deleted_at
+        Name string `json:"name,optional"`              //租户名称
+    }
+    QuerySysTenantListData {
+        Id int64 `json:"id"`                //主键ID
+        CreatedAt string `json:"createdAt"` //created_at
+        UpdatedAt string `json:"updatedAt"` //updated_at
+        DeletedAt string `json:"deletedAt"` //deleted_at
+        Name string `json:"name"`           //租户名称
+    }
+    QuerySysTenantListResp {
+        Code string `json:"code"`
+        Message string `json:"message"`
+        Data []*QuerySysTenantListData `json:"data"`
+        Success bool `json:"success"`
+    }
+)
+
+@server(
+    group: demo/sys_tenant
+    prefix: /api/demo/sysTenant
+)
+service demo-api {
+    // 添加租户
+    @handler AddSysTenant
+    post /addSysTenant (AddSysTenantReq) returns (AddSysTenantResp)
+
+    // 删除租户
+    @handler DeleteSysTenant
+    get /deleteSysTenant (DeleteSysTenantReq) returns (DeleteSysTenantResp)
+
+    // 更新租户
+    @handler UpdateSysTenant
+    post /updateSysTenant (UpdateSysTenantReq) returns (UpdateSysTenantResp)
+
+    // 更新租户状态
+    @handler UpdateSysTenantStatus
+    post /updateSysTenantStatus (UpdateSysTenantStatusReq) returns (UpdateSysTenantStatusResp)
+
+    // 查询租户详情
+    @handler QuerySysTenantDetail
+    get /querySysTenantDetail (QuerySysTenantDetailReq) returns (QuerySysTenantDetailResp)
+
+    // 分页查询租户列表
+    @handler QueryPageSysTenantList
+    get /queryPageSysTenantList (QueryPageSysTenantListReq) returns (QueryPageSysTenantListResp)
+
+    // 查询租户所有列表
+    @handler QuerySysTenantList
+    get /querySysTenantList (QuerySysTenantListReq) returns (QuerySysTenantListResp)
+}

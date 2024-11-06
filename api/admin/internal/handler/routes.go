@@ -4,11 +4,11 @@ package handler
 import (
 	"net/http"
 
-	sysmenu "gg-admin/api/admin/internal/handler/sys/menu"
+	superAdminmenu "gg-admin/api/admin/internal/handler/superAdmin/menu"
+	superAdmintenant "gg-admin/api/admin/internal/handler/superAdmin/tenant"
 	sysrole "gg-admin/api/admin/internal/handler/sys/role"
 	sysroleBtn "gg-admin/api/admin/internal/handler/sys/roleBtn"
 	sysroleMenu "gg-admin/api/admin/internal/handler/sys/roleMenu"
-	systenant "gg-admin/api/admin/internal/handler/sys/tenant"
 	sysuser "gg-admin/api/admin/internal/handler/sys/user"
 	"gg-admin/api/admin/internal/svc"
 
@@ -22,35 +22,78 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				// 添加菜单
 				Method:  http.MethodPost,
 				Path:    "/addMenu",
-				Handler: sysmenu.AddMenuHandler(serverCtx),
+				Handler: superAdminmenu.AddMenuHandler(serverCtx),
 			},
 			{
 				// 删除菜单
 				Method:  http.MethodPost,
 				Path:    "/deleteMenu",
-				Handler: sysmenu.DeleteMenuHandler(serverCtx),
+				Handler: superAdminmenu.DeleteMenuHandler(serverCtx),
 			},
 			{
 				// 获取菜单
 				Method:  http.MethodPost,
 				Path:    "/getMenu",
-				Handler: sysmenu.GetMenuHandler(serverCtx),
+				Handler: superAdminmenu.GetMenuHandler(serverCtx),
 			},
 			{
 				// 获取菜单列表
 				Method:  http.MethodPost,
 				Path:    "/getMenuList",
-				Handler: sysmenu.GetMenuListHandler(serverCtx),
+				Handler: superAdminmenu.GetMenuListHandler(serverCtx),
 			},
 			{
 				// 更新菜单
 				Method:  http.MethodPost,
 				Path:    "/updateMenu",
-				Handler: sysmenu.UpdateMenuHandler(serverCtx),
+				Handler: superAdminmenu.UpdateMenuHandler(serverCtx),
 			},
 		},
 		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-		rest.WithPrefix("/admin-api/sys/menu"),
+		rest.WithPrefix("/admin-api/superAdmin/menu"),
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
+				// 租户新增
+				Method:  http.MethodPost,
+				Path:    "/create",
+				Handler: superAdmintenant.CreateHandler(serverCtx),
+			},
+			{
+				// 租户删除
+				Method:  http.MethodPost,
+				Path:    "/delete",
+				Handler: superAdmintenant.DeleteHandler(serverCtx),
+			},
+			{
+				// 租户详情
+				Method:  http.MethodPost,
+				Path:    "/get",
+				Handler: superAdmintenant.GetHandler(serverCtx),
+			},
+			{
+				// 租户列表
+				Method:  http.MethodPost,
+				Path:    "/list",
+				Handler: superAdmintenant.ListHandler(serverCtx),
+			},
+			{
+				// 租户分页
+				Method:  http.MethodPost,
+				Path:    "/page",
+				Handler: superAdmintenant.PageHandler(serverCtx),
+			},
+			{
+				// 租户更新
+				Method:  http.MethodPost,
+				Path:    "/update",
+				Handler: superAdmintenant.UpdateHandler(serverCtx),
+			},
+		},
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
+		rest.WithPrefix("/admin-api/superAdmin/tenant"),
 	)
 
 	server.AddRoutes(
@@ -120,49 +163,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		},
 		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/roleMenu"),
-	)
-
-	server.AddRoutes(
-		[]rest.Route{
-			{
-				// 租户新增
-				Method:  http.MethodPost,
-				Path:    "/create",
-				Handler: systenant.CreateHandler(serverCtx),
-			},
-			{
-				// 租户删除
-				Method:  http.MethodPost,
-				Path:    "/delete",
-				Handler: systenant.DeleteHandler(serverCtx),
-			},
-			{
-				// 租户详情
-				Method:  http.MethodPost,
-				Path:    "/get",
-				Handler: systenant.GetHandler(serverCtx),
-			},
-			{
-				// 租户列表
-				Method:  http.MethodPost,
-				Path:    "/list",
-				Handler: systenant.ListHandler(serverCtx),
-			},
-			{
-				// 租户分页
-				Method:  http.MethodPost,
-				Path:    "/page",
-				Handler: systenant.PageHandler(serverCtx),
-			},
-			{
-				// 租户更新
-				Method:  http.MethodPost,
-				Path:    "/update",
-				Handler: systenant.UpdateHandler(serverCtx),
-			},
-		},
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-		rest.WithPrefix("/admin-api/sys/tenant"),
 	)
 
 	server.AddRoutes(

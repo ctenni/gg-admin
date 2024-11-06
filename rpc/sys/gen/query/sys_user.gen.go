@@ -47,7 +47,6 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 	_sysUser.LoginBrowser = field.NewString(tableName, "login_browser")
 	_sysUser.CreatedBy = field.NewString(tableName, "created_by")
 	_sysUser.UpdatedBy = field.NewString(tableName, "updated_by")
-	_sysUser.IsDeleted = field.NewInt64(tableName, "is_deleted")
 	_sysUser.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysUser.RoleID = field.NewInt64(tableName, "role_id")
 	_sysUser.SysUserInfo = sysUserHasOneSysUserInfo{
@@ -60,108 +59,87 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 		db: db.Session(&gorm.Session{}),
 
 		RelationField: field.NewRelation("SysTenant", "model.SysTenant"),
-		SysRoles: struct {
+	}
+
+	_sysUser.SysRole = sysUserHasOneSysRole{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysRole", "model.SysRole"),
+		Children: struct {
+			field.RelationField
+		}{
+			RelationField: field.NewRelation("SysRole.Children", "model.SysRole"),
+		},
+		SysMenus: struct {
 			field.RelationField
 			Children struct {
 				field.RelationField
-			}
-			SysMenus struct {
-				field.RelationField
-				Children struct {
-					field.RelationField
-				}
-				SysMenuBtns struct {
-					field.RelationField
-				}
-			}
-			SysUsers struct {
-				field.RelationField
-				SysUserInfo struct {
-					field.RelationField
-				}
-				SysTenant struct {
-					field.RelationField
-				}
-				SysUserTokens struct {
-					field.RelationField
-				}
-				SysRoles struct {
-					field.RelationField
-				}
 			}
 			SysMenuBtns struct {
 				field.RelationField
 			}
 		}{
-			RelationField: field.NewRelation("SysTenant.SysRoles", "model.SysRole"),
+			RelationField: field.NewRelation("SysRole.SysMenus", "model.SysMenu"),
 			Children: struct {
 				field.RelationField
 			}{
-				RelationField: field.NewRelation("SysTenant.SysRoles.Children", "model.SysRole"),
-			},
-			SysMenus: struct {
-				field.RelationField
-				Children struct {
-					field.RelationField
-				}
-				SysMenuBtns struct {
-					field.RelationField
-				}
-			}{
-				RelationField: field.NewRelation("SysTenant.SysRoles.SysMenus", "model.SysMenu"),
-				Children: struct {
-					field.RelationField
-				}{
-					RelationField: field.NewRelation("SysTenant.SysRoles.SysMenus.Children", "model.SysMenu"),
-				},
-				SysMenuBtns: struct {
-					field.RelationField
-				}{
-					RelationField: field.NewRelation("SysTenant.SysRoles.SysMenus.SysMenuBtns", "model.SysMenuBtn"),
-				},
-			},
-			SysUsers: struct {
-				field.RelationField
-				SysUserInfo struct {
-					field.RelationField
-				}
-				SysTenant struct {
-					field.RelationField
-				}
-				SysUserTokens struct {
-					field.RelationField
-				}
-				SysRoles struct {
-					field.RelationField
-				}
-			}{
-				RelationField: field.NewRelation("SysTenant.SysRoles.SysUsers", "model.SysUser"),
-				SysUserInfo: struct {
-					field.RelationField
-				}{
-					RelationField: field.NewRelation("SysTenant.SysRoles.SysUsers.SysUserInfo", "model.SysUserInfo"),
-				},
-				SysTenant: struct {
-					field.RelationField
-				}{
-					RelationField: field.NewRelation("SysTenant.SysRoles.SysUsers.SysTenant", "model.SysTenant"),
-				},
-				SysUserTokens: struct {
-					field.RelationField
-				}{
-					RelationField: field.NewRelation("SysTenant.SysRoles.SysUsers.SysUserTokens", "model.SysUserToken"),
-				},
-				SysRoles: struct {
-					field.RelationField
-				}{
-					RelationField: field.NewRelation("SysTenant.SysRoles.SysUsers.SysRoles", "model.SysRole"),
-				},
+				RelationField: field.NewRelation("SysRole.SysMenus.Children", "model.SysMenu"),
 			},
 			SysMenuBtns: struct {
 				field.RelationField
 			}{
-				RelationField: field.NewRelation("SysTenant.SysRoles.SysMenuBtns", "model.SysMenuBtn"),
+				RelationField: field.NewRelation("SysRole.SysMenus.SysMenuBtns", "model.SysMenuBtn"),
 			},
+		},
+		SysUsers: struct {
+			field.RelationField
+			SysUserInfo struct {
+				field.RelationField
+			}
+			SysTenant struct {
+				field.RelationField
+			}
+			SysRole struct {
+				field.RelationField
+			}
+			SysUserTokens struct {
+				field.RelationField
+			}
+			SysRoles struct {
+				field.RelationField
+			}
+		}{
+			RelationField: field.NewRelation("SysRole.SysUsers", "model.SysUser"),
+			SysUserInfo: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysUserInfo", "model.SysUserInfo"),
+			},
+			SysTenant: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysTenant", "model.SysTenant"),
+			},
+			SysRole: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysRole", "model.SysRole"),
+			},
+			SysUserTokens: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysUserTokens", "model.SysUserToken"),
+			},
+			SysRoles: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysRoles", "model.SysRole"),
+			},
+		},
+		SysMenuBtns: struct {
+			field.RelationField
+		}{
+			RelationField: field.NewRelation("SysRole.SysMenuBtns", "model.SysMenuBtn"),
 		},
 	}
 
@@ -205,12 +183,13 @@ type sysUser struct {
 	LoginBrowser field.String
 	CreatedBy    field.String
 	UpdatedBy    field.String
-	IsDeleted    field.Int64
 	TenantID     field.Int64
 	RoleID       field.Int64
 	SysUserInfo  sysUserHasOneSysUserInfo
 
 	SysTenant sysUserHasOneSysTenant
+
+	SysRole sysUserHasOneSysRole
 
 	SysUserTokens sysUserHasManySysUserTokens
 
@@ -250,7 +229,6 @@ func (s *sysUser) updateTableName(table string) *sysUser {
 	s.LoginBrowser = field.NewString(table, "login_browser")
 	s.CreatedBy = field.NewString(table, "created_by")
 	s.UpdatedBy = field.NewString(table, "updated_by")
-	s.IsDeleted = field.NewInt64(table, "is_deleted")
 	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.RoleID = field.NewInt64(table, "role_id")
 
@@ -289,7 +267,6 @@ func (s *sysUser) fillFieldMap() {
 	s.fieldMap["login_browser"] = s.LoginBrowser
 	s.fieldMap["created_by"] = s.CreatedBy
 	s.fieldMap["updated_by"] = s.UpdatedBy
-	s.fieldMap["is_deleted"] = s.IsDeleted
 	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["role_id"] = s.RoleID
 
@@ -380,40 +357,6 @@ type sysUserHasOneSysTenant struct {
 	db *gorm.DB
 
 	field.RelationField
-
-	SysRoles struct {
-		field.RelationField
-		Children struct {
-			field.RelationField
-		}
-		SysMenus struct {
-			field.RelationField
-			Children struct {
-				field.RelationField
-			}
-			SysMenuBtns struct {
-				field.RelationField
-			}
-		}
-		SysUsers struct {
-			field.RelationField
-			SysUserInfo struct {
-				field.RelationField
-			}
-			SysTenant struct {
-				field.RelationField
-			}
-			SysUserTokens struct {
-				field.RelationField
-			}
-			SysRoles struct {
-				field.RelationField
-			}
-		}
-		SysMenuBtns struct {
-			field.RelationField
-		}
-	}
 }
 
 func (a sysUserHasOneSysTenant) Where(conds ...field.Expr) *sysUserHasOneSysTenant {
@@ -478,6 +421,111 @@ func (a sysUserHasOneSysTenantTx) Clear() error {
 }
 
 func (a sysUserHasOneSysTenantTx) Count() int64 {
+	return a.tx.Count()
+}
+
+type sysUserHasOneSysRole struct {
+	db *gorm.DB
+
+	field.RelationField
+
+	Children struct {
+		field.RelationField
+	}
+	SysMenus struct {
+		field.RelationField
+		Children struct {
+			field.RelationField
+		}
+		SysMenuBtns struct {
+			field.RelationField
+		}
+	}
+	SysUsers struct {
+		field.RelationField
+		SysUserInfo struct {
+			field.RelationField
+		}
+		SysTenant struct {
+			field.RelationField
+		}
+		SysRole struct {
+			field.RelationField
+		}
+		SysUserTokens struct {
+			field.RelationField
+		}
+		SysRoles struct {
+			field.RelationField
+		}
+	}
+	SysMenuBtns struct {
+		field.RelationField
+	}
+}
+
+func (a sysUserHasOneSysRole) Where(conds ...field.Expr) *sysUserHasOneSysRole {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysUserHasOneSysRole) WithContext(ctx context.Context) *sysUserHasOneSysRole {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysUserHasOneSysRole) Session(session *gorm.Session) *sysUserHasOneSysRole {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysUserHasOneSysRole) Model(m *model.SysUser) *sysUserHasOneSysRoleTx {
+	return &sysUserHasOneSysRoleTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysUserHasOneSysRoleTx struct{ tx *gorm.Association }
+
+func (a sysUserHasOneSysRoleTx) Find() (result *model.SysRole, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysUserHasOneSysRoleTx) Append(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysUserHasOneSysRoleTx) Replace(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysUserHasOneSysRoleTx) Delete(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysUserHasOneSysRoleTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysUserHasOneSysRoleTx) Count() int64 {
 	return a.tx.Count()
 }
 

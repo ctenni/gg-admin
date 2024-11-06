@@ -1,9 +1,8 @@
 package model
 
 type SysTenant struct {
-	BmsBaseModel
-	Name     string     `json:"name" gorm:"type:varchar(255);not null;comment:租户名称;"`
-	SysRoles []*SysRole `json:"sysRoles" gorm:"-:migration;foreignKey:TenantID;references:ID;"`
+	GGABaseModel
+	Name string `json:"name" gorm:"type:varchar(255);not null;comment:租户名称;"`
 }
 
 func (r SysTenant) TableName() string {

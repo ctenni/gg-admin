@@ -39,6 +39,7 @@ func newSysUserInfo(db *gorm.DB, opts ...gen.DOOption) sysUserInfo {
 	_sysUserInfo.Age = field.NewInt64(tableName, "age")
 	_sysUserInfo.Sex = field.NewInt64(tableName, "sex")
 	_sysUserInfo.Avatar = field.NewString(tableName, "avatar")
+	_sysUserInfo.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysUserInfo.fillFieldMap()
 
@@ -60,6 +61,7 @@ type sysUserInfo struct {
 	Age               field.Int64
 	Sex               field.Int64
 	Avatar            field.String
+	TenantID          field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -87,6 +89,7 @@ func (s *sysUserInfo) updateTableName(table string) *sysUserInfo {
 	s.Age = field.NewInt64(table, "age")
 	s.Sex = field.NewInt64(table, "sex")
 	s.Avatar = field.NewString(table, "avatar")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -103,7 +106,7 @@ func (s *sysUserInfo) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysUserInfo) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 11)
+	s.fieldMap = make(map[string]field.Expr, 12)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
@@ -115,6 +118,7 @@ func (s *sysUserInfo) fillFieldMap() {
 	s.fieldMap["age"] = s.Age
 	s.fieldMap["sex"] = s.Sex
 	s.fieldMap["avatar"] = s.Avatar
+	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysUserInfo) clone(db *gorm.DB) sysUserInfo {

@@ -5,7 +5,7 @@ import (
 )
 
 type SysUser struct {
-	BmsBaseModel
+	GGABaseModel
 	Mobile       string `json:"mobile"  gorm:"size:11;comment:用户手机号/账号;"`
 	Password     string `json:"-"  gorm:"size:255;comment:用户登录密码"`
 	SysType      int64  `json:"sysType" gorm:"type:int(1);comment:系统类型 1平台管理 2商家 3用户;"`

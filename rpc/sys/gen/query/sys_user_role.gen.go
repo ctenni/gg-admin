@@ -34,6 +34,7 @@ func newSysUserRole(db *gorm.DB, opts ...gen.DOOption) sysUserRole {
 	_sysUserRole.DeletedAt = field.NewField(tableName, "deleted_at")
 	_sysUserRole.RoleID = field.NewInt64(tableName, "role_id")
 	_sysUserRole.UserID = field.NewInt64(tableName, "user_id")
+	_sysUserRole.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysUserRole.fillFieldMap()
 
@@ -50,6 +51,7 @@ type sysUserRole struct {
 	DeletedAt field.Field
 	RoleID    field.Int64
 	UserID    field.Int64
+	TenantID  field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -72,6 +74,7 @@ func (s *sysUserRole) updateTableName(table string) *sysUserRole {
 	s.DeletedAt = field.NewField(table, "deleted_at")
 	s.RoleID = field.NewInt64(table, "role_id")
 	s.UserID = field.NewInt64(table, "user_id")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -88,13 +91,14 @@ func (s *sysUserRole) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysUserRole) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 6)
+	s.fieldMap = make(map[string]field.Expr, 7)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
 	s.fieldMap["role_id"] = s.RoleID
 	s.fieldMap["user_id"] = s.UserID
+	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysUserRole) clone(db *gorm.DB) sysUserRole {

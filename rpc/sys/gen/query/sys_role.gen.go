@@ -73,9 +73,9 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 			}
 			SysTenant struct {
 				field.RelationField
-				SysRoles struct {
-					field.RelationField
-				}
+			}
+			SysRole struct {
+				field.RelationField
 			}
 			SysUserTokens struct {
 				field.RelationField
@@ -92,16 +92,13 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 			},
 			SysTenant: struct {
 				field.RelationField
-				SysRoles struct {
-					field.RelationField
-				}
 			}{
 				RelationField: field.NewRelation("Children.SysUsers.SysTenant", "model.SysTenant"),
-				SysRoles: struct {
-					field.RelationField
-				}{
-					RelationField: field.NewRelation("Children.SysUsers.SysTenant.SysRoles", "model.SysRole"),
-				},
+			},
+			SysRole: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("Children.SysUsers.SysRole", "model.SysRole"),
 			},
 			SysUserTokens: struct {
 				field.RelationField
@@ -249,9 +246,9 @@ type sysRoleHasManyChildren struct {
 		}
 		SysTenant struct {
 			field.RelationField
-			SysRoles struct {
-				field.RelationField
-			}
+		}
+		SysRole struct {
+			field.RelationField
 		}
 		SysUserTokens struct {
 			field.RelationField

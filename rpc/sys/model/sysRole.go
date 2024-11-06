@@ -1,7 +1,7 @@
 package model
 
 type SysRole struct {
-	BmsBaseModel
+	GGABaseModel
 	Name          string `json:"name" gorm:"column:name;comment:角色名称"`
 	ParentID      int64  `json:"parentId" gorm:"column:parent_id;comment:父角色ID"`
 	DefaultRouter string `json:"defaultRouter" gorm:"comment:默认路由"`

@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-type BmsBaseModel struct {
+type GGABaseModel struct {
 	ID        int64 `json:"id" gorm:"primaryKey;comment:主键ID"`
 	CreatedAt time.Time
 	UpdatedAt time.Time

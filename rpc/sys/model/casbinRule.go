@@ -1,7 +1,7 @@
 package model
 
 type CasbinRule struct {
-	BmsBaseModel
+	GGABaseModel
 	Ptype string `json:"ptype" gorm:"column:ptype;comment:策略类型"`
 	V0    string `json:"v0" gorm:"column:v0;comment:g/role p/domain"`
 	V1    string `json:"v1" gorm:"column:v1;comment:g/domain p/data"`

@@ -1,12 +1,12 @@
 module gg-admin/rpc/sys
 
-go 1.23.0
+go 1.23.2
 
 require (
 	github.com/dchest/captcha v1.0.0
 	github.com/jinzhu/copier v0.4.0
 	github.com/zeromicro/go-zero v1.7.3
-	google.golang.org/grpc v1.67.0
+	google.golang.org/grpc v1.67.1
 	google.golang.org/protobuf v1.35.1
 	gorm.io/driver/mysql v1.5.7
 	gorm.io/gen v0.3.26
@@ -108,7 +108,9 @@ require (
 	gorm.io/datatypes v1.2.4 // indirect
 	gorm.io/hints v1.1.2 // indirect
 	gorm.io/plugin/dbresolver v1.5.3
-
 )
 
-replace gg-admin/common => ../../common
+replace (
+	gg-admin/common => ../../common
+	gg-admin/rpc/superAdmin => ../superAdmin
+)
