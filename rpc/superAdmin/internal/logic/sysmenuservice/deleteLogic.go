@@ -4,19 +4,21 @@ import (
 	"context"
 	"gg-admin/common/errorx"
 	"gg-admin/rpc/superAdmin/gen/query"
+
 	"gg-admin/rpc/superAdmin/internal/svc"
 	"gg-admin/rpc/superAdmin/pb/superAdminclient"
+
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
-type DeleteMenuLogic struct {
+type DeleteLogic struct {
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 	logx.Logger
 }
 
-func NewDeleteMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *DeleteMenuLogic {
-	return &DeleteMenuLogic{
+func NewDeleteLogic(ctx context.Context, svcCtx *svc.ServiceContext) *DeleteLogic {
+	return &DeleteLogic{
 		ctx:    ctx,
 		svcCtx: svcCtx,
 		Logger: logx.WithContext(ctx),
@@ -24,8 +26,8 @@ func NewDeleteMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Delete
 }
 
 // 删除菜单
-func (l *DeleteMenuLogic) DeleteMenu(in *superAdminclient.DeleteMenuReq) (resp *superAdminclient.DeleteMenuResp, err error) {
-	resp = &superAdminclient.DeleteMenuResp{}
+func (l *DeleteLogic) Delete(in *superAdminclient.SysMenuDeleteReq) (resp *superAdminclient.SysMenuDeleteResp, err error) {
+	resp = &superAdminclient.SysMenuDeleteResp{}
 
 	err = query.Q.Transaction(func(tx *query.Query) error {
 		qm := tx.SysMenu

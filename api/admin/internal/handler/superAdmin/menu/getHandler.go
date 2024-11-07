@@ -10,17 +10,17 @@ import (
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
-// 获取菜单列表
-func GetMenuListHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+// 获取菜单
+func GetHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.GetMenuListReq
+		var req types.SysMenuGetReq
 		if err := httpx.Parse(r, &req); err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
 
-		l := menu.NewGetMenuListLogic(r.Context(), svcCtx)
-		resp, err := l.GetMenuList(&req)
+		l := menu.NewGetLogic(r.Context(), svcCtx)
+		resp, err := l.Get(&req)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

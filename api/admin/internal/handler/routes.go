@@ -82,32 +82,32 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 添加菜单
 					Method:  http.MethodPost,
-					Path:    "/addMenu",
-					Handler: superAdminmenu.AddMenuHandler(serverCtx),
+					Path:    "/create",
+					Handler: superAdminmenu.CreateHandler(serverCtx),
 				},
 				{
 					// 删除菜单
 					Method:  http.MethodPost,
-					Path:    "/deleteMenu",
-					Handler: superAdminmenu.DeleteMenuHandler(serverCtx),
+					Path:    "/delete",
+					Handler: superAdminmenu.DeleteHandler(serverCtx),
 				},
 				{
 					// 获取菜单
 					Method:  http.MethodPost,
-					Path:    "/getMenu",
-					Handler: superAdminmenu.GetMenuHandler(serverCtx),
+					Path:    "/get",
+					Handler: superAdminmenu.GetHandler(serverCtx),
 				},
 				{
 					// 获取菜单列表
 					Method:  http.MethodPost,
-					Path:    "/getMenuList",
-					Handler: superAdminmenu.GetMenuListHandler(serverCtx),
+					Path:    "/list",
+					Handler: superAdminmenu.ListHandler(serverCtx),
 				},
 				{
 					// 更新菜单
 					Method:  http.MethodPost,
-					Path:    "/updateMenu",
-					Handler: superAdminmenu.UpdateMenuHandler(serverCtx),
+					Path:    "/update",
+					Handler: superAdminmenu.UpdateHandler(serverCtx),
 				},
 			}...,
 		),

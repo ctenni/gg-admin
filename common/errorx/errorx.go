@@ -7,14 +7,15 @@ const OK_CODE int = 200
 /**(服务 功能 类别  3 3 3 为组成**/
 
 var (
-	//====================通用 100====================
+
+	//========================================通用 100========================================
 
 	SERVER_OK                 = NewCustomError(OK_CODE, "success")
 	SERVER_COMMON_ERROR       = NewCustomError(100001001, "系统基础异常，请联系管理员！")
 	SERVER_SERVICE_RPC__ERROR = NewCustomError(100001002, "系统服务间通讯异常！")
 	NACOS_REGISTER_ERROR      = NewCustomError(100000002, "nacos注册失败")
 
-	//====================数据库及缓存101====================
+	//========================================数据库及缓存101========================================
 
 	//==========db 101001
 
@@ -32,58 +33,65 @@ var (
 	//biZ
 	BIZ_UPLOAD_FILE_URL_HTTP_START_ERROR = NewCustomError(101001008, "文件url格式，要以http/https开头!")
 
-	//====================sys服务 102====================
+	//========================================sys服务 102========================================
 
-	//==========tenant 租户102000 ==========
-	TENANT_NOT_EXIST_ERROR = NewCustomError(102000001, "租户不存在")
-	TENANT_NOT_AUTH_ERROR  = NewCustomError(102000002, "租户未授权")
+	//==========tenant 租户102001 ==========
+
+	TENANT_NOT_EXIST_ERROR = NewCustomError(102001001, "租户不存在")
+	TENANT_NOT_AUTH_ERROR  = NewCustomError(102001002, "租户未授权")
 	//租户下存在角色
-	TENANT_HAS_ROLE_ERROR = NewCustomError(102000003, "该租户下存在角色，请先删除角色")
+	TENANT_HAS_ROLE_ERROR = NewCustomError(102001003, "该租户下存在角色，请先删除角色")
 
-	//==========登录 102001==========
+	//==========菜单管理 102002 ==========
 
-	LOGIN_USERNAME_PASSWORD_ERROR               = NewCustomError(102001001, "账号密码错误")
-	LOGIN_CAPTCHA_NO_EXIST_ERROR                = NewCustomError(102001002, "验证码不存在")
-	LOGIN_CAPTCHA_C_ERROR                       = NewCustomError(102001003, "验证码生成失败")
-	LOGIN_CAPTCHA_ERROR                         = NewCustomError(102001004, "验证码错误")
-	LOGIN_JWT_CREATE_ERROR                      = NewCustomError(102001005, "token生成失败")
-	LOGIN_MINIPROGRAM_HTTP_REQUEST_ERROR        = NewCustomError(102001006, "登录-调用小程序接口异常")
-	LOGIN_MINIPROGRAM_CODE_GET_SESSION_ERROR    = NewCustomError(102001007, "用户code获取用户session异常")
-	LOGIN_MINIPROGRAM_HTTP_RESPSONE_PARSE_ERROR = NewCustomError(102001009, "登录-调用小程序接口,相应数据解析异常")
+	//==========API管理 102003 ==========
 
-	//==========注册 102002==========
+	API_PARENT_NAME_EXIST = NewCustomError(102003001, "父级菜单名称已存在")
 
-	REGISTER_MOBILE_EXIST      = NewCustomError(102002001, "手机号账号已存在")
-	REGISTER_USER_LOCK_ERROR   = NewCustomError(102002002, "注册功能锁定，稍后尝试！")
-	REGISTER_USER_UNLOCK_ERROR = NewCustomError(102002003, "注册功能，释放redis锁，失败！")
+	//==========登录 102004==========
 
-	//用户角色菜单权限认证、授权 urmp 102003
-	//==========user 102003==========
+	LOGIN_USERNAME_PASSWORD_ERROR               = NewCustomError(102004001, "账号密码错误")
+	LOGIN_CAPTCHA_NO_EXIST_ERROR                = NewCustomError(102004002, "验证码不存在")
+	LOGIN_CAPTCHA_C_ERROR                       = NewCustomError(102004003, "验证码生成失败")
+	LOGIN_CAPTCHA_ERROR                         = NewCustomError(102004004, "验证码错误")
+	LOGIN_JWT_CREATE_ERROR                      = NewCustomError(102004005, "token生成失败")
+	LOGIN_MINIPROGRAM_HTTP_REQUEST_ERROR        = NewCustomError(102004006, "登录-调用小程序接口异常")
+	LOGIN_MINIPROGRAM_CODE_GET_SESSION_ERROR    = NewCustomError(102004007, "用户code获取用户session异常")
+	LOGIN_MINIPROGRAM_HTTP_RESPSONE_PARSE_ERROR = NewCustomError(102004009, "登录-调用小程序接口,相应数据解析异常")
 
-	URMP_TOKEN_EXPIRE_ERROR           = NewCustomError(102003001, "token失效，请重新登陆")
-	URMP_TOKEN_USERID_NO_EXIST_ERROR  = NewCustomError(102003002, "token中无法获取到用户id")
-	URMP_USER_HAVE_NO_AUTH            = NewCustomError(102003003, "用户没有权限访问该资源")
-	URMP_USER_HAVE_NO_ANY_AUTH        = NewCustomError(102003004, "用户还没有分配角色或者还没有分配角色权限d")
-	USER_OLD_PASSWORD_NOT_MATCH_ERROR = NewCustomError(102003005, "旧密码不正确")
-	USER_PASSWORD_ENCRYPT_ERROR       = NewCustomError(102003006, "密码加密失败")
+	//==========注册 102005==========
 
-	//==========role AUTH 102004==========
+	REGISTER_MOBILE_EXIST      = NewCustomError(102005001, "手机号账号已存在")
+	REGISTER_USER_LOCK_ERROR   = NewCustomError(102005002, "注册功能锁定，稍后尝试！")
+	REGISTER_USER_UNLOCK_ERROR = NewCustomError(102005003, "注册功能，释放redis锁，失败！")
 
-	URMP_ROLE_AUTH_NO_ERROR       = NewCustomError(102004001, "没有权限")
-	URMP_ROLE_MORE_THAN_ONE_ERROR = NewCustomError(102004002, "角色超过1个!")
+	//用户角色菜单权限认证、授权 urmp 102006
+	//==========user 102006==========
 
-	//==========menu 102005==========
+	URMP_TOKEN_EXPIRE_ERROR           = NewCustomError(102006001, "token失效，请重新登陆")
+	URMP_TOKEN_USERID_NO_EXIST_ERROR  = NewCustomError(102006002, "token中无法获取到用户id")
+	URMP_USER_HAVE_NO_AUTH            = NewCustomError(102006003, "用户没有权限访问该资源")
+	URMP_USER_HAVE_NO_ANY_AUTH        = NewCustomError(102006004, "用户还没有分配角色或者还没有分配角色权限d")
+	USER_OLD_PASSWORD_NOT_MATCH_ERROR = NewCustomError(102006005, "旧密码不正确")
+	USER_PASSWORD_ENCRYPT_ERROR       = NewCustomError(102006006, "密码加密失败")
 
-	//==========permission 102006==========
+	//==========role AUTH 102007==========
 
-	//==========用户 信息 租户 102007==========
+	URMP_ROLE_AUTH_NO_ERROR       = NewCustomError(102007001, "没有权限")
+	URMP_ROLE_MORE_THAN_ONE_ERROR = NewCustomError(102007002, "角色超过1个!")
 
-	TENANT_ID_NOT_EXIST_ERROR   = NewCustomError(102007001, "租户信息不存在")
-	TENANT_DATA_NO_AUTH_ERROR   = NewCustomError(102007003, "数据没有权限")
-	USER_TENANT_NOT_EXIST_ERROR = NewCustomError(102007002, "你的租户休息不存在")
-	USER_INFO_NOT_EXIST_ERROR   = NewCustomError(102007001, "用户Info信息不存在")
+	//==========menu 102008==========
 
-	//====================payment 服务 103====================
+	//==========permission 102009==========
+
+	//==========用户 信息 租户 102010==========
+
+	TENANT_ID_NOT_EXIST_ERROR   = NewCustomError(102010001, "租户信息不存在")
+	TENANT_DATA_NO_AUTH_ERROR   = NewCustomError(102010003, "数据没有权限")
+	USER_TENANT_NOT_EXIST_ERROR = NewCustomError(102010002, "你的租户休息不存在")
+	USER_INFO_NOT_EXIST_ERROR   = NewCustomError(102010001, "用户Info信息不存在")
+
+	//========================================payment 服务 103========================================
 	//==========预支付 103001==========
 
 	PAYMENT_PREPAY_ERROR                                        = NewCustomError(103001001, "预支付异常")
@@ -113,7 +121,7 @@ var (
 
 	//==========退款 回调==========103004
 
-	//====================帖子108====================
+	//========================================帖子108========================================
 
 	POST_REMARK_PARENT_ID_NOT_EXIST_ERROR           = NewCustomError(108001001, "回复的评论id不存在")
 	POST_TOPUP_PRICE_NOT_MATCH_ERROR                = NewCustomError(108001002, "置顶金额与配置金额不匹配")
@@ -121,7 +129,7 @@ var (
 	POST_TOPUP_PRICE_POST_REVIEW_PAY_SUCCESS        = NewCustomError(108001004, "置顶订单支付成功，请等待管理员审核")
 	POST_TOPUP_PRICE_POST_REVIEW_REFUND_AND_REFUNDS = NewCustomError(108001005, "置顶订单,审核不通过，退款中，请勿重复操作")
 
-	//====================跑腿109====================
+	//========================================跑腿109========================================
 
 	//==========跑腿 109001
 
@@ -137,7 +145,7 @@ var (
 
 	ERRAND_AUTH_STATUS_NO_AUTH_ERROR = NewCustomError(109002001, "该认证状态，你无权操作！")
 
-	//====================钱包 110====================
+	//========================================钱包 110========================================
 
 	//==========提现 110001
 	WITHDRAW_STATUS_NO_AUTH_ERROR     = NewCustomError(110001001, "该提现状态，你无权操作！")

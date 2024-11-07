@@ -13,14 +13,14 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
-type GetMenuLogic struct {
+type GetLogic struct {
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 	logx.Logger
 }
 
-func NewGetMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMenuLogic {
-	return &GetMenuLogic{
+func NewGetLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetLogic {
+	return &GetLogic{
 		ctx:    ctx,
 		svcCtx: svcCtx,
 		Logger: logx.WithContext(ctx),
@@ -28,12 +28,13 @@ func NewGetMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMenuLo
 }
 
 // 获取菜单
-func (l *GetMenuLogic) GetMenu(in *superAdminclient.GetMenuReq) (resp *superAdminclient.GetMenuResp, err error) {
-	resp = &superAdminclient.GetMenuResp{
+func (l *GetLogic) Get(in *superAdminclient.SysMenuGetReq) (resp *superAdminclient.SysMenuGetResp, err error) {
+	resp = &superAdminclient.SysMenuGetResp{
 		SysMenu: &superAdminclient.SysMenu{
 			SysMenuBtns: make([]*superAdminclient.SysMenuBtn, 0),
 		},
 	}
+
 	qm := query.SysMenu
 	rst, err := qm.Where(qm.ID.Eq(in.ID)).First()
 	if err != nil {

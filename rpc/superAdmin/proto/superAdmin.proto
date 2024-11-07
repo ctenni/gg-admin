@@ -138,13 +138,8 @@ message SysMenuBtn{
   string Name = 3;
   string Desc = 4;
 }
-message GetMenuListReq {
-}
-message GetMenuListResp {
-  repeated SysMenu List = 1;
-}
 
-message AddMenuReq {
+message SysMenuCreateReq {
   int64 MenuLevel = 1;
   int64 ParentID = 2;
   string Path = 3;
@@ -155,11 +150,17 @@ message AddMenuReq {
   Meta Meta = 8;
   repeated SysMenuBtn SysMenuBtns = 9;
 }
-message AddMenuResp {
+message SysMenuCreateResp {
   int64 ID = 1;
 }
 
-message UpdateMenuReq {
+message SysMenuDeleteReq {
+  int64 ID = 1;
+}
+message SysMenuDeleteResp {
+}
+
+message SysMenuUpdateReq {
   int64 ID = 1;
   int64 MenuLevel = 2;
   int64 ParentID = 3;
@@ -171,101 +172,37 @@ message UpdateMenuReq {
   Meta Meta = 9;
   repeated SysMenuBtn SysMenuBtns = 10;
 }
-message UpdateMenuResp {
+message SysMenuUpdateResp {
 }
 
-message DeleteMenuReq {
+message SysMenuGetReq {
   int64 ID = 1;
 }
-message DeleteMenuResp {
-}
-
-message GetMenuReq {
-  int64 ID = 1;
-}
-message GetMenuResp {
+message SysMenuGetResp {
   SysMenu SysMenu = 1;
 }
 
+message SysMenuListReq {
+}
+message SysMenuListResp {
+  repeated SysMenu List = 1;
+}
 
 service SysMenuService {
-  // 获取菜单列表
-  rpc GetMenuList(GetMenuListReq) returns (GetMenuListResp);
   // 新增菜单
-  rpc AddMenu(AddMenuReq) returns (AddMenuResp);
-  // 更新菜单
-  rpc UpdateMenu(UpdateMenuReq) returns (UpdateMenuResp);
+  rpc Create(SysMenuCreateReq) returns (SysMenuCreateResp);
   // 删除菜单
-  rpc DeleteMenu(DeleteMenuReq) returns (DeleteMenuResp);
+  rpc Delete(SysMenuDeleteReq) returns (SysMenuDeleteResp);
+  // 更新菜单
+  rpc Update(SysMenuUpdateReq) returns (SysMenuUpdateResp);
   // 获取菜单
-  rpc GetMenu(GetMenuReq) returns (GetMenuResp);
+  rpc Get(SysMenuGetReq) returns (SysMenuGetResp);
+  // 获取菜单列表
+  rpc List(SysMenuListReq) returns (SysMenuListResp);
 }
 
 
 //=========================================== SysApi ============================================
-/**
-    SysApi {
-        ID int64 `json:"id"`
-        ParentID int64  `json:"parentId"`
-        Name string `json:"name"`
-        Path string `json:"path"`
-        Desc string `json:"desc"`
-        Method string `json:"method"`
-    }
-    SysApiListParentReq{
-
-    }
-    SysApiListParentResp{
-        List []SysApi `json:"list"`
-    }
-    SysApiCreatReq {
-        ParentID int64  `json:"parentId"`
-        Name string `json:"name"`
-        Path string `json:"path"`
-        Desc string `json:"desc"`
-        Method string `json:"method"`
-    }
-    SysApiCreateResp{
-        ID uint `json:"id"`
-    }
-    SysApiDeleteReq {
-        ID int64 `json:"id"`
-    }
-    SysApiDeleteResp{
-    }
-
-    SysApiUpdateReq {
-        ID int64 `json:"id"`
-        ParentID int64  `json:"parentId"`
-        Name string `json:"name"`
-        Path string `json:"path"`
-        Desc string `json:"desc"`
-        Method string `json:"method"`
-    }
-    SysApiUpdateResp{
-    }
-    SysApiGetReq{
-        ID int64 `json:"id"`
-    }
-    SysApiGetResp{
-        SysApi SysApi `json:"sysApi"`
-    }
-    SysApiPageReq{
-        PageNum int `json:"pageNum"`
-        PageSize int `json:"pageSize"`
-        Desc string `json:"desc"`
-        Path string `json:"path"`
-    }
-    SysApiPageResp{
-        List []SysApi `json:"list"`
-        Total int64 `json:"total"`
-    }
-    SysApiListReq{
-    }
-    SysApiListResp{
-        List []SysApi `json:"list"`
-    }
- */
 
 message SysApi {
   int64 ID = 1;

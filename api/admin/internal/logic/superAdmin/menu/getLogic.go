@@ -15,14 +15,14 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
-type GetMenuListLogic struct {
+type GetLogic struct {
 	logx.Logger
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 }
 
-// 获取菜单列表
-func NewGetMenuListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMenuListLogic {
+// 获取菜单
+func NewGetLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetLogic {
 	userJwtInfoStr := ctx.Value("userJwtInfo")
 	userJwtInfo := &jwtTool.UserJwtInfo{}
 	err := json.Unmarshal([]byte(fmt.Sprintf("%s", userJwtInfoStr)), userJwtInfo)
@@ -32,20 +32,20 @@ func NewGetMenuListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMe
 		svcCtx.UserJwtInfo = userJwtInfo
 	}
 
-	return &GetMenuListLogic{
+	return &GetLogic{
 		Logger: logx.WithContext(ctx),
 		ctx:    ctx,
 		svcCtx: svcCtx,
 	}
 }
 
-func (l *GetMenuListLogic) GetMenuList(req *types.GetMenuListReq) (resp *types.GetMenuListResp, err error) {
-	resp = &types.GetMenuListResp{}
-	gReq := &superAdminclient.GetMenuListReq{}
+func (l *GetLogic) Get(req *types.SysMenuGetReq) (resp *types.SysMenuGetResp, err error) {
+	resp = &types.SysMenuGetResp{}
+	gReq := &superAdminclient.SysMenuGetReq{}
 	copier.Copy(gReq, req)
-	gResp, err := l.svcCtx.SysMenuService.GetMenuList(l.ctx, gReq)
+	gResp, err := l.svcCtx.SysMenuService.Get(l.ctx, gReq)
 	if err != nil {
-		l.Logger.Errorf("GetMenuListLogic GetMenuList,req:%+v ERR:%v", req, err)
+		l.Logger.Errorf("GetLogic Get,req:%+v ERR:%v", req, err)
 		return
 	}
 	copier.Copy(resp, gResp)
