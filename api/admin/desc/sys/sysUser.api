@@ -171,6 +171,7 @@ type (
 @server(
     prefix: /admin-api/sys/user
     group: sys/user
+    middleware: CheckJwtBlack,CheckRBAC,UserTenant,OperationLog
 )
 service admin-api {
     @doc "验证码"

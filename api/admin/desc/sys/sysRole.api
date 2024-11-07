@@ -69,6 +69,7 @@ type (
     prefix: /admin-api/sys/role
     group: sys/role
     jwt: JwtAuth
+    middleware: CheckJwtBlack,CheckRBAC,UserTenant,OperationLog
 )
 service admin-api {
     @doc "获取角色列表"

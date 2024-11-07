@@ -49,6 +49,7 @@ type (
     prefix: /admin-api/superAdmin/tenant
     group: superAdmin/tenant
     jwt: JwtAuth
+    middleware: CheckJwtBlack,CheckRBAC,OperationLog
 )
 service admin-api {
     @doc "租户新增"

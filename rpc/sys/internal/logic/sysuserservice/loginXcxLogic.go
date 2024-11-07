@@ -94,9 +94,14 @@ func (l *LoginXcxLogic) LoginXcx(in *sysclient.LoginXcxReq) (resp *sysclient.Log
 	//设置token中用户信息
 	userJwtInfo := &jwtTool.UserJwtInfo{}
 
-	copier.Copy(userJwtInfo, openIDUser)
-	userJwtInfo.Nickname = openIDUser.SysUserInfo.Nickname
-	userJwtInfo.Avatar = openIDUser.SysUserInfo.Avatar
+	userJwtInfo.ID = openIDUser.ID
+	userJwtInfo.SysType = openIDUser.SysType
+	userJwtInfo.Status = openIDUser.Status
+	userJwtInfo.TenantID = openIDUser.TenantID
+	if openIDUser.SysUserInfo != nil {
+		userJwtInfo.Nickname = openIDUser.SysUserInfo.Nickname
+		userJwtInfo.Avatar = openIDUser.SysUserInfo.Avatar
+	}
 
 	nowDuration := time.Now().Unix()
 	token, err := jwtTool.GetJwtToken(accessSecret, issuser, nowDuration, accessExpire, userJwtInfo)
