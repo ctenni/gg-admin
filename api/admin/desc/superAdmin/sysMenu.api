@@ -33,13 +33,8 @@ type (
         CloseTab int64 `json:"closeTab,options=1|2"`
     }
 
-    GetMenuListReq {
-    }
-    GetMenuListResp {
-        List []SysMenu `json:"list"`
-    }
 
-    AddMenuReq {
+    SysMenuCreateReq {
         MenuLevel int64 `json:"menuLevel,optional,"`    // 菜单层级
         ParentID int64 `json:"parentId"`                // 父菜单ID
         Path string `json:"path"`                       // 路由path
@@ -50,11 +45,17 @@ type (
         Meta Meta `json:"meta"`
         SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
     }
-    AddMenuResp {
+    SysMenuCreateResp {
         ID int64 `json:"id"`
     }
 
-    UpdateMenuReq {
+    SysMenuDeleteReq {
+        ID int64 `json:"id"`
+    }
+    SysMenuDeleteResp {
+    }
+
+    SysMenuUpdateReq {
         ID int64 `json:"id"`
         MenuLevel int64 `json:"menuLevel,optional,"`    // 菜单层级
         ParentID int64 `json:"parentId"`                // 父菜单ID
@@ -66,20 +67,20 @@ type (
         Meta Meta `json:"meta"`
         SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
     }
-    UpdateMenuResp {
+    SysMenuUPdateResp {
     }
 
-    DeleteMenuReq {
+    SysMenuGetReq {
         ID int64 `json:"id"`
     }
-    DeleteMenuResp {
-    }
-
-    GetMenuReq {
-        ID int64 `json:"id"`
-    }
-    GetMenuResp {
+    SysMenuGetResp {
         SysMenu SysMenu `json:"menu"`
+    }
+
+    SysMenuListReq {
+    }
+    SysMenuListResp {
+        List []SysMenu `json:"list"`
     }
 )
 @server(
@@ -89,24 +90,24 @@ type (
     middleware: CheckJwtBlack,CheckRBAC,OperationLog
 )
 service admin-api {
-    @doc "获取菜单列表"
-    @handler GetMenuList
-    post /getMenuList (GetMenuListReq) returns (GetMenuListResp);
-
     @doc "添加菜单"
-    @handler AddMenu
-    post /addMenu (AddMenuReq) returns (AddMenuResp);
-
-    @doc "更新菜单"
-    @handler UpdateMenu
-    post /updateMenu (UpdateMenuReq) returns (UpdateMenuResp);
+    @handler Create
+    post /create (SysMenuCreateReq) returns (SysMenuCreateResp);
 
     @doc "删除菜单"
-    @handler DeleteMenu
-    post /deleteMenu (DeleteMenuReq) returns (DeleteMenuResp);
+    @handler Delete
+    post /delete (SysMenuDeleteReq) returns (SysMenuDeleteResp);
+
+    @doc "更新菜单"
+    @handler Update
+    post /update (SysMenuUpdateReq) returns (SysMenuUPdateResp);
 
     @doc "获取菜单"
-    @handler GetMenu
-    post /getMenu (GetMenuReq) returns (GetMenuResp);
+    @handler Get
+    post /get (SysMenuGetReq) returns (SysMenuGetResp);
+
+    @doc "获取菜单列表"
+    @handler List
+    post /list (SysMenuListReq) returns (SysMenuListResp);
 }
 

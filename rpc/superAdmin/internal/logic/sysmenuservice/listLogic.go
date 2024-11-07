@@ -11,14 +11,14 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
-type GetMenuListLogic struct {
+type ListLogic struct {
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 	logx.Logger
 }
 
-func NewGetMenuListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMenuListLogic {
-	return &GetMenuListLogic{
+func NewListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *ListLogic {
+	return &ListLogic{
 		ctx:    ctx,
 		svcCtx: svcCtx,
 		Logger: logx.WithContext(ctx),
@@ -26,10 +26,11 @@ func NewGetMenuListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMe
 }
 
 // 获取菜单列表
-func (l *GetMenuListLogic) GetMenuList(in *superAdminclient.GetMenuListReq) (resp *superAdminclient.GetMenuListResp, err error) {
-	resp = &superAdminclient.GetMenuListResp{
+func (l *ListLogic) List(in *superAdminclient.SysMenuListReq) (resp *superAdminclient.SysMenuListResp, err error) {
+	resp = &superAdminclient.SysMenuListResp{
 		List: make([]*superAdminclient.SysMenu, 0),
 	}
+
 	qm := query.SysMenu
 	list, err := qm.Order(qm.Sort).Where(qm.ParentID.Eq(0)).Preload(qm.Children.Order(qm.Sort)).Preload(qm.SysMenuBtns.Order(query.SysMenuBtn.CreatedAt)).Preload(qm.Children.SysMenuBtns.Order(query.SysMenuBtn.CreatedAt)).Find()
 	copier.Copy(&resp.List, list)

@@ -15,14 +15,14 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
-type DeleteMenuLogic struct {
+type CreateLogic struct {
 	logx.Logger
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 }
 
-// 删除菜单
-func NewDeleteMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *DeleteMenuLogic {
+// 添加菜单
+func NewCreateLogic(ctx context.Context, svcCtx *svc.ServiceContext) *CreateLogic {
 	userJwtInfoStr := ctx.Value("userJwtInfo")
 	userJwtInfo := &jwtTool.UserJwtInfo{}
 	err := json.Unmarshal([]byte(fmt.Sprintf("%s", userJwtInfoStr)), userJwtInfo)
@@ -32,20 +32,20 @@ func NewDeleteMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Delete
 		svcCtx.UserJwtInfo = userJwtInfo
 	}
 
-	return &DeleteMenuLogic{
+	return &CreateLogic{
 		Logger: logx.WithContext(ctx),
 		ctx:    ctx,
 		svcCtx: svcCtx,
 	}
 }
 
-func (l *DeleteMenuLogic) DeleteMenu(req *types.DeleteMenuReq) (resp *types.DeleteMenuResp, err error) {
-	resp = &types.DeleteMenuResp{}
-	gReq := &superAdminclient.DeleteMenuReq{}
+func (l *CreateLogic) Create(req *types.SysMenuCreateReq) (resp *types.SysMenuCreateResp, err error) {
+	resp = &types.SysMenuCreateResp{}
+	gReq := &superAdminclient.SysMenuCreateReq{}
 	copier.Copy(gReq, req)
-	gResp, err := l.svcCtx.SysMenuService.DeleteMenu(l.ctx, gReq)
+	gResp, err := l.svcCtx.SysMenuService.Create(l.ctx, gReq)
 	if err != nil {
-		l.Logger.Errorf("DeleteMenuLogic DeleteMenu,req:%+v ERR:%v", req, err)
+		l.Logger.Errorf("CreateLogic Create,req:%+v ERR:%v", req, err)
 		return
 	}
 	copier.Copy(resp, gResp)

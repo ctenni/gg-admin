@@ -6,6 +6,7 @@ import (
 	"gg-admin/rpc/superAdmin/gen/query"
 	"gg-admin/rpc/superAdmin/model"
 	"github.com/jinzhu/copier"
+	"gorm.io/gorm"
 
 	"gg-admin/rpc/superAdmin/internal/svc"
 	"gg-admin/rpc/superAdmin/pb/superAdminclient"
@@ -31,6 +32,22 @@ func NewCreateParentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Crea
 func (l *CreateParentLogic) CreateParent(in *superAdminclient.SysApiCreateParentReq) (resp *superAdminclient.SysApiCreateParentResp, err error) {
 	resp = &superAdminclient.SysApiCreateParentResp{}
 	qm := query.SysApi
+	//判断名称是否已存在
+	oldSysApi, err := qm.Where(qm.Name.Eq(in.Name), qm.ParentID.Eq(0)).First()
+	if err != nil {
+		if err == gorm.ErrRecordNotFound {
+
+		} else {
+			l.Logger.Errorf("CreateParentLogic CreateParent,in:%+v ERR:%v", in, err)
+			err = errorx.DB_OPERATE_R_ERROR
+			return
+		}
+	}
+	if oldSysApi != nil && oldSysApi.ID > 0 {
+		l.Logger.Errorf("CreateParentLogic CreateParent,in:%+v ERR:%v", in, errorx.API_PARENT_NAME_EXIST)
+		err = errorx.API_PARENT_NAME_EXIST
+		return
+	}
 	sysApi := &model.SysApi{}
 	copier.Copy(sysApi, in)
 	err = qm.Create(sysApi)

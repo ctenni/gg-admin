@@ -201,21 +201,22 @@ service admin-api {
     @handler Create
     post /create (SysuserCreateReq) returns (SysuserCreateResp)
 
-    @doc "获取用户列表"
-    @handler List
-    post /list (SysUserListReq) returns (SysUserListResp)
-
-    @doc "获取信息"
-    @handler Get
-    post /get (SysUserGetReq) returns (SysUserGetResp)
+    @doc "删除"
+    @handler Delete
+    post /delete (SysuserDeleteReq) returns (SysuserDeleteResp)
 
     @doc "修改信息"
     @handler Update
     post /update (SysuserUpdateReq) returns (SysuserUpdateResp)
 
-    @doc "删除"
-    @handler Delete
-    post /delete (SysuserDeleteReq) returns (SysuserDeleteResp)
+    @doc "获取信息"
+    @handler Get
+    post /get (SysUserGetReq) returns (SysUserGetResp)
+
+    @doc "获取用户列表"
+    @handler List
+    post /list (SysUserListReq) returns (SysUserListResp)
+
 
     @doc "重置密码"
     @handler ResetPassword

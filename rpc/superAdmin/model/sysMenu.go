@@ -4,7 +4,7 @@ type SysMenu struct {
 	BaseModel
 	MenuLevel   int64  `json:"menuLevel" gorm:"comment:菜单层级"`
 	ParentID    int64  `json:"parentId" gorm:"comment:父菜单ID"`
-	Path        string `json:"path" gorm:"size:191;comment:路由path"`
+	Path        string `json:"path" gorm:"size:191;unique;comment:路由path"`
 	Name        string `json:"name" gorm:"size:191;comment:路由name"`
 	Hidden      int64  `json:"hidden" gorm:"size:1;comment:是否在列表隐藏 1是 2否"`
 	Component   string `json:"component" gorm:"size:191;comment:对应前端文件路径"`

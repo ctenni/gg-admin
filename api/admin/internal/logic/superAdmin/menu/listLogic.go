@@ -15,14 +15,14 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
-type UpdateMenuLogic struct {
+type ListLogic struct {
 	logx.Logger
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 }
 
-// 更新菜单
-func NewUpdateMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *UpdateMenuLogic {
+// 获取菜单列表
+func NewListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *ListLogic {
 	userJwtInfoStr := ctx.Value("userJwtInfo")
 	userJwtInfo := &jwtTool.UserJwtInfo{}
 	err := json.Unmarshal([]byte(fmt.Sprintf("%s", userJwtInfoStr)), userJwtInfo)
@@ -32,20 +32,20 @@ func NewUpdateMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Update
 		svcCtx.UserJwtInfo = userJwtInfo
 	}
 
-	return &UpdateMenuLogic{
+	return &ListLogic{
 		Logger: logx.WithContext(ctx),
 		ctx:    ctx,
 		svcCtx: svcCtx,
 	}
 }
 
-func (l *UpdateMenuLogic) UpdateMenu(req *types.UpdateMenuReq) (resp *types.UpdateMenuResp, err error) {
-	resp = &types.UpdateMenuResp{}
-	gReq := &superAdminclient.UpdateMenuReq{}
+func (l *ListLogic) List(req *types.SysMenuListReq) (resp *types.SysMenuListResp, err error) {
+	resp = &types.SysMenuListResp{}
+	gReq := &superAdminclient.SysMenuListReq{}
 	copier.Copy(gReq, req)
-	gResp, err := l.svcCtx.SysMenuService.UpdateMenu(l.ctx, gReq)
+	gResp, err := l.svcCtx.SysMenuService.List(l.ctx, gReq)
 	if err != nil {
-		l.Logger.Errorf("UpdateMenuLogic UpdateMenu,req:%+v ERR:%v", req, err)
+		l.Logger.Errorf("ListLogic List,req:%+v ERR:%v", req, err)
 		return
 	}
 	copier.Copy(resp, gResp)

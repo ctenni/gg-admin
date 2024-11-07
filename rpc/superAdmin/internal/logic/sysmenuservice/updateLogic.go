@@ -13,14 +13,14 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
-type UpdateMenuLogic struct {
+type UpdateLogic struct {
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 	logx.Logger
 }
 
-func NewUpdateMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *UpdateMenuLogic {
-	return &UpdateMenuLogic{
+func NewUpdateLogic(ctx context.Context, svcCtx *svc.ServiceContext) *UpdateLogic {
+	return &UpdateLogic{
 		ctx:    ctx,
 		svcCtx: svcCtx,
 		Logger: logx.WithContext(ctx),
@@ -28,8 +28,8 @@ func NewUpdateMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Update
 }
 
 // 更新菜单
-func (l *UpdateMenuLogic) UpdateMenu(in *superAdminclient.UpdateMenuReq) (resp *superAdminclient.UpdateMenuResp, err error) {
-	resp = &superAdminclient.UpdateMenuResp{}
+func (l *UpdateLogic) Update(in *superAdminclient.SysMenuUpdateReq) (resp *superAdminclient.SysMenuUpdateResp, err error) {
+	resp = &superAdminclient.SysMenuUpdateResp{}
 
 	sysMenu := &model.SysMenu{}
 	copier.Copy(sysMenu, in)
