@@ -15,11 +15,6 @@ func NewUserTenantMiddleware(c config.Config) *UserTenantMiddleware {
 	return &UserTenantMiddleware{}
 }
 
-/*
-需认证
-需认证api，从请求中获取userId，调用UserClient获取用户上一次关联的学校信息，将tenantID存入上下文中
-*/
-
 func (m *UserTenantMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		//根据请求中的userId,调用UserClient获取用户上一次关联的学校信息，将tenantId存入上下文中

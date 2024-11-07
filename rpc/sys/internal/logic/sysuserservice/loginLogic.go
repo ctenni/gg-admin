@@ -7,7 +7,6 @@ import (
 	"gg-admin/common/jwtTool"
 	"gg-admin/common/tool/encryptTool"
 	"gg-admin/rpc/sys/gen/query"
-	"github.com/jinzhu/copier"
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"gorm.io/gorm"
 	"time"
@@ -81,9 +80,14 @@ func (l *LoginLogic) Login(in *sysclient.SysUserLoginReq) (resp *sysclient.SysUs
 		//slog.Info("", "accessSecret", accessSecret, "accessExpire", accessExpire)
 
 		userJwtInfo := &jwtTool.UserJwtInfo{}
-		_ = copier.Copy(userJwtInfo, mobileUser)
-		userJwtInfo.Nickname = mobileUser.SysUserInfo.Nickname
-		userJwtInfo.Avatar = mobileUser.SysUserInfo.Avatar
+		userJwtInfo.ID = mobileUser.ID
+		userJwtInfo.SysType = mobileUser.SysType
+		userJwtInfo.Status = mobileUser.Status
+		userJwtInfo.TenantID = mobileUser.TenantID
+		if mobileUser.SysUserInfo != nil {
+			userJwtInfo.Nickname = mobileUser.SysUserInfo.Nickname
+			userJwtInfo.Avatar = mobileUser.SysUserInfo.Avatar
+		}
 
 		tokenStr, err1 := jwtTool.GetJwtToken(accessSecret, issuser, now, accessExpire, userJwtInfo)
 		if err1 != nil {

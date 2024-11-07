@@ -18,236 +18,257 @@ import (
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
-		[]rest.Route{
-			{
-				// api创建
-				Method:  http.MethodPost,
-				Path:    "/create",
-				Handler: superAdminapi.CreateHandler(serverCtx),
-			},
-			{
-				// api父级创建
-				Method:  http.MethodPost,
-				Path:    "/createParent",
-				Handler: superAdminapi.CreateParentHandler(serverCtx),
-			},
-			{
-				// api删除
-				Method:  http.MethodPost,
-				Path:    "/delete",
-				Handler: superAdminapi.DeleteHandler(serverCtx),
-			},
-			{
-				// api获取
-				Method:  http.MethodPost,
-				Path:    "/get",
-				Handler: superAdminapi.GetHandler(serverCtx),
-			},
-			{
-				// api列表
-				Method:  http.MethodPost,
-				Path:    "/list",
-				Handler: superAdminapi.ListHandler(serverCtx),
-			},
-			{
-				// api父级列表获取
-				Method:  http.MethodPost,
-				Path:    "/listParent",
-				Handler: superAdminapi.ListParentHandler(serverCtx),
-			},
-			{
-				// api分页列表
-				Method:  http.MethodPost,
-				Path:    "/page",
-				Handler: superAdminapi.PageHandler(serverCtx),
-			},
-			{
-				// api修改
-				Method:  http.MethodPost,
-				Path:    "/update",
-				Handler: superAdminapi.UpdateHandler(serverCtx),
-			},
-		},
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.OperationLog},
+			[]rest.Route{
+				{
+					// api创建
+					Method:  http.MethodPost,
+					Path:    "/create",
+					Handler: superAdminapi.CreateHandler(serverCtx),
+				},
+				{
+					// api父级创建
+					Method:  http.MethodPost,
+					Path:    "/createParent",
+					Handler: superAdminapi.CreateParentHandler(serverCtx),
+				},
+				{
+					// api删除
+					Method:  http.MethodPost,
+					Path:    "/delete",
+					Handler: superAdminapi.DeleteHandler(serverCtx),
+				},
+				{
+					// api获取
+					Method:  http.MethodPost,
+					Path:    "/get",
+					Handler: superAdminapi.GetHandler(serverCtx),
+				},
+				{
+					// api列表
+					Method:  http.MethodPost,
+					Path:    "/list",
+					Handler: superAdminapi.ListHandler(serverCtx),
+				},
+				{
+					// api父级列表获取
+					Method:  http.MethodPost,
+					Path:    "/listParent",
+					Handler: superAdminapi.ListParentHandler(serverCtx),
+				},
+				{
+					// api分页列表
+					Method:  http.MethodPost,
+					Path:    "/page",
+					Handler: superAdminapi.PageHandler(serverCtx),
+				},
+				{
+					// api修改
+					Method:  http.MethodPost,
+					Path:    "/update",
+					Handler: superAdminapi.UpdateHandler(serverCtx),
+				},
+			}...,
+		),
 		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
 		rest.WithPrefix("/admin-api/superAdmin/api"),
 	)
 
 	server.AddRoutes(
-		[]rest.Route{
-			{
-				// 添加菜单
-				Method:  http.MethodPost,
-				Path:    "/addMenu",
-				Handler: superAdminmenu.AddMenuHandler(serverCtx),
-			},
-			{
-				// 删除菜单
-				Method:  http.MethodPost,
-				Path:    "/deleteMenu",
-				Handler: superAdminmenu.DeleteMenuHandler(serverCtx),
-			},
-			{
-				// 获取菜单
-				Method:  http.MethodPost,
-				Path:    "/getMenu",
-				Handler: superAdminmenu.GetMenuHandler(serverCtx),
-			},
-			{
-				// 获取菜单列表
-				Method:  http.MethodPost,
-				Path:    "/getMenuList",
-				Handler: superAdminmenu.GetMenuListHandler(serverCtx),
-			},
-			{
-				// 更新菜单
-				Method:  http.MethodPost,
-				Path:    "/updateMenu",
-				Handler: superAdminmenu.UpdateMenuHandler(serverCtx),
-			},
-		},
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.OperationLog},
+			[]rest.Route{
+				{
+					// 添加菜单
+					Method:  http.MethodPost,
+					Path:    "/addMenu",
+					Handler: superAdminmenu.AddMenuHandler(serverCtx),
+				},
+				{
+					// 删除菜单
+					Method:  http.MethodPost,
+					Path:    "/deleteMenu",
+					Handler: superAdminmenu.DeleteMenuHandler(serverCtx),
+				},
+				{
+					// 获取菜单
+					Method:  http.MethodPost,
+					Path:    "/getMenu",
+					Handler: superAdminmenu.GetMenuHandler(serverCtx),
+				},
+				{
+					// 获取菜单列表
+					Method:  http.MethodPost,
+					Path:    "/getMenuList",
+					Handler: superAdminmenu.GetMenuListHandler(serverCtx),
+				},
+				{
+					// 更新菜单
+					Method:  http.MethodPost,
+					Path:    "/updateMenu",
+					Handler: superAdminmenu.UpdateMenuHandler(serverCtx),
+				},
+			}...,
+		),
 		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
 		rest.WithPrefix("/admin-api/superAdmin/menu"),
 	)
 
 	server.AddRoutes(
-		[]rest.Route{
-			{
-				// 租户新增
-				Method:  http.MethodPost,
-				Path:    "/create",
-				Handler: superAdmintenant.CreateHandler(serverCtx),
-			},
-			{
-				// 租户删除
-				Method:  http.MethodPost,
-				Path:    "/delete",
-				Handler: superAdmintenant.DeleteHandler(serverCtx),
-			},
-			{
-				// 租户详情
-				Method:  http.MethodPost,
-				Path:    "/get",
-				Handler: superAdmintenant.GetHandler(serverCtx),
-			},
-			{
-				// 租户列表
-				Method:  http.MethodPost,
-				Path:    "/list",
-				Handler: superAdmintenant.ListHandler(serverCtx),
-			},
-			{
-				// 租户分页
-				Method:  http.MethodPost,
-				Path:    "/page",
-				Handler: superAdmintenant.PageHandler(serverCtx),
-			},
-			{
-				// 租户更新
-				Method:  http.MethodPost,
-				Path:    "/update",
-				Handler: superAdmintenant.UpdateHandler(serverCtx),
-			},
-		},
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.OperationLog},
+			[]rest.Route{
+				{
+					// 租户新增
+					Method:  http.MethodPost,
+					Path:    "/create",
+					Handler: superAdmintenant.CreateHandler(serverCtx),
+				},
+				{
+					// 租户删除
+					Method:  http.MethodPost,
+					Path:    "/delete",
+					Handler: superAdmintenant.DeleteHandler(serverCtx),
+				},
+				{
+					// 租户详情
+					Method:  http.MethodPost,
+					Path:    "/get",
+					Handler: superAdmintenant.GetHandler(serverCtx),
+				},
+				{
+					// 租户列表
+					Method:  http.MethodPost,
+					Path:    "/list",
+					Handler: superAdmintenant.ListHandler(serverCtx),
+				},
+				{
+					// 租户分页
+					Method:  http.MethodPost,
+					Path:    "/page",
+					Handler: superAdmintenant.PageHandler(serverCtx),
+				},
+				{
+					// 租户更新
+					Method:  http.MethodPost,
+					Path:    "/update",
+					Handler: superAdmintenant.UpdateHandler(serverCtx),
+				},
+			}...,
+		),
 		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
 		rest.WithPrefix("/admin-api/superAdmin/tenant"),
 	)
 
 	server.AddRoutes(
-		[]rest.Route{
-			{
-				// 创建角色
-				Method:  http.MethodPost,
-				Path:    "/createRole",
-				Handler: sysrole.CreateRoleHandler(serverCtx),
-			},
-			{
-				// 删除角色
-				Method:  http.MethodPost,
-				Path:    "/deleteRole",
-				Handler: sysrole.DeleteRoleHandler(serverCtx),
-			},
-			{
-				// 获取角色菜单
-				Method:  http.MethodPost,
-				Path:    "/getRoleMenu",
-				Handler: sysrole.GetRoleMenuHandler(serverCtx),
-			},
-			{
-				// 获取角色菜单按钮权限
-				Method:  http.MethodPost,
-				Path:    "/getRoleMenuBtn",
-				Handler: sysrole.GetRoleMenuBtnHandler(serverCtx),
-			},
-			{
-				// 获取角色列表
-				Method:  http.MethodPost,
-				Path:    "/queryRoleList",
-				Handler: sysrole.QueryRoleListHandler(serverCtx),
-			},
-			{
-				// 更新角色
-				Method:  http.MethodPost,
-				Path:    "/updateRole",
-				Handler: sysrole.UpdateRoleHandler(serverCtx),
-			},
-		},
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Route{
+				{
+					// 创建角色
+					Method:  http.MethodPost,
+					Path:    "/createRole",
+					Handler: sysrole.CreateRoleHandler(serverCtx),
+				},
+				{
+					// 删除角色
+					Method:  http.MethodPost,
+					Path:    "/deleteRole",
+					Handler: sysrole.DeleteRoleHandler(serverCtx),
+				},
+				{
+					// 获取角色菜单
+					Method:  http.MethodPost,
+					Path:    "/getRoleMenu",
+					Handler: sysrole.GetRoleMenuHandler(serverCtx),
+				},
+				{
+					// 获取角色菜单按钮权限
+					Method:  http.MethodPost,
+					Path:    "/getRoleMenuBtn",
+					Handler: sysrole.GetRoleMenuBtnHandler(serverCtx),
+				},
+				{
+					// 获取角色列表
+					Method:  http.MethodPost,
+					Path:    "/queryRoleList",
+					Handler: sysrole.QueryRoleListHandler(serverCtx),
+				},
+				{
+					// 更新角色
+					Method:  http.MethodPost,
+					Path:    "/updateRole",
+					Handler: sysrole.UpdateRoleHandler(serverCtx),
+				},
+			}...,
+		),
 		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/role"),
 	)
 
 	server.AddRoutes(
-		[]rest.Route{
-			{
-				// 设置角色按钮关联
-				Method:  http.MethodPost,
-				Path:    "/setRoleBtn",
-				Handler: sysroleBtn.SetRoleBtnHandler(serverCtx),
-			},
-		},
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Route{
+				{
+					// 设置角色按钮关联
+					Method:  http.MethodPost,
+					Path:    "/setRoleBtn",
+					Handler: sysroleBtn.SetRoleBtnHandler(serverCtx),
+				},
+			}...,
+		),
 		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/roleBtn"),
 	)
 
 	server.AddRoutes(
-		[]rest.Route{
-			{
-				// 设置角色菜单关联
-				Method:  http.MethodPost,
-				Path:    "/setRoleMenu",
-				Handler: sysroleMenu.SetRoleMenuHandler(serverCtx),
-			},
-		},
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Route{
+				{
+					// 设置角色菜单关联
+					Method:  http.MethodPost,
+					Path:    "/setRoleMenu",
+					Handler: sysroleMenu.SetRoleMenuHandler(serverCtx),
+				},
+			}...,
+		),
 		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/roleMenu"),
 	)
 
 	server.AddRoutes(
-		[]rest.Route{
-			{
-				// 验证码
-				Method:  http.MethodPost,
-				Path:    "/captcha",
-				Handler: sysuser.CaptchaHandler(serverCtx),
-			},
-			{
-				// login
-				Method:  http.MethodPost,
-				Path:    "/login",
-				Handler: sysuser.LoginHandler(serverCtx),
-			},
-			{
-				// xcx login
-				Method:  http.MethodPost,
-				Path:    "/loginXcx",
-				Handler: sysuser.LoginXcxHandler(serverCtx),
-			},
-			{
-				// 注册
-				Method:  http.MethodPost,
-				Path:    "/register",
-				Handler: sysuser.RegisterHandler(serverCtx),
-			},
-		},
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Route{
+				{
+					// 验证码
+					Method:  http.MethodPost,
+					Path:    "/captcha",
+					Handler: sysuser.CaptchaHandler(serverCtx),
+				},
+				{
+					// login
+					Method:  http.MethodPost,
+					Path:    "/login",
+					Handler: sysuser.LoginHandler(serverCtx),
+				},
+				{
+					// xcx login
+					Method:  http.MethodPost,
+					Path:    "/loginXcx",
+					Handler: sysuser.LoginXcxHandler(serverCtx),
+				},
+				{
+					// 注册
+					Method:  http.MethodPost,
+					Path:    "/register",
+					Handler: sysuser.RegisterHandler(serverCtx),
+				},
+			}...,
+		),
 		rest.WithPrefix("/admin-api/sys/user"),
 	)
 
