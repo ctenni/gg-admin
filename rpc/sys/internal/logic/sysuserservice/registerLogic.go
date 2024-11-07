@@ -82,8 +82,8 @@ func (l *RegisterLogic) Register(in *sysclient.RegisterReq) (resp *sysclient.Reg
 
 	//now := time.Now().Unix()
 	////生成token
-	//accessSecret := l.svcCtx.Config.JWT.AccessSecret
-	//accessExpire := l.svcCtx.Config.JWT.AccessExpire
+	//accessSecret := l.svcCtx.Config.JwtAuth.AccessSecret
+	//accessExpire := l.svcCtx.Config.JwtAuth.AccessExpire
 	////slog.Info("", "accessSecret", accessSecret, "accessExpire", accessExpire)
 	//
 	//userJwtInfo := &jwtTool.UserJwtInfo{}

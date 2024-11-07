@@ -80,7 +80,7 @@ type (
 @server (
     prefix: /admin-api/superAdmin/api
     group: superAdmin/api
-    jwt: Auth
+    jwt: JwtAuth
 )
 service admin-api{
     @doc "api父级创建"

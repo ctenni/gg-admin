@@ -51,8 +51,8 @@ func (l *LoginLogic) Login(in *sysclient.SysUserLoginReq) (resp *sysclient.SysUs
 	}
 
 	//检查用户是否存在
-	m := query.SysUser
-	mobileUser, err := m.Where(m.Mobile.Eq(in.Mobile)).First()
+	qm := query.SysUser
+	mobileUser, err := qm.Where(qm.Mobile.Eq(in.Mobile)).Preload(qm.SysUserInfo).First()
 	if err != nil && err != gorm.ErrRecordNotFound {
 		l.Logger.Errorf("根据手机号查询用户失败 ERR:%v", err)
 		err = errorx.DB_OPERATE_R_ERROR
@@ -75,14 +75,17 @@ func (l *LoginLogic) Login(in *sysclient.SysUserLoginReq) (resp *sysclient.SysUs
 	} else {
 		now := time.Now().Unix()
 		//生成token
-		accessSecret := l.svcCtx.Config.JWT.AccessSecret
-		accessExpire := l.svcCtx.Config.JWT.AccessExpire
+		accessSecret := l.svcCtx.Config.JwtAuth.AccessSecret
+		accessExpire := l.svcCtx.Config.JwtAuth.AccessExpire
+		issuser := l.svcCtx.Config.JwtAuth.Issuer
 		//slog.Info("", "accessSecret", accessSecret, "accessExpire", accessExpire)
 
 		userJwtInfo := &jwtTool.UserJwtInfo{}
 		_ = copier.Copy(userJwtInfo, mobileUser)
+		userJwtInfo.Nickname = mobileUser.SysUserInfo.Nickname
+		userJwtInfo.Avatar = mobileUser.SysUserInfo.Avatar
 
-		tokenStr, err1 := jwtTool.GetJwtToken(accessSecret, now, accessExpire, userJwtInfo, "userId", mobileUser.ID)
+		tokenStr, err1 := jwtTool.GetJwtToken(accessSecret, issuser, now, accessExpire, userJwtInfo)
 		if err1 != nil {
 			err = errorx.LOGIN_JWT_CREATE_ERROR // xerr.NewErrCode(xerr.LOGIN_JWT_CREATE_ERROR)
 			return

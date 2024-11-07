@@ -85,7 +85,7 @@ type (
 @server(
     prefix: /admin-api/superAdmin/menu
     group: superAdmin/menu
-    jwt: Auth
+    jwt: JwtAuth
 )
 service admin-api {
     @doc "获取菜单列表"

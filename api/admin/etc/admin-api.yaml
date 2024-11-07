@@ -25,10 +25,12 @@ Log:
   KeepDays: 7
   MaxContentLength: 1024
   Compress: true
-Auth:
+
+JwtAuth:
   AccessSecret: gg-admin
   AccessExpire: 86400 # 24小时
 #  AccessExpire: 30
+  Issuer: gg-admin
 CustomRedis:
   Host: 192.168.0.10:6379
   Pass: Abc@123456
@@ -40,6 +42,7 @@ CustomRedis:
 ImportExcelCtl:
   MasRows: 100000
   TemplatePath: ./resource/stuinfo-import-template.xlsx
+
 #系统-超管独用
 SuperAdminRpc:
   Etcd:

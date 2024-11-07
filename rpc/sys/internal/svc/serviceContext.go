@@ -21,7 +21,7 @@ import (
 
 type ServiceContext struct {
 	Config      config.Config
-	JWT         JwtAuthConf
+	JwtAuth     JwtAuthConf
 	Db          *gorm.DB
 	CustomRedis *CustomRedis
 }
@@ -29,6 +29,7 @@ type ServiceContext struct {
 type JwtAuthConf struct {
 	AccessSecret string
 	AccessExpire int64
+	Issuer       string
 }
 
 type CustomRedis struct {

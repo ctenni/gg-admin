@@ -7,7 +7,7 @@ import (
 
 type Config struct {
 	zrpc.RpcServerConf
-	JWT         JwtAuthConf
+	JwtAuth     JwtAuthConf
 	Mysql       MySQLConf
 	CustomRedis CustomRedisConf
 	MiniProgram MiniProgramConf
@@ -16,6 +16,7 @@ type Config struct {
 type JwtAuthConf struct {
 	AccessSecret string
 	AccessExpire int64
+	Issuer       string
 }
 type MySQLConf struct {
 	DS                       string `json:"ds"`
