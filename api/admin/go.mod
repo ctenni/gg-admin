@@ -96,10 +96,12 @@ require (
 	google.golang.org/grpc v1.67.1
 	google.golang.org/protobuf v1.35.1 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
+	gg-admin/rpc/userAuth v0.0.0
 )
 
 replace (
 	gg-admin/common => ../../common
 	gg-admin/rpc/superAdmin => ../../rpc/superAdmin
 	gg-admin/rpc/sys => ../../rpc/sys
+	gg-admin/rpc/userAuth => ../../rpc/userAuth
 )

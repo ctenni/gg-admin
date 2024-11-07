@@ -20,38 +20,6 @@ type ChangePasswordReq struct {
 type ChangePasswordResp struct {
 }
 
-type CreateRoleReq struct {
-	Name     string `json:"name"`
-	ParentID int64  `json:"parentId"`
-}
-
-type CreateRoleResp struct {
-}
-
-type DeleteRoleReq struct {
-	ID int64 `json:"id"`
-}
-
-type DeleteRoleResp struct {
-}
-
-type GetRoleMenuBtnReq struct {
-	RoleID int64 `json:"roleId"`
-	MenuID int64 `json:"menuId"`
-}
-
-type GetRoleMenuBtnResp struct {
-	SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
-}
-
-type GetRoleMenuReq struct {
-	RoleID int64 `json:"roleId"`
-}
-
-type GetRoleMenuResp struct {
-	SysMenus []*SysMenu `json:"sysMenus"`
-}
-
 type LoginReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`
@@ -92,13 +60,6 @@ type Meta struct {
 	Title       string `json:"title,optional"`
 	Icon        string `json:"icon,optional"`
 	CloseTab    int64  `json:"closeTab,options=1|2"`
-}
-
-type QueryRoleListReq struct {
-}
-
-type QueryRoleListResp struct {
-	List []*SysRole `json:"list"`
 }
 
 type RegisterReq struct {
@@ -313,10 +274,63 @@ type SysRoleBtn struct {
 	BtnID  int64 `json:"btnId"`
 }
 
+type SysRoleCreateReq struct {
+	TenantID int64  `json:"tenantId,optional,"`
+	Name     string `json:"name"`
+	ParentID int64  `json:"parentId"`
+}
+
+type SysRoleCreateResp struct {
+}
+
+type SysRoleDeleteReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	ID       int64 `json:"id"`
+}
+
+type SysRoleDeleteResp struct {
+}
+
+type SysRoleGetMenuBtnReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	RoleID   int64 `json:"roleId"`
+	MenuID   int64 `json:"menuId"`
+}
+
+type SysRoleGetMenuBtnResp struct {
+	SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
+}
+
+type SysRoleGetMenuReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	RoleID   int64 `json:"roleId"`
+}
+
+type SysRoleGetMenuResp struct {
+	SysMenus []*SysMenu `json:"sysMenus"`
+}
+
+type SysRoleListReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+}
+
+type SysRoleListResp struct {
+	List []*SysRole `json:"list"`
+}
+
 type SysRoleMenu struct {
 	ID     int64 `json:"id,optional,"`
 	RoleID int64 `json:"roleId"`
 	MenuID int64 `json:"menuId"`
+}
+
+type SysRoleUpdateReq struct {
+	TenantID int64  `json:"tenantId,optional,"`
+	ID       int64  `json:"id"`
+	Name     string `json:"name"`
+}
+
+type SysRoleUpdateResp struct {
 }
 
 type SysTenant struct {
@@ -471,12 +485,4 @@ type SysuserUpdateReq struct {
 }
 
 type SysuserUpdateResp struct {
-}
-
-type UpdateRoleReq struct {
-	ID   int64  `json:"id"`
-	Name string `json:"name"`
-}
-
-type UpdateRoleResp struct {
 }

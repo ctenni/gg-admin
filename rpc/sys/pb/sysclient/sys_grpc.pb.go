@@ -19,11 +19,6 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SysUserService_Captcha_FullMethodName        = "/sysclient.SysUserService/Captcha"
-	SysUserService_VerifyCaptcha_FullMethodName  = "/sysclient.SysUserService/VerifyCaptcha"
-	SysUserService_Register_FullMethodName       = "/sysclient.SysUserService/Register"
-	SysUserService_Login_FullMethodName          = "/sysclient.SysUserService/Login"
-	SysUserService_LoginXcx_FullMethodName       = "/sysclient.SysUserService/LoginXcx"
 	SysUserService_ChangePassword_FullMethodName = "/sysclient.SysUserService/ChangePassword"
 	SysUserService_Create_FullMethodName         = "/sysclient.SysUserService/Create"
 	SysUserService_List_FullMethodName           = "/sysclient.SysUserService/List"
@@ -37,16 +32,17 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SysUserServiceClient interface {
-	// 获取验证码
-	Captcha(ctx context.Context, in *CaptchaReq, opts ...grpc.CallOption) (*CaptchaResp, error)
-	// 验证验证码
-	VerifyCaptcha(ctx context.Context, in *VerifyCaptchaReq, opts ...grpc.CallOption) (*VerifyCaptchaResp, error)
-	// 注册
-	Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error)
-	// 登录
-	Login(ctx context.Context, in *SysUserLoginReq, opts ...grpc.CallOption) (*SysUserLoginResp, error)
-	// 小程序登录
-	LoginXcx(ctx context.Context, in *LoginXcxReq, opts ...grpc.CallOption) (*LoginXcxResp, error)
+	//	//获取验证码
+	//	rpc Captcha(CaptchaReq) returns (CaptchaResp);
+	//	//验证验证码
+	//	rpc VerifyCaptcha(VerifyCaptchaReq) returns (VerifyCaptchaResp);
+	//	//注册
+	//	rpc Register(RegisterReq) returns (RegisterResp);
+	//	//登录
+	//	rpc Login(SysUserLoginReq) returns (SysUserLoginResp);
+	//	//小程序登录
+	//	rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
+	//
 	// 修改密码
 	ChangePassword(ctx context.Context, in *ChangePasswordReq, opts ...grpc.CallOption) (*ChangePasswordResp, error)
 	// 创建
@@ -69,56 +65,6 @@ type sysUserServiceClient struct {
 
 func NewSysUserServiceClient(cc grpc.ClientConnInterface) SysUserServiceClient {
 	return &sysUserServiceClient{cc}
-}
-
-func (c *sysUserServiceClient) Captcha(ctx context.Context, in *CaptchaReq, opts ...grpc.CallOption) (*CaptchaResp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CaptchaResp)
-	err := c.cc.Invoke(ctx, SysUserService_Captcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sysUserServiceClient) VerifyCaptcha(ctx context.Context, in *VerifyCaptchaReq, opts ...grpc.CallOption) (*VerifyCaptchaResp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(VerifyCaptchaResp)
-	err := c.cc.Invoke(ctx, SysUserService_VerifyCaptcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sysUserServiceClient) Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RegisterResp)
-	err := c.cc.Invoke(ctx, SysUserService_Register_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sysUserServiceClient) Login(ctx context.Context, in *SysUserLoginReq, opts ...grpc.CallOption) (*SysUserLoginResp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SysUserLoginResp)
-	err := c.cc.Invoke(ctx, SysUserService_Login_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sysUserServiceClient) LoginXcx(ctx context.Context, in *LoginXcxReq, opts ...grpc.CallOption) (*LoginXcxResp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LoginXcxResp)
-	err := c.cc.Invoke(ctx, SysUserService_LoginXcx_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *sysUserServiceClient) ChangePassword(ctx context.Context, in *ChangePasswordReq, opts ...grpc.CallOption) (*ChangePasswordResp, error) {
@@ -195,16 +141,17 @@ func (c *sysUserServiceClient) ResetPassword(ctx context.Context, in *SysUserRes
 // All implementations must embed UnimplementedSysUserServiceServer
 // for forward compatibility.
 type SysUserServiceServer interface {
-	// 获取验证码
-	Captcha(context.Context, *CaptchaReq) (*CaptchaResp, error)
-	// 验证验证码
-	VerifyCaptcha(context.Context, *VerifyCaptchaReq) (*VerifyCaptchaResp, error)
-	// 注册
-	Register(context.Context, *RegisterReq) (*RegisterResp, error)
-	// 登录
-	Login(context.Context, *SysUserLoginReq) (*SysUserLoginResp, error)
-	// 小程序登录
-	LoginXcx(context.Context, *LoginXcxReq) (*LoginXcxResp, error)
+	//	//获取验证码
+	//	rpc Captcha(CaptchaReq) returns (CaptchaResp);
+	//	//验证验证码
+	//	rpc VerifyCaptcha(VerifyCaptchaReq) returns (VerifyCaptchaResp);
+	//	//注册
+	//	rpc Register(RegisterReq) returns (RegisterResp);
+	//	//登录
+	//	rpc Login(SysUserLoginReq) returns (SysUserLoginResp);
+	//	//小程序登录
+	//	rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
+	//
 	// 修改密码
 	ChangePassword(context.Context, *ChangePasswordReq) (*ChangePasswordResp, error)
 	// 创建
@@ -229,21 +176,6 @@ type SysUserServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSysUserServiceServer struct{}
 
-func (UnimplementedSysUserServiceServer) Captcha(context.Context, *CaptchaReq) (*CaptchaResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Captcha not implemented")
-}
-func (UnimplementedSysUserServiceServer) VerifyCaptcha(context.Context, *VerifyCaptchaReq) (*VerifyCaptchaResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method VerifyCaptcha not implemented")
-}
-func (UnimplementedSysUserServiceServer) Register(context.Context, *RegisterReq) (*RegisterResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Register not implemented")
-}
-func (UnimplementedSysUserServiceServer) Login(context.Context, *SysUserLoginReq) (*SysUserLoginResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Login not implemented")
-}
-func (UnimplementedSysUserServiceServer) LoginXcx(context.Context, *LoginXcxReq) (*LoginXcxResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method LoginXcx not implemented")
-}
 func (UnimplementedSysUserServiceServer) ChangePassword(context.Context, *ChangePasswordReq) (*ChangePasswordResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ChangePassword not implemented")
 }
@@ -284,96 +216,6 @@ func RegisterSysUserServiceServer(s grpc.ServiceRegistrar, srv SysUserServiceSer
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SysUserService_ServiceDesc, srv)
-}
-
-func _SysUserService_Captcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CaptchaReq)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SysUserServiceServer).Captcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SysUserService_Captcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysUserServiceServer).Captcha(ctx, req.(*CaptchaReq))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SysUserService_VerifyCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(VerifyCaptchaReq)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SysUserServiceServer).VerifyCaptcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SysUserService_VerifyCaptcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysUserServiceServer).VerifyCaptcha(ctx, req.(*VerifyCaptchaReq))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SysUserService_Register_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RegisterReq)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SysUserServiceServer).Register(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SysUserService_Register_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysUserServiceServer).Register(ctx, req.(*RegisterReq))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SysUserService_Login_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SysUserLoginReq)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SysUserServiceServer).Login(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SysUserService_Login_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysUserServiceServer).Login(ctx, req.(*SysUserLoginReq))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SysUserService_LoginXcx_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(LoginXcxReq)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SysUserServiceServer).LoginXcx(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SysUserService_LoginXcx_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysUserServiceServer).LoginXcx(ctx, req.(*LoginXcxReq))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _SysUserService_ChangePassword_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -510,26 +352,6 @@ var SysUserService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SysUserServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "Captcha",
-			Handler:    _SysUserService_Captcha_Handler,
-		},
-		{
-			MethodName: "VerifyCaptcha",
-			Handler:    _SysUserService_VerifyCaptcha_Handler,
-		},
-		{
-			MethodName: "Register",
-			Handler:    _SysUserService_Register_Handler,
-		},
-		{
-			MethodName: "Login",
-			Handler:    _SysUserService_Login_Handler,
-		},
-		{
-			MethodName: "LoginXcx",
-			Handler:    _SysUserService_LoginXcx_Handler,
-		},
-		{
 			MethodName: "ChangePassword",
 			Handler:    _SysUserService_ChangePassword_Handler,
 		},
@@ -563,12 +385,12 @@ var SysUserService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	SysRoleService_GetRoleList_FullMethodName           = "/sysclient.SysRoleService/GetRoleList"
-	SysRoleService_CreateRole_FullMethodName            = "/sysclient.SysRoleService/CreateRole"
-	SysRoleService_UpdateRole_FullMethodName            = "/sysclient.SysRoleService/UpdateRole"
-	SysRoleService_DeleteRole_FullMethodName            = "/sysclient.SysRoleService/DeleteRole"
-	SysRoleService_GetRoleMenu_FullMethodName           = "/sysclient.SysRoleService/GetRoleMenu"
-	SysRoleService_GetRoleMenuBtn_FullMethodName        = "/sysclient.SysRoleService/GetRoleMenuBtn"
+	SysRoleService_Create_FullMethodName                = "/sysclient.SysRoleService/Create"
+	SysRoleService_Delete_FullMethodName                = "/sysclient.SysRoleService/Delete"
+	SysRoleService_Update_FullMethodName                = "/sysclient.SysRoleService/Update"
+	SysRoleService_List_FullMethodName                  = "/sysclient.SysRoleService/List"
+	SysRoleService_GetMenu_FullMethodName               = "/sysclient.SysRoleService/GetMenu"
+	SysRoleService_GetMenuBtn_FullMethodName            = "/sysclient.SysRoleService/GetMenuBtn"
 	SysRoleService_GetRoleListByTenantId_FullMethodName = "/sysclient.SysRoleService/GetRoleListByTenantId"
 )
 
@@ -576,18 +398,18 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SysRoleServiceClient interface {
-	// 获取列表
-	GetRoleList(ctx context.Context, in *GetRoleListReq, opts ...grpc.CallOption) (*GetRoleListResp, error)
 	// 新增
-	CreateRole(ctx context.Context, in *CreateRoleReq, opts ...grpc.CallOption) (*CreateRoleResp, error)
-	// 更新
-	UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error)
+	Create(ctx context.Context, in *SysRoleCreateReq, opts ...grpc.CallOption) (*SysRoleCreateResp, error)
 	// 删除
-	DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error)
+	Delete(ctx context.Context, in *SysRoleDeleteReq, opts ...grpc.CallOption) (*SysRoleDeleteResp, error)
+	// 更新
+	Update(ctx context.Context, in *SysRoleUpdateReq, opts ...grpc.CallOption) (*SysRoleUpdateResp, error)
+	// 获取列表
+	List(ctx context.Context, in *SysRoleListReq, opts ...grpc.CallOption) (*SysRoleListResp, error)
 	// 获取角色菜单
-	GetRoleMenu(ctx context.Context, in *GetRoleMenuReq, opts ...grpc.CallOption) (*GetRoleMenuResp, error)
+	GetMenu(ctx context.Context, in *SysRoleGetMenuReq, opts ...grpc.CallOption) (*SysRoleGetMenuResp, error)
 	// 获取角色按钮
-	GetRoleMenuBtn(ctx context.Context, in *GetRoleMenuBtnReq, opts ...grpc.CallOption) (*GetRoleMenuBtnResp, error)
+	GetMenuBtn(ctx context.Context, in *SysRoleGetMenuBtnReq, opts ...grpc.CallOption) (*SysRoleGetMenuBtnResp, error)
 	// 根据tenantId获取角色列表
 	GetRoleListByTenantId(ctx context.Context, in *SysRoleGetListByTenantIdReq, opts ...grpc.CallOption) (*SysRoleGetListByTenantIdResp, error)
 }
@@ -600,60 +422,60 @@ func NewSysRoleServiceClient(cc grpc.ClientConnInterface) SysRoleServiceClient {
 	return &sysRoleServiceClient{cc}
 }
 
-func (c *sysRoleServiceClient) GetRoleList(ctx context.Context, in *GetRoleListReq, opts ...grpc.CallOption) (*GetRoleListResp, error) {
+func (c *sysRoleServiceClient) Create(ctx context.Context, in *SysRoleCreateReq, opts ...grpc.CallOption) (*SysRoleCreateResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetRoleListResp)
-	err := c.cc.Invoke(ctx, SysRoleService_GetRoleList_FullMethodName, in, out, cOpts...)
+	out := new(SysRoleCreateResp)
+	err := c.cc.Invoke(ctx, SysRoleService_Create_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sysRoleServiceClient) CreateRole(ctx context.Context, in *CreateRoleReq, opts ...grpc.CallOption) (*CreateRoleResp, error) {
+func (c *sysRoleServiceClient) Delete(ctx context.Context, in *SysRoleDeleteReq, opts ...grpc.CallOption) (*SysRoleDeleteResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateRoleResp)
-	err := c.cc.Invoke(ctx, SysRoleService_CreateRole_FullMethodName, in, out, cOpts...)
+	out := new(SysRoleDeleteResp)
+	err := c.cc.Invoke(ctx, SysRoleService_Delete_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sysRoleServiceClient) UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error) {
+func (c *sysRoleServiceClient) Update(ctx context.Context, in *SysRoleUpdateReq, opts ...grpc.CallOption) (*SysRoleUpdateResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UpdateRoleResp)
-	err := c.cc.Invoke(ctx, SysRoleService_UpdateRole_FullMethodName, in, out, cOpts...)
+	out := new(SysRoleUpdateResp)
+	err := c.cc.Invoke(ctx, SysRoleService_Update_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sysRoleServiceClient) DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error) {
+func (c *sysRoleServiceClient) List(ctx context.Context, in *SysRoleListReq, opts ...grpc.CallOption) (*SysRoleListResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DeleteRoleResp)
-	err := c.cc.Invoke(ctx, SysRoleService_DeleteRole_FullMethodName, in, out, cOpts...)
+	out := new(SysRoleListResp)
+	err := c.cc.Invoke(ctx, SysRoleService_List_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sysRoleServiceClient) GetRoleMenu(ctx context.Context, in *GetRoleMenuReq, opts ...grpc.CallOption) (*GetRoleMenuResp, error) {
+func (c *sysRoleServiceClient) GetMenu(ctx context.Context, in *SysRoleGetMenuReq, opts ...grpc.CallOption) (*SysRoleGetMenuResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetRoleMenuResp)
-	err := c.cc.Invoke(ctx, SysRoleService_GetRoleMenu_FullMethodName, in, out, cOpts...)
+	out := new(SysRoleGetMenuResp)
+	err := c.cc.Invoke(ctx, SysRoleService_GetMenu_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sysRoleServiceClient) GetRoleMenuBtn(ctx context.Context, in *GetRoleMenuBtnReq, opts ...grpc.CallOption) (*GetRoleMenuBtnResp, error) {
+func (c *sysRoleServiceClient) GetMenuBtn(ctx context.Context, in *SysRoleGetMenuBtnReq, opts ...grpc.CallOption) (*SysRoleGetMenuBtnResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetRoleMenuBtnResp)
-	err := c.cc.Invoke(ctx, SysRoleService_GetRoleMenuBtn_FullMethodName, in, out, cOpts...)
+	out := new(SysRoleGetMenuBtnResp)
+	err := c.cc.Invoke(ctx, SysRoleService_GetMenuBtn_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -674,18 +496,18 @@ func (c *sysRoleServiceClient) GetRoleListByTenantId(ctx context.Context, in *Sy
 // All implementations must embed UnimplementedSysRoleServiceServer
 // for forward compatibility.
 type SysRoleServiceServer interface {
-	// 获取列表
-	GetRoleList(context.Context, *GetRoleListReq) (*GetRoleListResp, error)
 	// 新增
-	CreateRole(context.Context, *CreateRoleReq) (*CreateRoleResp, error)
-	// 更新
-	UpdateRole(context.Context, *UpdateRoleReq) (*UpdateRoleResp, error)
+	Create(context.Context, *SysRoleCreateReq) (*SysRoleCreateResp, error)
 	// 删除
-	DeleteRole(context.Context, *DeleteRoleReq) (*DeleteRoleResp, error)
+	Delete(context.Context, *SysRoleDeleteReq) (*SysRoleDeleteResp, error)
+	// 更新
+	Update(context.Context, *SysRoleUpdateReq) (*SysRoleUpdateResp, error)
+	// 获取列表
+	List(context.Context, *SysRoleListReq) (*SysRoleListResp, error)
 	// 获取角色菜单
-	GetRoleMenu(context.Context, *GetRoleMenuReq) (*GetRoleMenuResp, error)
+	GetMenu(context.Context, *SysRoleGetMenuReq) (*SysRoleGetMenuResp, error)
 	// 获取角色按钮
-	GetRoleMenuBtn(context.Context, *GetRoleMenuBtnReq) (*GetRoleMenuBtnResp, error)
+	GetMenuBtn(context.Context, *SysRoleGetMenuBtnReq) (*SysRoleGetMenuBtnResp, error)
 	// 根据tenantId获取角色列表
 	GetRoleListByTenantId(context.Context, *SysRoleGetListByTenantIdReq) (*SysRoleGetListByTenantIdResp, error)
 	mustEmbedUnimplementedSysRoleServiceServer()
@@ -698,23 +520,23 @@ type SysRoleServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSysRoleServiceServer struct{}
 
-func (UnimplementedSysRoleServiceServer) GetRoleList(context.Context, *GetRoleListReq) (*GetRoleListResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetRoleList not implemented")
+func (UnimplementedSysRoleServiceServer) Create(context.Context, *SysRoleCreateReq) (*SysRoleCreateResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
 }
-func (UnimplementedSysRoleServiceServer) CreateRole(context.Context, *CreateRoleReq) (*CreateRoleResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateRole not implemented")
+func (UnimplementedSysRoleServiceServer) Delete(context.Context, *SysRoleDeleteReq) (*SysRoleDeleteResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
 }
-func (UnimplementedSysRoleServiceServer) UpdateRole(context.Context, *UpdateRoleReq) (*UpdateRoleResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateRole not implemented")
+func (UnimplementedSysRoleServiceServer) Update(context.Context, *SysRoleUpdateReq) (*SysRoleUpdateResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
 }
-func (UnimplementedSysRoleServiceServer) DeleteRole(context.Context, *DeleteRoleReq) (*DeleteRoleResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteRole not implemented")
+func (UnimplementedSysRoleServiceServer) List(context.Context, *SysRoleListReq) (*SysRoleListResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
 }
-func (UnimplementedSysRoleServiceServer) GetRoleMenu(context.Context, *GetRoleMenuReq) (*GetRoleMenuResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetRoleMenu not implemented")
+func (UnimplementedSysRoleServiceServer) GetMenu(context.Context, *SysRoleGetMenuReq) (*SysRoleGetMenuResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetMenu not implemented")
 }
-func (UnimplementedSysRoleServiceServer) GetRoleMenuBtn(context.Context, *GetRoleMenuBtnReq) (*GetRoleMenuBtnResp, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetRoleMenuBtn not implemented")
+func (UnimplementedSysRoleServiceServer) GetMenuBtn(context.Context, *SysRoleGetMenuBtnReq) (*SysRoleGetMenuBtnResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetMenuBtn not implemented")
 }
 func (UnimplementedSysRoleServiceServer) GetRoleListByTenantId(context.Context, *SysRoleGetListByTenantIdReq) (*SysRoleGetListByTenantIdResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetRoleListByTenantId not implemented")
@@ -740,110 +562,110 @@ func RegisterSysRoleServiceServer(s grpc.ServiceRegistrar, srv SysRoleServiceSer
 	s.RegisterService(&SysRoleService_ServiceDesc, srv)
 }
 
-func _SysRoleService_GetRoleList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetRoleListReq)
+func _SysRoleService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysRoleCreateReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SysRoleServiceServer).GetRoleList(ctx, in)
+		return srv.(SysRoleServiceServer).Create(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SysRoleService_GetRoleList_FullMethodName,
+		FullMethod: SysRoleService_Create_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysRoleServiceServer).GetRoleList(ctx, req.(*GetRoleListReq))
+		return srv.(SysRoleServiceServer).Create(ctx, req.(*SysRoleCreateReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SysRoleService_CreateRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateRoleReq)
+func _SysRoleService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysRoleDeleteReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SysRoleServiceServer).CreateRole(ctx, in)
+		return srv.(SysRoleServiceServer).Delete(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SysRoleService_CreateRole_FullMethodName,
+		FullMethod: SysRoleService_Delete_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysRoleServiceServer).CreateRole(ctx, req.(*CreateRoleReq))
+		return srv.(SysRoleServiceServer).Delete(ctx, req.(*SysRoleDeleteReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SysRoleService_UpdateRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateRoleReq)
+func _SysRoleService_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysRoleUpdateReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SysRoleServiceServer).UpdateRole(ctx, in)
+		return srv.(SysRoleServiceServer).Update(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SysRoleService_UpdateRole_FullMethodName,
+		FullMethod: SysRoleService_Update_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysRoleServiceServer).UpdateRole(ctx, req.(*UpdateRoleReq))
+		return srv.(SysRoleServiceServer).Update(ctx, req.(*SysRoleUpdateReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SysRoleService_DeleteRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteRoleReq)
+func _SysRoleService_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysRoleListReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SysRoleServiceServer).DeleteRole(ctx, in)
+		return srv.(SysRoleServiceServer).List(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SysRoleService_DeleteRole_FullMethodName,
+		FullMethod: SysRoleService_List_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysRoleServiceServer).DeleteRole(ctx, req.(*DeleteRoleReq))
+		return srv.(SysRoleServiceServer).List(ctx, req.(*SysRoleListReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SysRoleService_GetRoleMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetRoleMenuReq)
+func _SysRoleService_GetMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysRoleGetMenuReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SysRoleServiceServer).GetRoleMenu(ctx, in)
+		return srv.(SysRoleServiceServer).GetMenu(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SysRoleService_GetRoleMenu_FullMethodName,
+		FullMethod: SysRoleService_GetMenu_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysRoleServiceServer).GetRoleMenu(ctx, req.(*GetRoleMenuReq))
+		return srv.(SysRoleServiceServer).GetMenu(ctx, req.(*SysRoleGetMenuReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SysRoleService_GetRoleMenuBtn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetRoleMenuBtnReq)
+func _SysRoleService_GetMenuBtn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysRoleGetMenuBtnReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SysRoleServiceServer).GetRoleMenuBtn(ctx, in)
+		return srv.(SysRoleServiceServer).GetMenuBtn(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SysRoleService_GetRoleMenuBtn_FullMethodName,
+		FullMethod: SysRoleService_GetMenuBtn_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SysRoleServiceServer).GetRoleMenuBtn(ctx, req.(*GetRoleMenuBtnReq))
+		return srv.(SysRoleServiceServer).GetMenuBtn(ctx, req.(*SysRoleGetMenuBtnReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -874,28 +696,28 @@ var SysRoleService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SysRoleServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "GetRoleList",
-			Handler:    _SysRoleService_GetRoleList_Handler,
+			MethodName: "Create",
+			Handler:    _SysRoleService_Create_Handler,
 		},
 		{
-			MethodName: "CreateRole",
-			Handler:    _SysRoleService_CreateRole_Handler,
+			MethodName: "Delete",
+			Handler:    _SysRoleService_Delete_Handler,
 		},
 		{
-			MethodName: "UpdateRole",
-			Handler:    _SysRoleService_UpdateRole_Handler,
+			MethodName: "Update",
+			Handler:    _SysRoleService_Update_Handler,
 		},
 		{
-			MethodName: "DeleteRole",
-			Handler:    _SysRoleService_DeleteRole_Handler,
+			MethodName: "List",
+			Handler:    _SysRoleService_List_Handler,
 		},
 		{
-			MethodName: "GetRoleMenu",
-			Handler:    _SysRoleService_GetRoleMenu_Handler,
+			MethodName: "GetMenu",
+			Handler:    _SysRoleService_GetMenu_Handler,
 		},
 		{
-			MethodName: "GetRoleMenuBtn",
-			Handler:    _SysRoleService_GetRoleMenuBtn_Handler,
+			MethodName: "GetMenuBtn",
+			Handler:    _SysRoleService_GetMenuBtn_Handler,
 		},
 		{
 			MethodName: "GetRoleListByTenantId",

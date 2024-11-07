@@ -93,11 +93,11 @@ func initMysqlDb(c config.MySQLConf) *gorm.DB {
 	logx.Infof("%+v", sqlMysqlDb.Stats())
 	logx.Infof("DB Initialized.")
 
-	//mysqlDb.Callback().Create().Before("gorm:create").Register("tenant_id_hook", TenantIdCreateHook())
-	//mysqlDb.Callback().Query().Before("gorm:query").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
-	//mysqlDb.Callback().Update().Before("gorm:update").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
-	//mysqlDb.Callback().Delete().Before("gorm:delete").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
-	//mysqlDb.Callback().Raw().Before("gorm:raw").Register("tenant_id_hook", TenantIdRawHook())
+	mysqlDb.Callback().Create().Before("gorm:create").Register("tenant_id_hook", TenantIdCreateHook())
+	mysqlDb.Callback().Query().Before("gorm:query").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
+	mysqlDb.Callback().Update().Before("gorm:update").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
+	mysqlDb.Callback().Delete().Before("gorm:delete").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
+	mysqlDb.Callback().Raw().Before("gorm:raw").Register("tenant_id_hook", TenantIdRawHook())
 
 	return mysqlDb
 }

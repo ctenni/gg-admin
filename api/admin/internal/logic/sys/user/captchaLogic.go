@@ -2,7 +2,7 @@ package user
 
 import (
 	"context"
-	"gg-admin/rpc/sys/pb/sysclient"
+	"gg-admin/rpc/userAuth/pb/userAuthClient"
 	"github.com/jinzhu/copier"
 
 	"gg-admin/api/admin/internal/svc"
@@ -28,8 +28,8 @@ func NewCaptchaLogic(ctx context.Context, svcCtx *svc.ServiceContext) *CaptchaLo
 
 func (l *CaptchaLogic) Captcha(req *types.CaptchaReq) (resp *types.CaptchaResp, err error) {
 	resp = &types.CaptchaResp{}
-	in := &sysclient.CaptchaReq{}
-	rpcCaptchaResp, err := l.svcCtx.SysUserService.Captcha(l.ctx, in)
+	in := &userAuthClient.CaptchaReq{}
+	rpcCaptchaResp, err := l.svcCtx.UserAuthService.Captcha(l.ctx, in)
 	_ = copier.Copy(resp, rpcCaptchaResp)
 	return
 }

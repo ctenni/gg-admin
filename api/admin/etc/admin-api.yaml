@@ -51,6 +51,14 @@ SuperAdminRpc:
     Key: 1gg-admin-superAdmin.rpc
   Timeout: 30000
   NonBlock: true
+#UserAuthRpc
+UserAuthRpc:
+  Etcd:
+    Hosts:
+      - 192.168.0.10:2379
+    Key: 1gg-admin-userAuth.rpc
+  Timeout: 30000
+  NonBlock: true
 #系统
 SysRpc:
   Etcd:

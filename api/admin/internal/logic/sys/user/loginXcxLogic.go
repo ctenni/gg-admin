@@ -2,7 +2,7 @@ package user
 
 import (
 	"context"
-	"gg-admin/rpc/sys/pb/sysclient"
+	"gg-admin/rpc/userAuth/pb/userAuthClient"
 	"github.com/jinzhu/copier"
 
 	"gg-admin/api/admin/internal/svc"
@@ -28,9 +28,9 @@ func NewLoginXcxLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LoginXcx
 
 func (l *LoginXcxLogic) LoginXcx(req *types.LoginXcxReq) (resp *types.LoginXcxResp, err error) {
 	resp = &types.LoginXcxResp{}
-	gReq := &sysclient.LoginXcxReq{}
+	gReq := &userAuthClient.LoginXcxReq{}
 	copier.Copy(gReq, req)
-	loginResp, err := l.svcCtx.SysUserService.LoginXcx(l.ctx, gReq)
+	loginResp, err := l.svcCtx.UserAuthService.LoginXcx(l.ctx, gReq)
 	if err != nil {
 		l.Logger.Errorf("xcx login failed, ERR:%v", err)
 		return

@@ -171,7 +171,7 @@ type (
 @server(
     prefix: /admin-api/sys/user
     group: sys/user
-    middleware: CheckJwtBlack,CheckRBAC,UserTenant,OperationLog
+    middleware: OperationLog
 )
 service admin-api {
     @doc "验证码"
@@ -195,6 +195,7 @@ service admin-api {
     prefix: /admin-api/sys/user
     group: sys/user
     jwt: JwtAuth
+    middleware: CheckJwtBlack,CheckRBAC,UserTenant,OperationLog
 )
 service admin-api {
     @doc "新增信息"
@@ -244,6 +245,7 @@ type (
     prefix: /admin-api/sys/user
     group: sys/user
     jwt: JwtAuth // 开启 jwt 认证
+    middleware: CheckJwtBlack,OperationLog
 )
 service admin-api {
     @doc "退出登录"

@@ -2,8 +2,8 @@ package main
 
 import (
 	"flag"
-	"fmt"
 	"gg-admin/common/interceptor/rpcserver"
+	"github.com/zeromicro/go-zero/core/logx"
 
 	"gg-admin/rpc/superAdmin/internal/config"
 	sysapiserviceServer "gg-admin/rpc/superAdmin/internal/server/sysapiservice"
@@ -42,6 +42,6 @@ func main() {
 	s.AddUnaryInterceptors(rpcserver.LoggerInterceptor)
 	//s.AddUnaryInterceptors(rpcserver.ContextInterceptor)
 
-	fmt.Printf("Starting rpc server at %s...\n", c.ListenOn)
+	logx.Infof("Starting rpc server at %s...\n", c.ListenOn)
 	s.Start()
 }

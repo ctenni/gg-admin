@@ -4,7 +4,7 @@ type SysRole struct {
 	BaseTenantModel
 	Name          string `json:"name" gorm:"column:name;comment:角色名称"`
 	ParentID      int64  `json:"parentId" gorm:"column:parent_id;comment:父角色ID"`
-	DefaultRouter string `json:"defaultRouter" gorm:"comment:默认路由"`
+	DefaultRouter string `json:"defaultRouter" gorm:"default:dashboard;comment:默认路由"`
 
 	Children    []*SysRole    `json:"children" gorm:"-:migration;foreignKey:ParentID"`
 	SysMenus    []*SysMenu    `json:"sysMenus" gorm:"-:migration;many2many:sys_role_menu;foreignKey:ID;joinForeignKey:RoleID;References:ID;joinReferences:MenuID"`

@@ -4,7 +4,7 @@ import (
 	"context"
 	"gg-admin/api/admin/internal/svc"
 	"gg-admin/api/admin/internal/types"
-	"gg-admin/rpc/sys/pb/sysclient"
+	"gg-admin/rpc/userAuth/pb/userAuthClient"
 	"github.com/jinzhu/copier"
 
 	"github.com/zeromicro/go-zero/core/logx"
@@ -27,9 +27,9 @@ func NewLoginLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LoginLogic 
 
 func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err error) {
 	resp = &types.LoginResp{}
-	gReq := &sysclient.SysUserLoginReq{}
+	gReq := &userAuthClient.SysUserLoginReq{}
 	_ = copier.Copy(gReq, req)
-	loginResp, err := l.svcCtx.SysUserService.Login(l.ctx, gReq)
+	loginResp, err := l.svcCtx.UserAuthService.Login(l.ctx, gReq)
 	if err != nil {
 		logx.Error(err)
 		return

@@ -21,46 +21,53 @@ type (
         SysUsers []*SysUser `json:"sysUsers"`
     }
 
-        //获取列表
-    QueryRoleListReq {
-    }
-    QueryRoleListResp {
-        List []*SysRole `json:"list"`
-    }
         //C
-    CreateRoleReq {
+    SysRoleCreateReq {
+        TenantID int64 `json:"tenantId,optional,"`
         Name string `json:"name"`
         ParentID int64 `json:"parentId"`
     }
-    CreateRoleResp {
+    SysRoleCreateResp {
     }
+        //D
+    SysRoleDeleteReq {
+        TenantID int64 `json:"tenantId,optional,"`
+        ID int64 `json:"id"`
+    }
+    SysRoleDeleteResp {
+    }
+
         //U
-    UpdateRoleReq {
+    SysRoleUpdateReq {
+        TenantID int64 `json:"tenantId,optional,"`
         ID int64 `json:"id"`
         Name string `json:"name"`
         //        ParentID int64 `json:"parentId"`
     }
-    UpdateRoleResp {
+    SysRoleUpdateResp {
     }
-        //D
-    DeleteRoleReq {
-        ID int64 `json:"id"`
+        //获取列表
+    SysRoleListReq {
+        TenantID int64 `json:"tenantId,optional,"`
     }
-    DeleteRoleResp {
+    SysRoleListResp {
+        List []*SysRole `json:"list"`
     }
         //GetRoleMenuReq
-    GetRoleMenuReq {
+    SysRoleGetMenuReq {
+        TenantID int64 `json:"tenantId,optional,"`
         RoleID int64 `json:"roleId"`
     }
-    GetRoleMenuResp {
+    SysRoleGetMenuResp {
         SysMenus []*SysMenu `json:"sysMenus"`
     }
         //获取角色某个菜单下的按钮权限列表
-    GetRoleMenuBtnReq {
+    SysRoleGetMenuBtnReq {
+        TenantID int64 `json:"tenantId,optional,"`
         RoleID int64 `json:"roleId"`
         MenuID int64 `json:"menuId"`
     }
-    GetRoleMenuBtnResp {
+    SysRoleGetMenuBtnResp {
         SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
     }
 )
@@ -72,27 +79,30 @@ type (
     middleware: CheckJwtBlack,CheckRBAC,UserTenant,OperationLog
 )
 service admin-api {
-    @doc "获取角色列表"
-    @handler QueryRoleList
-    post /queryRoleList (QueryRoleListReq) returns (QueryRoleListResp);
 
     @doc "创建角色"
-    @handler CreateRole
-    post /createRole (CreateRoleReq) returns (CreateRoleResp);
-
-    @doc "更新角色"
-    @handler UpdateRole
-    post /updateRole (UpdateRoleReq) returns (UpdateRoleResp);
+    @handler Create
+    post /create (SysRoleCreateReq) returns (SysRoleCreateResp);
 
     @doc "删除角色"
-    @handler DeleteRole
-    post /deleteRole (DeleteRoleReq) returns (DeleteRoleResp);
+    @handler Delete
+    post /delete (SysRoleDeleteReq) returns (SysRoleDeleteResp);
+
+    @doc "更新角色"
+    @handler Update
+    post /update (SysRoleUpdateReq) returns (SysRoleUpdateResp);
+
+
+    @doc "获取角色列表"
+    @handler List
+    post /list (SysRoleListReq) returns (SysRoleListResp);
+
 
     @doc "获取角色菜单"
-    @handler GetRoleMenu
-    post /getRoleMenu (GetRoleMenuReq) returns (GetRoleMenuResp);
+    @handler GetMenu
+    post /getMenu (SysRoleGetMenuReq) returns (SysRoleGetMenuResp);
 
     @doc "获取角色菜单按钮权限"
-    @handler GetRoleMenuBtn
-    post /getRoleMenuBtn (GetRoleMenuBtnReq) returns (GetRoleMenuBtnResp);
+    @handler GetMenuBtn
+    post /getMenuBtn (SysRoleGetMenuBtnReq) returns (SysRoleGetMenuBtnResp);
 }

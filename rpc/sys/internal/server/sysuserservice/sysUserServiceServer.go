@@ -23,37 +23,7 @@ func NewSysUserServiceServer(svcCtx *svc.ServiceContext) *SysUserServiceServer {
 	}
 }
 
-// 获取验证码
-func (s *SysUserServiceServer) Captcha(ctx context.Context, in *sysclient.CaptchaReq) (*sysclient.CaptchaResp, error) {
-	l := sysuserservicelogic.NewCaptchaLogic(ctx, s.svcCtx)
-	return l.Captcha(in)
-}
-
-// 验证验证码
-func (s *SysUserServiceServer) VerifyCaptcha(ctx context.Context, in *sysclient.VerifyCaptchaReq) (*sysclient.VerifyCaptchaResp, error) {
-	l := sysuserservicelogic.NewVerifyCaptchaLogic(ctx, s.svcCtx)
-	return l.VerifyCaptcha(in)
-}
-
-// 注册
-func (s *SysUserServiceServer) Register(ctx context.Context, in *sysclient.RegisterReq) (*sysclient.RegisterResp, error) {
-	l := sysuserservicelogic.NewRegisterLogic(ctx, s.svcCtx)
-	return l.Register(in)
-}
-
-// 登录
-func (s *SysUserServiceServer) Login(ctx context.Context, in *sysclient.SysUserLoginReq) (*sysclient.SysUserLoginResp, error) {
-	l := sysuserservicelogic.NewLoginLogic(ctx, s.svcCtx)
-	return l.Login(in)
-}
-
-// 小程序登录
-func (s *SysUserServiceServer) LoginXcx(ctx context.Context, in *sysclient.LoginXcxReq) (*sysclient.LoginXcxResp, error) {
-	l := sysuserservicelogic.NewLoginXcxLogic(ctx, s.svcCtx)
-	return l.LoginXcx(in)
-}
-
-// 修改密码
+// //获取验证码
 func (s *SysUserServiceServer) ChangePassword(ctx context.Context, in *sysclient.ChangePasswordReq) (*sysclient.ChangePasswordResp, error) {
 	l := sysuserservicelogic.NewChangePasswordLogic(ctx, s.svcCtx)
 	return l.ChangePassword(in)

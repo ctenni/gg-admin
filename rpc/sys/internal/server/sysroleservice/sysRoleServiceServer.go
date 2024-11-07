@@ -23,40 +23,40 @@ func NewSysRoleServiceServer(svcCtx *svc.ServiceContext) *SysRoleServiceServer {
 	}
 }
 
-// 获取列表
-func (s *SysRoleServiceServer) GetRoleList(ctx context.Context, in *sysclient.GetRoleListReq) (*sysclient.GetRoleListResp, error) {
-	l := sysroleservicelogic.NewGetRoleListLogic(ctx, s.svcCtx)
-	return l.GetRoleList(in)
-}
-
 // 新增
-func (s *SysRoleServiceServer) CreateRole(ctx context.Context, in *sysclient.CreateRoleReq) (*sysclient.CreateRoleResp, error) {
-	l := sysroleservicelogic.NewCreateRoleLogic(ctx, s.svcCtx)
-	return l.CreateRole(in)
-}
-
-// 更新
-func (s *SysRoleServiceServer) UpdateRole(ctx context.Context, in *sysclient.UpdateRoleReq) (*sysclient.UpdateRoleResp, error) {
-	l := sysroleservicelogic.NewUpdateRoleLogic(ctx, s.svcCtx)
-	return l.UpdateRole(in)
+func (s *SysRoleServiceServer) Create(ctx context.Context, in *sysclient.SysRoleCreateReq) (*sysclient.SysRoleCreateResp, error) {
+	l := sysroleservicelogic.NewCreateLogic(ctx, s.svcCtx)
+	return l.Create(in)
 }
 
 // 删除
-func (s *SysRoleServiceServer) DeleteRole(ctx context.Context, in *sysclient.DeleteRoleReq) (*sysclient.DeleteRoleResp, error) {
-	l := sysroleservicelogic.NewDeleteRoleLogic(ctx, s.svcCtx)
-	return l.DeleteRole(in)
+func (s *SysRoleServiceServer) Delete(ctx context.Context, in *sysclient.SysRoleDeleteReq) (*sysclient.SysRoleDeleteResp, error) {
+	l := sysroleservicelogic.NewDeleteLogic(ctx, s.svcCtx)
+	return l.Delete(in)
+}
+
+// 更新
+func (s *SysRoleServiceServer) Update(ctx context.Context, in *sysclient.SysRoleUpdateReq) (*sysclient.SysRoleUpdateResp, error) {
+	l := sysroleservicelogic.NewUpdateLogic(ctx, s.svcCtx)
+	return l.Update(in)
+}
+
+// 获取列表
+func (s *SysRoleServiceServer) List(ctx context.Context, in *sysclient.SysRoleListReq) (*sysclient.SysRoleListResp, error) {
+	l := sysroleservicelogic.NewListLogic(ctx, s.svcCtx)
+	return l.List(in)
 }
 
 // 获取角色菜单
-func (s *SysRoleServiceServer) GetRoleMenu(ctx context.Context, in *sysclient.GetRoleMenuReq) (*sysclient.GetRoleMenuResp, error) {
-	l := sysroleservicelogic.NewGetRoleMenuLogic(ctx, s.svcCtx)
-	return l.GetRoleMenu(in)
+func (s *SysRoleServiceServer) GetMenu(ctx context.Context, in *sysclient.SysRoleGetMenuReq) (*sysclient.SysRoleGetMenuResp, error) {
+	l := sysroleservicelogic.NewGetMenuLogic(ctx, s.svcCtx)
+	return l.GetMenu(in)
 }
 
 // 获取角色按钮
-func (s *SysRoleServiceServer) GetRoleMenuBtn(ctx context.Context, in *sysclient.GetRoleMenuBtnReq) (*sysclient.GetRoleMenuBtnResp, error) {
-	l := sysroleservicelogic.NewGetRoleMenuBtnLogic(ctx, s.svcCtx)
-	return l.GetRoleMenuBtn(in)
+func (s *SysRoleServiceServer) GetMenuBtn(ctx context.Context, in *sysclient.SysRoleGetMenuBtnReq) (*sysclient.SysRoleGetMenuBtnResp, error) {
+	l := sysroleservicelogic.NewGetMenuBtnLogic(ctx, s.svcCtx)
+	return l.GetMenuBtn(in)
 }
 
 // 根据tenantId获取角色列表
