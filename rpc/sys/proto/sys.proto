@@ -259,6 +259,12 @@ message SysRoleUpdateReq {
 message SysRoleUpdateResp {
 }
 
+message SysRoleGetReq{
+  int64 ID = 1;
+}
+message SysRoleGetResp {
+  SysRole SysRole = 1;
+}
 
 //获取列表
 message SysRoleListReq {
@@ -296,6 +302,8 @@ service SysRoleService {
   rpc Delete(SysRoleDeleteReq) returns (SysRoleDeleteResp);
   // 更新
   rpc Update(SysRoleUpdateReq) returns (SysRoleUpdateResp);
+  // 获取详情
+  rpc Get(SysRoleGetReq) returns (SysRoleGetResp);
   // 获取列表
   rpc List(SysRoleListReq) returns (SysRoleListResp);
   // 获取角色菜单

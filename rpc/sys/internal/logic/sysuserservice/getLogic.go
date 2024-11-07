@@ -38,6 +38,7 @@ func (l *GetLogic) Get(in *sysclient.SysUserGetReq) (resp *sysclient.SysUserGetR
 	sysUser, err := do.Where(qm.ID.Eq(in.ID)).Preload(qm.SysUserInfo).Preload(qm.SysRoles).First()
 	if err != nil {
 		if err == gorm.ErrRecordNotFound {
+			err = errorx.DB_DATA_NOT_EXIST_ERROR
 			return
 		}
 		l.Logger.Errorf("GetLogic.Get err:%v", err)

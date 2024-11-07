@@ -46,6 +46,10 @@ func (l *UpdateLogic) Update(in *superAdminclient.SysMenuUpdateReq) (resp *super
 
 		//更新菜单
 		_, err1 = qm.Where(qm.ID.Eq(sysMenu.ID)).Updates(sysMenu)
+		//如果parentId为0，则单独更新parentId
+		if sysMenu.ParentID == 0 {
+			_, err1 = qm.Where(qm.ID.Eq(sysMenu.ID)).Update(qm.ParentID, sysMenu.ParentID)
+		}
 		if err1 != nil {
 			l.Logger.Errorf("UpdateMenuLogic UpdateMenu, 更新菜单失败: ERR:%v", err)
 			return err1

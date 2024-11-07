@@ -12,7 +12,7 @@ import (
 func main() {
 	// Initialize the generator with configuration
 	g := gen.NewGenerator(gen.Config{
-		OutPath:       "./gen/query",                                                      // output directory, default value is ./query
+		OutPath:       "./query",                                                          // output directory, default value is ./query
 		Mode:          gen.WithoutContext | gen.WithDefaultQuery | gen.WithQueryInterface, // generate mode
 		FieldNullable: true,
 	})
