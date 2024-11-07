@@ -161,16 +161,16 @@ message SysUserResetPasswordResp {
 
 
 service SysUserService {
-  //获取验证码
-  rpc Captcha(CaptchaReq) returns (CaptchaResp);
-  //验证验证码
-  rpc VerifyCaptcha(VerifyCaptchaReq) returns (VerifyCaptchaResp);
-  //注册
-  rpc Register(RegisterReq) returns (RegisterResp);
-  //登录
-  rpc Login(SysUserLoginReq) returns (SysUserLoginResp);
-  //小程序登录
-  rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
+//  //获取验证码
+//  rpc Captcha(CaptchaReq) returns (CaptchaResp);
+//  //验证验证码
+//  rpc VerifyCaptcha(VerifyCaptchaReq) returns (VerifyCaptchaResp);
+//  //注册
+//  rpc Register(RegisterReq) returns (RegisterResp);
+//  //登录
+//  rpc Login(SysUserLoginReq) returns (SysUserLoginResp);
+//  //小程序登录
+//  rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
   //修改密码
   rpc ChangePassword(ChangePasswordReq) returns (ChangePasswordResp);
 
@@ -238,43 +238,47 @@ message SysRole {
   repeated SysUser SysUsers = 10;
 }
 
-//获取列表
-message GetRoleListReq {
-}
-message GetRoleListResp {
-  repeated SysRole List = 1;
-}
 
-message CreateRoleReq {
+message SysRoleCreateReq {
   string Name = 1;
   int64 ParentID = 2;
 }
-message CreateRoleResp {
+message SysRoleCreateResp {
 }
-message UpdateRoleReq {
+
+message SysRoleDeleteReq {
+  int64 ID = 1;
+}
+message SysRoleDeleteResp {
+}
+
+message SysRoleUpdateReq {
   int64 ID = 1;
   string Name = 2;
 }
-message UpdateRoleResp {
-}
-message DeleteRoleReq {
-  int64 ID = 1;
-}
-message DeleteRoleResp {
+message SysRoleUpdateResp {
 }
 
-message GetRoleMenuReq {
+
+//获取列表
+message SysRoleListReq {
+}
+message SysRoleListResp {
+  repeated SysRole List = 1;
+}
+
+message SysRoleGetMenuReq {
   int64 RoleID = 1;
 }
-message GetRoleMenuResp {
+message SysRoleGetMenuResp {
   repeated SysMenu SysMenus = 1;
 }
 
-message GetRoleMenuBtnReq {
+message SysRoleGetMenuBtnReq {
   int64 RoleID = 1;
   int64 MenuID = 2;
 }
-message GetRoleMenuBtnResp {
+message SysRoleGetMenuBtnResp {
   repeated SysMenuBtn SysMenuBtns = 1;
 }
 
@@ -286,18 +290,18 @@ message SysRoleGetListByTenantIdResp {
   repeated SysRole List = 1;
 }
 service SysRoleService {
-  // 获取列表
-  rpc GetRoleList(GetRoleListReq) returns (GetRoleListResp);
   // 新增
-  rpc CreateRole(CreateRoleReq) returns (CreateRoleResp);
-  // 更新
-  rpc UpdateRole(UpdateRoleReq) returns (UpdateRoleResp);
+  rpc Create(SysRoleCreateReq) returns (SysRoleCreateResp);
   // 删除
-  rpc DeleteRole(DeleteRoleReq) returns (DeleteRoleResp);
+  rpc Delete(SysRoleDeleteReq) returns (SysRoleDeleteResp);
+  // 更新
+  rpc Update(SysRoleUpdateReq) returns (SysRoleUpdateResp);
+  // 获取列表
+  rpc List(SysRoleListReq) returns (SysRoleListResp);
   // 获取角色菜单
-  rpc GetRoleMenu(GetRoleMenuReq) returns (GetRoleMenuResp);
+  rpc GetMenu(SysRoleGetMenuReq) returns (SysRoleGetMenuResp);
   // 获取角色按钮
-  rpc GetRoleMenuBtn(GetRoleMenuBtnReq) returns (GetRoleMenuBtnResp);
+  rpc GetMenuBtn(SysRoleGetMenuBtnReq) returns (SysRoleGetMenuBtnResp);
   // 根据tenantId获取角色列表
   rpc GetRoleListByTenantId(SysRoleGetListByTenantIdReq) returns (SysRoleGetListByTenantIdResp);
 }

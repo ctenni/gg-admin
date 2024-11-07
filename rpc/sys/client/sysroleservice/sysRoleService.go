@@ -18,16 +18,6 @@ type (
 	CaptchaResp                  = sysclient.CaptchaResp
 	ChangePasswordReq            = sysclient.ChangePasswordReq
 	ChangePasswordResp           = sysclient.ChangePasswordResp
-	CreateRoleReq                = sysclient.CreateRoleReq
-	CreateRoleResp               = sysclient.CreateRoleResp
-	DeleteRoleReq                = sysclient.DeleteRoleReq
-	DeleteRoleResp               = sysclient.DeleteRoleResp
-	GetRoleListReq               = sysclient.GetRoleListReq
-	GetRoleListResp              = sysclient.GetRoleListResp
-	GetRoleMenuBtnReq            = sysclient.GetRoleMenuBtnReq
-	GetRoleMenuBtnResp           = sysclient.GetRoleMenuBtnResp
-	GetRoleMenuReq               = sysclient.GetRoleMenuReq
-	GetRoleMenuResp              = sysclient.GetRoleMenuResp
 	LoginXcxReq                  = sysclient.LoginXcxReq
 	LoginXcxResp                 = sysclient.LoginXcxResp
 	Meta                         = sysclient.Meta
@@ -41,9 +31,21 @@ type (
 	SysMenuBtn                   = sysclient.SysMenuBtn
 	SysRole                      = sysclient.SysRole
 	SysRoleBtn                   = sysclient.SysRoleBtn
+	SysRoleCreateReq             = sysclient.SysRoleCreateReq
+	SysRoleCreateResp            = sysclient.SysRoleCreateResp
+	SysRoleDeleteReq             = sysclient.SysRoleDeleteReq
+	SysRoleDeleteResp            = sysclient.SysRoleDeleteResp
 	SysRoleGetListByTenantIdReq  = sysclient.SysRoleGetListByTenantIdReq
 	SysRoleGetListByTenantIdResp = sysclient.SysRoleGetListByTenantIdResp
+	SysRoleGetMenuBtnReq         = sysclient.SysRoleGetMenuBtnReq
+	SysRoleGetMenuBtnResp        = sysclient.SysRoleGetMenuBtnResp
+	SysRoleGetMenuReq            = sysclient.SysRoleGetMenuReq
+	SysRoleGetMenuResp           = sysclient.SysRoleGetMenuResp
+	SysRoleListReq               = sysclient.SysRoleListReq
+	SysRoleListResp              = sysclient.SysRoleListResp
 	SysRoleMenu                  = sysclient.SysRoleMenu
+	SysRoleUpdateReq             = sysclient.SysRoleUpdateReq
+	SysRoleUpdateResp            = sysclient.SysRoleUpdateResp
 	SysUser                      = sysclient.SysUser
 	SysUserCreateReq             = sysclient.SysUserCreateReq
 	SysUserCreateResp            = sysclient.SysUserCreateResp
@@ -60,24 +62,22 @@ type (
 	SysUserResetPasswordResp     = sysclient.SysUserResetPasswordResp
 	SysUserUpdateReq             = sysclient.SysUserUpdateReq
 	SysUserUpdateResp            = sysclient.SysUserUpdateResp
-	UpdateRoleReq                = sysclient.UpdateRoleReq
-	UpdateRoleResp               = sysclient.UpdateRoleResp
 	VerifyCaptchaReq             = sysclient.VerifyCaptchaReq
 	VerifyCaptchaResp            = sysclient.VerifyCaptchaResp
 
 	SysRoleService interface {
-		// 获取列表
-		GetRoleList(ctx context.Context, in *GetRoleListReq, opts ...grpc.CallOption) (*GetRoleListResp, error)
 		// 新增
-		CreateRole(ctx context.Context, in *CreateRoleReq, opts ...grpc.CallOption) (*CreateRoleResp, error)
-		// 更新
-		UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error)
+		Create(ctx context.Context, in *SysRoleCreateReq, opts ...grpc.CallOption) (*SysRoleCreateResp, error)
 		// 删除
-		DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error)
+		Delete(ctx context.Context, in *SysRoleDeleteReq, opts ...grpc.CallOption) (*SysRoleDeleteResp, error)
+		// 更新
+		Update(ctx context.Context, in *SysRoleUpdateReq, opts ...grpc.CallOption) (*SysRoleUpdateResp, error)
+		// 获取列表
+		List(ctx context.Context, in *SysRoleListReq, opts ...grpc.CallOption) (*SysRoleListResp, error)
 		// 获取角色菜单
-		GetRoleMenu(ctx context.Context, in *GetRoleMenuReq, opts ...grpc.CallOption) (*GetRoleMenuResp, error)
+		GetMenu(ctx context.Context, in *SysRoleGetMenuReq, opts ...grpc.CallOption) (*SysRoleGetMenuResp, error)
 		// 获取角色按钮
-		GetRoleMenuBtn(ctx context.Context, in *GetRoleMenuBtnReq, opts ...grpc.CallOption) (*GetRoleMenuBtnResp, error)
+		GetMenuBtn(ctx context.Context, in *SysRoleGetMenuBtnReq, opts ...grpc.CallOption) (*SysRoleGetMenuBtnResp, error)
 		// 根据tenantId获取角色列表
 		GetRoleListByTenantId(ctx context.Context, in *SysRoleGetListByTenantIdReq, opts ...grpc.CallOption) (*SysRoleGetListByTenantIdResp, error)
 	}
@@ -93,40 +93,40 @@ func NewSysRoleService(cli zrpc.Client) SysRoleService {
 	}
 }
 
-// 获取列表
-func (m *defaultSysRoleService) GetRoleList(ctx context.Context, in *GetRoleListReq, opts ...grpc.CallOption) (*GetRoleListResp, error) {
-	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
-	return client.GetRoleList(ctx, in, opts...)
-}
-
 // 新增
-func (m *defaultSysRoleService) CreateRole(ctx context.Context, in *CreateRoleReq, opts ...grpc.CallOption) (*CreateRoleResp, error) {
+func (m *defaultSysRoleService) Create(ctx context.Context, in *SysRoleCreateReq, opts ...grpc.CallOption) (*SysRoleCreateResp, error) {
 	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
-	return client.CreateRole(ctx, in, opts...)
-}
-
-// 更新
-func (m *defaultSysRoleService) UpdateRole(ctx context.Context, in *UpdateRoleReq, opts ...grpc.CallOption) (*UpdateRoleResp, error) {
-	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
-	return client.UpdateRole(ctx, in, opts...)
+	return client.Create(ctx, in, opts...)
 }
 
 // 删除
-func (m *defaultSysRoleService) DeleteRole(ctx context.Context, in *DeleteRoleReq, opts ...grpc.CallOption) (*DeleteRoleResp, error) {
+func (m *defaultSysRoleService) Delete(ctx context.Context, in *SysRoleDeleteReq, opts ...grpc.CallOption) (*SysRoleDeleteResp, error) {
 	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
-	return client.DeleteRole(ctx, in, opts...)
+	return client.Delete(ctx, in, opts...)
+}
+
+// 更新
+func (m *defaultSysRoleService) Update(ctx context.Context, in *SysRoleUpdateReq, opts ...grpc.CallOption) (*SysRoleUpdateResp, error) {
+	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
+	return client.Update(ctx, in, opts...)
+}
+
+// 获取列表
+func (m *defaultSysRoleService) List(ctx context.Context, in *SysRoleListReq, opts ...grpc.CallOption) (*SysRoleListResp, error) {
+	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
+	return client.List(ctx, in, opts...)
 }
 
 // 获取角色菜单
-func (m *defaultSysRoleService) GetRoleMenu(ctx context.Context, in *GetRoleMenuReq, opts ...grpc.CallOption) (*GetRoleMenuResp, error) {
+func (m *defaultSysRoleService) GetMenu(ctx context.Context, in *SysRoleGetMenuReq, opts ...grpc.CallOption) (*SysRoleGetMenuResp, error) {
 	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
-	return client.GetRoleMenu(ctx, in, opts...)
+	return client.GetMenu(ctx, in, opts...)
 }
 
 // 获取角色按钮
-func (m *defaultSysRoleService) GetRoleMenuBtn(ctx context.Context, in *GetRoleMenuBtnReq, opts ...grpc.CallOption) (*GetRoleMenuBtnResp, error) {
+func (m *defaultSysRoleService) GetMenuBtn(ctx context.Context, in *SysRoleGetMenuBtnReq, opts ...grpc.CallOption) (*SysRoleGetMenuBtnResp, error) {
 	client := sysclient.NewSysRoleServiceClient(m.cli.Conn())
-	return client.GetRoleMenuBtn(ctx, in, opts...)
+	return client.GetMenuBtn(ctx, in, opts...)
 }
 
 // 根据tenantId获取角色列表

@@ -13,6 +13,7 @@ type Config struct {
 	ImportExcelCtl ImportExcelCtlConf
 	SysRpc         zrpc.RpcClientConf
 	SuperAdminRpc  zrpc.RpcClientConf
+	UserAuthRpc    zrpc.RpcClientConf
 }
 
 type JwtAuthConf struct {

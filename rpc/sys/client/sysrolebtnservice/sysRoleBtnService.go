@@ -18,16 +18,6 @@ type (
 	CaptchaResp                  = sysclient.CaptchaResp
 	ChangePasswordReq            = sysclient.ChangePasswordReq
 	ChangePasswordResp           = sysclient.ChangePasswordResp
-	CreateRoleReq                = sysclient.CreateRoleReq
-	CreateRoleResp               = sysclient.CreateRoleResp
-	DeleteRoleReq                = sysclient.DeleteRoleReq
-	DeleteRoleResp               = sysclient.DeleteRoleResp
-	GetRoleListReq               = sysclient.GetRoleListReq
-	GetRoleListResp              = sysclient.GetRoleListResp
-	GetRoleMenuBtnReq            = sysclient.GetRoleMenuBtnReq
-	GetRoleMenuBtnResp           = sysclient.GetRoleMenuBtnResp
-	GetRoleMenuReq               = sysclient.GetRoleMenuReq
-	GetRoleMenuResp              = sysclient.GetRoleMenuResp
 	LoginXcxReq                  = sysclient.LoginXcxReq
 	LoginXcxResp                 = sysclient.LoginXcxResp
 	Meta                         = sysclient.Meta
@@ -41,9 +31,21 @@ type (
 	SysMenuBtn                   = sysclient.SysMenuBtn
 	SysRole                      = sysclient.SysRole
 	SysRoleBtn                   = sysclient.SysRoleBtn
+	SysRoleCreateReq             = sysclient.SysRoleCreateReq
+	SysRoleCreateResp            = sysclient.SysRoleCreateResp
+	SysRoleDeleteReq             = sysclient.SysRoleDeleteReq
+	SysRoleDeleteResp            = sysclient.SysRoleDeleteResp
 	SysRoleGetListByTenantIdReq  = sysclient.SysRoleGetListByTenantIdReq
 	SysRoleGetListByTenantIdResp = sysclient.SysRoleGetListByTenantIdResp
+	SysRoleGetMenuBtnReq         = sysclient.SysRoleGetMenuBtnReq
+	SysRoleGetMenuBtnResp        = sysclient.SysRoleGetMenuBtnResp
+	SysRoleGetMenuReq            = sysclient.SysRoleGetMenuReq
+	SysRoleGetMenuResp           = sysclient.SysRoleGetMenuResp
+	SysRoleListReq               = sysclient.SysRoleListReq
+	SysRoleListResp              = sysclient.SysRoleListResp
 	SysRoleMenu                  = sysclient.SysRoleMenu
+	SysRoleUpdateReq             = sysclient.SysRoleUpdateReq
+	SysRoleUpdateResp            = sysclient.SysRoleUpdateResp
 	SysUser                      = sysclient.SysUser
 	SysUserCreateReq             = sysclient.SysUserCreateReq
 	SysUserCreateResp            = sysclient.SysUserCreateResp
@@ -60,8 +62,6 @@ type (
 	SysUserResetPasswordResp     = sysclient.SysUserResetPasswordResp
 	SysUserUpdateReq             = sysclient.SysUserUpdateReq
 	SysUserUpdateResp            = sysclient.SysUserUpdateResp
-	UpdateRoleReq                = sysclient.UpdateRoleReq
-	UpdateRoleResp               = sysclient.UpdateRoleResp
 	VerifyCaptchaReq             = sysclient.VerifyCaptchaReq
 	VerifyCaptchaResp            = sysclient.VerifyCaptchaResp
 

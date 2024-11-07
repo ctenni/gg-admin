@@ -12,6 +12,7 @@ import (
 	"gg-admin/rpc/sys/client/sysrolemenuservice"
 	"gg-admin/rpc/sys/client/sysroleservice"
 	"gg-admin/rpc/sys/client/sysuserservice"
+	"gg-admin/rpc/userAuth/client/userauthservice"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"github.com/zeromicro/go-zero/rest"
@@ -33,6 +34,8 @@ type ServiceContext struct {
 	SysMenuService   sysmenuservice.SysMenuService
 	SysApiService    sysapiservice.SysApiService
 
+	//系统独用
+	UserAuthService    userauthservice.UserAuthService
 	SysUserService     sysuserservice.SysUserService
 	SysRoleService     sysroleservice.SysRoleService
 	SysRoleBtnService  sysrolebtnservice.SysRoleBtnService
@@ -44,6 +47,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	//超管独用
 	superAdminRpcClient := zrpc.MustNewClient(c.SuperAdminRpc)
 
+	userAuthClient := zrpc.MustNewClient(c.UserAuthRpc)
 	sysUserClient := zrpc.MustNewClient(c.SysRpc)
 
 	return &ServiceContext{
@@ -60,6 +64,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		SysMenuService:   sysmenuservice.NewSysMenuService(superAdminRpcClient),
 		SysApiService:    sysapiservice.NewSysApiService(superAdminRpcClient),
 
+		UserAuthService:    userauthservice.NewUserAuthService(userAuthClient),
 		SysUserService:     sysuserservice.NewSysUserService(sysUserClient),
 		SysRoleService:     sysroleservice.NewSysRoleService(sysUserClient),
 		SysRoleBtnService:  sysrolebtnservice.NewSysRoleBtnService(sysUserClient),
