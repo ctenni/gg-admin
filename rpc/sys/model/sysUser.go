@@ -5,7 +5,7 @@ import (
 )
 
 type SysUser struct {
-	BaseModel
+	BaseTenantModel
 	Mobile       string `json:"mobile"  gorm:"size:11;comment:用户手机号/账号;"`
 	Password     string `json:"-"  gorm:"size:255;comment:用户登录密码"`
 	SysType      int64  `json:"sysType" gorm:"type:int(1);comment:系统类型 1平台管理 2商家 3用户;"`
@@ -25,8 +25,7 @@ type SysUser struct {
 	UpdatedBy string `json:"updatedBy" gorm:"size:50;comment:更新者"`
 	//IsDeleted    int64      `json:"isDeleted" gorm:"column:is_deleted;not null;comment:是否删除 1：是 2：否  " json:"is_deleted"` // 是否删除  2：否  1：是
 
-	TenantID int64 `json:"tenantId" gorm:"comment:用户所属租户id"`
-	RoleID   int64 `json:"RoleID" gorm:"column:role_id;comment:当前角色ID"`
+	RoleID int64 `json:"RoleID" gorm:"column:role_id;comment:当前角色ID"`
 
 	//SysUserInfo SysUserInfo `json:"sysUserInfo" gorm:"-;foreignKey:UserID;references:ID;comment:用户信息"`
 	SysUserInfo *SysUserInfo `json:"sysUserInfo" gorm:"-:migration;foreignKey:UserID;references:ID;comment:用户信息"`

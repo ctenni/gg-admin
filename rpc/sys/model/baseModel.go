@@ -11,3 +11,7 @@ type BaseModel struct {
 	UpdatedAt time.Time
 	DeletedAt gorm.DeletedAt `gorm:"index"`
 }
+type BaseTenantModel struct {
+	BaseModel
+	TenantID int64 `json:"tenantId" gorm:";comment:用户所属租户id"`
+}
