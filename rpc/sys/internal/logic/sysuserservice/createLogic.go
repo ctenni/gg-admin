@@ -11,7 +11,6 @@ import (
 	"gg-admin/rpc/sys/pb/sysclient"
 	"github.com/zeromicro/go-zero/core/logx"
 	"gorm.io/gorm"
-	"time"
 )
 
 type CreateLogic struct {
@@ -37,7 +36,13 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 	case model.SysTypePlatform:
 		err = query.Q.Transaction(func(tx *query.Query) error {
 			qm := tx.SysUser
+			do := qm.WithContext(l.ctx)
+
+			sysUserRoleDo := tx.SysUserRole.WithContext(l.ctx)
+
 			qmUserInfo := tx.SysUserInfo
+			userInfoDo := qmUserInfo.WithContext(l.ctx)
+
 			//控制只能添加1个角色
 			if len(in.RoleIDS) > 1 {
 				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, "控制只能添加1个角色")
@@ -45,11 +50,11 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 			}
 
 			//根据系统类型和用户名查询用户数据，确保唯一性
-			oldUser, err1 := qm.Where(qm.SysType.Eq(in.SysType), qm.Mobile.Eq(in.Mobile)).First()
+			oldUser, err1 := do.Where(qm.SysType.Eq(in.SysType), qm.Mobile.Eq(in.Mobile)).First()
 			if err1 == gorm.ErrRecordNotFound {
 
 			} else if err1 != nil {
-				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, err)
+				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, err1)
 				return errorx.DB_OPERATE_R_ERROR
 			}
 			//判断此系统类型的mobile账户是否存在
@@ -59,6 +64,7 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 			} else {
 				oldUser = &model.SysUser{}
 			}
+
 			//=====创建用户主表数据
 			user := &model.SysUser{}
 			//设置系统类型
@@ -68,34 +74,35 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 			pwdMwStr := in.Mobile + in.Password + "gg-admin" + fmt.Sprintf("%d", in.SysType)
 			user.Password, err1 = encryptTool.BcryptashPassword(pwdMwStr)
 			if err1 != nil {
-				l.Logger.Errorf("encryptTool.BcryptashPassword ERR:%v", err)
+				l.Logger.Errorf("encryptTool.BcryptashPassword ERR:%v", err1)
 				return err1
 			}
+
+			//设置用户状态
+			user.Status = in.Status
+			//创建用户
+			err1 = do.Create(user)
+			if err1 != nil {
+				l.Logger.Errorf("UpdateLogic Update ,in:%+v ERR:%v", in, err1)
+				err1 = errorx.DB_OPERATE_C_ERROR
+				return err1
+			}
+
 			//=====新的用户角色关联数据列表
-			newUserRoles := make([]*model.SysRole, 0)
+			newUserRoles := make([]*model.SysUserRole, 0)
 
 			//设置用户默认角色，角色ids中的第1个
 			if len(in.RoleIDS) > 0 {
 				user.RoleID = in.RoleIDS[0]
 				for _, roleID := range in.RoleIDS {
-					userRole := &model.SysRole{}
-					userRole.CreatedAt = time.Now()
-					userRole.UpdatedAt = time.Now()
-					userRole.ID = roleID
+					userRole := &model.SysUserRole{}
+					userRole.UserID = user.ID
+					userRole.RoleID = roleID
 					newUserRoles = append(newUserRoles, userRole)
 				}
 			}
-			//设置用户状态
-			user.Status = in.Status
 			//设置用户角色关联关系
-			user.SysRoles = newUserRoles
-			//创建用户
-			err1 = qm.Create(user)
-			if err1 != nil {
-				l.Logger.Errorf("UpdateLogic Update ,in:%+v ERR:%v", in, err)
-				err1 = errorx.DB_OPERATE_U_ERROR
-				return err1
-			}
+			sysUserRoleDo.Create(newUserRoles...)
 
 			//=====创建用户信息表的数据
 			userInfo := &model.SysUserInfo{}
@@ -105,7 +112,7 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 			userInfo.Sex = in.Sex
 			userInfo.Avatar = in.Avatar
 			userInfo.Email = in.Email
-			qmUserInfo.Create(userInfo)
+			userInfoDo.Create(userInfo)
 
 			return nil
 		})

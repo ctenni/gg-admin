@@ -31,7 +31,9 @@ func (l *GetMenuLogic) GetMenu(in *sysclient.SysRoleGetMenuReq) (resp *sysclient
 	resp = &sysclient.SysRoleGetMenuResp{}
 
 	qm := query.SysRole
-	rst, err := qm.Where(qm.ID.Eq(in.RoleID)).Preload(qm.SysMenus.Order(query.SysMenu.Sort)).First()
+	do := qm.WithContext(l.ctx)
+
+	rst, err := do.Where(qm.ID.Eq(in.RoleID)).Preload(qm.SysMenus.Order(query.SysMenu.Sort)).First()
 	if err != nil {
 		l.Logger.Errorf("GetRoleMenuLogic GetRoleMenu,获取角色菜单失败: ERR:%v", err)
 		err = errorx.DB_OPERATE_R_ERROR

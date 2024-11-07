@@ -28,7 +28,8 @@ func NewDeleteLogic(ctx context.Context, svcCtx *svc.ServiceContext) *DeleteLogi
 func (l *DeleteLogic) Delete(in *sysclient.SysRoleDeleteReq) (resp *sysclient.SysRoleDeleteResp, err error) {
 	resp = &sysclient.SysRoleDeleteResp{}
 	qm := query.SysRole
-	_, err = qm.Where(qm.ID.Eq(in.ID)).Delete()
+	do := qm.WithContext(l.ctx)
+	_, err = do.Where(qm.ID.Eq(in.ID)).Delete()
 	if err != nil {
 		l.Logger.Errorf("DeleteRoleLogic DeleteRole,删除角色失败: ERR:%v", err)
 		return

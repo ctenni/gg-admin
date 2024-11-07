@@ -32,6 +32,7 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 	_sysUser.CreatedAt = field.NewTime(tableName, "created_at")
 	_sysUser.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysUser.DeletedAt = field.NewField(tableName, "deleted_at")
+	_sysUser.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysUser.Mobile = field.NewString(tableName, "mobile")
 	_sysUser.Password = field.NewString(tableName, "password")
 	_sysUser.SysType = field.NewInt64(tableName, "sys_type")
@@ -47,7 +48,6 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 	_sysUser.LoginBrowser = field.NewString(tableName, "login_browser")
 	_sysUser.CreatedBy = field.NewString(tableName, "created_by")
 	_sysUser.UpdatedBy = field.NewString(tableName, "updated_by")
-	_sysUser.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysUser.RoleID = field.NewInt64(tableName, "role_id")
 	_sysUser.SysUserInfo = sysUserHasOneSysUserInfo{
 		db: db.Session(&gorm.Session{}),
@@ -168,6 +168,7 @@ type sysUser struct {
 	CreatedAt    field.Time
 	UpdatedAt    field.Time
 	DeletedAt    field.Field
+	TenantID     field.Int64
 	Mobile       field.String
 	Password     field.String
 	SysType      field.Int64
@@ -183,7 +184,6 @@ type sysUser struct {
 	LoginBrowser field.String
 	CreatedBy    field.String
 	UpdatedBy    field.String
-	TenantID     field.Int64
 	RoleID       field.Int64
 	SysUserInfo  sysUserHasOneSysUserInfo
 
@@ -214,6 +214,7 @@ func (s *sysUser) updateTableName(table string) *sysUser {
 	s.CreatedAt = field.NewTime(table, "created_at")
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.Mobile = field.NewString(table, "mobile")
 	s.Password = field.NewString(table, "password")
 	s.SysType = field.NewInt64(table, "sys_type")
@@ -229,7 +230,6 @@ func (s *sysUser) updateTableName(table string) *sysUser {
 	s.LoginBrowser = field.NewString(table, "login_browser")
 	s.CreatedBy = field.NewString(table, "created_by")
 	s.UpdatedBy = field.NewString(table, "updated_by")
-	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.RoleID = field.NewInt64(table, "role_id")
 
 	s.fillFieldMap()
@@ -252,6 +252,7 @@ func (s *sysUser) fillFieldMap() {
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
+	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["mobile"] = s.Mobile
 	s.fieldMap["password"] = s.Password
 	s.fieldMap["sys_type"] = s.SysType
@@ -267,7 +268,6 @@ func (s *sysUser) fillFieldMap() {
 	s.fieldMap["login_browser"] = s.LoginBrowser
 	s.fieldMap["created_by"] = s.CreatedBy
 	s.fieldMap["updated_by"] = s.UpdatedBy
-	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["role_id"] = s.RoleID
 
 }

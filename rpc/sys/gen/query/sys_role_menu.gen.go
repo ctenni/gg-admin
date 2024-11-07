@@ -32,9 +32,9 @@ func newSysRoleMenu(db *gorm.DB, opts ...gen.DOOption) sysRoleMenu {
 	_sysRoleMenu.CreatedAt = field.NewTime(tableName, "created_at")
 	_sysRoleMenu.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysRoleMenu.DeletedAt = field.NewField(tableName, "deleted_at")
+	_sysRoleMenu.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysRoleMenu.RoleID = field.NewInt64(tableName, "role_id")
 	_sysRoleMenu.MenuID = field.NewInt64(tableName, "menu_id")
-	_sysRoleMenu.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysRoleMenu.fillFieldMap()
 
@@ -49,9 +49,9 @@ type sysRoleMenu struct {
 	CreatedAt field.Time
 	UpdatedAt field.Time
 	DeletedAt field.Field
+	TenantID  field.Int64
 	RoleID    field.Int64
 	MenuID    field.Int64
-	TenantID  field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -72,9 +72,9 @@ func (s *sysRoleMenu) updateTableName(table string) *sysRoleMenu {
 	s.CreatedAt = field.NewTime(table, "created_at")
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.RoleID = field.NewInt64(table, "role_id")
 	s.MenuID = field.NewInt64(table, "menu_id")
-	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -96,9 +96,9 @@ func (s *sysRoleMenu) fillFieldMap() {
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
+	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["role_id"] = s.RoleID
 	s.fieldMap["menu_id"] = s.MenuID
-	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysRoleMenu) clone(db *gorm.DB) sysRoleMenu {

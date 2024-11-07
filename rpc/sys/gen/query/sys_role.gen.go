@@ -32,10 +32,10 @@ func newSysRole(db *gorm.DB, opts ...gen.DOOption) sysRole {
 	_sysRole.CreatedAt = field.NewTime(tableName, "created_at")
 	_sysRole.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysRole.DeletedAt = field.NewField(tableName, "deleted_at")
+	_sysRole.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysRole.Name = field.NewString(tableName, "name")
 	_sysRole.ParentID = field.NewInt64(tableName, "parent_id")
 	_sysRole.DefaultRouter = field.NewString(tableName, "default_router")
-	_sysRole.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysRole.Children = sysRoleHasManyChildren{
 		db: db.Session(&gorm.Session{}),
 
@@ -149,10 +149,10 @@ type sysRole struct {
 	CreatedAt     field.Time
 	UpdatedAt     field.Time
 	DeletedAt     field.Field
+	TenantID      field.Int64
 	Name          field.String
 	ParentID      field.Int64
 	DefaultRouter field.String
-	TenantID      field.Int64
 	Children      sysRoleHasManyChildren
 
 	SysMenus sysRoleManyToManySysMenus
@@ -180,10 +180,10 @@ func (s *sysRole) updateTableName(table string) *sysRole {
 	s.CreatedAt = field.NewTime(table, "created_at")
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.Name = field.NewString(table, "name")
 	s.ParentID = field.NewInt64(table, "parent_id")
 	s.DefaultRouter = field.NewString(table, "default_router")
-	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -205,10 +205,10 @@ func (s *sysRole) fillFieldMap() {
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
+	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["name"] = s.Name
 	s.fieldMap["parent_id"] = s.ParentID
 	s.fieldMap["default_router"] = s.DefaultRouter
-	s.fieldMap["tenant_id"] = s.TenantID
 
 }
 
