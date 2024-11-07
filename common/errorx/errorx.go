@@ -75,10 +75,12 @@ var (
 	USER_OLD_PASSWORD_NOT_MATCH_ERROR = NewCustomError(102006005, "旧密码不正确")
 	USER_PASSWORD_ENCRYPT_ERROR       = NewCustomError(102006006, "密码加密失败")
 
-	//==========role AUTH 102007==========
+	//==========role102007==========
 
-	URMP_ROLE_AUTH_NO_ERROR       = NewCustomError(102007001, "没有权限")
-	URMP_ROLE_MORE_THAN_ONE_ERROR = NewCustomError(102007002, "角色超过1个!")
+	ROLE_NOT_EXIST_ERROR                 = NewCustomError(102007001, "角色不存在")
+	ROLE_AUTH_NO_ERROR                   = NewCustomError(102007001, "角色没有权限")
+	ROLE_MORE_THAN_ONE_ERROR             = NewCustomError(102007002, "角色超过1个!")
+	ROLE_HAS_USER_NOT_ALLOW_DELETE_ERROR = NewCustomError(102007003, "该角色下存在用户，不允许删除")
 
 	//==========menu 102008==========
 

@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="superAdmin/gen" type="GoApplicationRunConfiguration" factoryName="Go Application">
+  <configuration default="false" name="gen-superAdmin" type="GoApplicationRunConfiguration" factoryName="Go Application">
     <module name="gg-admin" />
     <working_directory value="$PROJECT_DIR$/rpc/superAdmin" />
     <kind value="PACKAGE" />

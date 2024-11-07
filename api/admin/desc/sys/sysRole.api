@@ -46,6 +46,14 @@ type (
     }
     SysRoleUpdateResp {
     }
+
+    SysRoleGetReq{
+        TenantID int64 `json:"tenantId,optional,"`
+        ID int64 `json:"id"`
+    }
+    SysRoleGetResp {
+        SysRole SysRole `json:"sysRole"`
+    }
         //获取列表
     SysRoleListReq {
         TenantID int64 `json:"tenantId,optional,"`
@@ -92,6 +100,9 @@ service admin-api {
     @handler Update
     post /update (SysRoleUpdateReq) returns (SysRoleUpdateResp);
 
+    @doc "获取角色详情"
+    @handler Get
+    post /get (SysRoleGetReq) returns (SysRoleGetResp);
 
     @doc "获取角色列表"
     @handler List

@@ -195,7 +195,7 @@ type SysMenu struct {
 
 type SysMenuBtn struct {
 	ID     int64  `json:"id,optional,"`
-	MenuID int64  `json:"menuId"`
+	MenuID int64  `json:"menuId,optional,"`
 	Name   string `json:"name"`
 	Desc   string `json:"desc,optional,"`
 }
@@ -308,6 +308,15 @@ type SysRoleGetMenuReq struct {
 
 type SysRoleGetMenuResp struct {
 	SysMenus []*SysMenu `json:"sysMenus"`
+}
+
+type SysRoleGetReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	ID       int64 `json:"id"`
+}
+
+type SysRoleGetResp struct {
+	SysRole SysRole `json:"sysRole"`
 }
 
 type SysRoleListReq struct {

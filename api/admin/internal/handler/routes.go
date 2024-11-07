@@ -178,6 +178,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Handler: sysrole.DeleteHandler(serverCtx),
 				},
 				{
+					// 获取角色详情
+					Method:  http.MethodPost,
+					Path:    "/get",
+					Handler: sysrole.GetHandler(serverCtx),
+				},
+				{
 					// 获取角色菜单
 					Method:  http.MethodPost,
 					Path:    "/getMenu",

@@ -46,7 +46,7 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 			//控制只能添加1个角色
 			if len(in.RoleIDS) > 1 {
 				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, "控制只能添加1个角色")
-				return errorx.URMP_ROLE_MORE_THAN_ONE_ERROR
+				return errorx.ROLE_MORE_THAN_ONE_ERROR
 			}
 
 			//根据系统类型和用户名查询用户数据，确保唯一性
@@ -65,8 +65,23 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 				oldUser = &model.SysUser{}
 			}
 
-			//=====创建用户主表数据
 			user := &model.SysUser{}
+
+			//=====新的用户角色关联数据列表
+			newUserRoles := make([]*model.SysUserRole, 0)
+
+			//设置用户默认角色，角色ids中的第1个
+			if len(in.RoleIDS) > 0 {
+				user.RoleID = in.RoleIDS[0]
+				for _, roleID := range in.RoleIDS {
+					userRole := &model.SysUserRole{}
+					userRole.RoleID = roleID
+					newUserRoles = append(newUserRoles, userRole)
+				}
+			}
+
+			//=====创建用户主表数据
+
 			//设置系统类型
 			user.SysType = in.SysType
 			user.Mobile = in.Mobile
@@ -88,20 +103,11 @@ func (l *CreateLogic) Create(in *sysclient.SysUserCreateReq) (resp *sysclient.Sy
 				return err1
 			}
 
-			//=====新的用户角色关联数据列表
-			newUserRoles := make([]*model.SysUserRole, 0)
-
-			//设置用户默认角色，角色ids中的第1个
-			if len(in.RoleIDS) > 0 {
-				user.RoleID = in.RoleIDS[0]
-				for _, roleID := range in.RoleIDS {
-					userRole := &model.SysUserRole{}
-					userRole.UserID = user.ID
-					userRole.RoleID = roleID
-					newUserRoles = append(newUserRoles, userRole)
-				}
-			}
 			//设置用户角色关联关系
+			//将新建的用户id设置到关联数据中
+			for _, newUserRole := range newUserRoles {
+				newUserRole.UserID = user.ID
+			}
 			sysUserRoleDo.Create(newUserRoles...)
 
 			//=====创建用户信息表的数据

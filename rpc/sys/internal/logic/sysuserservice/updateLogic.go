@@ -47,7 +47,7 @@ func (l *UpdateLogic) Update(in *sysclient.SysUserUpdateReq) (resp *sysclient.Sy
 			//控制只能添加1个角色
 			if len(in.RoleIDS) > 1 {
 				l.Logger.Errorf("CreateLogic Create,in:%+v ERR:%v", in, "控制只能添加1个角色")
-				return errorx.URMP_ROLE_MORE_THAN_ONE_ERROR
+				return errorx.ROLE_MORE_THAN_ONE_ERROR
 			}
 
 			//=====这里先删除就的用户角色关联数据
