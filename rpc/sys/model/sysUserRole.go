@@ -1,10 +1,9 @@
 package model
 
 type SysUserRole struct {
-	BaseModel
-	RoleID   int64 `json:"roleId" gorm:"comment:角色ID"`
-	UserID   int64 `json:"userId" gorm:"comment:用户ID"`
-	TenantID int64 `json:"tenantId" gorm:";comment:用户所属租户id"`
+	BaseTenantModel
+	RoleID int64 `json:"roleId" gorm:"comment:角色ID"`
+	UserID int64 `json:"userId" gorm:"comment:用户ID"`
 }
 
 func (m *SysUserRole) TableName() string {
