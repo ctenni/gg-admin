@@ -29,9 +29,13 @@ func NewUpdateLogic(ctx context.Context, svcCtx *svc.ServiceContext) *UpdateLogi
 // 修改信息
 func (l *UpdateLogic) Update(in *sysclient.SysUserUpdateReq) (resp *sysclient.SysUserUpdateResp, err error) {
 	resp = &sysclient.SysUserUpdateResp{}
+
 	qm := query.SysUser
+	do := qm.WithContext(l.ctx)
 	qmUserInfo := query.SysUserInfo
-	oldUser, err := qm.Where(qm.ID.Eq(in.ID)).Preload(qm.SysUserInfo).Preload(qm.SysRoles).First()
+	userInfoDo := qmUserInfo.WithContext(l.ctx)
+
+	oldUser, err := do.Where(qm.ID.Eq(in.ID)).Preload(qm.SysUserInfo).Preload(qm.SysRoles).First()
 	oldUserRoles := oldUser.SysRoles
 	if oldUser.SysUserInfo == nil {
 		oldUser.SysUserInfo = &model.SysUserInfo{}
@@ -48,6 +52,7 @@ func (l *UpdateLogic) Update(in *sysclient.SysUserUpdateReq) (resp *sysclient.Sy
 
 			//=====这里先删除就的用户角色关联数据
 			//再append
+
 			err1 := qm.SysRoles.Model(oldUser).Delete(oldUserRoles...)
 
 			//更新用户信息
@@ -79,9 +84,9 @@ func (l *UpdateLogic) Update(in *sysclient.SysUserUpdateReq) (resp *sysclient.Sy
 			//设置用户默认角色，角色ids中的第1个
 			oldUser.RoleID = in.RoleIDS[0]
 			oldUser.Status = in.Status
-			_, err1 = qm.Select(qm.RoleID, qm.Status).Preload(qm.SysUserInfo).Updates(oldUser)
+			_, err1 = do.Select(qm.RoleID, qm.Status).Preload(qm.SysUserInfo).Updates(oldUser)
 			//更新用户信息表的数据
-			oldUserInfo, err1 := qmUserInfo.Where(qmUserInfo.UserID.Eq(in.ID)).First()
+			oldUserInfo, err1 := userInfoDo.Where(qmUserInfo.UserID.Eq(in.ID)).First()
 			if err1 != nil {
 				if err1 == gorm.ErrRecordNotFound {
 					oldUserInfo = &model.SysUserInfo{}
@@ -98,7 +103,7 @@ func (l *UpdateLogic) Update(in *sysclient.SysUserUpdateReq) (resp *sysclient.Sy
 			oldUserInfo.Avatar = in.Avatar
 			oldUserInfo.Email = in.Email
 			oldUserInfo.UserID = in.ID
-			qmUserInfo.Where(qmUserInfo.UserID.Eq(in.ID)).Save(oldUserInfo)
+			userInfoDo.Where(qmUserInfo.UserID.Eq(in.ID)).Save(oldUserInfo)
 			//追加用户角色关联数据，因为上边delete了，所以需要append
 			qm.SysRoles.Model(oldUser).Append(newUserRoles...)
 			if err1 != nil {

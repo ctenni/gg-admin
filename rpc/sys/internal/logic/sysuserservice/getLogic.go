@@ -33,7 +33,9 @@ func (l *GetLogic) Get(in *sysclient.SysUserGetReq) (resp *sysclient.SysUserGetR
 		SysUser: &sysclient.SysUser{},
 	}
 	qm := query.SysUser
-	sysUser, err := qm.Where(qm.ID.Eq(in.ID)).Preload(qm.SysUserInfo).Preload(qm.SysRoles).First()
+	do := qm.WithContext(l.ctx)
+
+	sysUser, err := do.Where(qm.ID.Eq(in.ID)).Preload(qm.SysUserInfo).Preload(qm.SysRoles).First()
 	if err != nil {
 		if err == gorm.ErrRecordNotFound {
 			return

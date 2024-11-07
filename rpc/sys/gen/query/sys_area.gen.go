@@ -32,10 +32,10 @@ func newSysArea(db *gorm.DB, opts ...gen.DOOption) sysArea {
 	_sysArea.CreatedAt = field.NewTime(tableName, "created_at")
 	_sysArea.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysArea.DeletedAt = field.NewField(tableName, "deleted_at")
+	_sysArea.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysArea.Name = field.NewString(tableName, "name")
 	_sysArea.ParentID = field.NewInt64(tableName, "parent_id")
 	_sysArea.Level = field.NewInt64(tableName, "level")
-	_sysArea.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysArea.fillFieldMap()
 
@@ -50,10 +50,10 @@ type sysArea struct {
 	CreatedAt field.Time
 	UpdatedAt field.Time
 	DeletedAt field.Field
+	TenantID  field.Int64
 	Name      field.String
 	ParentID  field.Int64
 	Level     field.Int64
-	TenantID  field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -74,10 +74,10 @@ func (s *sysArea) updateTableName(table string) *sysArea {
 	s.CreatedAt = field.NewTime(table, "created_at")
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.Name = field.NewString(table, "name")
 	s.ParentID = field.NewInt64(table, "parent_id")
 	s.Level = field.NewInt64(table, "level")
-	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -99,10 +99,10 @@ func (s *sysArea) fillFieldMap() {
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
+	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["name"] = s.Name
 	s.fieldMap["parent_id"] = s.ParentID
 	s.fieldMap["level"] = s.Level
-	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysArea) clone(db *gorm.DB) sysArea {

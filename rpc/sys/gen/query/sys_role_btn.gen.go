@@ -32,10 +32,10 @@ func newSysRoleBtn(db *gorm.DB, opts ...gen.DOOption) sysRoleBtn {
 	_sysRoleBtn.CreatedAt = field.NewTime(tableName, "created_at")
 	_sysRoleBtn.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysRoleBtn.DeletedAt = field.NewField(tableName, "deleted_at")
+	_sysRoleBtn.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysRoleBtn.RoleID = field.NewInt64(tableName, "role_id")
 	_sysRoleBtn.MenuID = field.NewInt64(tableName, "menu_id")
 	_sysRoleBtn.BtnID = field.NewInt64(tableName, "btn_id")
-	_sysRoleBtn.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysRoleBtn.fillFieldMap()
 
@@ -50,10 +50,10 @@ type sysRoleBtn struct {
 	CreatedAt field.Time
 	UpdatedAt field.Time
 	DeletedAt field.Field
+	TenantID  field.Int64
 	RoleID    field.Int64
 	MenuID    field.Int64
 	BtnID     field.Int64
-	TenantID  field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -74,10 +74,10 @@ func (s *sysRoleBtn) updateTableName(table string) *sysRoleBtn {
 	s.CreatedAt = field.NewTime(table, "created_at")
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.RoleID = field.NewInt64(table, "role_id")
 	s.MenuID = field.NewInt64(table, "menu_id")
 	s.BtnID = field.NewInt64(table, "btn_id")
-	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -99,10 +99,10 @@ func (s *sysRoleBtn) fillFieldMap() {
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
+	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["role_id"] = s.RoleID
 	s.fieldMap["menu_id"] = s.MenuID
 	s.fieldMap["btn_id"] = s.BtnID
-	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysRoleBtn) clone(db *gorm.DB) sysRoleBtn {

@@ -32,6 +32,7 @@ func newSysUserInfo(db *gorm.DB, opts ...gen.DOOption) sysUserInfo {
 	_sysUserInfo.CreatedAt = field.NewTime(tableName, "created_at")
 	_sysUserInfo.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysUserInfo.DeletedAt = field.NewField(tableName, "deleted_at")
+	_sysUserInfo.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysUserInfo.UserID = field.NewInt64(tableName, "user_id")
 	_sysUserInfo.Nickname = field.NewString(tableName, "nickname")
 	_sysUserInfo.MobileCountryCode = field.NewString(tableName, "mobile_country_code")
@@ -39,7 +40,6 @@ func newSysUserInfo(db *gorm.DB, opts ...gen.DOOption) sysUserInfo {
 	_sysUserInfo.Age = field.NewInt64(tableName, "age")
 	_sysUserInfo.Sex = field.NewInt64(tableName, "sex")
 	_sysUserInfo.Avatar = field.NewString(tableName, "avatar")
-	_sysUserInfo.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysUserInfo.fillFieldMap()
 
@@ -54,6 +54,7 @@ type sysUserInfo struct {
 	CreatedAt         field.Time
 	UpdatedAt         field.Time
 	DeletedAt         field.Field
+	TenantID          field.Int64
 	UserID            field.Int64
 	Nickname          field.String
 	MobileCountryCode field.String
@@ -61,7 +62,6 @@ type sysUserInfo struct {
 	Age               field.Int64
 	Sex               field.Int64
 	Avatar            field.String
-	TenantID          field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -82,6 +82,7 @@ func (s *sysUserInfo) updateTableName(table string) *sysUserInfo {
 	s.CreatedAt = field.NewTime(table, "created_at")
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.UserID = field.NewInt64(table, "user_id")
 	s.Nickname = field.NewString(table, "nickname")
 	s.MobileCountryCode = field.NewString(table, "mobile_country_code")
@@ -89,7 +90,6 @@ func (s *sysUserInfo) updateTableName(table string) *sysUserInfo {
 	s.Age = field.NewInt64(table, "age")
 	s.Sex = field.NewInt64(table, "sex")
 	s.Avatar = field.NewString(table, "avatar")
-	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -111,6 +111,7 @@ func (s *sysUserInfo) fillFieldMap() {
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
+	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["user_id"] = s.UserID
 	s.fieldMap["nickname"] = s.Nickname
 	s.fieldMap["mobile_country_code"] = s.MobileCountryCode
@@ -118,7 +119,6 @@ func (s *sysUserInfo) fillFieldMap() {
 	s.fieldMap["age"] = s.Age
 	s.fieldMap["sex"] = s.Sex
 	s.fieldMap["avatar"] = s.Avatar
-	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysUserInfo) clone(db *gorm.DB) sysUserInfo {

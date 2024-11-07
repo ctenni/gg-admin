@@ -29,10 +29,13 @@ func NewUpdateLogic(ctx context.Context, svcCtx *svc.ServiceContext) *UpdateLogi
 // 更新
 func (l *UpdateLogic) Update(in *sysclient.SysRoleUpdateReq) (resp *sysclient.SysRoleUpdateResp, err error) {
 	resp = &sysclient.SysRoleUpdateResp{}
+
 	qm := query.SysRole
+	do := qm.WithContext(l.ctx)
+
 	m := &model.SysRole{}
 	copier.Copy(m, in)
-	_, err = qm.WithContext(l.ctx).Where(qm.ID.Eq(in.ID)).Updates(m)
+	_, err = do.WithContext(l.ctx).Where(qm.ID.Eq(in.ID)).Updates(m)
 	if err != nil {
 		l.Logger.Errorf("UpdateRoleLogic UpdateRole, 更新角色失败: ERR:%v", err)
 		return

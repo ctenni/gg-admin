@@ -31,8 +31,10 @@ func (l *ListLogic) List(in *sysclient.SysRoleListReq) (resp *sysclient.SysRoleL
 		List: make([]*sysclient.SysRole, 0),
 	}
 
-	m := query.SysRole
-	rst, err := m.Preload(m.Children).Preload(m.SysMenus).Preload(m.SysUsers).Find()
+	qm := query.SysRole
+	do := qm.WithContext(l.ctx)
+
+	rst, err := do.Preload(qm.Children).Preload(qm.SysMenus).Preload(qm.SysUsers).Find()
 	if err != nil {
 		l.Logger.Errorf("GetRoleListLogic GetRoleList,获取角色列表失败: ERR:%v", err)
 		return

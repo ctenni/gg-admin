@@ -32,10 +32,10 @@ func newSysUserToken(db *gorm.DB, opts ...gen.DOOption) sysUserToken {
 	_sysUserToken.CreatedAt = field.NewTime(tableName, "created_at")
 	_sysUserToken.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysUserToken.DeletedAt = field.NewField(tableName, "deleted_at")
+	_sysUserToken.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysUserToken.UserID = field.NewInt64(tableName, "user_id")
 	_sysUserToken.Token = field.NewString(tableName, "token")
 	_sysUserToken.TokenType = field.NewInt64(tableName, "token_type")
-	_sysUserToken.TenantID = field.NewInt64(tableName, "tenant_id")
 
 	_sysUserToken.fillFieldMap()
 
@@ -50,10 +50,10 @@ type sysUserToken struct {
 	CreatedAt field.Time
 	UpdatedAt field.Time
 	DeletedAt field.Field
+	TenantID  field.Int64
 	UserID    field.Int64
 	Token     field.String
 	TokenType field.Int64
-	TenantID  field.Int64
 
 	fieldMap map[string]field.Expr
 }
@@ -74,10 +74,10 @@ func (s *sysUserToken) updateTableName(table string) *sysUserToken {
 	s.CreatedAt = field.NewTime(table, "created_at")
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.UserID = field.NewInt64(table, "user_id")
 	s.Token = field.NewString(table, "token")
 	s.TokenType = field.NewInt64(table, "token_type")
-	s.TenantID = field.NewInt64(table, "tenant_id")
 
 	s.fillFieldMap()
 
@@ -99,10 +99,10 @@ func (s *sysUserToken) fillFieldMap() {
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
+	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["user_id"] = s.UserID
 	s.fieldMap["token"] = s.Token
 	s.fieldMap["token_type"] = s.TokenType
-	s.fieldMap["tenant_id"] = s.TenantID
 }
 
 func (s sysUserToken) clone(db *gorm.DB) sysUserToken {
