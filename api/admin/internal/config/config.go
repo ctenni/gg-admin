@@ -8,7 +8,7 @@ import (
 
 type Config struct {
 	rest.RestConf
-	Auth           JwtAuthConf
+	JwtAuth        JwtAuthConf
 	CustomRedis    CustomRedisConf
 	ImportExcelCtl ImportExcelCtlConf
 	SysRpc         zrpc.RpcClientConf
@@ -18,6 +18,7 @@ type Config struct {
 type JwtAuthConf struct {
 	AccessSecret string
 	AccessExpire int
+	Issuer       string
 }
 
 type CustomRedisConf struct {

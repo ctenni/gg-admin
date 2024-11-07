@@ -159,7 +159,7 @@ type (
 //@server(
 //    prefix:     /admin-api/sys/user
 //    group:      sys/user
-//    jwt: Auth
+//    jwt: JwtAuth
 //    middleware: CheckUrl
 //)
 //service admin-api {
@@ -193,7 +193,7 @@ service admin-api {
 @server(
     prefix: /admin-api/sys/user
     group: sys/user
-    jwt: Auth
+    jwt: JwtAuth
 )
 service admin-api {
     @doc "新增信息"
@@ -241,7 +241,7 @@ type (
 @server(
     prefix: /admin-api/sys/user
     group: sys/user
-    jwt: Auth // 开启 jwt 认证
+    jwt: JwtAuth // 开启 jwt 认证
 )
 service admin-api {
     @doc "退出登录"

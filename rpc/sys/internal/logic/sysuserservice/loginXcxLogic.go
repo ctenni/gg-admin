@@ -38,7 +38,7 @@ func (l *LoginXcxLogic) LoginXcx(in *sysclient.LoginXcxReq) (resp *sysclient.Log
 	resp = &sysclient.LoginXcxResp{
 		SysUserInfo: &sysclient.SysUserInfo{},
 	}
-	m := query.SysUser
+	qm := query.SysUser
 	//q := m.WithContext(l.ctx)
 
 	//根据code获取用户UserMiniProgramInfo
@@ -48,7 +48,7 @@ func (l *LoginXcxLogic) LoginXcx(in *sysclient.LoginXcxReq) (resp *sysclient.Log
 		return
 	}
 	//根据openID和sysType获取用户信息
-	openIDUser, err := m.Where(m.OpenID.Eq(umpi.OpenID), m.SysType.Eq(in.SysType)).First()
+	openIDUser, err := qm.Where(qm.OpenID.Eq(umpi.OpenID), qm.SysType.Eq(in.SysType)).Preload(qm.SysUserInfo).First()
 	l.Logger.Debugf("根据openID获取SysUser用户信息,openID:%v,openIDUser:%+v", umpi.OpenID, openIDUser)
 	now := time.Now()
 	if err != nil {
@@ -64,7 +64,7 @@ func (l *LoginXcxLogic) LoginXcx(in *sysclient.LoginXcxReq) (resp *sysclient.Log
 		openIDUser.SessionKey = umpi.SessionKey
 		openIDUser.LoginTime = &now
 
-		err1 := m.Create(openIDUser)
+		err1 := qm.Create(openIDUser)
 		if err1 != nil {
 			l.Logger.Errorf("创建SysUser用户失败,openIDUser:%+v,ERR:%+v", openIDUser, err)
 			logc.Errorf(l.ctx, "创建SysUser用户失败,%+v", err1)
@@ -76,7 +76,7 @@ func (l *LoginXcxLogic) LoginXcx(in *sysclient.LoginXcxReq) (resp *sysclient.Log
 		//更新session_key
 		openIDUser.IsFirstLogin = 2
 		openIDUser.LoginTime = &now
-		_, err1 := m.Select(m.IsFirstLogin, m.LoginTime).Where(m.ID.Eq(openIDUser.ID)).Updates(openIDUser)
+		_, err1 := qm.Select(qm.IsFirstLogin, qm.LoginTime).Where(qm.ID.Eq(openIDUser.ID)).Updates(openIDUser)
 		if err1 != nil {
 			logc.Errorf(l.ctx, "更新SysUser用户失败,%+v", err)
 			err = errorx.DB_OPERATE_U_ERROR
@@ -86,17 +86,20 @@ func (l *LoginXcxLogic) LoginXcx(in *sysclient.LoginXcxReq) (resp *sysclient.Log
 	//
 
 	//生成token
-	accessSecret := l.svcCtx.Config.JWT.AccessSecret
-	accessExpire := l.svcCtx.Config.JWT.AccessExpire
+	accessSecret := l.svcCtx.Config.JwtAuth.AccessSecret
+	accessExpire := l.svcCtx.Config.JwtAuth.AccessExpire
+	issuser := l.svcCtx.Config.JwtAuth.Issuer
 	//slog.Info("", "accessSecret", accessSecret, "accessExpire", accessExpire)
 
 	//设置token中用户信息
 	userJwtInfo := &jwtTool.UserJwtInfo{}
 
 	copier.Copy(userJwtInfo, openIDUser)
+	userJwtInfo.Nickname = openIDUser.SysUserInfo.Nickname
+	userJwtInfo.Avatar = openIDUser.SysUserInfo.Avatar
 
 	nowDuration := time.Now().Unix()
-	token, err := jwtTool.GetJwtToken(accessSecret, nowDuration, accessExpire, userJwtInfo, "userId", openIDUser.ID)
+	token, err := jwtTool.GetJwtToken(accessSecret, issuser, nowDuration, accessExpire, userJwtInfo)
 	if err != nil {
 		err = errorx.LOGIN_JWT_CREATE_ERROR // xerr.NewErrCode(xerr.LOGIN_JWT_CREATE_ERROR)
 		return

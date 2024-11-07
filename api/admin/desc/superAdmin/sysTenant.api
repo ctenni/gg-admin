@@ -48,7 +48,7 @@ type (
 @server(
     prefix: /admin-api/superAdmin/tenant
     group: superAdmin/tenant
-    jwt: Auth
+    jwt: JwtAuth
 )
 service admin-api {
     @doc "租户新增"

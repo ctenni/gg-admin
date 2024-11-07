@@ -32,7 +32,7 @@ type (
 @server(
     prefix: /admin-api/sys/roleBtn
     group: sys/roleBtn
-    jwt: Auth
+    jwt: JwtAuth
 )
 service admin-api {
     @doc "设置角色按钮关联"

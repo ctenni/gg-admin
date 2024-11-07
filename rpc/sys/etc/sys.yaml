@@ -13,10 +13,11 @@ Etcd:
 #  Host: localhost
 #  Port: 9098
 #  Path: /metrics
-Jwt:
+JwtAuth:
   AccessSecret: gg-admin
   AccessExpire: 86400 # 24小时
 #  AccessExpire: 30
+  Issuer: gg-admin
 Log:
   ServiceName: sys7020
   #  Mode: file

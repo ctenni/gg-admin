@@ -68,7 +68,7 @@ type (
 @server(
     prefix: /admin-api/sys/role
     group: sys/role
-    jwt: Auth
+    jwt: JwtAuth
 )
 service admin-api {
     @doc "获取角色列表"
