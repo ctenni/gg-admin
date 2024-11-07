@@ -32,13 +32,15 @@ func (l *SetRoleMenuLogic) SetRoleMenu(in *sysclient.SetRoleMenuReq) (resp *sysc
 	err = query.Q.Transaction(func(tx *query.Query) error {
 		//删除旧数据
 		qm := tx.SysRoleMenu
-		oldList, err1 := qm.Where(qm.RoleID.Eq(in.RoleID)).Find()
+		do := qm.WithContext(l.ctx)
+
+		oldList, err1 := do.Where(qm.RoleID.Eq(in.RoleID)).Find()
 		if err1 != nil {
 			l.Logger.Errorf("SetRoleBtnLogic SetRoleBtn,删除旧角色菜单失败: ERR:%v", err)
 			return err1
 		}
 		for _, old := range oldList {
-			err1 = qm.DeleteRealByID(old.ID)
+			err1 = do.DeleteRealByID(old.ID)
 			if err1 != nil {
 				l.Logger.Errorf("SetRoleBtnLogic SetRoleBtn,删除旧角色菜单失败: ERR:%v", err)
 				return err1
@@ -52,7 +54,7 @@ func (l *SetRoleMenuLogic) SetRoleMenu(in *sysclient.SetRoleMenuReq) (resp *sysc
 					RoleID: in.RoleID,
 					MenuID: menuID,
 				}
-				err1 = qm.Create(&sysRsoleMenu)
+				err1 = do.Create(&sysRsoleMenu)
 				if err1 != nil {
 					logx.Errorf("SetRoleBtnLogic SetRoleBtn 创建角色菜单失败 in:%+v ERR:%v", in, err)
 					return err1
