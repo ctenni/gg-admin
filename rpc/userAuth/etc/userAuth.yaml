@@ -48,3 +48,6 @@ CustomRedis:
   DB: 0
   #key过期时间 s
   KeyExpire: 300
+MiniProgram:
+  AppID: abc
+  AppSecret: 123456
