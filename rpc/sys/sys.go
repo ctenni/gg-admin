@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"gg-admin/common/interceptor/rpcserver"
+	"gg-admin/common/tool/osTool"
 	"github.com/zeromicro/go-zero/core/logx"
 
 	"gg-admin/rpc/sys/internal/config"
@@ -23,6 +24,7 @@ import (
 var configFile = flag.String("f", "etc/sys.yaml", "the config file")
 
 func main() {
+	osTool.GetPwdAbsolutePath()
 	flag.Parse()
 
 	var c config.Config
