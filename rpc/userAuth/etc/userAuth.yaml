@@ -48,6 +48,3 @@ CustomRedis:
   DB: 0
   #key过期时间 s
   KeyExpire: 300
-MiniProgram:
-  AppID: wxe0c28d289e17f253
-  AppSecret: 4c1cc9a43d4f36aa9412bae1f09be44c

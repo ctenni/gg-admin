@@ -10,7 +10,6 @@ type Config struct {
 	JwtAuth     JwtAuthConf
 	Mysql       MySQLConf
 	CustomRedis CustomRedisConf
-	MiniProgram MiniProgramConf
 }
 
 type JwtAuthConf struct {
@@ -30,8 +29,4 @@ type MySQLConf struct {
 type CustomRedisConf struct {
 	redis.RedisConf
 	KeyExpire int `json:"keyExpire"`
-}
-type MiniProgramConf struct {
-	AppID     string `json:"appId"`
-	AppSecret string `json:"appSecret"`
 }

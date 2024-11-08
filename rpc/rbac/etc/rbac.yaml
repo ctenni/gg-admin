@@ -1,0 +1,46 @@
+Name: gg-admin-rabc.rpc
+ListenOn: 0.0.0.0:7040
+Timeout: 30000
+Etcd:
+  Hosts:
+    - 192.168.0.10:2379
+  Key: 1gg-admin-rabc.rpc
+#DevServer:
+#  Enabled: true
+#  Port: 8029
+#  HealthPath: "/ping"
+#Prometheus:
+#  Host: localhost
+#  Port: 9098
+#  Path: /metrics
+  Issuer: gg-admin
+Log:
+  ServiceName: rabc7040
+  #  Mode: file
+  #  Encoding: json
+  Mode: console
+  Encoding: plain
+  Path: ./logs/rabc7040/
+  Stat: false
+  Level: debug
+  KeepDays: 7
+  MaxContentLength: 1024
+  Compress: true
+Mysql:
+  DS: gg_admin:gg_admin@tcp(192.168.0.10:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
+  #设置打开数据库连接的最大数量
+  MaxOpenConns: 10
+  #设置空闲连接池中连接的最大数量
+  MaxIdleConns: 5
+  #连接最大空闲时间 单位秒
+  ConnMaxIdleTime: 60
+  #设置连接可复用的最大时间 单位秒
+  ConnMaxLifetime: 60
+  LogLevel: 4 # 1 Silent 2 Error 3 Warn 4 Info
+CustomRedis:
+  Host: 192.168.0.10:6379
+  Pass: Abc@123456
+  Type: node
+  DB: 0
+  #key过期时间 s
+  KeyExpire: 300
