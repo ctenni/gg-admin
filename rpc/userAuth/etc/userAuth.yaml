@@ -1,5 +1,5 @@
 Name: gg-admin-userAuth.rpc
-ListenOn: 0.0.0.0:7000
+ListenOn: 0.0.0.0:7030
 Timeout: 30000
 Etcd:
   Hosts:
@@ -19,12 +19,12 @@ JwtAuth:
   #  AccessExpire: 30
   Issuer: gg-admin
 Log:
-  ServiceName: userAuth7000
+  ServiceName: userAuth7030
   #  Mode: file
   #  Encoding: json
   Mode: console
   Encoding: plain
-  Path: ./logs/userAuth7000/
+  Path: ./logs/userAuth7030/
   Stat: false
   Level: debug
   KeepDays: 7

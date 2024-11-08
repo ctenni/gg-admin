@@ -301,6 +301,18 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Handler: sysuser.GetHandler(serverCtx),
 				},
 				{
+					// 获取当前用户信息
+					Method:  http.MethodPost,
+					Path:    "/getInfo",
+					Handler: sysuser.GetInfoHandler(serverCtx),
+				},
+				{
+					// 获取当前用户菜单列表
+					Method:  http.MethodPost,
+					Path:    "/getMenu",
+					Handler: sysuser.GetMenuHandler(serverCtx),
+				},
+				{
 					// 获取用户列表
 					Method:  http.MethodPost,
 					Path:    "/list",
@@ -326,7 +338,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 
 	server.AddRoutes(
 		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.OperationLog},
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.UserTenant, serverCtx.OperationLog},
 			[]rest.Route{
 				{
 					// 修改密码

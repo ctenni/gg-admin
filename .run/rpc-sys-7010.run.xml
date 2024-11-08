@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="rpc-sys-7020" type="GoApplicationRunConfiguration" factoryName="Go Application">
+  <configuration default="false" name="rpc-sys-7010" type="GoApplicationRunConfiguration" factoryName="Go Application">
     <module name="gg-admin" />
     <working_directory value="$PROJECT_DIR$/rpc/sys" />
     <kind value="PACKAGE" />

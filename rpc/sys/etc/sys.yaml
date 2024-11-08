@@ -1,5 +1,5 @@
 Name: gg-admin-sys.rpc
-ListenOn: 0.0.0.0:7020
+ListenOn: 0.0.0.0:7010
 Timeout: 30000
 Etcd:
   Hosts:
@@ -19,12 +19,12 @@ JwtAuth:
 #  AccessExpire: 30
   Issuer: gg-admin
 Log:
-  ServiceName: sys7020
+  ServiceName: sys7010
   #  Mode: file
   #  Encoding: json
   Mode: console
   Encoding: plain
-  Path: ./logs/sys7020/
+  Path: ./logs/sys7010/
   Stat: false
   Level: debug
   KeepDays: 7

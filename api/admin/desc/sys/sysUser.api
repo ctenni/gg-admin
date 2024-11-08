@@ -3,6 +3,10 @@ info(
     author: "liufeihua"
     email: "1002219331@qq.com"
 )
+
+
+//====================================================SysUser RLL ================================================================
+
 type (
     SysUser {
         ID int64 `json:"id"`
@@ -91,8 +95,47 @@ type (
         RefreshAfter int64 `json:"refreshAfter"`
         SysUserInfo SysUserInfo `json:"sysUserInfo"`
     }
+)
 
-        //新增信息
+
+//@server(
+//    prefix:     /admin-api/sys/user
+//    group:      sys/user
+//    jwt: JwtAuth
+//    middleware: CheckUrl
+//)
+//service admin-api {
+//    //获取用户信息
+//    @handler GetUserInfo
+//    get /getUserInfo returns (userInfoResp)
+//}
+
+@server(
+    prefix: /admin-api/sys/user
+    group: sys/user
+    middleware: OperationLog
+)
+service admin-api {
+    @doc "验证码"
+    @handler captcha
+    post /captcha (CaptchaReq) returns (CaptchaResp)
+
+    @doc "注册"
+    @handler register
+    post /register (RegisterReq) returns (RegisterResp)
+
+    @doc "login"
+    @handler login
+    post /login (LoginReq) returns (LoginResp)
+
+    @doc "xcx login"
+    @handler loginXcx
+    post /loginXcx (LoginXcxReq) returns (LoginXcxResp)
+}
+
+//====================================================SysUser================================================================
+type (
+    //新增信息
     SysuserCreateReq {
         Mobile string `json:"mobile"`
         Password string `json:"password"`
@@ -153,43 +196,23 @@ type (
     }
     SysuserResetPasswordResp {
     }
+
+    SysUserGetMenuReq{
+        UserID int64 `json:"userId,optional,"`
+        RoleID int64 `json:"roleId,optional,"`
+    }
+    SysUserGetMenuResp{
+        SysMenus []SysMenu `json:"sysMenus"`
+    }
+
+    SysUserGetInfoReq{
+        UserID int64 `json:"userId,optional,"`
+    }
+    SysUserGetInfoResp{
+        SysUser SysUser `json:"sysUser"`
+    }
 )
 
-
-//@server(
-//    prefix:     /admin-api/sys/user
-//    group:      sys/user
-//    jwt: JwtAuth
-//    middleware: CheckUrl
-//)
-//service admin-api {
-//    //获取用户信息
-//    @handler GetUserInfo
-//    get /getUserInfo returns (userInfoResp)
-//}
-
-@server(
-    prefix: /admin-api/sys/user
-    group: sys/user
-    middleware: OperationLog
-)
-service admin-api {
-    @doc "验证码"
-    @handler captcha
-    post /captcha (CaptchaReq) returns (CaptchaResp)
-
-    @doc "注册"
-    @handler register
-    post /register (RegisterReq) returns (RegisterResp)
-
-    @doc "login"
-    @handler login
-    post /login (LoginReq) returns (LoginResp)
-
-    @doc "xcx login"
-    @handler loginXcx
-    post /loginXcx (LoginXcxReq) returns (LoginXcxResp)
-}
 
 @server(
     prefix: /admin-api/sys/user
@@ -222,6 +245,14 @@ service admin-api {
     @doc "重置密码"
     @handler ResetPassword
     post /resetPassword (SysuserResetPasswordReq) returns (SysuserResetPasswordResp)
+
+    @doc "获取当前用户菜单列表"
+    @handler GetMenu
+    post /getMenu (SysUserGetMenuReq) returns (SysUserGetMenuResp)
+
+    @doc "获取当前用户信息"
+    @handler GetInfo
+    post /getInfo (SysUserGetInfoReq) returns (SysUserGetInfoResp)
 }
 
 
@@ -245,7 +276,7 @@ type (
     prefix: /admin-api/sys/user
     group: sys/user
     jwt: JwtAuth // 开启 jwt 认证
-    middleware: CheckJwtBlack,OperationLog
+    middleware: CheckJwtBlack,UserTenant,OperationLog
 )
 service admin-api {
     @doc "退出登录"

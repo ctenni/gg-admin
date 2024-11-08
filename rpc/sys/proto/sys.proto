@@ -23,7 +23,8 @@ message SysUser {
   string UpdatedBy = 15;
   int64 IsDeleted = 16;
   SysUserInfo SysUserInfo =17;
-  repeated SysRole SysRoles = 18;
+  SysRole SysRole = 18;
+  repeated SysRole SysRoles = 19;
 }
 message SysUserInfo{
   int64 UserID = 1;
@@ -158,7 +159,20 @@ message SysUserResetPasswordReq {
 message SysUserResetPasswordResp {
 }
 
+message SysUserGetMenuReq{
+  int64 UserID = 1;
+  int64 RoleID = 2;
+}
+message SysUserGetMenuResp {
+  repeated SysMenu SysMenus = 1;
+}
 
+message SysUserGetInfoReq{
+  int64 UserID = 1;
+}
+message SysUserGetInfoResp {
+  SysUser SysUser = 1;
+}
 
 service SysUserService {
 //  //获取验证码
@@ -191,6 +205,13 @@ service SysUserService {
 
   //重置密码
   rpc ResetPassword(SysUserResetPasswordReq) returns (SysUserResetPasswordResp);
+
+  //获取当前用户菜单列表
+  rpc GetMenu(SysUserGetMenuReq) returns (SysUserGetMenuResp);
+
+  //获取当前用户信息
+  rpc GetInfo(SysUserGetInfoReq) returns (SysUserGetInfoResp);
+
 }
 
 //============================================ SysMenu ============================================

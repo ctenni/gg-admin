@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="api-admin-8010" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="gg-admin" />
+    <working_directory value="$PROJECT_DIR$/api/admin" />
+    <kind value="PACKAGE" />
+    <package value="gg-admin/api/admin" />
+    <directory value="$PROJECT_DIR$" />
+    <filePath value="$PROJECT_DIR$/api/admin/admin.go" />
+    <method v="2" />
+  </configuration>
+</component>
