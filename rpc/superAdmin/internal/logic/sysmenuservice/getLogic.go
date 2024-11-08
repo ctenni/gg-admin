@@ -39,7 +39,6 @@ func (l *GetLogic) Get(in *superAdminclient.SysMenuGetReq) (resp *superAdminclie
 	rst, err := qm.Where(qm.ID.Eq(in.ID)).First()
 	if err != nil {
 		if err == gorm.ErrRecordNotFound {
-			err = errorx.DB_DATA_NOT_EXIST_ERROR
 			return
 		}
 		l.Logger.Errorf("GetMenuLogic GetMenu,获取菜单失败: ERR:%v", err)

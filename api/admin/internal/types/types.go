@@ -420,6 +420,23 @@ type SysUser struct {
 	SysRoles     []SysRole   `json:"sysRoles"`
 }
 
+type SysUserGetInfoReq struct {
+	UserID int64 `json:"userId,optional,"`
+}
+
+type SysUserGetInfoResp struct {
+	SysUser SysUser `json:"sysUser"`
+}
+
+type SysUserGetMenuReq struct {
+	UserID int64 `json:"userId,optional,"`
+	RoleID int64 `json:"roleId,optional,"`
+}
+
+type SysUserGetMenuResp struct {
+	SysMenus []SysMenu `json:"sysMenus"`
+}
+
 type SysUserGetReq struct {
 	ID int64 `json:"id"`
 }

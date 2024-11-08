@@ -32,13 +32,10 @@ func (l *GetMenuLogic) GetMenu(in *sysclient.SysRoleGetMenuReq) (resp *sysclient
 	qmSysRoleMenu := query.SysRoleMenu
 	qmSysRoleMenuDo := qmSysRoleMenu.WithContext(l.ctx)
 
-	//因为菜单没有进行租户隔离
-	//这里查询role的时候要添加tenantID条件，查询菜单的时候要忽略掉租户ID
 	sysMenus := make([]model.SysMenu, 0)
 	//先获取tenantID隔离的角色菜单关联数据
 	sysRoleMenus, err := qmSysRoleMenuDo.Where(qmSysRoleMenu.RoleID.Eq(in.RoleID)).Find()
 	if len(sysRoleMenus) <= 0 {
-		err = errorx.DB_DATA_NOT_EXIST_ERROR
 		return
 	}
 	if err != nil {
@@ -58,6 +55,7 @@ func (l *GetMenuLogic) GetMenu(in *sysclient.SysRoleGetMenuReq) (resp *sysclient
 		err = errorx.DB_OPERATE_R_ERROR
 		return
 	}
-	copier.Copy(&resp.SysMenus, sysMenus)
+
+	copier.Copy(&resp.SysMenus, &sysMenus)
 	return
 }

@@ -30,8 +30,11 @@ func NewChangePasswordLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ch
 // 修改密码
 func (l *ChangePasswordLogic) ChangePassword(in *sysclient.ChangePasswordReq) (resp *sysclient.ChangePasswordResp, err error) {
 	resp = &sysclient.ChangePasswordResp{}
-	m := query.SysUser
-	sysUser, err := m.GetByID(in.UserID)
+
+	qm := query.SysUser
+	do := qm.WithContext(l.ctx)
+
+	sysUser, err := do.GetByID(in.UserID)
 	if err != nil {
 		l.Logger.Errorf("ChangePasswordLogic ChangePassword,查询用户失败,req:%+v ERR:%v", in, err)
 		err = errorx.DB_OPERATE_R_ERROR
@@ -52,7 +55,7 @@ func (l *ChangePasswordLogic) ChangePassword(in *sysclient.ChangePasswordReq) (r
 		err = errorx.USER_PASSWORD_ENCRYPT_ERROR
 		return
 	}
-	_, err = m.Where(m.ID.Eq(sysUser.ID)).Update(m.Password, newHashPwd)
+	_, err = do.Where(qm.ID.Eq(sysUser.ID)).Update(qm.Password, newHashPwd)
 	if err != nil {
 		l.Logger.Errorf("ChangePasswordLogic ChangePassword,修改密码失败,req:%+v ERR:%v", in, err)
 		err = errorx.DB_OPERATE_U_ERROR

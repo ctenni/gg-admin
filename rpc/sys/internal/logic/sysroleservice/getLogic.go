@@ -37,7 +37,6 @@ func (l *GetLogic) Get(in *sysclient.SysRoleGetReq) (resp *sysclient.SysRoleGetR
 	sysRole, err := do.Where(qm.ID.Eq(in.ID)).First()
 	if err != nil {
 		if err == gorm.ErrRecordNotFound {
-			err = errorx.DB_DATA_NOT_EXIST_ERROR
 			return
 		}
 		l.Logger.Errorf("GetLogic Get,获取角色失败: ERR:%v", err)

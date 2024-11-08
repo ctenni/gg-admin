@@ -27,18 +27,17 @@ func NewListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *ListLogic {
 
 // 获取列表
 func (l *ListLogic) List(in *sysclient.SysRoleListReq) (resp *sysclient.SysRoleListResp, err error) {
-	resp = &sysclient.SysRoleListResp{
-		List: make([]*sysclient.SysRole, 0),
-	}
+	resp = &sysclient.SysRoleListResp{}
 
 	qm := query.SysRole
 	do := qm.WithContext(l.ctx)
 
-	rst, err := do.Preload(qm.Children).Preload(qm.SysMenus).Preload(qm.SysUsers).Find()
+	rst, err := do.Preload(qm.Children).Preload(qm.SysUsers).Find()
 	if err != nil {
 		l.Logger.Errorf("GetRoleListLogic GetRoleList,获取角色列表失败: ERR:%v", err)
 		return
 	}
+
 	copier.Copy(&resp.List, rst)
 	return
 }

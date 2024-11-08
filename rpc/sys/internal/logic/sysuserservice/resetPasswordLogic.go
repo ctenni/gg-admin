@@ -6,6 +6,7 @@ import (
 	"gg-admin/common/errorx"
 	"gg-admin/common/tool/encryptTool"
 	"gg-admin/rpc/sys/gen/query"
+	"gorm.io/gorm"
 
 	"gg-admin/rpc/sys/internal/svc"
 	"gg-admin/rpc/sys/pb/sysclient"
@@ -35,6 +36,15 @@ func (l *ResetPasswordLogic) ResetPassword(in *sysclient.SysUserResetPasswordReq
 	do := qm.WithContext(l.ctx)
 
 	oldUser, err := do.Where(qm.ID.Eq(in.ID)).First()
+	if err != nil {
+		if err == gorm.ErrRecordNotFound {
+			err = errorx.DB_DATA_NOT_EXIST_ERROR
+			return
+		}
+		l.Logger.Errorf("GetLogic.Get err:%v", err)
+		err = errorx.DB_OPERATE_R_ERROR
+		return
+	}
 	newPwdStr := oldUser.Mobile + "123456" + "gg-admin" + fmt.Sprintf("%d", oldUser.SysType)
 	oldUser.Password, err = encryptTool.BcryptashPassword(newPwdStr)
 	if err != nil {

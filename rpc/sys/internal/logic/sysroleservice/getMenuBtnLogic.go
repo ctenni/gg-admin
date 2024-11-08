@@ -27,9 +27,7 @@ func NewGetMenuBtnLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMen
 
 // 获取角色按钮
 func (l *GetMenuBtnLogic) GetMenuBtn(in *sysclient.SysRoleGetMenuBtnReq) (resp *sysclient.SysRoleGetMenuBtnResp, err error) {
-	resp = &sysclient.SysRoleGetMenuBtnResp{
-		SysMenuBtns: make([]*sysclient.SysMenuBtn, 0),
-	}
+	resp = &sysclient.SysRoleGetMenuBtnResp{}
 
 	//qm := query.SysRole
 	//do := qm.WithContext(l.ctx)
@@ -49,7 +47,6 @@ func (l *GetMenuBtnLogic) GetMenuBtn(in *sysclient.SysRoleGetMenuBtnReq) (resp *
 	//先获取tenantID隔离的角色菜单关联数据
 	sysRoleBtns, err := qmSysRoleBtnDo.Where(qmSysRoleBtn.MenuID.Eq(in.MenuID), qmSysRoleBtn.RoleID.Eq(in.RoleID)).Find()
 	if len(sysRoleBtns) <= 0 {
-		err = errorx.DB_DATA_NOT_EXIST_ERROR
 		return
 	}
 	if err != nil {
