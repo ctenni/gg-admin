@@ -67,7 +67,7 @@ UserAuthRpc:
   Etcd:
     Hosts:
       - 192.168.0.10:2379
-    Key: 1gg-admin-userAuth.rpc
+    Key: 1gg-admin-authHub.rpc
   Timeout: 30000
   NonBlock: true
 #系统

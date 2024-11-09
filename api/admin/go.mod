@@ -87,7 +87,7 @@ require (
 require (
 	gg-admin/common v0.0.0
 	gg-admin/rpc/sys v0.0.0
-	gg-admin/rpc/userAuth v0.0.0
+	gg-admin/rpc/authHub v0.0.0
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
@@ -134,5 +134,5 @@ replace (
 	gg-admin/common => ../../common
 	gg-admin/rpc/superAdmin => ../../rpc/superAdmin
 	gg-admin/rpc/sys => ../../rpc/sys
-	gg-admin/rpc/userAuth => ../../rpc/userAuth
+	gg-admin/rpc/authHub => ../../rpc/authHub
 )

@@ -5,7 +5,7 @@ info(
 )
 
 
-//====================================================SysUser RLL ================================================================
+//====================================================SysUser================================================================
 
 type (
     SysUser {
@@ -48,92 +48,9 @@ type (
         Sex int64 `json:"sex"`
         Avatar string `json:"avatar"`
     }
-    RegisterReq {
-        Mobile string `json:"mobile"`
-        Password string `json:"password"`
-        CaptchaId string `json:"captchaId"`
-        CaptchaVal string `json:"captchaVal"`
-        SysType int64 `json:"sysType,options=1|2|3"`
-    }
-    RegisterResp {
-        AccessToken string `json:"accessToken"`
-        AccessExpire int64 `json:"accessExpire"`
-        RefreshAfter int64 `json:"refreshAfter"`
-        SysUserInfo SysUserInfo `json:"sysUserInfo"`
-    }
-
-    CaptchaReq {
-    }
-
-    CaptchaResp {
-        CaptchaId string `json:"captchaId"`
-        PicPath string `json:"picPath"`
-        CaptchaLength int64 `json:"captchaLength"`
-        OpenCaptcha bool `json:"openCaptcha"`
-    }
-
-    LoginReq {
-        Mobile string `json:"mobile"`
-        Password string `json:"password"`
-        CaptchaId string `json:"captchaId"`
-        CaptchaVal string `json:"captchaVal"`
-        SysType int64 `json:"sysType,options=1"`
-    }
-    LoginResp {
-        AccessToken string `json:"accessToken"`
-        AccessExpire int64 `json:"accessExpire"`
-        RefreshAfter int64 `json:"refreshAfter"`
-        SysUserInfo SysUserInfo `json:"sysUserInfo"`
-    }
-    LoginXcxReq {
-        Code string `json:"code"`
-        SysType int64 `json:"sysType,options=3"`
-    }
-    LoginXcxResp {
-        AccessToken string `json:"accessToken"`
-        AccessExpire int64 `json:"accessExpire"`
-        RefreshAfter int64 `json:"refreshAfter"`
-        SysUserInfo SysUserInfo `json:"sysUserInfo"`
-    }
 )
 
 
-//@server(
-//    prefix:     /admin-api/sys/user
-//    group:      sys/user
-//    jwt: JwtAuth
-//    middleware: CheckUrl
-//)
-//service admin-api {
-//    //获取用户信息
-//    @handler GetUserInfo
-//    get /getUserInfo returns (userInfoResp)
-//}
-
-@server(
-    prefix: /admin-api/sys/user
-    group: sys/user
-    middleware: OperationLog
-)
-service admin-api {
-    @doc "验证码"
-    @handler captcha
-    post /captcha (CaptchaReq) returns (CaptchaResp)
-
-    @doc "注册"
-    @handler register
-    post /register (RegisterReq) returns (RegisterResp)
-
-    @doc "login"
-    @handler login
-    post /login (LoginReq) returns (LoginResp)
-
-    @doc "xcx login"
-    @handler loginXcx
-    post /loginXcx (LoginXcxReq) returns (LoginXcxResp)
-}
-
-//====================================================SysUser================================================================
 type (
     //新增信息
     SysuserCreateReq {
