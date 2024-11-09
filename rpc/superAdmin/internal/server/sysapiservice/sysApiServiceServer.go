@@ -70,3 +70,9 @@ func (s *SysApiServiceServer) List(ctx context.Context, in *superAdminclient.Sys
 	l := sysapiservicelogic.NewListLogic(ctx, s.svcCtx)
 	return l.List(in)
 }
+
+// 获取租户api列表
+func (s *SysApiServiceServer) TenantList(ctx context.Context, in *superAdminclient.SysApiTenantListReq) (*superAdminclient.SysApiTenantListResp, error) {
+	l := sysapiservicelogic.NewTenantListLogic(ctx, s.svcCtx)
+	return l.TenantList(in)
+}

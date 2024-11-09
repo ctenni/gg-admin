@@ -30,6 +30,8 @@ type (
 	SysApiListResp         = superAdminclient.SysApiListResp
 	SysApiPageReq          = superAdminclient.SysApiPageReq
 	SysApiPageResp         = superAdminclient.SysApiPageResp
+	SysApiTenantListReq    = superAdminclient.SysApiTenantListReq
+	SysApiTenantListResp   = superAdminclient.SysApiTenantListResp
 	SysApiUpdateReq        = superAdminclient.SysApiUpdateReq
 	SysApiUpdateResp       = superAdminclient.SysApiUpdateResp
 	SysMenu                = superAdminclient.SysMenu
@@ -42,6 +44,8 @@ type (
 	SysMenuGetResp         = superAdminclient.SysMenuGetResp
 	SysMenuListReq         = superAdminclient.SysMenuListReq
 	SysMenuListResp        = superAdminclient.SysMenuListResp
+	SysMenuTenantListReq   = superAdminclient.SysMenuTenantListReq
+	SysMenuTenantListResp  = superAdminclient.SysMenuTenantListResp
 	SysMenuUpdateReq       = superAdminclient.SysMenuUpdateReq
 	SysMenuUpdateResp      = superAdminclient.SysMenuUpdateResp
 	SysRole                = superAdminclient.SysRole

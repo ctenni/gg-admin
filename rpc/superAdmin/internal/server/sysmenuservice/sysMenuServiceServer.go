@@ -52,3 +52,9 @@ func (s *SysMenuServiceServer) List(ctx context.Context, in *superAdminclient.Sy
 	l := sysmenuservicelogic.NewListLogic(ctx, s.svcCtx)
 	return l.List(in)
 }
+
+// 获取租户菜单列表
+func (s *SysMenuServiceServer) TenantList(ctx context.Context, in *superAdminclient.SysMenuTenantListReq) (*superAdminclient.SysMenuTenantListResp, error) {
+	l := sysmenuservicelogic.NewTenantListLogic(ctx, s.svcCtx)
+	return l.TenantList(in)
+}

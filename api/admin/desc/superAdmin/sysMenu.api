@@ -82,6 +82,13 @@ type (
     SysMenuListResp {
         List []SysMenu `json:"list"`
     }
+
+        //获取租户菜单列表
+    SysMenuTenantListReq {
+    }
+    SysMenuTenantListResp {
+        List []SysMenu `json:"list"`
+    }
 )
 @server(
     prefix: /admin-api/superAdmin/menu
@@ -109,5 +116,10 @@ service admin-api {
     @doc "获取菜单列表"
     @handler List
     post /list (SysMenuListReq) returns (SysMenuListResp);
+
+
+    @doc "获取租户菜单列表"
+    @handler TenantList
+    post /tenantList (SysMenuTenantListReq) returns (SysMenuTenantListResp);
 }
 
