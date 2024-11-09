@@ -81,8 +81,4 @@ func init_table_gorm(db *gorm.DB) {
 	m11 := new(SysUserToken)
 	db.Exec(m11.TableComment())
 
-	db.AutoMigrate(&SysTenant{})
-	m12 := new(SysTenant)
-	db.Exec(m12.TableComment())
-
 }

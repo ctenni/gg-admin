@@ -65,4 +65,5 @@ func init_table_gorm(db *gorm.DB) {
 	db.AutoMigrate(&SysApi{})
 	m4 := new(SysApi)
 	db.Exec(m4.TableComment())
+
 }
