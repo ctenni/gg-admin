@@ -16,6 +16,8 @@ import (
 type (
 	CaptchaReq        = authHubClient.CaptchaReq
 	CaptchaResp       = authHubClient.CaptchaResp
+	CheckRbacReq      = authHubClient.CheckRbacReq
+	CheckRbacResp     = authHubClient.CheckRbacResp
 	LoginXcxReq       = authHubClient.LoginXcxReq
 	LoginXcxResp      = authHubClient.LoginXcxResp
 	RbacApi           = authHubClient.RbacApi
@@ -37,6 +39,8 @@ type (
 		GetRoleApi(ctx context.Context, in *SysRoleGetApiReq, opts ...grpc.CallOption) (*SysRoleGetApiResp, error)
 		// 设置角色api
 		SetRoleApi(ctx context.Context, in *SetSysRoleApiReq, opts ...grpc.CallOption) (*SetSysRoleApiResp, error)
+		// CheckRbac
+		CheckRbac(ctx context.Context, in *CheckRbacReq, opts ...grpc.CallOption) (*CheckRbacResp, error)
 	}
 
 	defaultCasbinRuleService struct {
@@ -60,4 +64,10 @@ func (m *defaultCasbinRuleService) GetRoleApi(ctx context.Context, in *SysRoleGe
 func (m *defaultCasbinRuleService) SetRoleApi(ctx context.Context, in *SetSysRoleApiReq, opts ...grpc.CallOption) (*SetSysRoleApiResp, error) {
 	client := authHubClient.NewCasbinRuleServiceClient(m.cli.Conn())
 	return client.SetRoleApi(ctx, in, opts...)
+}
+
+// CheckRbac
+func (m *defaultCasbinRuleService) CheckRbac(ctx context.Context, in *CheckRbacReq, opts ...grpc.CallOption) (*CheckRbacResp, error) {
+	client := authHubClient.NewCasbinRuleServiceClient(m.cli.Conn())
+	return client.CheckRbac(ctx, in, opts...)
 }

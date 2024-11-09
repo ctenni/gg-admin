@@ -245,6 +245,7 @@ var AuthHubService_ServiceDesc = grpc.ServiceDesc{
 const (
 	CasbinRuleService_GetRoleApi_FullMethodName = "/authHubClient.CasbinRuleService/GetRoleApi"
 	CasbinRuleService_SetRoleApi_FullMethodName = "/authHubClient.CasbinRuleService/SetRoleApi"
+	CasbinRuleService_CheckRbac_FullMethodName  = "/authHubClient.CasbinRuleService/CheckRbac"
 )
 
 // CasbinRuleServiceClient is the client API for CasbinRuleService service.
@@ -255,6 +256,8 @@ type CasbinRuleServiceClient interface {
 	GetRoleApi(ctx context.Context, in *SysRoleGetApiReq, opts ...grpc.CallOption) (*SysRoleGetApiResp, error)
 	// 设置角色api
 	SetRoleApi(ctx context.Context, in *SetSysRoleApiReq, opts ...grpc.CallOption) (*SetSysRoleApiResp, error)
+	// CheckRbac
+	CheckRbac(ctx context.Context, in *CheckRbacReq, opts ...grpc.CallOption) (*CheckRbacResp, error)
 }
 
 type casbinRuleServiceClient struct {
@@ -285,6 +288,16 @@ func (c *casbinRuleServiceClient) SetRoleApi(ctx context.Context, in *SetSysRole
 	return out, nil
 }
 
+func (c *casbinRuleServiceClient) CheckRbac(ctx context.Context, in *CheckRbacReq, opts ...grpc.CallOption) (*CheckRbacResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckRbacResp)
+	err := c.cc.Invoke(ctx, CasbinRuleService_CheckRbac_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CasbinRuleServiceServer is the server API for CasbinRuleService service.
 // All implementations must embed UnimplementedCasbinRuleServiceServer
 // for forward compatibility.
@@ -293,6 +306,8 @@ type CasbinRuleServiceServer interface {
 	GetRoleApi(context.Context, *SysRoleGetApiReq) (*SysRoleGetApiResp, error)
 	// 设置角色api
 	SetRoleApi(context.Context, *SetSysRoleApiReq) (*SetSysRoleApiResp, error)
+	// CheckRbac
+	CheckRbac(context.Context, *CheckRbacReq) (*CheckRbacResp, error)
 	mustEmbedUnimplementedCasbinRuleServiceServer()
 }
 
@@ -308,6 +323,9 @@ func (UnimplementedCasbinRuleServiceServer) GetRoleApi(context.Context, *SysRole
 }
 func (UnimplementedCasbinRuleServiceServer) SetRoleApi(context.Context, *SetSysRoleApiReq) (*SetSysRoleApiResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetRoleApi not implemented")
+}
+func (UnimplementedCasbinRuleServiceServer) CheckRbac(context.Context, *CheckRbacReq) (*CheckRbacResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CheckRbac not implemented")
 }
 func (UnimplementedCasbinRuleServiceServer) mustEmbedUnimplementedCasbinRuleServiceServer() {}
 func (UnimplementedCasbinRuleServiceServer) testEmbeddedByValue()                           {}
@@ -366,6 +384,24 @@ func _CasbinRuleService_SetRoleApi_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CasbinRuleService_CheckRbac_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckRbacReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CasbinRuleServiceServer).CheckRbac(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CasbinRuleService_CheckRbac_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CasbinRuleServiceServer).CheckRbac(ctx, req.(*CheckRbacReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CasbinRuleService_ServiceDesc is the grpc.ServiceDesc for CasbinRuleService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -380,6 +416,10 @@ var CasbinRuleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetRoleApi",
 			Handler:    _CasbinRuleService_SetRoleApi_Handler,
+		},
+		{
+			MethodName: "CheckRbac",
+			Handler:    _CasbinRuleService_CheckRbac_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

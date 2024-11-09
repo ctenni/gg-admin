@@ -78,20 +78,22 @@ var (
 	//==========role102007==========
 
 	ROLE_NOT_EXIST_ERROR                 = NewCustomError(102007001, "角色不存在")
-	ROLE_AUTH_NO_ERROR                   = NewCustomError(102007001, "角色没有权限")
-	ROLE_MORE_THAN_ONE_ERROR             = NewCustomError(102007002, "角色超过1个!")
-	ROLE_HAS_USER_NOT_ALLOW_DELETE_ERROR = NewCustomError(102007003, "该角色下存在用户，不允许删除")
+	ROLE_AUTH_NO_ERROR                   = NewCustomError(102007002, "角色没有权限")
+	ROLE_MORE_THAN_ONE_ERROR             = NewCustomError(102007003, "角色超过1个!")
+	ROLE_HAS_USER_NOT_ALLOW_DELETE_ERROR = NewCustomError(102007004, "该角色下存在用户，不允许删除")
 
 	//==========menu 102008==========
 
 	//==========permission 102009==========
+
+	CASBIN_RBAC_CHECK_API_AUTH_ERROR = NewCustomError(102009001, "RBAC 权限认证失败!")
 
 	//==========用户 信息 租户 102010==========
 
 	TENANT_ID_NOT_EXIST_ERROR   = NewCustomError(102010001, "租户信息不存在")
 	TENANT_DATA_NO_AUTH_ERROR   = NewCustomError(102010003, "数据没有权限")
 	USER_TENANT_NOT_EXIST_ERROR = NewCustomError(102010002, "你的租户休息不存在")
-	USER_INFO_NOT_EXIST_ERROR   = NewCustomError(102010001, "用户Info信息不存在")
+	USER_INFO_NOT_EXIST_ERROR   = NewCustomError(102010004, "用户Info信息不存在")
 
 	//========================================payment 服务 103========================================
 	//==========预支付 103001==========

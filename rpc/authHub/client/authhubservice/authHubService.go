@@ -16,6 +16,8 @@ import (
 type (
 	CaptchaReq        = authHubClient.CaptchaReq
 	CaptchaResp       = authHubClient.CaptchaResp
+	CheckRbacReq      = authHubClient.CheckRbacReq
+	CheckRbacResp     = authHubClient.CheckRbacResp
 	LoginXcxReq       = authHubClient.LoginXcxReq
 	LoginXcxResp      = authHubClient.LoginXcxResp
 	RbacApi           = authHubClient.RbacApi

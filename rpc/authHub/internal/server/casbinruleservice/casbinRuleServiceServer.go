@@ -34,3 +34,9 @@ func (s *CasbinRuleServiceServer) SetRoleApi(ctx context.Context, in *authHubCli
 	l := casbinruleservicelogic.NewSetRoleApiLogic(ctx, s.svcCtx)
 	return l.SetRoleApi(in)
 }
+
+// CheckRbac
+func (s *CasbinRuleServiceServer) CheckRbac(ctx context.Context, in *authHubClient.CheckRbacReq) (*authHubClient.CheckRbacResp, error) {
+	l := casbinruleservicelogic.NewCheckRbacLogic(ctx, s.svcCtx)
+	return l.CheckRbac(in)
+}

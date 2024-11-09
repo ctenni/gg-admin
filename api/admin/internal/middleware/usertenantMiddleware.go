@@ -45,6 +45,7 @@ func (m *UserTenantMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 			getSelfTenantIDList := []string{
 				"/admin-api/sys/user/getInfo",
 				"/admin-api/sys/user/getMenu",
+				"/admin-api/sys/user/changePassword",
 			}
 			isGetSelf := false
 			for _, v := range getSelfTenantIDList {
@@ -53,6 +54,7 @@ func (m *UserTenantMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 					break
 				}
 			}
+
 			if isGetSelf {
 				tenantId = userJwtInfo.TenantID
 			} else {

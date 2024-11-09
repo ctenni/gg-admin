@@ -126,9 +126,23 @@ message SetSysRoleApiReq {
 message SetSysRoleApiResp {
 }
 
+//CheckRbac
+message CheckRbacReq {
+  int64 TenantID = 1;
+  int64 RoleID = 2;
+  int64 UserID = 3;
+  string Path = 4;
+  string Method = 5;
+}
+message CheckRbacResp {
+  bool Ok = 1;
+}
+
 service CasbinRuleService {
   // 获取角色的api权限列表
   rpc GetRoleApi(SysRoleGetApiReq) returns (SysRoleGetApiResp);
   // 设置角色api
   rpc SetRoleApi(SetSysRoleApiReq) returns (SetSysRoleApiResp);
+  // CheckRbac
+  rpc CheckRbac(CheckRbacReq) returns (CheckRbacResp);
 }
