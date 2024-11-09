@@ -241,3 +241,147 @@ var AuthHubService_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "authHub.proto",
 }
+
+const (
+	CasbinRuleService_GetRoleApi_FullMethodName = "/authHubClient.CasbinRuleService/GetRoleApi"
+	CasbinRuleService_SetRoleApi_FullMethodName = "/authHubClient.CasbinRuleService/SetRoleApi"
+)
+
+// CasbinRuleServiceClient is the client API for CasbinRuleService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type CasbinRuleServiceClient interface {
+	// 获取角色的api权限列表
+	GetRoleApi(ctx context.Context, in *SysRoleGetApiReq, opts ...grpc.CallOption) (*SysRoleGetApiResp, error)
+	// 设置角色api
+	SetRoleApi(ctx context.Context, in *SetSysRoleApiReq, opts ...grpc.CallOption) (*SetSysRoleApiResp, error)
+}
+
+type casbinRuleServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewCasbinRuleServiceClient(cc grpc.ClientConnInterface) CasbinRuleServiceClient {
+	return &casbinRuleServiceClient{cc}
+}
+
+func (c *casbinRuleServiceClient) GetRoleApi(ctx context.Context, in *SysRoleGetApiReq, opts ...grpc.CallOption) (*SysRoleGetApiResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysRoleGetApiResp)
+	err := c.cc.Invoke(ctx, CasbinRuleService_GetRoleApi_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *casbinRuleServiceClient) SetRoleApi(ctx context.Context, in *SetSysRoleApiReq, opts ...grpc.CallOption) (*SetSysRoleApiResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetSysRoleApiResp)
+	err := c.cc.Invoke(ctx, CasbinRuleService_SetRoleApi_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CasbinRuleServiceServer is the server API for CasbinRuleService service.
+// All implementations must embed UnimplementedCasbinRuleServiceServer
+// for forward compatibility.
+type CasbinRuleServiceServer interface {
+	// 获取角色的api权限列表
+	GetRoleApi(context.Context, *SysRoleGetApiReq) (*SysRoleGetApiResp, error)
+	// 设置角色api
+	SetRoleApi(context.Context, *SetSysRoleApiReq) (*SetSysRoleApiResp, error)
+	mustEmbedUnimplementedCasbinRuleServiceServer()
+}
+
+// UnimplementedCasbinRuleServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedCasbinRuleServiceServer struct{}
+
+func (UnimplementedCasbinRuleServiceServer) GetRoleApi(context.Context, *SysRoleGetApiReq) (*SysRoleGetApiResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetRoleApi not implemented")
+}
+func (UnimplementedCasbinRuleServiceServer) SetRoleApi(context.Context, *SetSysRoleApiReq) (*SetSysRoleApiResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetRoleApi not implemented")
+}
+func (UnimplementedCasbinRuleServiceServer) mustEmbedUnimplementedCasbinRuleServiceServer() {}
+func (UnimplementedCasbinRuleServiceServer) testEmbeddedByValue()                           {}
+
+// UnsafeCasbinRuleServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to CasbinRuleServiceServer will
+// result in compilation errors.
+type UnsafeCasbinRuleServiceServer interface {
+	mustEmbedUnimplementedCasbinRuleServiceServer()
+}
+
+func RegisterCasbinRuleServiceServer(s grpc.ServiceRegistrar, srv CasbinRuleServiceServer) {
+	// If the following call pancis, it indicates UnimplementedCasbinRuleServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&CasbinRuleService_ServiceDesc, srv)
+}
+
+func _CasbinRuleService_GetRoleApi_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysRoleGetApiReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CasbinRuleServiceServer).GetRoleApi(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CasbinRuleService_GetRoleApi_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CasbinRuleServiceServer).GetRoleApi(ctx, req.(*SysRoleGetApiReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CasbinRuleService_SetRoleApi_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetSysRoleApiReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CasbinRuleServiceServer).SetRoleApi(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CasbinRuleService_SetRoleApi_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CasbinRuleServiceServer).SetRoleApi(ctx, req.(*SetSysRoleApiReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// CasbinRuleService_ServiceDesc is the grpc.ServiceDesc for CasbinRuleService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var CasbinRuleService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "authHubClient.CasbinRuleService",
+	HandlerType: (*CasbinRuleServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetRoleApi",
+			Handler:    _CasbinRuleService_GetRoleApi_Handler,
+		},
+		{
+			MethodName: "SetRoleApi",
+			Handler:    _CasbinRuleService_SetRoleApi_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "authHub.proto",
+}

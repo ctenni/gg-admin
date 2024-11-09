@@ -6,6 +6,9 @@ import (
 	"gg-admin/common/errorx"
 	"gg-admin/rpc/authHub/gen/query"
 	"gg-admin/rpc/authHub/internal/config"
+	"github.com/casbin/casbin/v2"
+	"github.com/casbin/casbin/v2/model"
+	gormadapter "github.com/casbin/gorm-adapter/v3"
 	"github.com/zeromicro/go-zero/core/logc"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
@@ -24,6 +27,7 @@ type ServiceContext struct {
 	JwtAuth     JwtAuthConf
 	Db          *gorm.DB
 	CustomRedis *CustomRedis
+	CasbinRBAC  *casbin.Enforcer
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -35,6 +39,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		Config:      c,
 		Db:          db,
 		CustomRedis: redisClient,
+		CasbinRBAC:  initCasbinRBAC(c),
 	}
 }
 
@@ -199,4 +204,77 @@ func TenantIdRawHook() func(db *gorm.DB) {
 			logx.Debug("【GRPC-TenantIdHook】 db.Statement.Context nil")
 		}
 	}
+}
+
+func initCasbinRBAC(c config.Config) (e *casbin.Enforcer) {
+	dsn := c.Mysql.DS
+	adapter, err := gormadapter.NewAdapter("mysql", dsn, true)
+	if err != nil {
+		logx.Errorf("CasbinRBAC gormadapter NewAdapter err: %v", err)
+	}
+
+	m := model.NewModel()
+	m.AddDef("r", "r", "sub, dom, obj, act")
+	m.AddDef("p", "p", "sub, dom, obj, act")
+	m.AddDef("g", "g", "_, _, _")
+	//有1个deny则false
+	m.AddDef("e", "e", "some(where (p.eft == allow))")
+	m.AddDef("m", "m", "g(r.sub, p.sub, r.dom) && r.dom == p.dom && r.obj == p.obj && r.act == p.act")
+
+	e, err = casbin.NewEnforcer(m, adapter)
+	if err != nil {
+		logx.Errorf("CasbinRBAC Init err:%v", err)
+	}
+
+	return
+}
+
+func InitCasbinRBACData(e *casbin.Enforcer) {
+	// Check the permission.
+
+	//g,userID,roleID,TenantID
+	//p,RoleID,TenantID,URL,Method
+
+	// Modify the policy.
+	e.AddGroupingPolicy("1", "1", "1")
+
+	//超管 菜单 crud
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/menu/create", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/menu/delete", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/menu/update", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/menu/get", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/menu/list", "POST")
+
+	//超管 租户 crud
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/tenant/create", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/tenant/delete", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/tenant/update", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/tenant/get", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/tenant/page", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/tenant/list", "POST")
+
+	//超管 api crud
+	//api 父级
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/api/createParent", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/api/listParent", "POST")
+
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/api/create", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/api/delete", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/api/update", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/api/get", "POST")
+	e.AddPolicy("1", "1", "/admin-api/superAdmin/api/list", "POST")
+
+	//user
+	e.AddPolicy("1", "1", "/admin-api/sys/user/create", "POST")
+	e.AddPolicy("1", "1", "/admin-api/sys/user/delete", "POST")
+	e.AddPolicy("1", "1", "/admin-api/sys/user/update", "POST")
+	e.AddPolicy("1", "1", "/admin-api/sys/user/get", "POST")
+	e.AddPolicy("1", "1", "/admin-api/sys/user/list", "POST")
+	e.AddPolicy("1", "1", "/admin-api/sys/user/resetPassword", "POST")
+	e.AddPolicy("1", "1", "/admin-api/sys/user/updateUserDataPermission", "POST")
+
+	// e.RemovePolicy(...)
+
+	// Save the policy back to DB.
+	//e.SavePolicy()
 }

@@ -18,8 +18,13 @@ type (
 	CaptchaResp       = authHubClient.CaptchaResp
 	LoginXcxReq       = authHubClient.LoginXcxReq
 	LoginXcxResp      = authHubClient.LoginXcxResp
+	RbacApi           = authHubClient.RbacApi
 	RegisterReq       = authHubClient.RegisterReq
 	RegisterResp      = authHubClient.RegisterResp
+	SetSysRoleApiReq  = authHubClient.SetSysRoleApiReq
+	SetSysRoleApiResp = authHubClient.SetSysRoleApiResp
+	SysRoleGetApiReq  = authHubClient.SysRoleGetApiReq
+	SysRoleGetApiResp = authHubClient.SysRoleGetApiResp
 	SysUser           = authHubClient.SysUser
 	SysUserInfo       = authHubClient.SysUserInfo
 	SysUserLoginReq   = authHubClient.SysUserLoginReq

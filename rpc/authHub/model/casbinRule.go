@@ -3,6 +3,9 @@ package model
 /*
 ALTER TABLE `gg_admin`.`casbin_rule` MODIFY COLUMN `created_at` datetime(3) DEFAULT CURRENT_TIMESTAMP(3) COMMENT '更新时间' AFTER `created_at`
 ALTER TABLE `gg_admin`.`casbin_rule` MODIFY COLUMN `updated_at` datetime(3) DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间' AFTER `created_at`
+
+g,userID,roleID,TenantID
+p,RoleID,TenantID,URL,Method
 */
 type CasbinRule struct {
 	BaseModel

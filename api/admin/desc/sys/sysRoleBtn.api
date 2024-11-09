@@ -17,6 +17,7 @@ type (
     }
         // C
     SetRoleBtnReq {
+        TenantId int64 `json:"tenantId,optional,"`
         RoleID int64 `json:"roleId"`
         MenuID int64 `json:"menuId"`
         BtnIDs []int64 `json:"btnIds"`
