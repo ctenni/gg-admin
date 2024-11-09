@@ -1,0 +1,41 @@
+syntax = "v1"
+
+info(
+    title: "sysRole"
+    desc: "type desc here"
+    author: "type author here"
+    email: "type email here"
+    version: "type version here"
+)
+
+type (
+    RbacApi{
+        Path string `json:"path"`
+        Method string `json:"method"`
+    }
+        // C
+    // R
+    // L
+    // U
+    SetSysRoleApiReq {
+        TenantID int64 `json:"tenantId,optional,"`
+        UserID int64 `json:"userId,optional,"`
+        RoleID int64 `json:"roleId"`
+        RbacApis []RbacApi `json:"rbacApis"`
+    }
+    SetSysRoleApiResp {
+    }
+    // D
+)
+
+@server(
+    prefix: /admin-api/sys/roleApi
+    group: sys/roleApi
+    jwt: JwtAuth
+    middleware: CheckJwtBlack,CheckRBAC,UserTenant,OperationLog
+)
+service admin-api {
+    @doc "设置角色菜单关联"
+    @handler SetRoleApi
+    post /setRoleApi (SetSysRoleApiReq) returns (SetSysRoleApiResp)
+}

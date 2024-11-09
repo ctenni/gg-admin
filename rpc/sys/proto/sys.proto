@@ -294,6 +294,7 @@ message SysRoleListResp {
   repeated SysRole List = 1;
 }
 
+//获取角色菜单
 message SysRoleGetMenuReq {
   int64 RoleID = 1;
 }
@@ -301,6 +302,7 @@ message SysRoleGetMenuResp {
   repeated SysMenu SysMenus = 1;
 }
 
+//获取角色菜单按钮
 message SysRoleGetMenuBtnReq {
   int64 RoleID = 1;
   int64 MenuID = 2;
@@ -309,6 +311,7 @@ message SysRoleGetMenuBtnResp {
   repeated SysMenuBtn SysMenuBtns = 1;
 }
 
+
 //根据tenantId获取角色列表
 message SysRoleGetListByTenantIdReq {
   int64 TenantId = 1;
@@ -316,6 +319,7 @@ message SysRoleGetListByTenantIdReq {
 message SysRoleGetListByTenantIdResp {
   repeated SysRole List = 1;
 }
+
 service SysRoleService {
   // 新增
   rpc Create(SysRoleCreateReq) returns (SysRoleCreateResp);
@@ -327,10 +331,12 @@ service SysRoleService {
   rpc Get(SysRoleGetReq) returns (SysRoleGetResp);
   // 获取列表
   rpc List(SysRoleListReq) returns (SysRoleListResp);
+
   // 获取角色菜单
   rpc GetMenu(SysRoleGetMenuReq) returns (SysRoleGetMenuResp);
   // 获取角色按钮
   rpc GetMenuBtn(SysRoleGetMenuBtnReq) returns (SysRoleGetMenuBtnResp);
+
   // 根据tenantId获取角色列表
   rpc GetRoleListByTenantId(SysRoleGetListByTenantIdReq) returns (SysRoleGetListByTenantIdResp);
 }

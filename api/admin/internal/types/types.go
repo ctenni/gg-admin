@@ -62,6 +62,11 @@ type Meta struct {
 	CloseTab    int64  `json:"closeTab,options=1|2"`
 }
 
+type RbacApi struct {
+	Path   string `json:"path"`
+	Method string `json:"method"`
+}
+
 type RegisterReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`
@@ -78,20 +83,23 @@ type RegisterResp struct {
 }
 
 type SetRoleBtnReq struct {
-	RoleID int64   `json:"roleId"`
-	MenuID int64   `json:"menuId"`
-	BtnIDs []int64 `json:"btnIds"`
+	TenantId int64   `json:"tenantId,optional,"`
+	RoleID   int64   `json:"roleId"`
+	MenuID   int64   `json:"menuId"`
+	BtnIDs   []int64 `json:"btnIds"`
 }
 
 type SetRoleBtnResp struct {
 }
 
-type SetSysRoleMenuReq struct {
-	RoleID  int64   `json:"roleId"`
-	MenuIDs []int64 `json:"menuIds"`
+type SetSysRoleApiReq struct {
+	TenantID int64     `json:"tenantId,optional,"`
+	UserID   int64     `json:"userId,optional,"`
+	RoleID   int64     `json:"roleId"`
+	RbacApis []RbacApi `json:"rbacApis"`
 }
 
-type SetSysRoleMenuResp struct {
+type SetSysRoleApiResp struct {
 }
 
 type SysApi struct {
@@ -305,6 +313,15 @@ type SysRoleDeleteReq struct {
 type SysRoleDeleteResp struct {
 }
 
+type SysRoleGetApiReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	RoleID   int64 `json:"roleId"`
+}
+
+type SysRoleGetApiResp struct {
+	RbacApis []RbacApi `json:"rbacApis"`
+}
+
 type SysRoleGetMenuBtnReq struct {
 	TenantID int64 `json:"tenantId,optional,"`
 	RoleID   int64 `json:"roleId"`
@@ -339,12 +356,6 @@ type SysRoleListReq struct {
 
 type SysRoleListResp struct {
 	List []*SysRole `json:"list"`
-}
-
-type SysRoleMenu struct {
-	ID     int64 `json:"id,optional,"`
-	RoleID int64 `json:"roleId"`
-	MenuID int64 `json:"menuId"`
 }
 
 type SysRoleUpdateReq struct {

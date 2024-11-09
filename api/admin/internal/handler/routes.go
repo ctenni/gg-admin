@@ -9,8 +9,8 @@ import (
 	superAdminmenu "gg-admin/api/admin/internal/handler/superAdmin/menu"
 	superAdmintenant "gg-admin/api/admin/internal/handler/superAdmin/tenant"
 	sysrole "gg-admin/api/admin/internal/handler/sys/role"
+	sysroleApi "gg-admin/api/admin/internal/handler/sys/roleApi"
 	sysroleBtn "gg-admin/api/admin/internal/handler/sys/roleBtn"
-	sysroleMenu "gg-admin/api/admin/internal/handler/sys/roleMenu"
 	sysuser "gg-admin/api/admin/internal/handler/sys/user"
 	"gg-admin/api/admin/internal/svc"
 
@@ -230,6 +230,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Handler: sysrole.GetHandler(serverCtx),
 				},
 				{
+					// 获取角色api权限
+					Method:  http.MethodPost,
+					Path:    "/getApi",
+					Handler: sysrole.GetApiHandler(serverCtx),
+				},
+				{
 					// 获取角色菜单
 					Method:  http.MethodPost,
 					Path:    "/getMenu",
@@ -264,6 +270,22 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
 			[]rest.Route{
 				{
+					// 设置角色菜单关联
+					Method:  http.MethodPost,
+					Path:    "/setRoleApi",
+					Handler: sysroleApi.SetRoleApiHandler(serverCtx),
+				},
+			}...,
+		),
+		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
+		rest.WithPrefix("/admin-api/sys/roleApi"),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Route{
+				{
 					// 设置角色按钮关联
 					Method:  http.MethodPost,
 					Path:    "/setRoleBtn",
@@ -273,22 +295,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		),
 		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/roleBtn"),
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
-			[]rest.Route{
-				{
-					// 设置角色菜单关联
-					Method:  http.MethodPost,
-					Path:    "/setRoleMenu",
-					Handler: sysroleMenu.SetRoleMenuHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
-		rest.WithPrefix("/admin-api/sys/roleMenu"),
 	)
 
 	server.AddRoutes(

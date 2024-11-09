@@ -7,6 +7,7 @@ import (
 
 	"gg-admin/rpc/authHub/internal/config"
 	authhubserviceServer "gg-admin/rpc/authHub/internal/server/authhubservice"
+	casbinruleserviceServer "gg-admin/rpc/authHub/internal/server/casbinruleservice"
 	"gg-admin/rpc/authHub/internal/svc"
 	"gg-admin/rpc/authHub/pb/authHubClient"
 
@@ -28,6 +29,7 @@ func main() {
 
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
 		authHubClient.RegisterAuthHubServiceServer(grpcServer, authhubserviceServer.NewAuthHubServiceServer(ctx))
+		authHubClient.RegisterCasbinRuleServiceServer(grpcServer, casbinruleserviceServer.NewCasbinRuleServiceServer(ctx))
 
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
 			reflection.Register(grpcServer)

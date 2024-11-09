@@ -78,6 +78,15 @@ type (
     SysRoleGetMenuBtnResp {
         SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
     }
+
+    //获取角色的api权限列表
+    SysRoleGetApiReq {
+        TenantID int64 `json:"tenantId,optional,"`
+        RoleID int64 `json:"roleId"`
+    }
+    SysRoleGetApiResp {
+        RbacApis []RbacApi `json:"rbacApis"`
+    }
 )
 
 @server(
@@ -116,4 +125,8 @@ service admin-api {
     @doc "获取角色菜单按钮权限"
     @handler GetMenuBtn
     post /getMenuBtn (SysRoleGetMenuBtnReq) returns (SysRoleGetMenuBtnResp);
+
+    @doc "获取角色api权限"
+    @handler GetApi
+    post /getApi (SysRoleGetApiReq) returns (SysRoleGetApiResp);
 }

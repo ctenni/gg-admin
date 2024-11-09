@@ -100,61 +100,35 @@ service AuthHubService {
 }
 
 
-//============================================ Casbin rbac Rule============================================
+//============================================Casbin rbac============================================
 
-message CasbinRule {
-  string ptype = 1;
-  string v0 = 2;
-  string v1 = 3;
-  string v2 = 4;
-  string v3 = 5;
-  string v4 = 6;
-  string v5 = 7;
+message RbacApi{
+  string Path = 3;
+  string Method = 4;
 }
 
-message CasbinRuleCreateReq {
-  string ptype = 1;
-  string v0 = 2;
-  string v1 = 3;
-  string v2 = 4;
-  string v3 = 5;
-  string v4 = 6;
-  string v5 = 7;
+//获取角色的api权限列表
+message SysRoleGetApiReq {
+  int64 TenantID = 1;
+  int64 RoleID = 2;
 }
-message CasbinRuleCreateResp {
-  int64 ID = 1;
-}
-message CasbinRuleDeleteReq {
-  string ptype = 1;
-  string v0 = 2;
-  string v1 = 3;
-  string v2 = 4;
-  string v3 = 5;
-  string v4 = 6;
-  string v5 = 7;
-}
-message CasbinRuleDeleteResp {
-}
-message CasbinRuleUpdateReq {
-  string ptype = 1;
-  string v0 = 2;
-  string v1 = 3;
-  string v2 = 4;
-  string v3 = 5;
-  string v4 = 6;
-  string v5 = 7;
-}
-message CasbinRuleUpdateResp {
+message SysRoleGetApiResp {
+  repeated RbacApi RbacApis = 1;
 }
 
-message CasbinRuleGetReq {
-  string ptype = 1;
-  string v0 = 2;
-  string v1 = 3;
-  string v2 = 4;
-  string v3 = 5;
-  string v4 = 6;
-  string v5 = 7;
+//设置角色api
+message SetSysRoleApiReq {
+  int64 TenantID = 1;
+  int64 UserID = 2;
+  int64 RoleID = 3;
+  repeated RbacApi RbacApis = 4;
+}
+message SetSysRoleApiResp {
 }
 
-service CasbinRuleService {}
+service CasbinRuleService {
+  // 获取角色的api权限列表
+  rpc GetRoleApi(SysRoleGetApiReq) returns (SysRoleGetApiResp);
+  // 设置角色api
+  rpc SetRoleApi(SetSysRoleApiReq) returns (SetSysRoleApiResp);
+}

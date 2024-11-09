@@ -16,6 +16,7 @@ type (
     }
         // C
     SetSysRoleMenuReq {
+        TenantId int64 `json:"tenantId,optional,"`
         RoleID int64 `json:"roleId"`
         MenuIDs []int64 `json:"menuIds"`
     }

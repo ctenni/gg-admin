@@ -6,6 +6,7 @@ import (
 	"gg-admin/common/errorx"
 	"gg-admin/common/jwtTool"
 	"gg-admin/rpc/authHub/client/authhubservice"
+	"gg-admin/rpc/authHub/client/casbinruleservice"
 	"gg-admin/rpc/superAdmin/client/sysapiservice"
 	"gg-admin/rpc/superAdmin/client/sysmenuservice"
 	"gg-admin/rpc/superAdmin/client/systenantservice"
@@ -13,9 +14,6 @@ import (
 	"gg-admin/rpc/sys/client/sysrolemenuservice"
 	"gg-admin/rpc/sys/client/sysroleservice"
 	"gg-admin/rpc/sys/client/sysuserservice"
-	"github.com/casbin/casbin/v2"
-	"github.com/casbin/casbin/v2/model"
-	gormadapter "github.com/casbin/gorm-adapter/v3"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"github.com/zeromicro/go-zero/rest"
@@ -26,7 +24,6 @@ type ServiceContext struct {
 	Config      config.Config
 	CustomRedis *CustomRedis
 	UserJwtInfo *jwtTool.UserJwtInfo
-	CasbinRBAC  *casbin.Enforcer
 
 	CheckRBAC     rest.Middleware
 	CheckJwtBlack rest.Middleware
@@ -38,8 +35,10 @@ type ServiceContext struct {
 	SysMenuService   sysmenuservice.SysMenuService
 	SysApiService    sysapiservice.SysApiService
 
-	//系统独用
-	AuthHubService     authhubservice.AuthHubService
+	//认证授权中心
+	AuthHubService    authhubservice.AuthHubService
+	CasbinRuleService casbinruleservice.CasbinRuleService
+	//系统
 	SysUserService     sysuserservice.SysUserService
 	SysRoleService     sysroleservice.SysRoleService
 	SysRoleBtnService  sysrolebtnservice.SysRoleBtnService
@@ -57,19 +56,19 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	return &ServiceContext{
 		Config:        c,
 		CustomRedis:   newRedis,
-		CasbinRBAC:    initCasbinRBAC(c),
 		UserJwtInfo:   &jwtTool.UserJwtInfo{},
 		CheckRBAC:     middleware.NewCheckRBACMiddleware().Handle,
 		CheckJwtBlack: middleware.NewCheckJwtBlackMiddleware(newRedis.Redis).Handle,
 		UserTenant:    middleware.NewUserTenantMiddleware(c).Handle,
 		OperationLog:  middleware.NewOperationLogMiddleware().Handle,
 
-		//超管独用
 		SysTenantService: systenantservice.NewSysTenantService(superAdminRpcClient),
 		SysMenuService:   sysmenuservice.NewSysMenuService(superAdminRpcClient),
 		SysApiService:    sysapiservice.NewSysApiService(superAdminRpcClient),
 
-		AuthHubService:     authhubservice.NewAuthHubService(authHubClient),
+		AuthHubService:    authhubservice.NewAuthHubService(authHubClient),
+		CasbinRuleService: casbinruleservice.NewCasbinRuleService(authHubClient),
+
 		SysUserService:     sysuserservice.NewSysUserService(sysUserClient),
 		SysRoleService:     sysroleservice.NewSysRoleService(sysUserClient),
 		SysRoleBtnService:  sysrolebtnservice.NewSysRoleBtnService(sysUserClient),
@@ -92,28 +91,5 @@ func initRedisCache(c config.Config) (rc *CustomRedis) {
 	}
 	rc.Redis = newRedis
 	rc.KeyExpire = c.CustomRedis.KeyExpire
-	return
-}
-
-func initCasbinRBAC(c config.Config) (e *casbin.Enforcer) {
-	dsn := c.Mysql.DS
-	adapter, err := gormadapter.NewAdapter("mysql", dsn, true)
-	if err != nil {
-		logx.Errorf("CasbinRBAC gormadapter NewAdapter err: %v", err)
-	}
-
-	m := model.NewModel()
-	m.AddDef("r", "r", "sub, dom, obj, act")
-	m.AddDef("p", "p", "sub, dom, obj, act")
-	m.AddDef("g", "g", "_, _, _")
-	//有1个deny则false
-	m.AddDef("e", "e", "some(where (p.eft == allow))")
-	m.AddDef("m", "m", "g(r.sub, p.sub, r.dom) && r.dom == p.dom && r.obj == p.obj && r.act == p.act")
-
-	e, err = casbin.NewEnforcer(m, adapter)
-	if err != nil {
-		logx.Errorf("CasbinRBAC Init err:%v", err)
-	}
-
 	return
 }
