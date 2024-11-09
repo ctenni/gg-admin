@@ -5,6 +5,7 @@ import (
 	"gg-admin/api/admin/internal/middleware"
 	"gg-admin/common/errorx"
 	"gg-admin/common/jwtTool"
+	"gg-admin/rpc/authHub/client/authhubservice"
 	"gg-admin/rpc/superAdmin/client/sysapiservice"
 	"gg-admin/rpc/superAdmin/client/sysmenuservice"
 	"gg-admin/rpc/superAdmin/client/systenantservice"
@@ -12,7 +13,6 @@ import (
 	"gg-admin/rpc/sys/client/sysrolemenuservice"
 	"gg-admin/rpc/sys/client/sysroleservice"
 	"gg-admin/rpc/sys/client/sysuserservice"
-	"gg-admin/rpc/userAuth/client/userauthservice"
 	"github.com/casbin/casbin/v2"
 	"github.com/casbin/casbin/v2/model"
 	gormadapter "github.com/casbin/gorm-adapter/v3"
@@ -39,7 +39,7 @@ type ServiceContext struct {
 	SysApiService    sysapiservice.SysApiService
 
 	//系统独用
-	UserAuthService    userauthservice.UserAuthService
+	AuthHubService     authhubservice.AuthHubService
 	SysUserService     sysuserservice.SysUserService
 	SysRoleService     sysroleservice.SysRoleService
 	SysRoleBtnService  sysrolebtnservice.SysRoleBtnService
@@ -51,7 +51,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	//超管独用
 	superAdminRpcClient := zrpc.MustNewClient(c.SuperAdminRpc)
 
-	userAuthClient := zrpc.MustNewClient(c.UserAuthRpc)
+	authHubClient := zrpc.MustNewClient(c.UserAuthRpc)
 	sysUserClient := zrpc.MustNewClient(c.SysRpc)
 
 	return &ServiceContext{
@@ -69,7 +69,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		SysMenuService:   sysmenuservice.NewSysMenuService(superAdminRpcClient),
 		SysApiService:    sysapiservice.NewSysApiService(superAdminRpcClient),
 
-		UserAuthService:    userauthservice.NewUserAuthService(userAuthClient),
+		AuthHubService:     authhubservice.NewAuthHubService(authHubClient),
 		SysUserService:     sysuserservice.NewSysUserService(sysUserClient),
 		SysRoleService:     sysroleservice.NewSysRoleService(sysUserClient),
 		SysRoleBtnService:  sysrolebtnservice.NewSysRoleBtnService(sysUserClient),

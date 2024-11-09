@@ -12,6 +12,9 @@ info (
 import (
 	//超管独有api
 	"superAdmin/superAdmin.api"
+	//authHub
+	"authHub/authHub.api"
+	//sys
 	"sys/sysUser.api"
 	"sys/sysRole.api"
 	"sys/SysRoleBtn.api"

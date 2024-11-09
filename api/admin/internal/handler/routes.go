@@ -4,6 +4,7 @@ package handler
 import (
 	"net/http"
 
+	authHubuser "gg-admin/api/admin/internal/handler/authHub/user"
 	superAdminapi "gg-admin/api/admin/internal/handler/superAdmin/api"
 	superAdminmenu "gg-admin/api/admin/internal/handler/superAdmin/menu"
 	superAdmintenant "gg-admin/api/admin/internal/handler/superAdmin/tenant"
@@ -17,6 +18,39 @@ import (
 )
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
+	server.AddRoutes(
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.OperationLog},
+			[]rest.Route{
+				{
+					// 验证码
+					Method:  http.MethodPost,
+					Path:    "/captcha",
+					Handler: authHubuser.CaptchaHandler(serverCtx),
+				},
+				{
+					// login
+					Method:  http.MethodPost,
+					Path:    "/login",
+					Handler: authHubuser.LoginHandler(serverCtx),
+				},
+				{
+					// xcx login
+					Method:  http.MethodPost,
+					Path:    "/loginXcx",
+					Handler: authHubuser.LoginXcxHandler(serverCtx),
+				},
+				{
+					// 注册
+					Method:  http.MethodPost,
+					Path:    "/register",
+					Handler: authHubuser.RegisterHandler(serverCtx),
+				},
+			}...,
+		),
+		rest.WithPrefix("/admin-api/authHub/user"),
+	)
+
 	server.AddRoutes(
 		rest.WithMiddlewares(
 			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.OperationLog},
@@ -243,39 +277,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		),
 		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
 		rest.WithPrefix("/admin-api/sys/roleMenu"),
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.OperationLog},
-			[]rest.Route{
-				{
-					// 验证码
-					Method:  http.MethodPost,
-					Path:    "/captcha",
-					Handler: sysuser.CaptchaHandler(serverCtx),
-				},
-				{
-					// login
-					Method:  http.MethodPost,
-					Path:    "/login",
-					Handler: sysuser.LoginHandler(serverCtx),
-				},
-				{
-					// xcx login
-					Method:  http.MethodPost,
-					Path:    "/loginXcx",
-					Handler: sysuser.LoginXcxHandler(serverCtx),
-				},
-				{
-					// 注册
-					Method:  http.MethodPost,
-					Path:    "/register",
-					Handler: sysuser.RegisterHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithPrefix("/admin-api/sys/user"),
 	)
 
 	server.AddRoutes(

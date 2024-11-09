@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="rpc-authHub-7030" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="gg-admin" />
+    <working_directory value="$PROJECT_DIR$/rpc/authHub" />
+    <kind value="PACKAGE" />
+    <package value="gg-admin/rpc/authHub" />
+    <directory value="$PROJECT_DIR$" />
+    <filePath value="$PROJECT_DIR$/rpc/authHub/authHub.go" />
+    <method v="2" />
+  </configuration>
+</component>
