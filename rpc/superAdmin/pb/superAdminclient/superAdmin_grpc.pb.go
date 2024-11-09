@@ -323,11 +323,12 @@ var SysTenantService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	SysMenuService_Create_FullMethodName = "/superAdminclient.SysMenuService/Create"
-	SysMenuService_Delete_FullMethodName = "/superAdminclient.SysMenuService/Delete"
-	SysMenuService_Update_FullMethodName = "/superAdminclient.SysMenuService/Update"
-	SysMenuService_Get_FullMethodName    = "/superAdminclient.SysMenuService/Get"
-	SysMenuService_List_FullMethodName   = "/superAdminclient.SysMenuService/List"
+	SysMenuService_Create_FullMethodName     = "/superAdminclient.SysMenuService/Create"
+	SysMenuService_Delete_FullMethodName     = "/superAdminclient.SysMenuService/Delete"
+	SysMenuService_Update_FullMethodName     = "/superAdminclient.SysMenuService/Update"
+	SysMenuService_Get_FullMethodName        = "/superAdminclient.SysMenuService/Get"
+	SysMenuService_List_FullMethodName       = "/superAdminclient.SysMenuService/List"
+	SysMenuService_TenantList_FullMethodName = "/superAdminclient.SysMenuService/TenantList"
 )
 
 // SysMenuServiceClient is the client API for SysMenuService service.
@@ -344,6 +345,8 @@ type SysMenuServiceClient interface {
 	Get(ctx context.Context, in *SysMenuGetReq, opts ...grpc.CallOption) (*SysMenuGetResp, error)
 	// 获取菜单列表
 	List(ctx context.Context, in *SysMenuListReq, opts ...grpc.CallOption) (*SysMenuListResp, error)
+	// 获取租户菜单列表
+	TenantList(ctx context.Context, in *SysMenuTenantListReq, opts ...grpc.CallOption) (*SysMenuTenantListResp, error)
 }
 
 type sysMenuServiceClient struct {
@@ -404,6 +407,16 @@ func (c *sysMenuServiceClient) List(ctx context.Context, in *SysMenuListReq, opt
 	return out, nil
 }
 
+func (c *sysMenuServiceClient) TenantList(ctx context.Context, in *SysMenuTenantListReq, opts ...grpc.CallOption) (*SysMenuTenantListResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysMenuTenantListResp)
+	err := c.cc.Invoke(ctx, SysMenuService_TenantList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SysMenuServiceServer is the server API for SysMenuService service.
 // All implementations must embed UnimplementedSysMenuServiceServer
 // for forward compatibility.
@@ -418,6 +431,8 @@ type SysMenuServiceServer interface {
 	Get(context.Context, *SysMenuGetReq) (*SysMenuGetResp, error)
 	// 获取菜单列表
 	List(context.Context, *SysMenuListReq) (*SysMenuListResp, error)
+	// 获取租户菜单列表
+	TenantList(context.Context, *SysMenuTenantListReq) (*SysMenuTenantListResp, error)
 	mustEmbedUnimplementedSysMenuServiceServer()
 }
 
@@ -442,6 +457,9 @@ func (UnimplementedSysMenuServiceServer) Get(context.Context, *SysMenuGetReq) (*
 }
 func (UnimplementedSysMenuServiceServer) List(context.Context, *SysMenuListReq) (*SysMenuListResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedSysMenuServiceServer) TenantList(context.Context, *SysMenuTenantListReq) (*SysMenuTenantListResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method TenantList not implemented")
 }
 func (UnimplementedSysMenuServiceServer) mustEmbedUnimplementedSysMenuServiceServer() {}
 func (UnimplementedSysMenuServiceServer) testEmbeddedByValue()                        {}
@@ -554,6 +572,24 @@ func _SysMenuService_List_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SysMenuService_TenantList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysMenuTenantListReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysMenuServiceServer).TenantList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysMenuService_TenantList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysMenuServiceServer).TenantList(ctx, req.(*SysMenuTenantListReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SysMenuService_ServiceDesc is the grpc.ServiceDesc for SysMenuService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -581,6 +617,10 @@ var SysMenuService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "List",
 			Handler:    _SysMenuService_List_Handler,
 		},
+		{
+			MethodName: "TenantList",
+			Handler:    _SysMenuService_TenantList_Handler,
+		},
 	},
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "superAdmin.proto",
@@ -595,6 +635,7 @@ const (
 	SysApiService_Get_FullMethodName          = "/superAdminclient.SysApiService/Get"
 	SysApiService_Page_FullMethodName         = "/superAdminclient.SysApiService/Page"
 	SysApiService_List_FullMethodName         = "/superAdminclient.SysApiService/List"
+	SysApiService_TenantList_FullMethodName   = "/superAdminclient.SysApiService/TenantList"
 )
 
 // SysApiServiceClient is the client API for SysApiService service.
@@ -617,6 +658,8 @@ type SysApiServiceClient interface {
 	Page(ctx context.Context, in *SysApiPageReq, opts ...grpc.CallOption) (*SysApiPageResp, error)
 	// 列表api
 	List(ctx context.Context, in *SysApiListReq, opts ...grpc.CallOption) (*SysApiListResp, error)
+	// 获取租户api列表
+	TenantList(ctx context.Context, in *SysApiTenantListReq, opts ...grpc.CallOption) (*SysApiTenantListResp, error)
 }
 
 type sysApiServiceClient struct {
@@ -707,6 +750,16 @@ func (c *sysApiServiceClient) List(ctx context.Context, in *SysApiListReq, opts 
 	return out, nil
 }
 
+func (c *sysApiServiceClient) TenantList(ctx context.Context, in *SysApiTenantListReq, opts ...grpc.CallOption) (*SysApiTenantListResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysApiTenantListResp)
+	err := c.cc.Invoke(ctx, SysApiService_TenantList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SysApiServiceServer is the server API for SysApiService service.
 // All implementations must embed UnimplementedSysApiServiceServer
 // for forward compatibility.
@@ -727,6 +780,8 @@ type SysApiServiceServer interface {
 	Page(context.Context, *SysApiPageReq) (*SysApiPageResp, error)
 	// 列表api
 	List(context.Context, *SysApiListReq) (*SysApiListResp, error)
+	// 获取租户api列表
+	TenantList(context.Context, *SysApiTenantListReq) (*SysApiTenantListResp, error)
 	mustEmbedUnimplementedSysApiServiceServer()
 }
 
@@ -760,6 +815,9 @@ func (UnimplementedSysApiServiceServer) Page(context.Context, *SysApiPageReq) (*
 }
 func (UnimplementedSysApiServiceServer) List(context.Context, *SysApiListReq) (*SysApiListResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedSysApiServiceServer) TenantList(context.Context, *SysApiTenantListReq) (*SysApiTenantListResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method TenantList not implemented")
 }
 func (UnimplementedSysApiServiceServer) mustEmbedUnimplementedSysApiServiceServer() {}
 func (UnimplementedSysApiServiceServer) testEmbeddedByValue()                       {}
@@ -926,6 +984,24 @@ func _SysApiService_List_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SysApiService_TenantList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysApiTenantListReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysApiServiceServer).TenantList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysApiService_TenantList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysApiServiceServer).TenantList(ctx, req.(*SysApiTenantListReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SysApiService_ServiceDesc is the grpc.ServiceDesc for SysApiService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -964,6 +1040,10 @@ var SysApiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _SysApiService_List_Handler,
+		},
+		{
+			MethodName: "TenantList",
+			Handler:    _SysApiService_TenantList_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

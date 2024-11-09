@@ -71,9 +71,17 @@ type (
         List []SysApi `json:"list"`
         Total int64 `json:"total"`
     }
+
     SysApiListReq{
     }
     SysApiListResp{
+        List []SysApi `json:"list"`
+    }
+
+        // 获取租户api列表
+    SysApiTenantListReq{
+    }
+    SysApiTenantListResp{
         List []SysApi `json:"list"`
     }
 )
@@ -115,4 +123,9 @@ service admin-api{
     @doc "api列表"
     @handler List
     post /list (SysApiListReq) returns  (SysApiListResp)
+
+
+    @doc "api租户列表"
+    @handler TenantList
+    post /tenantList (SysApiTenantListReq) returns  (SysApiTenantListResp)
 }

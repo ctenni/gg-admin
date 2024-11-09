@@ -98,6 +98,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Handler: superAdminapi.PageHandler(serverCtx),
 				},
 				{
+					// api租户列表
+					Method:  http.MethodPost,
+					Path:    "/tenantList",
+					Handler: superAdminapi.TenantListHandler(serverCtx),
+				},
+				{
 					// api修改
 					Method:  http.MethodPost,
 					Path:    "/update",
@@ -136,6 +142,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Method:  http.MethodPost,
 					Path:    "/list",
 					Handler: superAdminmenu.ListHandler(serverCtx),
+				},
+				{
+					// 获取租户菜单列表
+					Method:  http.MethodPost,
+					Path:    "/tenantList",
+					Handler: superAdminmenu.TenantListHandler(serverCtx),
 				},
 				{
 					// 更新菜单

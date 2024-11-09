@@ -167,6 +167,13 @@ type SysApiPageResp struct {
 	Total int64    `json:"total"`
 }
 
+type SysApiTenantListReq struct {
+}
+
+type SysApiTenantListResp struct {
+	List []SysApi `json:"list"`
+}
+
 type SysApiUpdateReq struct {
 	ID       int64  `json:"id"`
 	ParentID int64  `json:"parentId"`
@@ -235,6 +242,13 @@ type SysMenuListReq struct {
 }
 
 type SysMenuListResp struct {
+	List []SysMenu `json:"list"`
+}
+
+type SysMenuTenantListReq struct {
+}
+
+type SysMenuTenantListResp struct {
 	List []SysMenu `json:"list"`
 }
 

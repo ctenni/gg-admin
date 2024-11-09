@@ -30,6 +30,8 @@ type (
 	SysApiListResp         = superAdminclient.SysApiListResp
 	SysApiPageReq          = superAdminclient.SysApiPageReq
 	SysApiPageResp         = superAdminclient.SysApiPageResp
+	SysApiTenantListReq    = superAdminclient.SysApiTenantListReq
+	SysApiTenantListResp   = superAdminclient.SysApiTenantListResp
 	SysApiUpdateReq        = superAdminclient.SysApiUpdateReq
 	SysApiUpdateResp       = superAdminclient.SysApiUpdateResp
 	SysMenu                = superAdminclient.SysMenu
@@ -42,6 +44,8 @@ type (
 	SysMenuGetResp         = superAdminclient.SysMenuGetResp
 	SysMenuListReq         = superAdminclient.SysMenuListReq
 	SysMenuListResp        = superAdminclient.SysMenuListResp
+	SysMenuTenantListReq   = superAdminclient.SysMenuTenantListReq
+	SysMenuTenantListResp  = superAdminclient.SysMenuTenantListResp
 	SysMenuUpdateReq       = superAdminclient.SysMenuUpdateReq
 	SysMenuUpdateResp      = superAdminclient.SysMenuUpdateResp
 	SysRole                = superAdminclient.SysRole
@@ -72,6 +76,8 @@ type (
 		Get(ctx context.Context, in *SysMenuGetReq, opts ...grpc.CallOption) (*SysMenuGetResp, error)
 		// 获取菜单列表
 		List(ctx context.Context, in *SysMenuListReq, opts ...grpc.CallOption) (*SysMenuListResp, error)
+		// 获取租户菜单列表
+		TenantList(ctx context.Context, in *SysMenuTenantListReq, opts ...grpc.CallOption) (*SysMenuTenantListResp, error)
 	}
 
 	defaultSysMenuService struct {
@@ -113,4 +119,10 @@ func (m *defaultSysMenuService) Get(ctx context.Context, in *SysMenuGetReq, opts
 func (m *defaultSysMenuService) List(ctx context.Context, in *SysMenuListReq, opts ...grpc.CallOption) (*SysMenuListResp, error) {
 	client := superAdminclient.NewSysMenuServiceClient(m.cli.Conn())
 	return client.List(ctx, in, opts...)
+}
+
+// 获取租户菜单列表
+func (m *defaultSysMenuService) TenantList(ctx context.Context, in *SysMenuTenantListReq, opts ...grpc.CallOption) (*SysMenuTenantListResp, error) {
+	client := superAdminclient.NewSysMenuServiceClient(m.cli.Conn())
+	return client.TenantList(ctx, in, opts...)
 }

@@ -17,7 +17,7 @@ type SysMenu struct {
 type Meta struct {
 	ActiveName  string `json:"activeName" gorm:"type:text;comment:附加属性"`
 	KeepAlive   int64  `json:"keepAlive" gorm:"comment:附加属性，1是 2否"`
-	DefaultMenu int64  `json:"defaultMenu" gorm:"comment:附加属性，1是 2否"`
+	DefaultMenu int64  `json:"defaultMenu" gorm:"comment:附加属性，1是 2否 4superAdmin"`
 	Title       string `json:"title" gorm:"size:191;comment:菜单名"`
 	Icon        string `json:"icon" gorm:"size:191;comment:菜单图标"`
 	CloseTab    int64  `json:"closeTab" gorm:"size:1;comment:附加属性，1是 2否"`
@@ -29,3 +29,11 @@ func (SysMenu) TableName() string {
 func (s SysMenu) TableComment() string {
 	return "ALTER TABLE " + s.TableName() + " COMMENT '菜单管理'"
 }
+
+const (
+	//自增原子计数 从0 开始
+	SysMenuDefaultMenuYes = iota + 1
+	SysMenuDefaultMenuNo
+	SysMenuDefaultMenuOther
+	SysMenuDefaultMenuSuperAdmin
+)

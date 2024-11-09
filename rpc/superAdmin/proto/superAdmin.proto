@@ -188,6 +188,14 @@ message SysMenuListResp {
   repeated SysMenu List = 1;
 }
 
+// 获取租户菜单列表
+message SysMenuTenantListReq{
+
+}
+message SysMenuTenantListResp {
+  repeated SysMenu List = 1;
+}
+
 service SysMenuService {
   // 新增菜单
   rpc Create(SysMenuCreateReq) returns (SysMenuCreateResp);
@@ -199,6 +207,9 @@ service SysMenuService {
   rpc Get(SysMenuGetReq) returns (SysMenuGetResp);
   // 获取菜单列表
   rpc List(SysMenuListReq) returns (SysMenuListResp);
+
+  // 获取租户菜单列表
+  rpc TenantList(SysMenuTenantListReq) returns (SysMenuTenantListResp);
 }
 
 
@@ -212,6 +223,7 @@ message SysApi {
   string Desc = 5;
   string Method = 6;
 }
+
 message SysApiCreateParentReq{
   int64 ParentID = 1;
   string Name = 2;
@@ -220,11 +232,13 @@ message SysApiCreateParentResp{
   int64 ID = 1;
   string Name = 2;
 }
+
 message SysApiListParentReq{
 }
 message SysApiListParentResp{
   repeated SysApi List = 1;
 }
+
 message SysApiCreatReq {
   int64 ParentID = 1;
   string Name = 2;
@@ -235,11 +249,13 @@ message SysApiCreatReq {
 message SysApiCreateResp{
   int64 ID = 1;
 }
+
 message SysApiDeleteReq {
   repeated int64 IDs = 1;
 }
 message SysApiDeleteResp{
 }
+
 message SysApiUpdateReq {
   int64 ID = 1;
   int64 ParentID = 2;
@@ -250,12 +266,14 @@ message SysApiUpdateReq {
 }
 message SysApiUpdateResp{
 }
+
 message SysApiGetReq {
   int64 ID = 1;
 }
 message SysApiGetResp {
   SysApi SysApi = 1;
 }
+
 message SysApiPageReq{
   int64 PageNum = 1;
   int64 PageSize = 2;
@@ -267,11 +285,21 @@ message SysApiPageResp {
   repeated SysApi List = 1;
   int64 Total = 2;
 }
+
 message SysApiListReq{
 }
 message SysApiListResp {
   repeated SysApi List = 1;
 }
+
+// 获取租户api列表
+message SysApiTenantListReq{
+
+}
+message SysApiTenantListResp {
+  repeated SysApi List = 1;
+}
+
 service SysApiService {
   //新增api父级
   rpc CreateParent(SysApiCreateParentReq) returns (SysApiCreateParentResp);
@@ -289,4 +317,7 @@ service SysApiService {
   rpc Page(SysApiPageReq) returns (SysApiPageResp);
   // 列表api
   rpc List(SysApiListReq) returns (SysApiListResp);
+
+  // 获取租户api列表
+  rpc TenantList(SysApiTenantListReq) returns (SysApiTenantListResp);
 }
