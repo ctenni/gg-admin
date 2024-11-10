@@ -8,6 +8,7 @@ import (
 	"gg-admin/common/tool/encryptTool"
 	"gg-admin/rpc/authHub/gen/query"
 	"gg-admin/rpc/authHub/internal/svc"
+	"gg-admin/rpc/authHub/model"
 	"gg-admin/rpc/authHub/pb/authHubClient"
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"gorm.io/gorm"
@@ -59,6 +60,12 @@ func (l *LoginLogic) Login(in *authHubClient.SysUserLoginReq) (resp *authHubClie
 	if err == gorm.ErrRecordNotFound || mobileUser.ID == 0 {
 		l.Logger.Errorf("根据手机号查询用户,账号不存在!")
 		err = errorx.LOGIN_USERNAME_PASSWORD_ERROR
+		return
+	}
+	//判断账号是否被禁用
+	if mobileUser.Status == model.UserStatusFrozen {
+		l.Logger.Errorf("账号被禁用!:%+v", in)
+		err = errorx.LOGIN_USER_STATUS_FROZEN_ERROR
 		return
 	}
 
