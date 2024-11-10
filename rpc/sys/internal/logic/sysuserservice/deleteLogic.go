@@ -6,6 +6,7 @@ import (
 	"gg-admin/rpc/sys/gen/query"
 	"gg-admin/rpc/sys/internal/svc"
 	"gg-admin/rpc/sys/pb/sysclient"
+	"gorm.io/gorm"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -32,16 +33,28 @@ func (l *DeleteLogic) Delete(in *sysclient.SysUserDeleteReq) (resp *sysclient.Sy
 		qm := tx.SysUser
 		do := qm.WithContext(l.ctx)
 
+		qmSysUserInfo := query.SysUserInfo
+		qmSysUserInfoDo := qmSysUserInfo.WithContext(l.ctx)
+
+		qmSysUserRole := query.SysUserRole
+		qmSysUserRoleDo := qmSysUserRole.WithContext(l.ctx)
+
 		//qmUserInfo := tx.SysUserInfo
 		oldUser, err1 := do.Where(qm.ID.Eq(in.ID)).Preload(qm.SysUserInfo).Preload(qm.SysRoles).First()
 		if err1 != nil {
+			if err1 == gorm.ErrRecordNotFound {
+				l.Logger.Errorf("DeleteLogic Delete,in:%+v ERR:%v", in, err1)
+				err1 = errorx.DB_DATA_NOT_EXIST_ERROR
+				return err1
+			}
 			l.Logger.Errorf("DeleteLogic Delete,in:%+v ERR:%v", in, err1)
 			err1 = errorx.DB_OPERATE_R_ERROR
 			return err1
 		}
 		_, err1 = do.Where(qm.ID.Eq(in.ID)).Delete()
-		err1 = qm.SysUserInfo.Model(oldUser).Delete(oldUser.SysUserInfo)
-		err1 = qm.SysRoles.Model(oldUser).Delete(oldUser.SysRoles...)
+		qmSysUserInfoDo.Delete(oldUser.SysUserInfo)
+
+		qmSysUserRoleDo.Where(qmSysUserRole.UserID.In(oldUser.ID))
 		if err1 != nil {
 			l.Logger.Errorf("DeleteLogic Delete,in:%+v ERR:%v", in, err1)
 			err1 = errorx.DB_OPERATE_D_ERROR
