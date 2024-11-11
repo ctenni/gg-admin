@@ -33,6 +33,7 @@ type (
     }
     LoginResp {
         AccessToken string `json:"accessToken"`
+        RefreshToken string `json:"refreshToken"`
         AccessExpire int64 `json:"accessExpire"`
         RefreshAfter int64 `json:"refreshAfter"`
         SysUserInfo SysUserInfo `json:"sysUserInfo"`
@@ -43,6 +44,7 @@ type (
     }
     LoginXcxResp {
         AccessToken string `json:"accessToken"`
+        RefreshToken string `json:"refreshToken"`
         AccessExpire int64 `json:"accessExpire"`
         RefreshAfter int64 `json:"refreshAfter"`
         SysUserInfo SysUserInfo `json:"sysUserInfo"`

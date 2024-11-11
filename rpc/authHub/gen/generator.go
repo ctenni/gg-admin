@@ -50,6 +50,7 @@ func generateFromStruct(g *gen.Generator) {
 	g.ApplyInterface(func(genInterface.QuerierBase) {},
 		model.SysUser{},
 		model.SysUserInfo{},
+		model.SysUserToken{},
 	)
 
 }

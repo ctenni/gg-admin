@@ -47,6 +47,11 @@ func Test_gormStruct2Table(t *testing.T) {
 	// 测试 根据struct生成表
 	init_table_gorm(mysqlDb)
 }
+
+/*
+*
+用户相关的表，也在此迁移，authHub服务复制这里的model获取使用
+*/
 func init_table_gorm(db *gorm.DB) {
 	//同步表结构
 	db.AutoMigrate(&SysArea{})

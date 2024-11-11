@@ -16,39 +16,44 @@ import (
 )
 
 var (
-	Q           = new(Query)
-	SysUser     *sysUser
-	SysUserInfo *sysUserInfo
+	Q            = new(Query)
+	SysUser      *sysUser
+	SysUserInfo  *sysUserInfo
+	SysUserToken *sysUserToken
 )
 
 func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 	*Q = *Use(db, opts...)
 	SysUser = &Q.SysUser
 	SysUserInfo = &Q.SysUserInfo
+	SysUserToken = &Q.SysUserToken
 }
 
 func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 	return &Query{
-		db:          db,
-		SysUser:     newSysUser(db, opts...),
-		SysUserInfo: newSysUserInfo(db, opts...),
+		db:           db,
+		SysUser:      newSysUser(db, opts...),
+		SysUserInfo:  newSysUserInfo(db, opts...),
+		SysUserToken: newSysUserToken(db, opts...),
 	}
 }
 
 type Query struct {
 	db *gorm.DB
 
-	SysUser     sysUser
-	SysUserInfo sysUserInfo
+	SysUser      sysUser
+	SysUserInfo  sysUserInfo
+	SysUserToken sysUserToken
 }
 
 func (q *Query) Available() bool { return q.db != nil }
 
 func (q *Query) clone(db *gorm.DB) *Query {
 	return &Query{
-		db:          db,
-		SysUser:     q.SysUser.clone(db),
-		SysUserInfo: q.SysUserInfo.clone(db),
+		db:           db,
+		SysUser:      q.SysUser.clone(db),
+		SysUserInfo:  q.SysUserInfo.clone(db),
+		SysUserToken: q.SysUserToken.clone(db),
 	}
 }
 
@@ -62,21 +67,24 @@ func (q *Query) WriteDB() *Query {
 
 func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 	return &Query{
-		db:          db,
-		SysUser:     q.SysUser.replaceDB(db),
-		SysUserInfo: q.SysUserInfo.replaceDB(db),
+		db:           db,
+		SysUser:      q.SysUser.replaceDB(db),
+		SysUserInfo:  q.SysUserInfo.replaceDB(db),
+		SysUserToken: q.SysUserToken.replaceDB(db),
 	}
 }
 
 type queryCtx struct {
-	SysUser     ISysUserDo
-	SysUserInfo ISysUserInfoDo
+	SysUser      ISysUserDo
+	SysUserInfo  ISysUserInfoDo
+	SysUserToken ISysUserTokenDo
 }
 
 func (q *Query) WithContext(ctx context.Context) *queryCtx {
 	return &queryCtx{
-		SysUser:     q.SysUser.WithContext(ctx),
-		SysUserInfo: q.SysUserInfo.WithContext(ctx),
+		SysUser:      q.SysUser.WithContext(ctx),
+		SysUserInfo:  q.SysUserInfo.WithContext(ctx),
+		SysUserToken: q.SysUserToken.WithContext(ctx),
 	}
 }
 

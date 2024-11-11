@@ -8,6 +8,7 @@ import (
 	"gg-admin/common/tool/encryptTool"
 	"gg-admin/rpc/authHub/gen/query"
 	"gg-admin/rpc/authHub/internal/svc"
+	"gg-admin/rpc/authHub/model"
 	"gg-admin/rpc/authHub/pb/authHubClient"
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"gorm.io/gorm"
@@ -72,37 +73,76 @@ func (l *LoginLogic) Login(in *authHubClient.SysUserLoginReq) (resp *authHubClie
 		return
 	} else {
 		now := time.Now().Unix()
-		//生成token
-		accessSecret := l.svcCtx.Config.JwtAuth.AccessSecret
-		accessExpire := l.svcCtx.Config.JwtAuth.AccessExpire
-		issuser := l.svcCtx.Config.JwtAuth.Issuer
-		//slog.Info("", "accessSecret", accessSecret, "accessExpire", accessExpire)
 
-		userJwtInfo := &jwtTool.UserJwtInfo{}
-		userJwtInfo.ID = mobileUser.ID
-		userJwtInfo.SysType = mobileUser.SysType
-		userJwtInfo.Status = mobileUser.Status
-		userJwtInfo.RoleID = mobileUser.RoleID
-		userJwtInfo.TenantID = mobileUser.TenantID
-		if mobileUser.SysUserInfo != nil {
-			userJwtInfo.Nickname = mobileUser.SysUserInfo.Nickname
-			userJwtInfo.Avatar = mobileUser.SysUserInfo.Avatar
-		}
+		err = query.Q.Transaction(func(tx *query.Query) error {
 
-		tokenStr, err1 := jwtTool.GetJwtToken(accessSecret, issuser, now, accessExpire, userJwtInfo)
-		if err1 != nil {
-			err = errorx.LOGIN_JWT_CREATE_ERROR // xerr.NewErrCode(xerr.LOGIN_JWT_CREATE_ERROR)
-			return
-		}
-		resp.AccessToken = tokenStr
-		resp.AccessExpire = now + accessExpire
-		if accessExpire <= 0 {
-			//resp.AccessExpire = accessExpire
-			//resp.RefreshAfter = accessExpire
-		} else {
+			//记录用户token,获取token表的id，将其存入jwtinfo中
+			qmSysUserToken := query.SysUserToken
+			context.WithValue(l.ctx, "tenantID", mobileUser.ID)
+			qmSysUserTokenDo := qmSysUserToken.WithContext(l.ctx)
+			sysUserToken := model.SysUserToken{}
+			sysUserToken.TenantID = mobileUser.TenantID
+			sysUserToken.UserID = mobileUser.ID
+			//sysUserToken.Token = tokenStr
+			//sysUserToken.Iat = now
+			err1 := qmSysUserTokenDo.Create(&sysUserToken)
+			if err1 != nil {
+				l.Logger.Errorf("记录用户token失败!:%+v", err1)
+				err = errorx.LOGIN_JWT_CREATE_ERROR
+				return err
+			}
+
+			//生成token
+			accessSecret := l.svcCtx.Config.JwtAuth.AccessSecret
+			accessExpire := l.svcCtx.Config.JwtAuth.AccessExpire
+			issuser := l.svcCtx.Config.JwtAuth.Issuer
+			//slog.Info("", "accessSecret", accessSecret, "accessExpire", accessExpire)
+
+			userJwtInfo := &jwtTool.UserJwtInfo{}
+			userJwtInfo.TokenID = sysUserToken.ID
+			userJwtInfo.ID = mobileUser.ID
+			userJwtInfo.SysType = mobileUser.SysType
+			userJwtInfo.Status = mobileUser.Status
+			userJwtInfo.RoleID = mobileUser.RoleID
+			userJwtInfo.TenantID = mobileUser.TenantID
+			if mobileUser.SysUserInfo != nil {
+				userJwtInfo.Nickname = mobileUser.SysUserInfo.Nickname
+				userJwtInfo.Avatar = mobileUser.SysUserInfo.Avatar
+			}
+
+			tokenStr, err1 := jwtTool.GetJwtToken(accessSecret, issuser, now, accessExpire, userJwtInfo)
+			if err1 != nil {
+				err = errorx.LOGIN_JWT_CREATE_ERROR // xerr.NewErrCode(xerr.LOGIN_JWT_CREATE_ERROR)
+				return err
+			}
+			resp.AccessToken = tokenStr
 			resp.AccessExpire = now + accessExpire
-			//resp.RefreshAfter = now + accessExpire/2
+			if accessExpire <= 0 {
+				//resp.AccessExpire = accessExpire
+				//resp.RefreshAfter = accessExpire
+			} else {
+				resp.AccessExpire = now + accessExpire
+				//resp.RefreshAfter = now + accessExpire/2
+			}
+			//更新登录成功token到token表中
+
+			sysUserToken.Token = tokenStr
+			sysUserToken.Exp = now
+			sysUserToken.Exp = resp.AccessExpire
+			_, err1 = qmSysUserTokenDo.Updates(&sysUserToken)
+			if err1 != nil {
+				l.Logger.Errorf("更新登录成功token到token表中失败，err:%v", err1)
+				err = errorx.LOGIN_JWT_CREATE_ERROR
+				return err
+			}
+
+			return nil
+		})
+		if err != nil {
+			l.Logger.Errorf("生成token异常，err:%v", err)
+			return nil, err
 		}
+
 		return
 	}
 }

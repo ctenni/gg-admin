@@ -58,7 +58,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		CustomRedis:   newRedis,
 		UserJwtInfo:   &jwtTool.UserJwtInfo{},
 		CheckRBAC:     middleware.NewCheckRBACMiddleware(authHubClient).Handle,
-		CheckJwtBlack: middleware.NewCheckJwtBlackMiddleware(newRedis.Redis).Handle,
+		CheckJwtBlack: middleware.NewCheckJwtBlackMiddleware(c, newRedis.Redis).Handle,
 		UserTenant:    middleware.NewUserTenantMiddleware(c).Handle,
 		OperationLog:  middleware.NewOperationLogMiddleware().Handle,
 
