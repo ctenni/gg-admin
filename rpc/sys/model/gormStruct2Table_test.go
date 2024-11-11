@@ -86,4 +86,7 @@ func init_table_gorm(db *gorm.DB) {
 	m11 := new(SysUserToken)
 	db.Exec(m11.TableComment())
 
+	db.AutoMigrate(&SysOperateLog{})
+	m12 := new(SysOperateLog)
+	db.Exec(m12.TableComment())
 }
