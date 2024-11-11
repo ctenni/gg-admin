@@ -2,6 +2,7 @@ package httpTool
 
 import (
 	"bytes"
+	"gg-admin/common/errorx"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"io"
@@ -10,7 +11,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"zsbxxxt-hd/common/errorx"
 )
 
 func GetFile2Reader(url string) (reader io.Reader) {
@@ -136,7 +136,7 @@ func CheckRedisTheKeyRequestMilliSecond(redisClit *redis.Redis, redisDataKey str
 		//logx.Debugf("nowMillisecond:%d,requestMillisecond:%d,nowMillisecond-requestMillisecond:%d,intervalTime:%d", nowMillisecond, requestMillisecond, nowMillisecond-requestMillisecond, intervalTime)
 		logx.Debugf("redisDataKey:%v nowMillisecond-requestMillisecond:%d <= intervalTime * 1000:%d,是否小于间隔时间：%v", redisDataKey, nowMillisecond-requestMillisecond, intervalTime*1000, nowMillisecond-requestMillisecond <= intervalTime*1000)
 		if nowMillisecond-requestMillisecond <= intervalTime*1000 {
-			err = errorx.STUDENT_REGISTER_INFO_GET_IP_REQUEST_TOO_FREQUENTLY
+			err = errorx.REDIS_CTL_IP_REQUEST_TOO_FREQUENTLY
 			//请求时间间隔大于配置时间，ok=false
 			ok = false
 		} else {

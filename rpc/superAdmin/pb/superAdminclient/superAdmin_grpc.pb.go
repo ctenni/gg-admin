@@ -636,6 +636,7 @@ const (
 	SysApiService_Page_FullMethodName         = "/superAdminclient.SysApiService/Page"
 	SysApiService_List_FullMethodName         = "/superAdminclient.SysApiService/List"
 	SysApiService_TenantList_FullMethodName   = "/superAdminclient.SysApiService/TenantList"
+	SysApiService_GetByPath_FullMethodName    = "/superAdminclient.SysApiService/GetByPath"
 )
 
 // SysApiServiceClient is the client API for SysApiService service.
@@ -660,6 +661,8 @@ type SysApiServiceClient interface {
 	List(ctx context.Context, in *SysApiListReq, opts ...grpc.CallOption) (*SysApiListResp, error)
 	// 获取租户api列表
 	TenantList(ctx context.Context, in *SysApiTenantListReq, opts ...grpc.CallOption) (*SysApiTenantListResp, error)
+	// 通过path获取api
+	GetByPath(ctx context.Context, in *SysApiGetByPathReq, opts ...grpc.CallOption) (*SysApiGetByPathResp, error)
 }
 
 type sysApiServiceClient struct {
@@ -760,6 +763,16 @@ func (c *sysApiServiceClient) TenantList(ctx context.Context, in *SysApiTenantLi
 	return out, nil
 }
 
+func (c *sysApiServiceClient) GetByPath(ctx context.Context, in *SysApiGetByPathReq, opts ...grpc.CallOption) (*SysApiGetByPathResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysApiGetByPathResp)
+	err := c.cc.Invoke(ctx, SysApiService_GetByPath_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SysApiServiceServer is the server API for SysApiService service.
 // All implementations must embed UnimplementedSysApiServiceServer
 // for forward compatibility.
@@ -782,6 +795,8 @@ type SysApiServiceServer interface {
 	List(context.Context, *SysApiListReq) (*SysApiListResp, error)
 	// 获取租户api列表
 	TenantList(context.Context, *SysApiTenantListReq) (*SysApiTenantListResp, error)
+	// 通过path获取api
+	GetByPath(context.Context, *SysApiGetByPathReq) (*SysApiGetByPathResp, error)
 	mustEmbedUnimplementedSysApiServiceServer()
 }
 
@@ -818,6 +833,9 @@ func (UnimplementedSysApiServiceServer) List(context.Context, *SysApiListReq) (*
 }
 func (UnimplementedSysApiServiceServer) TenantList(context.Context, *SysApiTenantListReq) (*SysApiTenantListResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method TenantList not implemented")
+}
+func (UnimplementedSysApiServiceServer) GetByPath(context.Context, *SysApiGetByPathReq) (*SysApiGetByPathResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetByPath not implemented")
 }
 func (UnimplementedSysApiServiceServer) mustEmbedUnimplementedSysApiServiceServer() {}
 func (UnimplementedSysApiServiceServer) testEmbeddedByValue()                       {}
@@ -1002,6 +1020,24 @@ func _SysApiService_TenantList_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SysApiService_GetByPath_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysApiGetByPathReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysApiServiceServer).GetByPath(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysApiService_GetByPath_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysApiServiceServer).GetByPath(ctx, req.(*SysApiGetByPathReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SysApiService_ServiceDesc is the grpc.ServiceDesc for SysApiService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1044,6 +1080,10 @@ var SysApiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "TenantList",
 			Handler:    _SysApiService_TenantList_Handler,
+		},
+		{
+			MethodName: "GetByPath",
+			Handler:    _SysApiService_GetByPath_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

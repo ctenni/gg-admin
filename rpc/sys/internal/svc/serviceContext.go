@@ -41,6 +41,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	db := initMysqlDb(c.Mysql)
 	redisClient := initRedisCache(c)
 	query.SetDefault(db)
+
 	return &ServiceContext{
 		Config:      c,
 		Db:          db,

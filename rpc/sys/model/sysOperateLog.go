@@ -16,6 +16,7 @@ import "time"
 // SysOperateLog 系统操作日志表
 type SysOperateLog struct {
 	BaseTenantModel
+	UserID   int64     `json:"userId" gorm:"not null;comment:用户ID;"`
 	Title    string    `json:"title" gorm:"column:title;not null;comment:系统模块"` // 系统模块
 	Type     int64     `json:"type" gorm:"comment:操作类型;"`
 	Nickname string    `json:"nickname" gorm:"not null;comment:操作人员;"`

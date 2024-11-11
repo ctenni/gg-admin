@@ -59,6 +59,7 @@ INSERT INTO `sys_api` VALUES (18, '2024-11-07 11:41:32.662', '2024-11-07 11:41:3
 INSERT INTO `sys_api` VALUES (19, '2024-11-07 11:41:55.519', '2024-11-07 11:41:55.519', NULL, 3, 'api-list', '/admin-api/superAdmin/api/list', 'superAdmin', 'POST');
 INSERT INTO `sys_api` VALUES (20, '2024-11-07 11:35:49.614', '2024-11-07 11:35:49.614', NULL, 3, 'api-父级-create', '/admin-api/superAdmin/api/createParent', 'superAdmin', 'POST');
 INSERT INTO `sys_api` VALUES (21, '2024-11-07 11:40:08.425', '2024-11-07 11:40:08.425', NULL, 3, 'api-父级-list', '/admin-api/superAdmin/api/listParent', 'superAdmin', 'POST');
+
 INSERT INTO `sys_api` VALUES (22, '2024-11-07 11:44:38.110', '2024-11-07 11:44:38.110', NULL, 0, '角色管理', '', '', '');
 INSERT INTO `sys_api` VALUES (23, '2024-11-07 11:46:39.496', '2024-11-07 11:46:39.496', NULL, 22, '角色-create', '/admin-api/sys/role/create', '角色-create', 'POST');
 INSERT INTO `sys_api` VALUES (24, '2024-11-07 11:46:39.496', '2024-11-07 11:46:39.496', NULL, 22, '角色-update', '/admin-api/sys/role/delete', '角色-update', 'POST');
@@ -73,6 +74,7 @@ INSERT INTO `sys_api` VALUES (32, '2024-11-07 11:46:39.496', '2024-11-07 11:46:3
 INSERT INTO `sys_api` VALUES (33, '2024-11-07 11:46:39.496', '2024-11-07 11:46:39.496', NULL, 22, '设置-角色-菜单权限', '/admin-api/sys/roleMenu/setRoleMenu', '设置-角色-菜单权限', 'POST');
 INSERT INTO `sys_api` VALUES (34, '2024-11-07 11:46:39.496', '2024-11-07 11:46:39.496', NULL, 22, '设置-角色-菜单下的按钮权限', '/admin-api/sys/roleBtn/setRoleBtn', '设置-角色-菜单下的按钮权限', 'POST');
 INSERT INTO `sys_api` VALUES (35, '2024-11-07 11:46:39.496', '2024-11-07 11:46:39.496', NULL, 22, '设置-角色-api权限', '/admin-api/sys/roleApi/setRoleApi', '设置-角色-api权限', 'POST');
+
 INSERT INTO `sys_api` VALUES (36, '2024-11-07 11:44:34.304', '2024-11-07 11:44:34.304', NULL, 0, '用户管理', '', '', '');
 INSERT INTO `sys_api` VALUES (37, '2024-11-07 11:46:39.496', '2024-11-07 11:46:39.496', NULL, 36, 'user-create', '/admin-api/sys/user/create', 'user-create', 'POST');
 INSERT INTO `sys_api` VALUES (38, '2024-11-07 11:46:49.275', '2024-11-07 11:46:49.275', NULL, 36, 'user-delete', '/admin-api/sys/user/delete', 'user-delete', 'POST');
@@ -80,5 +82,11 @@ INSERT INTO `sys_api` VALUES (39, '2024-11-07 11:47:01.100', '2024-11-07 11:47:0
 INSERT INTO `sys_api` VALUES (40, '2024-11-07 11:47:06.638', '2024-11-07 11:47:06.638', NULL, 36, 'user-get', '/admin-api/sys/user/get', 'user-get', 'POST');
 INSERT INTO `sys_api` VALUES (41, '2024-11-07 11:47:15.046', '2024-11-07 11:47:15.046', NULL, 36, 'user-list', '/admin-api/sys/user/list', 'user-list', 'POST');
 INSERT INTO `sys_api` VALUES (42, '2024-11-07 11:47:41.585', '2024-11-07 11:47:41.585', NULL, 36, 'user-resetPassword', '/admin-api/sys/user/resetPassword', 'user-resetPassword', 'POST');
+
+INSERT INTO `sys_api` VALUES (43, '2024-11-07 11:44:34.304', '2024-11-07 11:44:34.304', NULL, 0, '操作日志', '', '', '');
+INSERT INTO `sys_api` VALUES (44, '2024-11-07 11:46:49.275', '2024-11-07 11:46:49.275', NULL, 43, 'operateLog-delete', '/admin-api/sys/operateLog/delete', 'operateLog-delete', 'POST');
+INSERT INTO `sys_api` VALUES (45, '2024-11-07 11:47:15.046', '2024-11-07 11:47:15.046', NULL, 43, 'operateLog-list', '/admin-api/sys/operateLog/page', 'operateLog-page', 'POST');
+
+
 
 SET FOREIGN_KEY_CHECKS = 1;

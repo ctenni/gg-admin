@@ -278,6 +278,48 @@ type SysMenuUpdateReq struct {
 	SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
 }
 
+type SysOperateLog struct {
+	Title    string `json:"title"`
+	Type     int64  `json:"type"`
+	UserID   int64  `json:"userID"`
+	Nickname string `json:"nickname"`
+	Method   string `json:"method"`
+	Url      string `json:"url"`
+	Req      string `json:"req"`
+	Resp     string `json:"resp"`
+	Status   int64  `json:"status"`
+	UseTime  int64  `json:"useTime"`
+	Browser  string `json:"browser"`
+	Os       string `json:"os"`
+	IP       string `json:"ip"`
+	OprTime  string `json:"oprTime"`
+}
+
+type SysOperateLogDeleteReq struct {
+	IDs []int64 `json:"ids"`
+}
+
+type SysOperateLogDeleteResp struct {
+}
+
+type SysOperateLogPageReq struct {
+	TenantID     int64  `json:"tenantID,optional,"`
+	PageNum      int64  `json:"pageNum"`
+	PageSize     int64  `json:"pageSize"`
+	Title        string `json:"title,optional,"`
+	Nickname     string `json:"nickname,optional,"`
+	Url          string `json:"url,optional,"`
+	Req          string `json:"req,optional,"`
+	Resp         string `json:"resp,optional,"`
+	OprTimeStart string `json:"oprTimeStart,optional,"`
+	OprTimeEnd   string `json:"oprTimeEnd,optional,"`
+}
+
+type SysOperateLogPageResp struct {
+	List  []*SysOperateLog `json:"list"`
+	Total int64            `json:"total"`
+}
+
 type SysRole struct {
 	ID            int64      `json:"id"`
 	CreatedAt     string     `json:"createdAt"`

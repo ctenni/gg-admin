@@ -10,6 +10,7 @@ import (
 	"gg-admin/rpc/superAdmin/client/sysapiservice"
 	"gg-admin/rpc/superAdmin/client/sysmenuservice"
 	"gg-admin/rpc/superAdmin/client/systenantservice"
+	"gg-admin/rpc/sys/client/sysoperatelogservice"
 	"gg-admin/rpc/sys/client/sysrolebtnservice"
 	"gg-admin/rpc/sys/client/sysrolemenuservice"
 	"gg-admin/rpc/sys/client/sysroleservice"
@@ -39,10 +40,11 @@ type ServiceContext struct {
 	AuthHubService    authhubservice.AuthHubService
 	CasbinRuleService casbinruleservice.CasbinRuleService
 	//系统
-	SysUserService     sysuserservice.SysUserService
-	SysRoleService     sysroleservice.SysRoleService
-	SysRoleBtnService  sysrolebtnservice.SysRoleBtnService
-	SysRoleMenuService sysrolemenuservice.SysRoleMenuService
+	SysUserService       sysuserservice.SysUserService
+	SysRoleService       sysroleservice.SysRoleService
+	SysRoleBtnService    sysrolebtnservice.SysRoleBtnService
+	SysRoleMenuService   sysrolemenuservice.SysRoleMenuService
+	SysOperateLogService sysoperatelogservice.SysOperateLogService
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -51,7 +53,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	superAdminRpcClient := zrpc.MustNewClient(c.SuperAdminRpc)
 
 	authHubClient := zrpc.MustNewClient(c.UserAuthRpc)
-	sysUserClient := zrpc.MustNewClient(c.SysRpc)
+	sysClient := zrpc.MustNewClient(c.SysRpc)
 
 	return &ServiceContext{
 		Config:        c,
@@ -60,7 +62,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		CheckRBAC:     middleware.NewCheckRBACMiddleware(authHubClient).Handle,
 		CheckJwtBlack: middleware.NewCheckJwtBlackMiddleware(c, newRedis.Redis).Handle,
 		UserTenant:    middleware.NewUserTenantMiddleware(c).Handle,
-		OperationLog:  middleware.NewOperationLogMiddleware().Handle,
+		OperationLog:  middleware.NewOperationLogMiddleware(sysClient).Handle,
 
 		SysTenantService: systenantservice.NewSysTenantService(superAdminRpcClient),
 		SysMenuService:   sysmenuservice.NewSysMenuService(superAdminRpcClient),
@@ -69,10 +71,11 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		AuthHubService:    authhubservice.NewAuthHubService(authHubClient),
 		CasbinRuleService: casbinruleservice.NewCasbinRuleService(authHubClient),
 
-		SysUserService:     sysuserservice.NewSysUserService(sysUserClient),
-		SysRoleService:     sysroleservice.NewSysRoleService(sysUserClient),
-		SysRoleBtnService:  sysrolebtnservice.NewSysRoleBtnService(sysUserClient),
-		SysRoleMenuService: sysrolemenuservice.NewSysRoleMenuService(sysUserClient),
+		SysUserService:       sysuserservice.NewSysUserService(sysClient),
+		SysRoleService:       sysroleservice.NewSysRoleService(sysClient),
+		SysRoleBtnService:    sysrolebtnservice.NewSysRoleBtnService(sysClient),
+		SysRoleMenuService:   sysrolemenuservice.NewSysRoleMenuService(sysClient),
+		SysOperateLogService: sysoperatelogservice.NewSysOperateLogService(sysClient),
 	}
 }
 

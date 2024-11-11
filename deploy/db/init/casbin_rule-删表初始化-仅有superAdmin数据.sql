@@ -42,6 +42,7 @@ CREATE TABLE `casbin_rule`  (
 -- ----------------------------
 -- Records of casbin_rule
 -- ----------------------------
+-- 租户
 INSERT INTO `casbin_rule` VALUES (1, '2024-11-09 18:27:37.900', NULL, NULL, 'g', '1', '1', '1', '', '', '');
 INSERT INTO `casbin_rule` VALUES (2, '2024-11-09 18:27:37.912', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/tenant/create', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (3, '2024-11-09 18:27:37.916', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/tenant/delete', 'POST', '', '');
@@ -49,11 +50,13 @@ INSERT INTO `casbin_rule` VALUES (4, '2024-11-09 18:27:37.923', NULL, NULL, 'p',
 INSERT INTO `casbin_rule` VALUES (5, '2024-11-09 18:27:37.928', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/tenant/get', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (6, '2024-11-09 18:27:37.931', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/tenant/page', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (7, '2024-11-09 18:27:37.935', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/tenant/list', 'POST', '', '');
+-- 菜单
 INSERT INTO `casbin_rule` VALUES (8, '2024-11-09 18:27:37.938', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/menu/create', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (9, '2024-11-09 18:27:37.941', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/menu/delete', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (10, '2024-11-09 18:27:37.944', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/menu/update', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (11, '2024-11-09 18:27:37.948', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/menu/get', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (12, '2024-11-09 18:27:37.952', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/menu/list', 'POST', '', '');
+-- api
 INSERT INTO `casbin_rule` VALUES (13, '2024-11-09 18:27:37.957', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/api/create', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (14, '2024-11-09 18:27:37.961', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/api/delete', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (15, '2024-11-09 18:27:37.965', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/api/update', 'POST', '', '');
@@ -61,11 +64,13 @@ INSERT INTO `casbin_rule` VALUES (16, '2024-11-09 18:27:37.968', NULL, NULL, 'p'
 INSERT INTO `casbin_rule` VALUES (17, '2024-11-09 18:27:37.971', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/api/list', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (18, '2024-11-09 18:27:37.974', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/api/createParent', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (19, '2024-11-09 18:27:37.978', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/api/listParent', 'POST', '', '');
+-- 角色
 INSERT INTO `casbin_rule` VALUES (20, '2024-11-09 18:27:37.981', NULL, NULL, 'p', '1', '1', '/admin-api/sys/role/create', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (21, '2024-11-09 18:27:37.984', NULL, NULL, 'p', '1', '1', '/admin-api/sys/role/delete', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (22, '2024-11-09 18:27:37.988', NULL, NULL, 'p', '1', '1', '/admin-api/sys/role/update', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (23, '2024-11-09 18:27:37.992', NULL, NULL, 'p', '1', '1', '/admin-api/sys/role/get', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (24, '2024-11-09 18:27:37.996', NULL, NULL, 'p', '1', '1', '/admin-api/sys/role/list', 'POST', '', '');
+-- 角色设置权限相关
 INSERT INTO `casbin_rule` VALUES (25, '2024-11-09 18:27:37.999', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/menu/tenantList', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (26, '2024-11-09 18:27:38.003', NULL, NULL, 'p', '1', '1', '/admin-api/superAdmin/api/tenantList', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (27, '2024-11-09 18:27:38.006', NULL, NULL, 'p', '1', '1', '/admin-api/sys/role/getMenu', 'POST', '', '');
@@ -74,11 +79,16 @@ INSERT INTO `casbin_rule` VALUES (29, '2024-11-09 18:27:38.013', NULL, NULL, 'p'
 INSERT INTO `casbin_rule` VALUES (30, '2024-11-09 18:27:38.017', NULL, NULL, 'p', '1', '1', '/admin-api/sys/roleMenu/setRoleMenu', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (31, '2024-11-09 18:27:38.020', NULL, NULL, 'p', '1', '1', '/admin-api/sys/roleBtn/setRoleBtn', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (32, '2024-11-09 18:27:38.024', NULL, NULL, 'p', '1', '1', '/admin-api/sys/roleApi/setRoleApi', 'POST', '', '');
+-- 用户
 INSERT INTO `casbin_rule` VALUES (33, '2024-11-09 18:27:38.029', NULL, NULL, 'p', '1', '1', '/admin-api/sys/user/create', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (34, '2024-11-09 18:27:38.035', NULL, NULL, 'p', '1', '1', '/admin-api/sys/user/delete', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (35, '2024-11-09 18:27:38.039', NULL, NULL, 'p', '1', '1', '/admin-api/sys/user/update', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (36, '2024-11-09 18:27:38.043', NULL, NULL, 'p', '1', '1', '/admin-api/sys/user/get', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (37, '2024-11-09 18:27:38.046', NULL, NULL, 'p', '1', '1', '/admin-api/sys/user/list', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (38, '2024-11-09 18:27:38.049', NULL, NULL, 'p', '1', '1', '/admin-api/sys/user/resetPassword', 'POST', '', '');
+
+-- 操作日志
+INSERT INTO `casbin_rule` VALUES (39, '2024-11-09 18:27:38.049', NULL, NULL, 'p', '1', '1', '/admin-api/sys/operateLog/delete', 'POST', '', '');
+INSERT INTO `casbin_rule` VALUES (40, '2024-11-09 18:27:38.049', NULL, NULL, 'p', '1', '1', '/admin-api/sys/operateLog/page', 'POST', '', '');
 
 SET FOREIGN_KEY_CHECKS = 1;

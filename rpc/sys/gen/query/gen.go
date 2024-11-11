@@ -16,18 +16,19 @@ import (
 )
 
 var (
-	Q            = new(Query)
-	SysArea      *sysArea
-	SysMenu      *sysMenu
-	SysMenuBtn   *sysMenuBtn
-	SysRole      *sysRole
-	SysRoleBtn   *sysRoleBtn
-	SysRoleMenu  *sysRoleMenu
-	SysTenant    *sysTenant
-	SysUser      *sysUser
-	SysUserInfo  *sysUserInfo
-	SysUserRole  *sysUserRole
-	SysUserToken *sysUserToken
+	Q             = new(Query)
+	SysArea       *sysArea
+	SysMenu       *sysMenu
+	SysMenuBtn    *sysMenuBtn
+	SysOperateLog *sysOperateLog
+	SysRole       *sysRole
+	SysRoleBtn    *sysRoleBtn
+	SysRoleMenu   *sysRoleMenu
+	SysTenant     *sysTenant
+	SysUser       *sysUser
+	SysUserInfo   *sysUserInfo
+	SysUserRole   *sysUserRole
+	SysUserToken  *sysUserToken
 )
 
 func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
@@ -35,6 +36,7 @@ func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 	SysArea = &Q.SysArea
 	SysMenu = &Q.SysMenu
 	SysMenuBtn = &Q.SysMenuBtn
+	SysOperateLog = &Q.SysOperateLog
 	SysRole = &Q.SysRole
 	SysRoleBtn = &Q.SysRoleBtn
 	SysRoleMenu = &Q.SysRoleMenu
@@ -47,53 +49,56 @@ func SetDefault(db *gorm.DB, opts ...gen.DOOption) {
 
 func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 	return &Query{
-		db:           db,
-		SysArea:      newSysArea(db, opts...),
-		SysMenu:      newSysMenu(db, opts...),
-		SysMenuBtn:   newSysMenuBtn(db, opts...),
-		SysRole:      newSysRole(db, opts...),
-		SysRoleBtn:   newSysRoleBtn(db, opts...),
-		SysRoleMenu:  newSysRoleMenu(db, opts...),
-		SysTenant:    newSysTenant(db, opts...),
-		SysUser:      newSysUser(db, opts...),
-		SysUserInfo:  newSysUserInfo(db, opts...),
-		SysUserRole:  newSysUserRole(db, opts...),
-		SysUserToken: newSysUserToken(db, opts...),
+		db:            db,
+		SysArea:       newSysArea(db, opts...),
+		SysMenu:       newSysMenu(db, opts...),
+		SysMenuBtn:    newSysMenuBtn(db, opts...),
+		SysOperateLog: newSysOperateLog(db, opts...),
+		SysRole:       newSysRole(db, opts...),
+		SysRoleBtn:    newSysRoleBtn(db, opts...),
+		SysRoleMenu:   newSysRoleMenu(db, opts...),
+		SysTenant:     newSysTenant(db, opts...),
+		SysUser:       newSysUser(db, opts...),
+		SysUserInfo:   newSysUserInfo(db, opts...),
+		SysUserRole:   newSysUserRole(db, opts...),
+		SysUserToken:  newSysUserToken(db, opts...),
 	}
 }
 
 type Query struct {
 	db *gorm.DB
 
-	SysArea      sysArea
-	SysMenu      sysMenu
-	SysMenuBtn   sysMenuBtn
-	SysRole      sysRole
-	SysRoleBtn   sysRoleBtn
-	SysRoleMenu  sysRoleMenu
-	SysTenant    sysTenant
-	SysUser      sysUser
-	SysUserInfo  sysUserInfo
-	SysUserRole  sysUserRole
-	SysUserToken sysUserToken
+	SysArea       sysArea
+	SysMenu       sysMenu
+	SysMenuBtn    sysMenuBtn
+	SysOperateLog sysOperateLog
+	SysRole       sysRole
+	SysRoleBtn    sysRoleBtn
+	SysRoleMenu   sysRoleMenu
+	SysTenant     sysTenant
+	SysUser       sysUser
+	SysUserInfo   sysUserInfo
+	SysUserRole   sysUserRole
+	SysUserToken  sysUserToken
 }
 
 func (q *Query) Available() bool { return q.db != nil }
 
 func (q *Query) clone(db *gorm.DB) *Query {
 	return &Query{
-		db:           db,
-		SysArea:      q.SysArea.clone(db),
-		SysMenu:      q.SysMenu.clone(db),
-		SysMenuBtn:   q.SysMenuBtn.clone(db),
-		SysRole:      q.SysRole.clone(db),
-		SysRoleBtn:   q.SysRoleBtn.clone(db),
-		SysRoleMenu:  q.SysRoleMenu.clone(db),
-		SysTenant:    q.SysTenant.clone(db),
-		SysUser:      q.SysUser.clone(db),
-		SysUserInfo:  q.SysUserInfo.clone(db),
-		SysUserRole:  q.SysUserRole.clone(db),
-		SysUserToken: q.SysUserToken.clone(db),
+		db:            db,
+		SysArea:       q.SysArea.clone(db),
+		SysMenu:       q.SysMenu.clone(db),
+		SysMenuBtn:    q.SysMenuBtn.clone(db),
+		SysOperateLog: q.SysOperateLog.clone(db),
+		SysRole:       q.SysRole.clone(db),
+		SysRoleBtn:    q.SysRoleBtn.clone(db),
+		SysRoleMenu:   q.SysRoleMenu.clone(db),
+		SysTenant:     q.SysTenant.clone(db),
+		SysUser:       q.SysUser.clone(db),
+		SysUserInfo:   q.SysUserInfo.clone(db),
+		SysUserRole:   q.SysUserRole.clone(db),
+		SysUserToken:  q.SysUserToken.clone(db),
 	}
 }
 
@@ -107,48 +112,51 @@ func (q *Query) WriteDB() *Query {
 
 func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 	return &Query{
-		db:           db,
-		SysArea:      q.SysArea.replaceDB(db),
-		SysMenu:      q.SysMenu.replaceDB(db),
-		SysMenuBtn:   q.SysMenuBtn.replaceDB(db),
-		SysRole:      q.SysRole.replaceDB(db),
-		SysRoleBtn:   q.SysRoleBtn.replaceDB(db),
-		SysRoleMenu:  q.SysRoleMenu.replaceDB(db),
-		SysTenant:    q.SysTenant.replaceDB(db),
-		SysUser:      q.SysUser.replaceDB(db),
-		SysUserInfo:  q.SysUserInfo.replaceDB(db),
-		SysUserRole:  q.SysUserRole.replaceDB(db),
-		SysUserToken: q.SysUserToken.replaceDB(db),
+		db:            db,
+		SysArea:       q.SysArea.replaceDB(db),
+		SysMenu:       q.SysMenu.replaceDB(db),
+		SysMenuBtn:    q.SysMenuBtn.replaceDB(db),
+		SysOperateLog: q.SysOperateLog.replaceDB(db),
+		SysRole:       q.SysRole.replaceDB(db),
+		SysRoleBtn:    q.SysRoleBtn.replaceDB(db),
+		SysRoleMenu:   q.SysRoleMenu.replaceDB(db),
+		SysTenant:     q.SysTenant.replaceDB(db),
+		SysUser:       q.SysUser.replaceDB(db),
+		SysUserInfo:   q.SysUserInfo.replaceDB(db),
+		SysUserRole:   q.SysUserRole.replaceDB(db),
+		SysUserToken:  q.SysUserToken.replaceDB(db),
 	}
 }
 
 type queryCtx struct {
-	SysArea      ISysAreaDo
-	SysMenu      ISysMenuDo
-	SysMenuBtn   ISysMenuBtnDo
-	SysRole      ISysRoleDo
-	SysRoleBtn   ISysRoleBtnDo
-	SysRoleMenu  ISysRoleMenuDo
-	SysTenant    ISysTenantDo
-	SysUser      ISysUserDo
-	SysUserInfo  ISysUserInfoDo
-	SysUserRole  ISysUserRoleDo
-	SysUserToken ISysUserTokenDo
+	SysArea       ISysAreaDo
+	SysMenu       ISysMenuDo
+	SysMenuBtn    ISysMenuBtnDo
+	SysOperateLog ISysOperateLogDo
+	SysRole       ISysRoleDo
+	SysRoleBtn    ISysRoleBtnDo
+	SysRoleMenu   ISysRoleMenuDo
+	SysTenant     ISysTenantDo
+	SysUser       ISysUserDo
+	SysUserInfo   ISysUserInfoDo
+	SysUserRole   ISysUserRoleDo
+	SysUserToken  ISysUserTokenDo
 }
 
 func (q *Query) WithContext(ctx context.Context) *queryCtx {
 	return &queryCtx{
-		SysArea:      q.SysArea.WithContext(ctx),
-		SysMenu:      q.SysMenu.WithContext(ctx),
-		SysMenuBtn:   q.SysMenuBtn.WithContext(ctx),
-		SysRole:      q.SysRole.WithContext(ctx),
-		SysRoleBtn:   q.SysRoleBtn.WithContext(ctx),
-		SysRoleMenu:  q.SysRoleMenu.WithContext(ctx),
-		SysTenant:    q.SysTenant.WithContext(ctx),
-		SysUser:      q.SysUser.WithContext(ctx),
-		SysUserInfo:  q.SysUserInfo.WithContext(ctx),
-		SysUserRole:  q.SysUserRole.WithContext(ctx),
-		SysUserToken: q.SysUserToken.WithContext(ctx),
+		SysArea:       q.SysArea.WithContext(ctx),
+		SysMenu:       q.SysMenu.WithContext(ctx),
+		SysMenuBtn:    q.SysMenuBtn.WithContext(ctx),
+		SysOperateLog: q.SysOperateLog.WithContext(ctx),
+		SysRole:       q.SysRole.WithContext(ctx),
+		SysRoleBtn:    q.SysRoleBtn.WithContext(ctx),
+		SysRoleMenu:   q.SysRoleMenu.WithContext(ctx),
+		SysTenant:     q.SysTenant.WithContext(ctx),
+		SysUser:       q.SysUser.WithContext(ctx),
+		SysUserInfo:   q.SysUserInfo.WithContext(ctx),
+		SysUserRole:   q.SysUserRole.WithContext(ctx),
+		SysUserToken:  q.SysUserToken.WithContext(ctx),
 	}
 }
 

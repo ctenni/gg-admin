@@ -22,6 +22,8 @@ type (
 	SysApiCreateResp       = superAdminclient.SysApiCreateResp
 	SysApiDeleteReq        = superAdminclient.SysApiDeleteReq
 	SysApiDeleteResp       = superAdminclient.SysApiDeleteResp
+	SysApiGetByPathReq     = superAdminclient.SysApiGetByPathReq
+	SysApiGetByPathResp    = superAdminclient.SysApiGetByPathResp
 	SysApiGetReq           = superAdminclient.SysApiGetReq
 	SysApiGetResp          = superAdminclient.SysApiGetResp
 	SysApiListParentReq    = superAdminclient.SysApiListParentReq

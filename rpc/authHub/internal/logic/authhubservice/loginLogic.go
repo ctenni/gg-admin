@@ -62,6 +62,12 @@ func (l *LoginLogic) Login(in *authHubClient.SysUserLoginReq) (resp *authHubClie
 		err = errorx.LOGIN_USERNAME_PASSWORD_ERROR
 		return
 	}
+	//判断用户是否被分配角色
+	if mobileUser.RoleID == 0 {
+		l.Logger.Errorf("用户未分配角色!:%+v", in)
+		err = errorx.LOGIN_USER_ROLE_NOT_EXIST_ERROR
+		return
+	}
 	//判断账号是否被禁用
 	if mobileUser.Status == model.UserStatusFrozen {
 		l.Logger.Errorf("账号被禁用!:%+v", in)
