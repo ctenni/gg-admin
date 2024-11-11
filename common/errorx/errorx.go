@@ -58,6 +58,7 @@ var (
 	LOGIN_MINIPROGRAM_HTTP_REQUEST_ERROR        = NewCustomError(102004006, "登录-调用小程序接口异常")
 	LOGIN_MINIPROGRAM_CODE_GET_SESSION_ERROR    = NewCustomError(102004007, "用户code获取用户session异常")
 	LOGIN_MINIPROGRAM_HTTP_RESPSONE_PARSE_ERROR = NewCustomError(102004009, "登录-调用小程序接口,相应数据解析异常")
+	LOGIN_USER_STATUS_FROZEN_ERROR              = NewCustomError(102004008, "用户状态冻结")
 
 	//==========注册 102005==========
 
