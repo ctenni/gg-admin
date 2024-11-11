@@ -1051,3 +1051,187 @@ var SysRoleMenuService_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "sys.proto",
 }
+
+const (
+	SysOperateLogService_Create_FullMethodName = "/sysclient.SysOperateLogService/Create"
+	SysOperateLogService_Delete_FullMethodName = "/sysclient.SysOperateLogService/Delete"
+	SysOperateLogService_Page_FullMethodName   = "/sysclient.SysOperateLogService/Page"
+)
+
+// SysOperateLogServiceClient is the client API for SysOperateLogService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type SysOperateLogServiceClient interface {
+	// 新增
+	Create(ctx context.Context, in *SysOperateLogCreateReq, opts ...grpc.CallOption) (*SysOperateLogCreateResp, error)
+	// 删除
+	Delete(ctx context.Context, in *SysOperateLogDeleteReq, opts ...grpc.CallOption) (*SysOperateLogDeleteResp, error)
+	// 分页
+	Page(ctx context.Context, in *SysOperateLogPageReq, opts ...grpc.CallOption) (*SysOperateLogPageResp, error)
+}
+
+type sysOperateLogServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewSysOperateLogServiceClient(cc grpc.ClientConnInterface) SysOperateLogServiceClient {
+	return &sysOperateLogServiceClient{cc}
+}
+
+func (c *sysOperateLogServiceClient) Create(ctx context.Context, in *SysOperateLogCreateReq, opts ...grpc.CallOption) (*SysOperateLogCreateResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysOperateLogCreateResp)
+	err := c.cc.Invoke(ctx, SysOperateLogService_Create_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysOperateLogServiceClient) Delete(ctx context.Context, in *SysOperateLogDeleteReq, opts ...grpc.CallOption) (*SysOperateLogDeleteResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysOperateLogDeleteResp)
+	err := c.cc.Invoke(ctx, SysOperateLogService_Delete_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sysOperateLogServiceClient) Page(ctx context.Context, in *SysOperateLogPageReq, opts ...grpc.CallOption) (*SysOperateLogPageResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SysOperateLogPageResp)
+	err := c.cc.Invoke(ctx, SysOperateLogService_Page_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SysOperateLogServiceServer is the server API for SysOperateLogService service.
+// All implementations must embed UnimplementedSysOperateLogServiceServer
+// for forward compatibility.
+type SysOperateLogServiceServer interface {
+	// 新增
+	Create(context.Context, *SysOperateLogCreateReq) (*SysOperateLogCreateResp, error)
+	// 删除
+	Delete(context.Context, *SysOperateLogDeleteReq) (*SysOperateLogDeleteResp, error)
+	// 分页
+	Page(context.Context, *SysOperateLogPageReq) (*SysOperateLogPageResp, error)
+	mustEmbedUnimplementedSysOperateLogServiceServer()
+}
+
+// UnimplementedSysOperateLogServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedSysOperateLogServiceServer struct{}
+
+func (UnimplementedSysOperateLogServiceServer) Create(context.Context, *SysOperateLogCreateReq) (*SysOperateLogCreateResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
+}
+func (UnimplementedSysOperateLogServiceServer) Delete(context.Context, *SysOperateLogDeleteReq) (*SysOperateLogDeleteResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
+}
+func (UnimplementedSysOperateLogServiceServer) Page(context.Context, *SysOperateLogPageReq) (*SysOperateLogPageResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Page not implemented")
+}
+func (UnimplementedSysOperateLogServiceServer) mustEmbedUnimplementedSysOperateLogServiceServer() {}
+func (UnimplementedSysOperateLogServiceServer) testEmbeddedByValue()                              {}
+
+// UnsafeSysOperateLogServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to SysOperateLogServiceServer will
+// result in compilation errors.
+type UnsafeSysOperateLogServiceServer interface {
+	mustEmbedUnimplementedSysOperateLogServiceServer()
+}
+
+func RegisterSysOperateLogServiceServer(s grpc.ServiceRegistrar, srv SysOperateLogServiceServer) {
+	// If the following call pancis, it indicates UnimplementedSysOperateLogServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&SysOperateLogService_ServiceDesc, srv)
+}
+
+func _SysOperateLogService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysOperateLogCreateReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysOperateLogServiceServer).Create(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysOperateLogService_Create_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysOperateLogServiceServer).Create(ctx, req.(*SysOperateLogCreateReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysOperateLogService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysOperateLogDeleteReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysOperateLogServiceServer).Delete(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysOperateLogService_Delete_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysOperateLogServiceServer).Delete(ctx, req.(*SysOperateLogDeleteReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SysOperateLogService_Page_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SysOperateLogPageReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SysOperateLogServiceServer).Page(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SysOperateLogService_Page_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SysOperateLogServiceServer).Page(ctx, req.(*SysOperateLogPageReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// SysOperateLogService_ServiceDesc is the grpc.ServiceDesc for SysOperateLogService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var SysOperateLogService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "sysclient.SysOperateLogService",
+	HandlerType: (*SysOperateLogServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "Create",
+			Handler:    _SysOperateLogService_Create_Handler,
+		},
+		{
+			MethodName: "Delete",
+			Handler:    _SysOperateLogService_Delete_Handler,
+		},
+		{
+			MethodName: "Page",
+			Handler:    _SysOperateLogService_Page_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "sys.proto",
+}

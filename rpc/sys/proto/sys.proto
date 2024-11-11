@@ -375,3 +375,103 @@ message SetRoleMenuResp {
 service SysRoleMenuService {
   rpc SetRoleMenu(SetRoleMenuReq) returns (SetRoleMenuResp);
 }
+
+
+//=========================================== SysOperateLog ============================================
+/*
+    SysOperateLog {
+        Title string `json:"title"`
+        Type int64 `json:"type"`
+        Nickname string `json:"nickname"`
+        Method string `json:"method"`
+        Url string `json:"url"`
+        Req string `json:"req"`
+        Resp string `json:"resp"`
+        Status int64 `json:"status"`
+        UseTime int64 `json:"useTime"`
+        Browser string `json:"browser"`
+        Os string `json:"os"`
+        IP string `json:"ip"`
+        OprTime time.Time `json:"OprTime"`
+    }
+    SysOperateLogCreateReq {
+        SysOperateLog SysOperateLog `json:"SysOperateLog"`
+    }
+    SysOperateLogCreateResp struct {
+    }
+    SysOperateLogDeleteReq struct {
+        Ids []int64 `json:"ids"`
+    }
+
+    SysOperateLogDeleteResp struct {
+    }
+
+    SysOperateLogPageReq struct {
+        PageNum int `json:"pageNum"`
+        PageSize int `json:"pageSize"`
+        Title string `json:"title,optional,"`
+        Nickname string `json:"nickname,optional,"`
+        Url string `json:"url,optional,"`
+        Req string `json:"req,optional,"`
+        Resp string `json:"resp,optional,"`
+        OprTimeStart string `json:"oprTimeStart,optional,"`
+        OprTimeEnd string `json:"oprTimeEnd,optional,"`
+    }
+
+    SysOperateLogPageResp struct {
+        List []SysOperateLog `json:"list"`
+        Total int64 `json:"total"`
+    }
+ */
+
+message SysOperateLog {
+  string Title = 1;
+  int64 Type = 2;
+  string Nickname = 3;
+  string Method = 4;
+  string Url = 5;
+  string Req = 6;
+  string Resp = 7;
+  int64 Status = 8;
+  int64 UseTime = 9;
+  string Browser = 10;
+  string Os = 11;
+  string IP = 12;
+  string OprTime = 13;
+}
+
+message SysOperateLogCreateReq {
+  SysOperateLog SysOperateLog = 1;
+}
+message SysOperateLogCreateResp {
+}
+
+message SysOperateLogDeleteReq {
+  repeated int64 Ids = 1;
+}
+message SysOperateLogDeleteResp {
+}
+
+message SysOperateLogPageReq {
+  int64 PageNum = 1;
+  int64 PageSize = 2;
+  string Title = 3;
+  string Nickname = 4;
+  string Url = 5;
+  string Req = 6;
+  string Resp = 7;
+  string OprTimeStart = 8;
+  string OprTimeEnd = 9;
+}
+message SysOperateLogPageResp {
+  repeated SysOperateLog List = 1;
+  int64 Total = 2;
+}
+service SysOperateLogService {
+  // 新增
+  rpc Create(SysOperateLogCreateReq) returns (SysOperateLogCreateResp);
+  // 删除
+  rpc Delete(SysOperateLogDeleteReq) returns (SysOperateLogDeleteResp);
+  // 分页
+  rpc Page(SysOperateLogPageReq) returns (SysOperateLogPageResp);
+}

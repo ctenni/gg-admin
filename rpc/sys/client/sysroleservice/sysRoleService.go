@@ -29,6 +29,13 @@ type (
 	SetRoleMenuResp              = sysclient.SetRoleMenuResp
 	SysMenu                      = sysclient.SysMenu
 	SysMenuBtn                   = sysclient.SysMenuBtn
+	SysOperateLog                = sysclient.SysOperateLog
+	SysOperateLogCreateReq       = sysclient.SysOperateLogCreateReq
+	SysOperateLogCreateResp      = sysclient.SysOperateLogCreateResp
+	SysOperateLogDeleteReq       = sysclient.SysOperateLogDeleteReq
+	SysOperateLogDeleteResp      = sysclient.SysOperateLogDeleteResp
+	SysOperateLogPageReq         = sysclient.SysOperateLogPageReq
+	SysOperateLogPageResp        = sysclient.SysOperateLogPageResp
 	SysRole                      = sysclient.SysRole
 	SysRoleBtn                   = sysclient.SysRoleBtn
 	SysRoleCreateReq             = sysclient.SysRoleCreateReq
