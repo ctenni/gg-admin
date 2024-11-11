@@ -68,10 +68,10 @@ var (
 	//用户角色菜单权限认证、授权 urmp 102006
 	//==========user 102006==========
 
-	URMP_TOKEN_EXPIRE_ERROR           = NewCustomError(102006001, "token失效，请重新登陆")
-	URMP_TOKEN_USERID_NO_EXIST_ERROR  = NewCustomError(102006002, "token中无法获取到用户id")
-	URMP_USER_HAVE_NO_AUTH            = NewCustomError(102006003, "用户没有权限访问该资源")
-	URMP_USER_HAVE_NO_ANY_AUTH        = NewCustomError(102006004, "用户还没有分配角色或者还没有分配角色权限d")
+	USER_TOKEN_PARSE_ERROR            = NewCustomError(102006001, "token解析失败")
+	USER_TOKEN_ISSUER_ERROR           = NewCustomError(102006002, "token签发者错误，请重新登陆")
+	USER_USER_HAVE_NO_AUTH            = NewCustomError(102006003, "用户没有权限访问该资源")
+	USER_USER_HAVE_NO_ANY_AUTH        = NewCustomError(102006004, "用户还没有分配角色或者还没有分配角色权限d")
 	USER_OLD_PASSWORD_NOT_MATCH_ERROR = NewCustomError(102006005, "旧密码不正确")
 	USER_PASSWORD_ENCRYPT_ERROR       = NewCustomError(102006006, "密码加密失败")
 

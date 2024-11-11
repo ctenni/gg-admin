@@ -3,6 +3,7 @@ package jwtTool
 import (
 	"encoding/json"
 	"fmt"
+	"gg-admin/common/errorx"
 	"github.com/golang-jwt/jwt/v4"
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -32,24 +33,24 @@ func GetJwtToken(secretKey, issuer string, iat, seconds int64, userJwtInfo *User
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 	return token.SignedString([]byte(secretKey))
 }
-func ExtractClaims(tokenStr, secretKey, issuer string) (jwtmc *jwt.MapClaims, userJwtInfo *UserJwtInfo, bl bool) {
+func ExtractClaims(tokenStr, secretKey, issuer string) (jwtmc *jwt.MapClaims, userJwtInfo *UserJwtInfo, err error) {
 	userJwtInfo = new(UserJwtInfo)
 	jwtmc = new(jwt.MapClaims)
-	bl = false
 	token, err := jwt.Parse(tokenStr, func(token *jwt.Token) (interface{}, error) {
 		return []byte(secretKey), nil
 	})
 	if err != nil {
+		err = errorx.USER_TOKEN_PARSE_ERROR
 		return
 	}
 	if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
 		if claims["iss"] != issuer {
 			logx.Errorf("jwt解析异常：jwt中iss：%v与系统Issuer不一致：%v", claims["iss"], issuer)
+			err = errorx.USER_TOKEN_ISSUER_ERROR
 			return
 		}
 		if claims["userJwtInfo"] != nil {
 			json.Unmarshal([]byte(fmt.Sprintf("%v", claims["userJwtInfo"])), userJwtInfo)
-			bl = true
 		}
 		*jwtmc = claims
 		return
@@ -58,6 +59,7 @@ func ExtractClaims(tokenStr, secretKey, issuer string) (jwtmc *jwt.MapClaims, us
 }
 
 type UserJwtInfo struct {
+	TokenID    int64  `json:"tokenId"`
 	ID         int64  `json:"id"`
 	Mobile     string `json:"mobile"`
 	Nickname   string `json:"nickname"`

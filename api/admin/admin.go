@@ -36,7 +36,7 @@ func main() {
 	//全局操作日志
 	server.Use(ctx.OperationLog)
 	//jwt黑名单校验
-	server.Use(ctx.CheckJwtBlack)
+	//server.Use(ctx.CheckJwtBlack)
 	//权限校验
 	server.Use(ctx.CheckRBAC)
 

@@ -73,9 +73,10 @@ message SysUserLoginReq {
 }
 message SysUserLoginResp {
   string AccessToken = 1;
-  int64 AccessExpire = 2;
-  int64 RefreshAfter = 3;
-  SysUserInfo SysUserInfo = 4;
+  string RefreshToken = 2;
+  int64 AccessExpire = 3;
+  int64 RefreshAfter = 4;
+  SysUserInfo SysUserInfo = 5;
 }
 message LoginXcxReq {
   string Code = 1;

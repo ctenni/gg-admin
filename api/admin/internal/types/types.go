@@ -30,6 +30,7 @@ type LoginReq struct {
 
 type LoginResp struct {
 	AccessToken  string      `json:"accessToken"`
+	RefreshToken string      `json:"refreshToken"`
 	AccessExpire int64       `json:"accessExpire"`
 	RefreshAfter int64       `json:"refreshAfter"`
 	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
@@ -42,6 +43,7 @@ type LoginXcxReq struct {
 
 type LoginXcxResp struct {
 	AccessToken  string      `json:"accessToken"`
+	RefreshToken string      `json:"refreshToken"`
 	AccessExpire int64       `json:"accessExpire"`
 	RefreshAfter int64       `json:"refreshAfter"`
 	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
