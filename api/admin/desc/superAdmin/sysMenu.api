@@ -94,7 +94,7 @@ type (
     prefix: /admin-api/superAdmin/menu
     group: superAdmin/menu
     jwt: JwtAuth
-    middleware: CheckJwtBlack,CheckRBAC,OperationLog
+    middleware: CheckJwtBlack,CheckRBAC
 )
 service admin-api {
     @doc "添加菜单"

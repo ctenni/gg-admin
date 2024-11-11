@@ -56,6 +56,7 @@ func generateFromStruct(g *gen.Generator) {
 		model.SysUserInfo{},
 		model.SysUserRole{},
 		model.SysUserToken{},
+		model.SysOperateLog{},
 	)
 
 	//sysUser表

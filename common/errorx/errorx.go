@@ -30,6 +30,9 @@ var (
 	REDIS_LINK_DATA_ERROR = NewCustomError(101002001, "redis连接失败")
 	REDIS_SET_DATA_ERROR  = NewCustomError(101002002, "redis写入数据失败")
 	REDIS_GET_DATA_ERROR  = NewCustomError(101002003, "redis读取数据失败")
+	//数据类型与业务逻辑不匹配
+	REDIS_DATA_TYPE_NOT_MATCH_ERROR     = NewCustomError(101002004, "redis数据类型与业务逻辑不匹配")
+	REDIS_CTL_IP_REQUEST_TOO_FREQUENTLY = NewCustomError(101002005, "请求过于频繁，请稍后再试")
 	//biZ
 	BIZ_UPLOAD_FILE_URL_HTTP_START_ERROR = NewCustomError(101001008, "文件url格式，要以http/https开头!")
 
@@ -57,8 +60,9 @@ var (
 	LOGIN_JWT_CREATE_ERROR                      = NewCustomError(102004005, "token生成失败")
 	LOGIN_MINIPROGRAM_HTTP_REQUEST_ERROR        = NewCustomError(102004006, "登录-调用小程序接口异常")
 	LOGIN_MINIPROGRAM_CODE_GET_SESSION_ERROR    = NewCustomError(102004007, "用户code获取用户session异常")
-	LOGIN_MINIPROGRAM_HTTP_RESPSONE_PARSE_ERROR = NewCustomError(102004009, "登录-调用小程序接口,相应数据解析异常")
-	LOGIN_USER_STATUS_FROZEN_ERROR              = NewCustomError(102004008, "用户状态冻结")
+	LOGIN_MINIPROGRAM_HTTP_RESPSONE_PARSE_ERROR = NewCustomError(102004008, "登录-调用小程序接口,相应数据解析异常")
+	LOGIN_USER_STATUS_FROZEN_ERROR              = NewCustomError(102004009, "用户状态冻结")
+	LOGIN_USER_ROLE_NOT_EXIST_ERROR             = NewCustomError(102004010, "用户未分配角色！")
 
 	//==========注册 102005==========
 

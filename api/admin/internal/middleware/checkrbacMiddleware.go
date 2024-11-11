@@ -52,8 +52,6 @@ func (m *CheckRBACMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 			"/admin-api/sys/user/changePassword",
 
 			"/admin-api/sys/user/logout",
-
-			"/api/sys/user/info",
 		}
 		for _, nestUri := range ignoreUris {
 			if uri == nestUri {

@@ -22,6 +22,8 @@ type (
 	SysApiCreateResp       = superAdminclient.SysApiCreateResp
 	SysApiDeleteReq        = superAdminclient.SysApiDeleteReq
 	SysApiDeleteResp       = superAdminclient.SysApiDeleteResp
+	SysApiGetByPathReq     = superAdminclient.SysApiGetByPathReq
+	SysApiGetByPathResp    = superAdminclient.SysApiGetByPathResp
 	SysApiGetReq           = superAdminclient.SysApiGetReq
 	SysApiGetResp          = superAdminclient.SysApiGetResp
 	SysApiListParentReq    = superAdminclient.SysApiListParentReq
@@ -84,6 +86,8 @@ type (
 		List(ctx context.Context, in *SysApiListReq, opts ...grpc.CallOption) (*SysApiListResp, error)
 		// 获取租户api列表
 		TenantList(ctx context.Context, in *SysApiTenantListReq, opts ...grpc.CallOption) (*SysApiTenantListResp, error)
+		// 通过path获取api
+		GetByPath(ctx context.Context, in *SysApiGetByPathReq, opts ...grpc.CallOption) (*SysApiGetByPathResp, error)
 	}
 
 	defaultSysApiService struct {
@@ -149,4 +153,10 @@ func (m *defaultSysApiService) List(ctx context.Context, in *SysApiListReq, opts
 func (m *defaultSysApiService) TenantList(ctx context.Context, in *SysApiTenantListReq, opts ...grpc.CallOption) (*SysApiTenantListResp, error) {
 	client := superAdminclient.NewSysApiServiceClient(m.cli.Conn())
 	return client.TenantList(ctx, in, opts...)
+}
+
+// 通过path获取api
+func (m *defaultSysApiService) GetByPath(ctx context.Context, in *SysApiGetByPathReq, opts ...grpc.CallOption) (*SysApiGetByPathResp, error) {
+	client := superAdminclient.NewSysApiServiceClient(m.cli.Conn())
+	return client.GetByPath(ctx, in, opts...)
 }

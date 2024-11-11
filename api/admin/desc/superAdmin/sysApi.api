@@ -89,7 +89,7 @@ type (
     prefix: /admin-api/superAdmin/api
     group: superAdmin/api
     jwt: JwtAuth
-    middleware: CheckJwtBlack,CheckRBAC,OperationLog
+    middleware: CheckJwtBlack,CheckRBAC
 )
 service admin-api{
     @doc "api父级创建"

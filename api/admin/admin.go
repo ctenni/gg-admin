@@ -32,6 +32,8 @@ func main() {
 
 	ctx := svc.NewServiceContext(c)
 
+	handler.RegisterHandlers(server, ctx)
+
 	//添加全局中间件,请求会按照 server.Use() 顺序执行
 	//全局操作日志
 	server.Use(ctx.OperationLog)
@@ -39,8 +41,6 @@ func main() {
 	//server.Use(ctx.CheckJwtBlack)
 	//权限校验
 	server.Use(ctx.CheckRBAC)
-
-	handler.RegisterHandlers(server, ctx)
 
 	httpx.SetErrorHandlerCtx(func(ctx context.Context, err error) (httpCodeResp int, errResp any) {
 		errx := errorx.SERVER_COMMON_ERROR

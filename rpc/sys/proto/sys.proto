@@ -378,66 +378,22 @@ service SysRoleMenuService {
 
 
 //=========================================== SysOperateLog ============================================
-/*
-    SysOperateLog {
-        Title string `json:"title"`
-        Type int64 `json:"type"`
-        Nickname string `json:"nickname"`
-        Method string `json:"method"`
-        Url string `json:"url"`
-        Req string `json:"req"`
-        Resp string `json:"resp"`
-        Status int64 `json:"status"`
-        UseTime int64 `json:"useTime"`
-        Browser string `json:"browser"`
-        Os string `json:"os"`
-        IP string `json:"ip"`
-        OprTime time.Time `json:"OprTime"`
-    }
-    SysOperateLogCreateReq {
-        SysOperateLog SysOperateLog `json:"SysOperateLog"`
-    }
-    SysOperateLogCreateResp struct {
-    }
-    SysOperateLogDeleteReq struct {
-        Ids []int64 `json:"ids"`
-    }
-
-    SysOperateLogDeleteResp struct {
-    }
-
-    SysOperateLogPageReq struct {
-        PageNum int `json:"pageNum"`
-        PageSize int `json:"pageSize"`
-        Title string `json:"title,optional,"`
-        Nickname string `json:"nickname,optional,"`
-        Url string `json:"url,optional,"`
-        Req string `json:"req,optional,"`
-        Resp string `json:"resp,optional,"`
-        OprTimeStart string `json:"oprTimeStart,optional,"`
-        OprTimeEnd string `json:"oprTimeEnd,optional,"`
-    }
-
-    SysOperateLogPageResp struct {
-        List []SysOperateLog `json:"list"`
-        Total int64 `json:"total"`
-    }
- */
 
 message SysOperateLog {
   string Title = 1;
   int64 Type = 2;
-  string Nickname = 3;
-  string Method = 4;
-  string Url = 5;
-  string Req = 6;
-  string Resp = 7;
-  int64 Status = 8;
-  int64 UseTime = 9;
-  string Browser = 10;
-  string Os = 11;
-  string IP = 12;
-  string OprTime = 13;
+  int64 UserID = 3;
+  string Nickname = 4;
+  string Method = 5;
+  string Url = 6;
+  string Req = 7;
+  string Resp = 8;
+  int64 Status = 9;
+  int64 UseTime = 10;
+  string Browser = 11;
+  string Os = 12;
+  string IP = 13;
+  string OprTime = 14;
 }
 
 message SysOperateLogCreateReq {
@@ -453,15 +409,16 @@ message SysOperateLogDeleteResp {
 }
 
 message SysOperateLogPageReq {
-  int64 PageNum = 1;
-  int64 PageSize = 2;
-  string Title = 3;
-  string Nickname = 4;
-  string Url = 5;
-  string Req = 6;
-  string Resp = 7;
-  string OprTimeStart = 8;
-  string OprTimeEnd = 9;
+  int64 TenantID =1;
+  int64 PageNum = 2;
+  int64 PageSize = 3;
+  string Title = 4;
+  string Nickname = 5;
+  string Url = 6;
+  string Req = 7;
+  string Resp = 8;
+  string OprTimeStart = 9;
+  string OprTimeEnd = 10;
 }
 message SysOperateLogPageResp {
   repeated SysOperateLog List = 1;

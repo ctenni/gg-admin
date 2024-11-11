@@ -300,6 +300,14 @@ message SysApiTenantListResp {
   repeated SysApi List = 1;
 }
 
+//通过path获取api
+message SysApiGetByPathReq{
+  string Path = 1;
+}
+message SysApiGetByPathResp{
+  SysApi SysApi = 1;
+}
+
 service SysApiService {
   //新增api父级
   rpc CreateParent(SysApiCreateParentReq) returns (SysApiCreateParentResp);
@@ -320,4 +328,7 @@ service SysApiService {
 
   // 获取租户api列表
   rpc TenantList(SysApiTenantListReq) returns (SysApiTenantListResp);
+
+  // 通过path获取api
+  rpc GetByPath(SysApiGetByPathReq) returns (SysApiGetByPathResp);
 }

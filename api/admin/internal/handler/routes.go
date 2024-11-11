@@ -8,6 +8,7 @@ import (
 	superAdminapi "gg-admin/api/admin/internal/handler/superAdmin/api"
 	superAdminmenu "gg-admin/api/admin/internal/handler/superAdmin/menu"
 	superAdmintenant "gg-admin/api/admin/internal/handler/superAdmin/tenant"
+	sysoperateLog "gg-admin/api/admin/internal/handler/sys/operateLog"
 	sysrole "gg-admin/api/admin/internal/handler/sys/role"
 	sysroleApi "gg-admin/api/admin/internal/handler/sys/roleApi"
 	sysroleBtn "gg-admin/api/admin/internal/handler/sys/roleBtn"
@@ -19,41 +20,38 @@ import (
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.OperationLog},
-			[]rest.Route{
-				{
-					// 验证码
-					Method:  http.MethodPost,
-					Path:    "/captcha",
-					Handler: authHubuser.CaptchaHandler(serverCtx),
-				},
-				{
-					// login
-					Method:  http.MethodPost,
-					Path:    "/login",
-					Handler: authHubuser.LoginHandler(serverCtx),
-				},
-				{
-					// xcx login
-					Method:  http.MethodPost,
-					Path:    "/loginXcx",
-					Handler: authHubuser.LoginXcxHandler(serverCtx),
-				},
-				{
-					// 注册
-					Method:  http.MethodPost,
-					Path:    "/register",
-					Handler: authHubuser.RegisterHandler(serverCtx),
-				},
-			}...,
-		),
+		[]rest.Route{
+			{
+				// 验证码
+				Method:  http.MethodPost,
+				Path:    "/captcha",
+				Handler: authHubuser.CaptchaHandler(serverCtx),
+			},
+			{
+				// login
+				Method:  http.MethodPost,
+				Path:    "/login",
+				Handler: authHubuser.LoginHandler(serverCtx),
+			},
+			{
+				// xcx login
+				Method:  http.MethodPost,
+				Path:    "/loginXcx",
+				Handler: authHubuser.LoginXcxHandler(serverCtx),
+			},
+			{
+				// 注册
+				Method:  http.MethodPost,
+				Path:    "/register",
+				Handler: authHubuser.RegisterHandler(serverCtx),
+			},
+		},
 		rest.WithPrefix("/admin-api/authHub/user"),
 	)
 
 	server.AddRoutes(
 		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.OperationLog},
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC},
 			[]rest.Route{
 				{
 					// api创建
@@ -117,7 +115,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 
 	server.AddRoutes(
 		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.OperationLog},
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC},
 			[]rest.Route{
 				{
 					// 添加菜单
@@ -163,7 +161,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 
 	server.AddRoutes(
 		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.OperationLog},
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC},
 			[]rest.Route{
 				{
 					// 租户新增
@@ -209,7 +207,29 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 
 	server.AddRoutes(
 		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant},
+			[]rest.Route{
+				{
+					// 删除
+					Method:  http.MethodPost,
+					Path:    "/delete",
+					Handler: sysoperateLog.DeleteHandler(serverCtx),
+				},
+				{
+					// 分页查询
+					Method:  http.MethodPost,
+					Path:    "/page",
+					Handler: sysoperateLog.PageHandler(serverCtx),
+				},
+			}...,
+		),
+		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
+		rest.WithPrefix("/admin-api/sys/operateLog"),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant},
 			[]rest.Route{
 				{
 					// 创建角色
@@ -267,7 +287,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 
 	server.AddRoutes(
 		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant},
 			[]rest.Route{
 				{
 					// 设置角色菜单关联
@@ -283,7 +303,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 
 	server.AddRoutes(
 		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant},
 			[]rest.Route{
 				{
 					// 设置角色按钮关联
@@ -299,7 +319,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 
 	server.AddRoutes(
 		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.CheckRBAC, serverCtx.UserTenant},
 			[]rest.Route{
 				{
 					// 新增信息
@@ -357,7 +377,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 
 	server.AddRoutes(
 		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.UserTenant, serverCtx.OperationLog},
+			[]rest.Middleware{serverCtx.CheckJwtBlack, serverCtx.UserTenant},
 			[]rest.Route{
 				{
 					// 修改密码

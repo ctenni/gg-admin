@@ -7,9 +7,10 @@ import (
 
 type Config struct {
 	zrpc.RpcServerConf
-	JwtAuth     JwtAuthConf
-	Mysql       MySQLConf
-	CustomRedis CustomRedisConf
+	JwtAuth       JwtAuthConf
+	Mysql         MySQLConf
+	CustomRedis   CustomRedisConf
+	SuperAdminRpc zrpc.RpcClientConf
 }
 
 type JwtAuthConf struct {

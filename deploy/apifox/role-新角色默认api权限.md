@@ -78,6 +78,14 @@
     {
       "path": "/admin-api/sys/roleApi/setRoleApi",
       "method": "POST"
+    },
+    {
+      "path": "/admin-api/sys/operateLog/delete",
+      "method": "POST"
+    },
+    {
+      "path": "/admin-api/sys/operateLog/page",
+      "method": "POST"
     }
   ]
 }

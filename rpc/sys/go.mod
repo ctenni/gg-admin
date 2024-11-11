@@ -108,6 +108,7 @@ require (
 	gorm.io/datatypes v1.2.4 // indirect
 	gorm.io/hints v1.1.2 // indirect
 	gorm.io/plugin/dbresolver v1.5.3
+	gg-admin/rpc/superAdmin v0.0.0
 )
 
 replace (

@@ -65,7 +65,6 @@ type (
 @server(
     prefix: /admin-api/authHub/user
     group: authHub/user
-    middleware: OperationLog
 )
 service admin-api {
     @doc "验证码"

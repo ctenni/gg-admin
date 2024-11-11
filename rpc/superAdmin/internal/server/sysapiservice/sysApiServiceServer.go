@@ -76,3 +76,9 @@ func (s *SysApiServiceServer) TenantList(ctx context.Context, in *superAdminclie
 	l := sysapiservicelogic.NewTenantListLogic(ctx, s.svcCtx)
 	return l.TenantList(in)
 }
+
+// 通过path获取api
+func (s *SysApiServiceServer) GetByPath(ctx context.Context, in *superAdminclient.SysApiGetByPathReq) (*superAdminclient.SysApiGetByPathResp, error) {
+	l := sysapiservicelogic.NewGetByPathLogic(ctx, s.svcCtx)
+	return l.GetByPath(in)
+}
