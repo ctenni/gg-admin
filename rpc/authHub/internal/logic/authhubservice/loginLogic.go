@@ -62,6 +62,12 @@ func (l *LoginLogic) Login(in *authHubClient.SysUserLoginReq) (resp *authHubClie
 		err = errorx.LOGIN_USERNAME_PASSWORD_ERROR
 		return
 	}
+	//判断账号是否被禁用
+	if mobileUser.Status == model.UserStatusFrozen {
+		l.Logger.Errorf("账号被禁用!:%+v", in)
+		err = errorx.LOGIN_USER_STATUS_FROZEN_ERROR
+		return
+	}
 
 	//密码校验
 	pwdMwStr := in.Mobile + in.Password + "gg-admin" + fmt.Sprintf("%d", in.SysType)

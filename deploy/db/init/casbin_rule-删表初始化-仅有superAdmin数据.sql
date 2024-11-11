@@ -37,7 +37,7 @@ CREATE TABLE `casbin_rule`  (
   UNIQUE INDEX `casbin_unique_index`(`ptype` ASC, `v0` ASC, `v1` ASC, `v2` ASC, `v3` ASC, `v4` ASC, `v5` ASC) USING BTREE,
   INDEX `idx_casbin_rule_deleted_at`(`deleted_at` ASC) USING BTREE,
   UNIQUE INDEX `idx_casbin_rule`(`ptype` ASC, `v0` ASC, `v1` ASC, `v2` ASC, `v3` ASC, `v4` ASC, `v5` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 39 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'casbin_rule 规则表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 100 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'casbin_rule 规则表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of casbin_rule
