@@ -1,4 +1,4 @@
-FROM golang AS builder
+FROM golang:latest:latest AS builder
 
 LABEL stage=gobuilder
 
@@ -13,7 +13,7 @@ COPY api/admin/etc /app/etc
 RUN go build -ldflags="-s -w" -o /app/admin api/admin/admin.go
 
 
-FROM alpine
+FROM alpine:latest
 
 RUN echo -e http://mirrors.ustc.edu.cn/alpine/v3.13/main/ > /etc/apk/repositories
 RUN cat /etc/apk/repositories
