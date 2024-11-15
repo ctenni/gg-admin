@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# 1层构建
+
 #安装必要软件
 apt install -y curl docker.io docker-compose
 
@@ -16,13 +18,19 @@ docker rm gg-admin-rpc-super-admin
 docker rm gg-admin-rpc-sys
 
 #删除镜像
-#docker rmi gg-admin-api-admin:1.0
-#docker rmi gg-admin-rpc-auth-hub:1.0
-#docker rmi gg-admin-rpc-super-admin:1.0
-#docker rmi gg-admin-rpc-sys:1.0
+docker rmi gg-admin-api-admin:1.0
+docker rmi gg-admin-rpc-auth-hub:1.0
+docker rmi gg-admin-rpc-super-admin:1.0
+docker rmi gg-admin-rpc-sys:1.0
 
 #删除none镜像
 docker rmi $(docker images | grep "none" | awk '{print $3}')
+
+#编译执行文件
+go build -C api/admin --ldflags="-s -w" -o admin admin.go
+go build -C rpc/authHub --ldflags="-s -w" -o authHub authHub.go
+go build -C rpc/superAdmin --ldflags="-s -w" -o superAdmin superAdmin.go
+go build -C rpc/sys --ldflags="-s -w" -o sys sys.go
 
 #构建服务
 docker build -t gg-admin-api-admin:1.0 -f api/admin/Dockerfile .
@@ -64,4 +72,3 @@ docker run -itd \
 --volume=/app/logs/authHub7030/:/home/gg-admin/logs/authHub7030/ \
 --name=gg-admin-rpc-auth-hub \
  gg-admin-rpc-auth-hub:1.0
-

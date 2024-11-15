@@ -1,18 +1,3 @@
-FROM golang:latest AS builder
-
-LABEL stage=gobuilder
-
-ENV CGO_ENABLED 0
-ENV GOOS linux
-ENV GOPROXY https://goproxy.cn,direct
-
-WORKDIR /build/gg-admin
-RUN echo $GOPATH
-COPY . .
-COPY rpc/sys/etc /app/etc
-RUN go build -C rpc/sys --ldflags="-s -w" -o /app/sys sys.go
-
-
 FROM alpine:latest
 
 RUN echo -e http://mirrors.ustc.edu.cn/alpine/v3.13/main/ > /etc/apk/repositories
@@ -21,11 +6,11 @@ RUN apk update --no-cache
 RUN apk add --no-cache ca-certificates
 RUN apk add --no-cache tzdata
 ENV TZ Asia/Shanghai
-ENV CONFIG_FILE etc/sys-rpc.yaml
+ENV CONFIG_FILE etc/sys7010.yaml
 
 WORKDIR /app
-COPY --from=builder /app/sys /app/sys
-COPY --from=builder /app/etc /app/etc
+COPY rpc/sys/sys /app/sys
+COPY rpc/sys/etc /app/etc
 
 EXPOSE 7010
 CMD ["sh", "-c", "./sys -f ${CONFIG_FILE}"]
