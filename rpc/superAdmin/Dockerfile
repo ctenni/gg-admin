@@ -7,10 +7,10 @@ ENV GOOS linux
 ENV GOPROXY https://goproxy.cn,direct
 
 WORKDIR /build/gg-admin
+RUN echo $GOPATH
 COPY . .
-RUN sh -c "[ -f go.mod ]" || exit
 COPY rpc/superAdmin/etc /app/etc
-RUN go build -ldflags="-s -w" -o /app/authHub rpc/superAdmin/superAdmin.go
+RUN go build -C rpc/superAdmin --ldflags="-s -w" -o /app/superAdmin superAdmin.go
 
 
 FROM alpine:latest
@@ -27,4 +27,5 @@ WORKDIR /app
 COPY --from=builder /app/superAdmin /app/superAdmin
 COPY --from=builder /app/etc /app/etc
 
+EXPOSE 7020
 CMD ["sh", "-c", "./superAdmin -f ${CONFIG_FILE}"]
