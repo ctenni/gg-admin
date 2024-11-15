@@ -4,8 +4,8 @@ Port: 8010
 Timeout: 60000 #请求超时
 MaxConns: 100
 MaxBytes: 10485760 #文件大小控制10M
-#CertFile: D:/deploy/zsbxxxt/zsbxxxt.yidianbanwangluo.com.pem
-#KeyFile: D:/deploy/zsbxxxt/zsbxxxt.yidianbanwangluo.com.key
+#CertFile: D:/deploy/gg-admin/gg-admin.yidianbanwangluo.com.pem
+#KeyFile: D:/deploy/gg-admin/gg-admin.yidianbanwangluo.com.key
 #DevServer:
 #  Enabled: true
 #  Port: 8006

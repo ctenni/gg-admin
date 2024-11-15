@@ -1,0 +1,55 @@
+version: '3'
+
+services:
+  gg-admin-mysql:
+    image: mysql:8.2.0
+    restart: always
+    privileged: true
+    container_name: gg-admin-mysql
+    volumes:
+      - /home/docker/gg-admin/mysql/data/:/var/lib/mysql/
+      - /home/docker/gg-admin/mysql/conf/my.cnf:/etc/my.cnf.d/my.cnf
+      - /home/docker/gg-admin/mysql/init/:/docker-entrypoint-initdb.d/
+      - /home/docker/gg-admin/mysql/mysql-files/:/var/lib/mysql-files/
+      - /home/docker/gg-admin/mysql/logs/:/var/log/mysql/
+      - /etc/localtime:/etc/localtime
+    ports:
+      - 3306:3306
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: 'root'
+      MYSQL_USER: 'gg_admin'  #创建普通用户
+      MYSQL_PASSWORD: 'gg_admin'  #普通用户密码
+      MYSQL_DATABASE: 'gg_admin'  #创建一个库
+  gg-admin-redis:
+    image: redis:7.2.4
+    container_name: gg-admin-redis
+    hostname: redis
+    restart: always
+    privileged: true
+    ports:
+      - 6379:6379
+    volumes:
+      - /home/docker/gg-admin/redis/redis.conf:/etc/redis/redis.conf
+      - /home/docker/gg-admin/redis/data:/data
+      - /etc/localtime:/etc/localtime
+    command: >
+      redis-server /etc/redis/redis.conf
+      --appendonly yes
+  gg-admin-etcd1:
+    image: bitnami/etcd:latest
+    container_name: gg-admin-etcd1
+    restart: always
+    privileged: true
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+    environment:
+      - ALLOW_NONE_AUTHENTICATION=yes
+    ports:
+      - 2379:2379
+      - 2380:2380
+    volumes:
+      - /home/docker/gg-admin/etcd/etcd-data:/bitnami/etcd
+      - /etc/localtime:/etc/localtime

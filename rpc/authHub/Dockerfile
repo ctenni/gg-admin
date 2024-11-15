@@ -7,10 +7,10 @@ ENV GOOS linux
 ENV GOPROXY https://goproxy.cn,direct
 
 WORKDIR /build/gg-admin
+RUN echo $GOPATH
 COPY . .
-RUN sh -c "[ -f go.mod ]" || exit
 COPY rpc/authHub/etc /app/etc
-RUN go build -ldflags="-s -w" -o /app/authHub rpc/authHub/authHub.go
+RUN go build -C rpc/authHub --ldflags="-s -w" -o /app/authHub authHub.go
 
 
 FROM alpine:latest
@@ -21,10 +21,11 @@ RUN apk update --no-cache
 RUN apk add --no-cache ca-certificates
 RUN apk add --no-cache tzdata
 ENV TZ Asia/Shanghai
-ENV CONFIG_FILE etc/authHub-rpc.yaml
+ENV CONFIG_FILE etc/authHub7030.yaml
 
 WORKDIR /app
 COPY --from=builder /app/authHub /app/authHub
 COPY --from=builder /app/etc /app/etc
 
+EXPOSE 7030
 CMD ["sh", "-c", "./authHub -f ${CONFIG_FILE}"]
