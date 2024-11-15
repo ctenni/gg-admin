@@ -1,5 +1,7 @@
 #!/bin/bash
 
+#2层构建
+
 #安装必要软件
 apt install -y curl docker.io docker-compose
 
@@ -64,4 +66,3 @@ docker run -itd \
 --volume=/app/logs/authHub7030/:/home/gg-admin/logs/authHub7030/ \
 --name=gg-admin-rpc-auth-hub \
  gg-admin-rpc-auth-hub:1.0
-
