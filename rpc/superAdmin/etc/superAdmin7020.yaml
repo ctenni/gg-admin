@@ -3,7 +3,7 @@ ListenOn: 0.0.0.0:7020
 Timeout: 30000
 Etcd:
   Hosts:
-    - localhost:2379
+    - gg-admin-etcd1:2379
   Key: gg-admin-superAdmin.rpc
 #DevServer:
 #  Enabled: true
@@ -31,7 +31,7 @@ Log:
   MaxContentLength: 1024
   Compress: true
 Mysql:
-  DS: gg_admin:gg_admin@tcp(localhost:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
+  DS: gg_admin:gg_admin@tcp(gg-admin-mysql:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
   #设置打开数据库连接的最大数量
   MaxOpenConns: 10
   #设置空闲连接池中连接的最大数量
@@ -42,8 +42,9 @@ Mysql:
   ConnMaxLifetime: 60
   LogLevel: 4 # 1 Silent 2 Error 3 Warn 4 Info
 CustomRedis:
-  Host: localhost:6379
-  #Pass: Abc@123456
+#  Host: localhost:6379
+#  Pass: Abc@123456
+  Host: gg-admin-redis:6379
   Pass: root
   Type: node
   DB: 0
@@ -53,5 +54,5 @@ CustomRedis:
 SysRpc:
   Etcd:
     Hosts:
-      - localhost:2379
+      - gg-admin-etcd1:2379
     Key: gg-admin-sys.rpc

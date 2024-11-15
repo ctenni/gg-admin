@@ -3,7 +3,10 @@
 # 1层构建
 
 #安装必要软件
-apt install -y curl docker.io docker-compose
+# apt install -y curl docker.io docker-compose
+
+#创建项目网络
+docker network create gg-admin-network
 
 #停止容器
 docker stop gg-admin-api-admin
@@ -22,6 +25,10 @@ docker rmi gg-admin-api-admin:1.0
 docker rmi gg-admin-rpc-auth-hub:1.0
 docker rmi gg-admin-rpc-super-admin:1.0
 docker rmi gg-admin-rpc-sys:1.0
+
+# docker stop gg-admin-mysql && docker rm gg-admin-mysql
+# docker stop gg-admin-redis && docker rm gg-admin-redis
+# docker stop gg-admin-etcd1 && docker rm gg-admin-etcd1
 
 #删除none镜像
 docker rmi $(docker images | grep "none" | awk '{print $3}')
@@ -44,31 +51,31 @@ sh deploy/dockerinit.sh
 docker-compose -f deploy/docker-compose.yaml up -d
 
 #启动服务
-docker run -itd \
---net=host \
--p 8010:8010 \
---volume=/app/logs/admin-api8010/:/home/gg-admin/logs/admin-api8010/ \
---name=gg-admin-api-admin \
-gg-admin-api-admin:1.0
-
-
-docker run -itd \
---net=host \
--p 7010:7010 \
---volume=/app/logs/sys7010/:/home/gg-admin/logs/sys7010/ \
---name=gg-admin-rpc-sys  \
-gg-admin-rpc-sys:1.0
-
-docker run -itd \
---net=host \
--p 7020:7020 \
---volume=/app/logs/superAdmin7020/:/home/gg-admin/logs/superAdmin7020/ \
---name=gg-admin-rpc-super-admin \
- gg-admin-rpc-super-admin:1.0
-
-docker run -itd \
---net=host \
--p 7030:7030 \
---volume=/app/logs/authHub7030/:/home/gg-admin/logs/authHub7030/ \
---name=gg-admin-rpc-auth-hub \
- gg-admin-rpc-auth-hub:1.0
+#docker run -itd \
+#--net=host \
+#-p 8010:8010 \
+#--volume=/app/logs/admin-api8010/:/home/gg-admin/logs/admin-api8010/ \
+#--name=gg-admin-api-admin \
+#gg-admin-api-admin:1.0
+#
+#
+#docker run -itd \
+#--net=host \
+#-p 7010:7010 \
+#--volume=/app/logs/sys7010/:/home/gg-admin/logs/sys7010/ \
+#--name=gg-admin-rpc-sys  \
+#gg-admin-rpc-sys:1.0
+#
+#docker run -itd \
+#--net=host \
+#-p 7020:7020 \
+#--volume=/app/logs/superAdmin7020/:/home/gg-admin/logs/superAdmin7020/ \
+#--name=gg-admin-rpc-super-admin \
+# gg-admin-rpc-super-admin:1.0
+#
+#docker run -itd \
+#--net=host \
+#-p 7030:7030 \
+#--volume=/app/logs/authHub7030/:/home/gg-admin/logs/authHub7030/ \
+#--name=gg-admin-rpc-auth-hub \
+# gg-admin-rpc-auth-hub:1.0
