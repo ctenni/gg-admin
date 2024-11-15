@@ -6,6 +6,11 @@ services:
     restart: always
     privileged: true
     container_name: gg-admin-mysql
+    ports:
+      - 3306:3306
+    networks:
+      - default
+      - gg-admin-network
     volumes:
       - /home/docker/gg-admin/mysql/data/:/var/lib/mysql/
       - /home/docker/gg-admin/mysql/conf/my.cnf:/etc/my.cnf.d/my.cnf
@@ -13,8 +18,6 @@ services:
       - /home/docker/gg-admin/mysql/mysql-files/:/var/lib/mysql-files/
       - /home/docker/gg-admin/mysql/logs/:/var/log/mysql/
       - /etc/localtime:/etc/localtime
-    ports:
-      - 3306:3306
     environment:
       TZ: Asia/Shanghai
       MYSQL_ROOT_PASSWORD: 'Root@159!951'
@@ -29,6 +32,11 @@ services:
     privileged: true
     ports:
       - 6379:6379
+    networks:
+      - default
+      - gg-admin-network
+    depends_on:
+      - gg-admin-mysql
     volumes:
       - /home/docker/gg-admin/redis/redis.conf:/etc/redis/redis.conf
       - /home/docker/gg-admin/redis/data:/data
@@ -41,15 +49,104 @@ services:
     container_name: gg-admin-etcd1
     restart: always
     privileged: true
+    ports:
+      - 2379:2379
+      - 2380:2380
+    networks:
+      - default
+      - gg-admin-network
+    depends_on:
+      - gg-admin-redis
     deploy:
       replicas: 1
       restart_policy:
         condition: on-failure
     environment:
       - ALLOW_NONE_AUTHENTICATION=yes
-    ports:
-      - 2379:2379
-      - 2380:2380
     volumes:
       - /home/docker/gg-admin/etcd/etcd-data:/bitnami/etcd
       - /etc/localtime:/etc/localtime
+  gg-admin-rpc-sys:
+    image: gg-admin-rpc-sys:1.0
+    container_name: gg-admin-rpc-sys
+    restart: always
+    privileged: true
+#    ports:
+#      - 7010:7010
+    networks:
+      - default
+      - gg-admin-network
+    depends_on:
+      - gg-admin-etcd1
+    external_links:
+      - gg-admin-mysql
+      - gg-admin-redis
+      - gg-admin-etcd1
+      - gg-admin-rpc-super-admin
+      - gg-admin-rpc-auth-hub
+    volumes:
+      - /home/gg-admin/logs/sys7010/:/app/logs/sys7010/
+  gg-admin-rpc-super-admin:
+    image: gg-admin-rpc-super-admin:1.0
+    container_name: gg-admin-rpc-super-admin
+    restart: always
+    privileged: true
+#    ports:
+#      - 7020:7020
+    networks:
+      - default
+      - gg-admin-network
+    depends_on:
+      - gg-admin-rpc-sys
+    external_links:
+      - gg-admin-mysql
+      - gg-admin-redis
+      - gg-admin-etcd1
+      - gg-admin-rpc-sys
+      - gg-admin-rpc-auth-hub
+    volumes:
+      - /home/gg-admin/logs/superAdmin7020/:/app/logs/superAdmin7020/
+  gg-admin-rpc-auth-hub:
+    image: gg-admin-rpc-auth-hub:1.0
+    container_name: gg-admin-rpc-auth-hub
+    restart: always
+    privileged: true
+#    ports:
+#      - 7030:7030
+    networks:
+      - default
+      - gg-admin-network
+    depends_on:
+      - gg-admin-rpc-super-admin
+    external_links:
+      - gg-admin-mysql
+      - gg-admin-redis
+      - gg-admin-etcd1
+      - gg-admin-rpc-sys
+      - gg-admin-rpc-super-admin
+    volumes:
+      - /home/gg-admin/logs/authHub7030/:/app/logs/authHub7030/
+  gg-admin-api-admin:
+    image: gg-admin-api-admin:1.0
+    container_name: gg-admin-api-admin
+    restart: always
+    privileged: true
+    ports:
+      - 8010:8010
+    networks:
+      - default
+      - gg-admin-network
+    depends_on:
+      - gg-admin-rpc-super-admin
+    external_links:
+      - gg-admin-mysql
+      - gg-admin-redis
+      - gg-admin-etcd1
+      - gg-admin-rpc-sys
+      - gg-admin-rpc-super-admin
+      - gg-admin-rpc-user-hub
+    volumes:
+      - /home/docker/gg-admin/logs/admin-api8010/:/app/logs/admin-api8010/
+networks:
+  gg-admin-network:
+    external: true
