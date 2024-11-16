@@ -20,14 +20,14 @@ JwtAuth:
   Issuer: gg-admin
 Log:
   ServiceName: sys7010
-  #  Mode: file
-  #  Encoding: json
-  Mode: console
-  Encoding: plain
+  Mode: file
+  Encoding: json
+  #  Encoding: plain
+  #  Mode: console
   Path: ./logs/sys7010/
   Stat: false
   Level: debug
-  KeepDays: 7
+  KeepDays: 180
   MaxContentLength: 1024
   Compress: true
 Mysql:

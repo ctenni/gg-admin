@@ -86,6 +86,26 @@ services:
       - gg-admin-rpc-auth-hub
     volumes:
       - /home/gg-admin/logs/sys7010/:/app/logs/sys7010/
+  gg-admin-rpc-sys7011:
+    image: gg-admin-rpc-sys7011:1.0
+    container_name: gg-admin-rpc-sys7011
+    restart: always
+    privileged: true
+#    ports:
+#      - 7010:7010
+    networks:
+      - default
+      - gg-admin-network
+    depends_on:
+      - gg-admin-etcd1
+    external_links:
+      - gg-admin-mysql
+      - gg-admin-redis
+      - gg-admin-etcd1
+      - gg-admin-rpc-super-admin
+      - gg-admin-rpc-auth-hub
+    volumes:
+      - /home/gg-admin/logs/sys7011/:/app/logs/sys7011/
   gg-admin-rpc-super-admin:
     image: gg-admin-rpc-super-admin:1.0
     container_name: gg-admin-rpc-super-admin
@@ -104,6 +124,7 @@ services:
       - gg-admin-etcd1
       - gg-admin-rpc-sys
       - gg-admin-rpc-auth-hub
+      - gg-admin-rpc-sys7011
     volumes:
       - /home/gg-admin/logs/superAdmin7020/:/app/logs/superAdmin7020/
   gg-admin-rpc-auth-hub:
@@ -124,6 +145,7 @@ services:
       - gg-admin-etcd1
       - gg-admin-rpc-sys
       - gg-admin-rpc-super-admin
+      - gg-admin-rpc-sys7011
     volumes:
       - /home/gg-admin/logs/authHub7030/:/app/logs/authHub7030/
   gg-admin-api-admin:
@@ -145,8 +167,9 @@ services:
       - gg-admin-rpc-sys
       - gg-admin-rpc-super-admin
       - gg-admin-rpc-user-hub
+      - gg-admin-rpc-sys7011
     volumes:
-      - /home/docker/gg-admin/logs/admin-api8010/:/app/logs/admin-api8010/
+      - /home/gg-admin/logs/admin-api8010/:/app/logs/admin-api8010/
 networks:
   gg-admin-network:
     external: true
