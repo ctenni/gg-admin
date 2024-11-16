@@ -1,4 +1,6 @@
 FROM alpine:latest
+RUN echo ''
+RUN echo '开始构建...'
 
 RUN echo -e http://mirrors.ustc.edu.cn/alpine/v3.13/main/ > /etc/apk/repositories
 RUN cat /etc/apk/repositories
@@ -14,3 +16,6 @@ COPY rpc/superAdmin/etc /app/etc
 
 EXPOSE 7020
 CMD ["sh", "-c", "./superAdmin -f ${CONFIG_FILE}"]
+
+RUN echo '构建结束。。。'
+RUN echo ''

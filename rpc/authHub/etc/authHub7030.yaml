@@ -20,14 +20,14 @@ JwtAuth:
   Issuer: gg-admin
 Log:
   ServiceName: authHub7030
-  #  Mode: file
-  #  Encoding: json
-  Mode: console
-  Encoding: plain
+  Mode: file
+  Encoding: json
+  #  Encoding: plain
+  #  Mode: console
   Path: ./logs/authHub7030/
   Stat: false
   Level: debug
-  KeepDays: 7
+  KeepDays: 180
   MaxContentLength: 1024
   Compress: true
 Mysql:

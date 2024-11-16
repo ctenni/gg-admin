@@ -13,18 +13,21 @@ docker stop gg-admin-api-admin
 docker stop gg-admin-rpc-auth-hub
 docker stop gg-admin-rpc-super-admin
 docker stop gg-admin-rpc-sys
+docker stop gg-admin-rpc-sys7011
 
 #删除容器
 docker rm gg-admin-api-admin
 docker rm gg-admin-rpc-auth-hub
 docker rm gg-admin-rpc-super-admin
 docker rm gg-admin-rpc-sys
+docker rm gg-admin-rpc-sys7011
 
 #删除镜像
 docker rmi gg-admin-api-admin:1.0
 docker rmi gg-admin-rpc-auth-hub:1.0
 docker rmi gg-admin-rpc-super-admin:1.0
 docker rmi gg-admin-rpc-sys:1.0
+docker rmi gg-admin-rpc-sys7011:1.0
 
 # docker stop gg-admin-mysql && docker rm gg-admin-mysql
 # docker stop gg-admin-redis && docker rm gg-admin-redis
@@ -44,6 +47,7 @@ docker build -t gg-admin-api-admin:1.0 -f api/admin/Dockerfile .
 docker build -t gg-admin-rpc-auth-hub:1.0 -f rpc/authHub/Dockerfile .
 docker build -t gg-admin-rpc-super-admin:1.0 -f rpc/superAdmin/Dockerfile .
 docker build -t gg-admin-rpc-sys:1.0 -f rpc/sys/Dockerfile .
+docker build -t gg-admin-rpc-sys7011:1.0 -f rpc/sys/Dockerfile7011 .
 
 #设置容器使用到的目录的权限
 chmod +x deploy/dockerinit.sh

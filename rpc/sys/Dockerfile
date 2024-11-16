@@ -1,4 +1,6 @@
 FROM alpine:latest
+RUN echo ''
+RUN echo '开始构建...'
 
 RUN echo -e http://mirrors.ustc.edu.cn/alpine/v3.13/main/ > /etc/apk/repositories
 RUN cat /etc/apk/repositories
@@ -15,3 +17,5 @@ COPY rpc/sys/etc /app/etc
 EXPOSE 7010
 CMD ["sh", "-c", "./sys -f ${CONFIG_FILE}"]
 
+RUN echo '构建结束。。。'
+RUN echo ''

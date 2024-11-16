@@ -15,14 +15,14 @@ MaxBytes: 10485760 #文件大小控制10M
 #  Port: 8008
 Log:
   ServiceName: admin-api8010
-  #  Mode: file
-  #  Encoding: json
-  Mode: console
-  Encoding: plain
+  Mode: file
+  Encoding: json
+  #  Encoding: plain
+  #  Mode: console
   Path: ./logs/admin-api8010/
   Stat: false
   Level: debug
-  KeepDays: 7
+  KeepDays: 180
   MaxContentLength: 1024
   Compress: true
 
