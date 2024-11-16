@@ -1,5 +1,5 @@
 FROM alpine
-RUN echo ''
+
 RUN echo '开始构建...'
 
 RUN echo -e http://mirrors.ustc.edu.cn/alpine/v3.13/main/ > /etc/apk/repositories
@@ -17,5 +17,4 @@ COPY api/admin/etc /app/etc
 EXPOSE 8010
 CMD ["sh", "-c", "./admin -f ${CONFIG_FILE}"]
 
-RUN echo '构建结束。。。'
-RUN echo ''
+RUN echo '构建结束...'
