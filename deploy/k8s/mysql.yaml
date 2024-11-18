@@ -185,16 +185,18 @@ spec:
         ports:
         - containerPort: 3306
         volumeMounts:
-        - mountPath: /var/lib/mysql
-          name: mysql-data-pvc
-        - mountPath: /var/lib/mysql-files
-          name: mysql-files-pvc
-        - mountPath: /docker-entrypoint-initdb.d/
-          name: mysql-init-pvc
-        - mountPath: /var/log/mysql/
-          name: mysql-logs-pvc
-        - mountPath: /etc/localtime
-          name: localtime
+        - name: mysql-data-pvc
+          mountPath: /var/lib/mysql
+        - name: mysql-files-pvc
+          mountPath: /var/lib/mysql-files
+        - name: mysql-init-pvc
+          mountPath: /docker-entrypoint-initdb.d/
+        - name: mysql-logs-pvc
+          mountPath: /var/log/mysql/
+        - name: localtime
+          mountPath: /etc/localtime
+        - name: mysql-config
+          mountPath: mysql-config
         env:
         - name: TZ
           value: Asia/Shanghai

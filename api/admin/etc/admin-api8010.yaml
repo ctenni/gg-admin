@@ -31,21 +31,10 @@ JwtAuth:
   AccessExpire: 86400 # 24小时
 #  AccessExpire: 30
   Issuer: gg-admin
-Mysql:
-  DS: gg_admin:gg_admin@159@tcp(192.168.8.81:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
-  #设置打开数据库连接的最大数量
-  MaxOpenConns: 10
-  #设置空闲连接池中连接的最大数量
-  MaxIdleConns: 5
-  #连接最大空闲时间 单位秒
-  ConnMaxIdleTime: 60
-  #设置连接可复用的最大时间 单位秒
-  ConnMaxLifetime: 60
-  LogLevel: 4 # 1 Silent 2 Error 3 Warn 4 Info
 CustomRedis:
 #  Host: localhost:6379
 #  Pass: 80jpnH4.r5g
-  Host: 192.168.8.81:6379
+  Host: redis-svc.gg-admin.svc.cluster.local:6379
   Pass: Root@159!951
   Type: node
   DB: 0
@@ -60,7 +49,7 @@ ImportExcelCtl:
 SuperAdminRpc:
   Etcd:
     Hosts:
-      - gg-admin-etcd1:2379
+      - etcd-svc.gg-admin.svc.cluster.local:2379
     Key: gg-admin-superAdmin.rpc
   Timeout: 30000
   NonBlock: true
@@ -68,7 +57,7 @@ SuperAdminRpc:
 UserAuthRpc:
   Etcd:
     Hosts:
-      - gg-admin-etcd1:2379
+      - etcd-svc.gg-admin.svc.cluster.local:2379
     Key: gg-admin-authHub.rpc
   Timeout: 30000
   NonBlock: true
@@ -76,7 +65,7 @@ UserAuthRpc:
 SysRpc:
   Etcd:
     Hosts:
-      - gg-admin-etcd1:2379
+      - etcd-svc.gg-admin.svc.cluster.local:2379
     Key: gg-admin-sys.rpc
   Timeout: 30000
   NonBlock: true

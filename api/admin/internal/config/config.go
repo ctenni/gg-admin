@@ -10,7 +10,7 @@ type Config struct {
 	rest.RestConf
 	JwtAuth     JwtAuthConf
 	CustomRedis CustomRedisConf
-	Mysql       MySQLConf
+	//Mysql       MySQLConf
 
 	ImportExcelCtl ImportExcelCtlConf
 	SysRpc         zrpc.RpcClientConf
@@ -24,15 +24,15 @@ type JwtAuthConf struct {
 	Issuer       string
 }
 
-type MySQLConf struct {
-	DS                       string `json:"ds"`
-	MaxOpenConns             int    `json:"MaxOpenConns"`
-	MaxIdleConns             int    `json:"MaxIdleConns"`
-	ConnMaxIdleTime          int    `json:"ConnMaxIdleTime"`
-	ConnMaxLifetime          int    `json:"ConnMaxLifetime"`
-	SlowThresholdMillisecond int64  `json:"SlowThresholdMillisecond,default=1000"`
-	LogLevel                 int64  `json:"LogLevel"`
-}
+//	type MySQLConf struct {
+//		DS                       string `json:"ds"`
+//		MaxOpenConns             int    `json:"MaxOpenConns"`
+//		MaxIdleConns             int    `json:"MaxIdleConns"`
+//		ConnMaxIdleTime          int    `json:"ConnMaxIdleTime"`
+//		ConnMaxLifetime          int    `json:"ConnMaxLifetime"`
+//		SlowThresholdMillisecond int64  `json:"SlowThresholdMillisecond,default=1000"`
+//		LogLevel                 int64  `json:"LogLevel"`
+//	}
 type CustomRedisConf struct {
 	redis.RedisConf
 	KeyExpire int `json:"keyExpire"`
