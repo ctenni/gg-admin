@@ -1,0 +1,249 @@
+# pv
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mysql-data-pv
+  labels:
+    pv: mysql-data-pv
+spec:
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/minikube/gg-admin/mysql/data
+#  storageClassName: manual
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mysql-logs-pv
+  labels:
+    pv: mysql-logs-pv
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/minikube/gg-admin/mysql/logs
+#  storageClassName: manual
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mysql-files-pv
+  labels:
+    pv: mysql-files-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/minikube/gg-admin/mysql/mysql-files
+#  storageClassName: manual
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mysql-init-pv
+  labels:
+    pv: mysql-init-pv
+spec:
+  capacity:
+    storage: 100Mi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/minikube/gg-admin/mysql/init
+#  storageClassName: manual
+
+
+# pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-data-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+#  storageClassName: manual
+  selector:										#定义标签选择器，用于关联具体使用哪个pv资源
+    matchLabels:
+      pv: mysql-data-pv
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-logs-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+#  storageClassName: manual
+  selector:										#定义标签选择器，用于关联具体使用哪个pv资源
+    matchLabels:
+      pv: mysql-logs-pv
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-files-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+#  storageClassName: manual
+  selector:										#定义标签选择器，用于关联具体使用哪个pv资源
+    matchLabels:
+      pv: mysql-files-pv
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-init-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi
+#  storageClassName: manual
+  selector:										#定义标签选择器，用于关联具体使用哪个pv资源
+    matchLabels:
+      pv: mysql-init-pv
+
+
+
+#configMap
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-config
+  namespace: gg-admin
+data:
+  my.cnf: |
+    [mysqld]
+    lower_case_table_names=1
+    sql_mode=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+    max_connections=1000
+    
+    skip-host-cache
+    skip-name-resolve
+    
+    #character config
+    character_set_server=utf8mb4
+    
+    # 日志配置
+    log_error = /var/log/mysql/error.log
+    
+    # 绑定地址
+    bind-address = 0.0.0.0
+    
+    # 客户端配置
+    [client]
+    socket=/var/run/mysqld/mysqld.sock
+    default-character-set=utf8
+
+
+
+#deployment
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  namespace: gg-admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+      containers:
+      - name: mysql
+        image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/mysql:8.2.0
+        ports:
+        - containerPort: 3306
+        volumeMounts:
+        - mountPath: /var/lib/mysql
+          name: mysql-data-pvc
+        - mountPath: /var/lib/mysql-files
+          name: mysql-files-pvc
+        - mountPath: /docker-entrypoint-initdb.d/
+          name: mysql-init-pvc
+        - mountPath: /var/log/mysql/
+          name: mysql-logs-pvc
+        - mountPath: /etc/localtime
+          name: localtime
+        env:
+        - name: TZ
+          value: Asia/Shanghai
+        - name: MYSQL_ROOT_PASSWORD
+          value: 'root'
+        - name: MYSQL_USER
+          value: 'gg_admin'  #创建普通用户
+        - name: MYSQL_PASSWORD
+          value: 'gg_admin'  #普通用户密码
+        - name: MYSQL_DATABASE
+          value: 'gg_admin' #创建一个库
+      volumes:
+      - name: mysql-data-pvc
+        persistentVolumeClaim:
+          claimName: mysql-data-pvc
+      - name: mysql-files-pvc
+        persistentVolumeClaim:
+          claimName: mysql-files-pvc
+      - name: mysql-init-pvc
+        persistentVolumeClaim:
+          claimName: mysql-init-pvc
+      - name: mysql-logs-pvc
+        persistentVolumeClaim:
+          claimName: mysql-logs-pvc
+      - name: localtime
+        hostPath:
+          path: /etc/localtime
+          type: File
+      - name: mysql-config
+        configMap:
+          name: mysql-config
+
+
+
+#sericve
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-svc
+  namespace: gg-admin
+  labels:
+    app: mysql-svc
+spec:
+  selector:
+    app: mysql
+  ports:
+  - protocol: TCP
+    port: 3306
+    targetPort: 3306
+    nodePort: 30006
+  type: NodePort
