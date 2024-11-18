@@ -1,0 +1,150 @@
+# pv
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: redis-data-pv
+  labels:
+    pv: redis-data-pv
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/docker/gg-admin/redis/data
+#  storageClassName: manual
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: redis-conf-pv
+  labels:
+    pv: redis-conf-pv
+spec:
+  capacity:
+    storage: 100Mi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/docker/gg-admin/redis/redis.conf
+
+
+# pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-data-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+#  storageClassName: manual
+  selector:										#定义标签选择器，用于关联具体使用哪个pv资源
+    matchLabels:
+      pv: redis-data-pv
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-conf-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi
+#  storageClassName: manual
+  selector:										#定义标签选择器，用于关联具体使用哪个pv资源
+    matchLabels:
+      pv: redis-conf-pv
+
+
+
+#configMap
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: redis-config
+  namespace: gg-admin
+data:
+  redis.conf: |
+    requirepass root
+
+
+
+#deployment
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: gg-admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+      - name: redis
+        image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/redis:7.2.4
+        ports:
+        - containerPort: 6379
+        volumeMounts:
+        - name: redis-data
+          mountPath: /data
+        - name: redis-conf
+          mountPath: /etc/redis/redis.conf
+        - name: localtime
+          mountPath: /etc/localtime
+#        - name: redis-config
+#          mountPath: /etc/redis/redis.conf
+#        command:
+#          - redis-server /etc/redis/redis.conf
+#          - --appendonly yes
+      volumes:
+      - name: redis-data
+        persistentVolumeClaim:
+          claimName: redis-data-pvc
+      - name: redis-conf
+        persistentVolumeClaim:
+          claimName: redis-conf-pvc
+      - name: localtime
+        hostPath:
+          path: /etc/localtime
+          type: File
+#      - name: redis-config
+#        configMap:
+#          name: redis-config
+
+
+
+#sericve
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-svc
+  namespace: gg-admin
+  labels:
+    app: redis-svc
+spec:
+  selector:
+    app: redis
+  ports:
+  - protocol: TCP
+    port: 6379
+    targetPort: 6379
+    nodePort: 30007
+  type: NodePort

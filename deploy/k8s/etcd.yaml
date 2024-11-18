@@ -1,0 +1,107 @@
+# pv
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: etcd-data-pv
+  labels:
+    pv: etcd-data-pv
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/docker/gg-admin/etcd/etcd-data
+
+# pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: etcd-data-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  selector:
+    matchLabels:
+      pv: etcd-data-pv
+
+#deployment
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etcd
+  namespace: gg-admin
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: etcd
+  template:
+    metadata:
+      labels:
+        app: etcd
+    spec:
+      containers:
+      - name: etcd
+        image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/bitnami-etcd:latest
+#        restartPolicy: on-failure
+        ports:
+        - containerPort: 2379
+        - containerPort: 2380
+        env:
+          - name: ALLOW_NONE_AUTHENTICATION
+            value: 'yes'
+        volumeMounts:
+        - name: etcd-data
+          mountPath: /bitnami/etcd
+        - name: localtime
+          mountPath: /etc/localtime
+        command:
+          - etcd
+          - --name=etcd
+          - --advertise-client-urls=http://0.0.0.0:2379
+          - --listen-client-urls=http://0.0.0.0:2379
+          - --initial-advertise-peer-urls=http://0.0.0.0:2380
+          - --listen-peer-urls=http://0.0.0.0:2380
+          - --initial-cluster-token=etcd-cluster
+          - --initial-cluster=etcd-0=http://0.0.0.0:2380,etcd-1=http://0.0.0.0:2380,etcd-2=http://0.0.0.0:2380
+          - --initial-cluster-state=new
+      volumes:
+      - name: etcd-data
+        persistentVolumeClaim:
+          claimName: etcd-data-pvc
+      - name: localtime
+        hostPath:
+          path: /etc/localtime
+          type: File
+
+
+#sericve
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: etcd-svc
+  namespace: gg-admin
+  labels:
+    app: etcd-svc
+spec:
+  ports:
+  - name: client
+    port: 2379
+    targetPort: 2379
+    nodePort: 30079
+  - name: peer
+    port: 2380
+    targetPort: 2380
+    nodePort: 30080
+  selector:
+    app: etcd
+  type: NodePort
