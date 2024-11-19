@@ -1,35 +1,41 @@
-# pv
+# configMap
 ---
 apiVersion: v1
-kind: PersistentVolume
+kind: ConfigMap
 metadata:
-  name: etcd-data-pv
-  labels:
-    pv: etcd-data-pv
-spec:
-  capacity:
-    storage: 5Gi
-  accessModes:
-    - ReadWriteOnce
-  hostPath:
-    path: /home/docker/gg-admin/etcd/etcd-data
-
-# pvc
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: etcd-data-pvc
+  name: etcd-config
   namespace: gg-admin
+data:
+  etcd.conf.yaml: |
+    name: "etcd-cluster"
+    data-dir: "/var/lib/etcd"
+    initial-cluster: "etcd-cluster-1=http://etccluster-1:2380,etcd-cluster-2=http://etcd-cluster-2:2380"
+    initial-cluster-state: "new"
+
+
+#sericve
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: etcd-svc
+  namespace: gg-admin
+  labels:
+    app: etcd-svc
 spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 5Gi
+  ports:
+    - name: client
+      port: 2379
+      targetPort: 2379
+      nodePort: 30079
+    - name: peer
+      port: 2380
+      targetPort: 2380
+      nodePort: 30080
   selector:
-    matchLabels:
-      pv: etcd-data-pv
+    app: etcd
+#  type: NodePort
+
 
 #deployment
 ---
@@ -49,59 +55,22 @@ spec:
         app: etcd
     spec:
       containers:
-      - name: etcd
-        image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/bitnami-etcd:latest
-#        restartPolicy: on-failure
-        ports:
-        - containerPort: 2379
-        - containerPort: 2380
-        env:
-          - name: ALLOW_NONE_AUTHENTICATION
-            value: 'yes'
-        volumeMounts:
-        - name: etcd-data
-          mountPath: /bitnami/etcd
-        - name: localtime
-          mountPath: /etc/localtime
-        command:
-          - etcd
-          - --name=etcd
-          - --advertise-client-urls=http://0.0.0.0:2379
-          - --listen-client-urls=http://0.0.0.0:2379
-          - --initial-advertise-peer-urls=http://0.0.0.0:2380
-          - --listen-peer-urls=http://0.0.0.0:2380
-          - --initial-cluster-token=etcd-cluster
-          - --initial-cluster=etcd-0=http://0.0.0.0:2380,etcd-1=http://0.0.0.0:2380,etcd-2=http://0.0.0.0:2380
-          - --initial-cluster-state=new
+        - name: etcd
+          image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/bitnami-etcd:3.4
+          #        image: bitnami/etcd:latest
+          #        restartPolicy: on-failure
+          ports:
+            - containerPort: 2379
+            - containerPort: 2380
+          env:
+            - name: ALLOW_NONE_AUTHENTICATION
+              value: 'yes'
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/etcd
+#          command:
+#            - etcd --config-file=/etc/etcd/etcd.conf.yaml"]
       volumes:
-      - name: etcd-data
-        persistentVolumeClaim:
-          claimName: etcd-data-pvc
-      - name: localtime
-        hostPath:
-          path: /etc/localtime
-          type: File
-
-
-#sericve
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: etcd-svc
-  namespace: gg-admin
-  labels:
-    app: etcd-svc
-spec:
-  ports:
-  - name: client
-    port: 2379
-    targetPort: 2379
-    nodePort: 30079
-  - name: peer
-    port: 2380
-    targetPort: 2380
-    nodePort: 30080
-  selector:
-    app: etcd
-  type: NodePort
+        - name: config-volume
+          configMap:
+            name: etcd-config

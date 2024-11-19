@@ -3,7 +3,7 @@ ListenOn: 0.0.0.0:7020
 Timeout: 30000
 Etcd:
   Hosts:
-    - etcd.gg-admin.svc.cluster.local:2379
+    - etcd-svc.gg-admin.svc.cluster.local:2379
   Key: gg-admin-superAdmin.rpc
 #DevServer:
 #  Enabled: true
@@ -54,5 +54,5 @@ CustomRedis:
 SysRpc:
   Etcd:
     Hosts:
-      - etcd.gg-admin.svc.cluster.local:2379
+      - etcd-svc.gg-admin.svc.cluster.local:2379
     Key: gg-admin-sys.rpc
