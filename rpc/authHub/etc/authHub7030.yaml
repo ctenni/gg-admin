@@ -3,7 +3,7 @@ ListenOn: 0.0.0.0:7030
 Timeout: 30000
 Etcd:
   Hosts:
-    - etcd.gg-admin.svc.cluster.local:2379
+    - etcd-svc.gg-admin.svc.cluster.local:2379
   Key: gg-admin-authHub.rpc
 #DevServer:
 #  Enabled: true
