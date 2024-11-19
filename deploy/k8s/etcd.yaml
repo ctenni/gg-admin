@@ -34,7 +34,7 @@ spec:
       nodePort: 30080
   selector:
     app: etcd
-#  type: NodePort
+  type: NodePort
 
 
 #deployment
