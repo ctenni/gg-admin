@@ -201,11 +201,13 @@ spec:
         - name: TZ
           value: Asia/Shanghai
         - name: MYSQL_ROOT_PASSWORD
-          value: 'Root@159!951'
+          #value: 'Root@159!951'
+          value: 'Root@123456'
         - name: MYSQL_USER
           value: 'gg_admin'  #创建普通用户
         - name: MYSQL_PASSWORD
-          value: 'gg_admin@159'  #普通用户密码
+          #value: 'gg_admin@159'
+          value: 'gg_admin'  #普通用户密码
         - name: MYSQL_DATABASE
           value: 'gg_admin' #创建一个库
       volumes:

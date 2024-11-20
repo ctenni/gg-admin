@@ -45,7 +45,7 @@ metadata:
   name: etcd
   namespace: gg-admin
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: etcd

@@ -6,7 +6,7 @@ metadata:
   name: api-admin
   namespace: gg-admin
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: api-admin
