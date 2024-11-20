@@ -17,7 +17,7 @@ import (
 结构体生成表格
 */
 func Test_gormStruct2Table(t *testing.T) {
-	dsn := "gg_admin:gg_admin@tcp(192.168.0.10)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
+	dsn := "gg_admin:gg_admin@tcp(192.168.8.10)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
 
 	newLogger := logger.New(
 		log.New(os.Stdout, "\r\n", log.LstdFlags), // io writer（日志输出的目标，前缀和日志包含的内容——译者注）

@@ -20,10 +20,10 @@ JwtAuth:
   Issuer: gg-admin
 Log:
   ServiceName: superAdmin7020
-  Mode: file
-  Encoding: json
-  #  Encoding: plain
-  #  Mode: console
+#  Mode: file
+#  Encoding: json
+  Encoding: plain
+  Mode: console
   Path: ./logs/superAdmin7020/
   Stat: false
   Level: debug
