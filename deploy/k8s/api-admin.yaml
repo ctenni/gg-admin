@@ -35,4 +35,5 @@ spec:
   - protocol: TCP
     port: 8010
     targetPort: 8010
-  type: ClusterIP
+    nodePort: 30010
+  type: NodePort

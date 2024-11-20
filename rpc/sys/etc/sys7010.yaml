@@ -20,10 +20,10 @@ JwtAuth:
   Issuer: gg-admin
 Log:
   ServiceName: sys7010
-  Mode: file
-  Encoding: json
-  #  Encoding: plain
-  #  Mode: console
+#  Mode: file
+#  Encoding: json
+  Encoding: plain
+  Mode: console
   Path: ./logs/sys7010/
   Stat: false
   Level: debug

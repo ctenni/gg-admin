@@ -20,10 +20,10 @@ JwtAuth:
   Issuer: gg-admin
 Log:
   ServiceName: authHub7030
-  Mode: file
-  Encoding: json
-  #  Encoding: plain
-  #  Mode: console
+#  Mode: file
+#  Encoding: json
+  Encoding: plain
+  Mode: console
   Path: ./logs/authHub7030/
   Stat: false
   Level: debug
