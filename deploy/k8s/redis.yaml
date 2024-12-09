@@ -12,7 +12,7 @@ spec:
   accessModes:
     - ReadWriteOnce
   hostPath:
-    path: /home/minikube/gg-admin/redis/data
+    path: /home/k8s-pv/gg-admin/redis/data
 #  storageClassName: manual
 ---
 apiVersion: v1
@@ -27,9 +27,7 @@ spec:
   accessModes:
     - ReadWriteOnce
   hostPath:
-    path: /home/minikube/gg-admin/redis/redis.conf
-
-
+    path: /home/k8s-pv/gg-admin/redis/redis.conf
 # pvc
 ---
 apiVersion: v1
@@ -86,6 +84,8 @@ kind: Deployment
 metadata:
   name: redis
   namespace: gg-admin
+  annotations:
+    kubernetes.io/change-cause: "修改原因：2024-12-6 12:22:23-001"
 spec:
   replicas: 1
   selector:

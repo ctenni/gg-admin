@@ -6,7 +6,7 @@ metadata:
   name: rpc-super-admin
   namespace: gg-admin
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: rpc-super-admin
