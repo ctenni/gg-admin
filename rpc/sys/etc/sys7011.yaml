@@ -3,7 +3,7 @@ ListenOn: 0.0.0.0:7011
 Timeout: 30000
 Etcd:
   Hosts:
-    - etcd-svc.gg-admin.svc.cluster.local:2379
+    - gg-admin-etcd1:2379
   Key: gg-admin-sys.rpc
 #DevServer:
 #  Enabled: true
@@ -44,6 +44,7 @@ Mysql:
 CustomRedis:
 #  Host: localhost:6379
 #  Pass: 80jpnH4.r5g
+  #  Host: redis-svc.gg-admin.svc.cluster.local:6379
   Host: gg-admin-redis:6379
   Pass: Root@159!951
   Type: node

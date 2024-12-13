@@ -3,7 +3,7 @@ ListenOn: 0.0.0.0:7010
 Timeout: 30000
 Etcd:
   Hosts:
-    - etcd-svc.gg-admin.svc.cluster.local:2379
+    - gg-admin-etcd1:2379
   Key: gg-admin-sys.rpc
 #DevServer:
 #  Enabled: true
@@ -31,7 +31,7 @@ Log:
   MaxContentLength: 1024
   Compress: true
 Mysql:
-  DS: gg_admin:gg_admin@159@tcp(mysql-svc.gg-admin.svc.cluster.local:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
+  DS: gg_admin:gg_admin@159@tcp(gg-admin-mysql:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
   #设置打开数据库连接的最大数量
   MaxOpenConns: 10
   #设置空闲连接池中连接的最大数量
@@ -44,7 +44,8 @@ Mysql:
 CustomRedis:
 #  Host: localhost:6379
 #  Pass: 80jpnH4.r5g
-  Host: redis-svc.gg-admin.svc.cluster.local:6379
+#  Host: redis-svc.gg-admin.svc.cluster.local:6379
+  Host: gg-admin-redis:6379
   Pass: Root@159!951
   Type: node
   DB: 0

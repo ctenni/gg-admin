@@ -7,3 +7,5 @@ chmod -R 777 /home/docker/gg-admin/etcd/etcd-data
 
 mkdir -p  /home/docker/gg-admin/redis/data
 chmod 755 /home/docker/gg-admin/redis/data
+
+docker network create gg-admin-network

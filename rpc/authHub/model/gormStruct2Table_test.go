@@ -17,7 +17,7 @@ import (
 结构体生成表格
 */
 func Test_gormStruct2Table(t *testing.T) {
-	dsn := "gg_admin:gg_admin@tcp(192.168.8.10)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
+	dsn := "gg_admin:gg_admin@159@tcp(192.168.8.10)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
 
 	newLogger := logger.New(
 		log.New(os.Stdout, "\r\n", log.LstdFlags), // io writer（日志输出的目标，前缀和日志包含的内容——译者注）
@@ -55,4 +55,8 @@ func init_table_gorm(db *gorm.DB) {
 	db.Exec(m1.TableComment())
 	db.Exec("ALTER TABLE " + m1.TableName() + "  MODIFY COLUMN created_at datetime(3) NULL DEFAULT current_timestamp(3) COMMENT '创建时间' ")
 	db.Exec("ALTER TABLE " + m1.TableName() + "  MODIFY COLUMN updated_at datetime(3) NULL DEFAULT NULL ON UPDATE current_timestamp(3) COMMENT '更新时间' ")
+
+	db.AutoMigrate(&SysUserToken{})
+	m2 := SysUserToken{}
+	db.Exec(m2.TableComment())
 }
