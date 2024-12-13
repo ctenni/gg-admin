@@ -55,4 +55,8 @@ func init_table_gorm(db *gorm.DB) {
 	db.Exec(m1.TableComment())
 	db.Exec("ALTER TABLE " + m1.TableName() + "  MODIFY COLUMN created_at datetime(3) NULL DEFAULT current_timestamp(3) COMMENT '创建时间' ")
 	db.Exec("ALTER TABLE " + m1.TableName() + "  MODIFY COLUMN updated_at datetime(3) NULL DEFAULT NULL ON UPDATE current_timestamp(3) COMMENT '更新时间' ")
+
+	db.AutoMigrate(&SysUserToken{})
+	m2 := SysUserToken{}
+	db.Exec(m2.TableComment())
 }

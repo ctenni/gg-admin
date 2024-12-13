@@ -13,6 +13,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 	"gorm.io/gorm/logger"
+	"gorm.io/plugin/dbresolver"
 	"log"
 	"os"
 	"strings"
@@ -100,6 +101,7 @@ func initMysqlDb(c config.MySQLConf) *gorm.DB {
 	mysqlDb.Callback().Delete().Before("gorm:delete").Register("tenant_id_hook", TenantIdQueryUpdateDeleteHook())
 	mysqlDb.Callback().Raw().Before("gorm:raw").Register("tenant_id_hook", TenantIdRawHook())
 
+	mysqlDb.Use(dbresolver.Register(dbresolver.Config{}))
 	return mysqlDb
 }
 

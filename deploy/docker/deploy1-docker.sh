@@ -4,6 +4,11 @@
 
 #安装必要软件
 # apt install -y curl docker.io docker-compose
+echo '将文件复制到 /home/gg-admin 目录下执行'
+echo '将文件复制到 /home/gg-admin 目录下执行'
+echo '将文件复制到 /home/gg-admin 目录下执行'
+echo '将文件复制到 /home/gg-admin 目录下执行'
+echo '将文件复制到 /home/gg-admin 目录下执行'
 
 #创建项目网络
 docker network create gg-admin-network
@@ -29,6 +34,13 @@ docker rmi gg-admin-rpc-super-admin:1.0
 docker rmi gg-admin-rpc-sys:1.0
 docker rmi gg-admin-rpc-sys7011:1.0
 
+
+docker rmi gg-admin-docker:api-admin-1.0
+docker rmi gg-admin-docker:rpc-auth-hub-1.0
+docker rmi gg-admin-docker:rpc-super-admin-1.0
+docker rmi gg-admin-docker:rpc-sys-1.0
+docker rmi gg-admin-docker:rpc-sys7011-1.0
+
 # docker stop gg-admin-mysql && docker rm gg-admin-mysql
 # docker stop gg-admin-redis && docker rm gg-admin-redis
 # docker stop gg-admin-etcd1 && docker rm gg-admin-etcd1
@@ -43,16 +55,18 @@ go build -C rpc/superAdmin --ldflags="-s -w" -o superAdmin superAdmin.go
 go build -C rpc/sys --ldflags="-s -w" -o sys sys.go
 
 #构建服务
-docker build -t gg-admin-api-admin:1.0 -f api/admin/Dockerfile .
-docker build -t gg-admin-rpc-auth-hub:1.0 -f rpc/authHub/Dockerfile .
-docker build -t gg-admin-rpc-super-admin:1.0 -f rpc/superAdmin/Dockerfile .
-docker build -t gg-admin-rpc-sys:1.0 -f rpc/sys/Dockerfile .
-docker build -t gg-admin-rpc-sys7011:1.0 -f rpc/sys/Dockerfile7011 .
+docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:api-admin-1.0 -f api/admin/Dockerfile .
+docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-auth-hub-1.0 -f rpc/authHub/Dockerfile .
+docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-super-admin-1.0 -f rpc/superAdmin/Dockerfile .
+docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys-1.0 -f rpc/sys/Dockerfile .
+docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys7011-1.0 -f rpc/sys/Dockerfile7011 .
 
 #设置容器使用到的目录的权限
-chmod +x deploy/dockerinit.sh
-sh deploy/dockerinit.sh
-docker-compose -f deploy/docker-compose.yaml up -d
+chmod +x deploy/docker/docker-start-init.sh
+chmod +x deploy/docker/push-ali-for-docker.sh
+sh deploy/docker/docker-start-init.sh
+sh deploy/docker/push-ali-for-docker.sh
+docker-compose -f deploy/docker/docker-compose-docker.yaml up -d
 
 #启动服务
 #docker run -itd \
