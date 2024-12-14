@@ -1,0 +1,13 @@
+# 配置docker-compose.yml文件 添加以下内容
+version: '3.3'
+services:
+  mysqld-exporter:
+    image: prom/mysqld-exporter
+    container_name: mysqld-exporter
+    restart: always
+    network_mode: host
+    ports:
+      - 9104:9104
+    volumes:
+      - /home/docker/mysql-exporter/my.cnf:/etc/mysql/my.cnf
+    command: --config.my-cnf=/etc/mysql/my.cnf
