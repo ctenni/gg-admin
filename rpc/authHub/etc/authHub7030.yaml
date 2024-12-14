@@ -5,14 +5,14 @@ Etcd:
   Hosts:
     - gg-admin-etcd1:2379
   Key: gg-admin-authHub.rpc
-#DevServer:
-#  Enabled: true
-#  Port: 8029
-#  HealthPath: "/ping"
-#Prometheus:
-#  Host: localhost
-#  Port: 9098
-#  Path: /metrics
+DevServer:
+  Enabled: true
+  Port: 7039
+  HealthPath: "/ping"
+Prometheus:
+  Host: 0.0.0.0
+  Port: 7038
+  Path: /metrics
 JwtAuth:
   AccessSecret: gg-admin
   AccessExpire: 86400 # 24小时

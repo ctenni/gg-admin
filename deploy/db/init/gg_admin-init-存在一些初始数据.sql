@@ -11,7 +11,7 @@
  Target Server Version : 80200
  File Encoding         : 65001
 
- Date: 14/12/2024 00:37:56
+ Date: 15/12/2024 01:06:38
 */
 
 SET NAMES utf8mb4;
@@ -26,13 +26,13 @@ CREATE TABLE `casbin_rule`  (
   `created_at` datetime(3) NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
   `updated_at` datetime(3) NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
   `deleted_at` datetime(3) NULL DEFAULT NULL,
-  `ptype` varchar(109) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '策略类型 g p',
-  `v0` varchar(109) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'g/role p/domain',
-  `v1` varchar(109) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'g/domain p/data',
-  `v2` varchar(109) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'p/method',
-  `v3` varchar(109) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '权限',
-  `v4` varchar(109) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '权限',
-  `v5` varchar(109) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '权限',
+  `ptype` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `v0` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `v1` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `v2` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `v3` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `v4` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `v5` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `casbin_unique_index`(`ptype` ASC, `v0` ASC, `v1` ASC, `v2` ASC, `v3` ASC, `v4` ASC, `v5` ASC) USING BTREE,
   UNIQUE INDEX `idx_casbin_rule`(`ptype` ASC, `v0` ASC, `v1` ASC, `v2` ASC, `v3` ASC, `v4` ASC, `v5` ASC) USING BTREE,
@@ -279,6 +279,42 @@ INSERT INTO `sys_menu_btn` VALUES (91, '2024-11-08 11:22:31.996', '2024-11-08 11
 INSERT INTO `sys_menu_btn` VALUES (92, '2024-11-08 11:22:31.996', '2024-11-08 11:22:31.996', NULL, '查询', 'read', 1, 13);
 
 -- ----------------------------
+-- Table structure for sys_operate_log
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_operate_log`;
+CREATE TABLE `sys_operate_log`  (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `created_at` datetime(3) NULL DEFAULT NULL,
+  `updated_at` datetime(3) NULL DEFAULT NULL,
+  `deleted_at` datetime(3) NULL DEFAULT NULL,
+  `tenant_id` bigint NULL DEFAULT NULL COMMENT '用户所属租户id',
+  `user_id` bigint NOT NULL COMMENT '用户ID',
+  `title` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '系统模块',
+  `type` bigint NULL DEFAULT NULL COMMENT '操作类型',
+  `nickname` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '操作人员',
+  `method` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '请求方式',
+  `url` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '操作方法',
+  `req` varchar(4000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '请求参数',
+  `resp` varchar(4000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '返回参数',
+  `status` bigint NULL DEFAULT NULL COMMENT '操作状态',
+  `use_time` bigint NULL DEFAULT NULL COMMENT '执行时长(毫秒)',
+  `browser` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '浏览器',
+  `os` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '操作系统',
+  `ip` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '操作IP',
+  `opr_time` datetime(3) NULL DEFAULT NULL COMMENT '操作时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_sys_operate_log_deleted_at`(`deleted_at` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '系统操作日志表' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of sys_operate_log
+-- ----------------------------
+INSERT INTO `sys_operate_log` VALUES (1, '2024-12-15 01:05:39.397', '2024-12-15 01:05:39.397', NULL, 1, 1, 'user', 0, '超管昵称', 'POST', '/admin-api/sys/user/list', '{\"email\":\"\",\"mobile\":\"\",\"nickname\":\"\",\"pageNum\":1,\"pageSize\":10,\"status\":1,\"tenantId\":2}', '{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"id\":2,\"mobile\":\"admin2\",\"sysType\":1,\"openID\":\"\",\"unionID\":\"\",\"isFirstLogin\":1,\"status\":1,\"deptID\":0,\"remark\":\"\",\"loginTime\":\"\",\"loginIp\":\"\",\"loginOs\":\"\",\"loginBrowser\":\"\",\"createdBy\":\"\",\"updatedBy\":\"\",\"tenantId\":0,\"roleID\":0,\"sysUserInfo\":{\"userId\":0,\"nickname\":\"\",\"mobileCountryCode\":\"\",\"email\":\"\",\"age\":0,\"sex\":0,\"avatar\":\"\"},\"sysTenant\":{\"id\":0,\"name\":\"\",\"sysRoles\":null},\"sysRole\":{\"id\":0,\"createdAt\":\"\",\"updatedAt\":\"\",\"deletedAt\":\"\",\"name\":\"\",\"parentId\":0,\"defaultRouter\":\"\",\"children\":null,\"sysMenus\":null,\"sysUsers\":null},\"sysRoles\":[]}],\"total\":1}}', 0, 54, 'Other ', 'Other ', '192.168.8.1', '2024-12-15 01:05:39.397');
+INSERT INTO `sys_operate_log` VALUES (2, '2024-12-15 01:05:40.556', '2024-12-15 01:05:40.556', NULL, 1, 1, 'user', 0, '超管昵称', 'POST', '/admin-api/sys/user/list', '{\"email\":\"\",\"mobile\":\"\",\"nickname\":\"\",\"pageNum\":1,\"pageSize\":10,\"status\":1,\"tenantId\":2}', '{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"id\":2,\"mobile\":\"admin2\",\"sysType\":1,\"openID\":\"\",\"unionID\":\"\",\"isFirstLogin\":1,\"status\":1,\"deptID\":0,\"remark\":\"\",\"loginTime\":\"\",\"loginIp\":\"\",\"loginOs\":\"\",\"loginBrowser\":\"\",\"createdBy\":\"\",\"updatedBy\":\"\",\"tenantId\":0,\"roleID\":0,\"sysUserInfo\":{\"userId\":0,\"nickname\":\"\",\"mobileCountryCode\":\"\",\"email\":\"\",\"age\":0,\"sex\":0,\"avatar\":\"\"},\"sysTenant\":{\"id\":0,\"name\":\"\",\"sysRoles\":null},\"sysRole\":{\"id\":0,\"createdAt\":\"\",\"updatedAt\":\"\",\"deletedAt\":\"\",\"name\":\"\",\"parentId\":0,\"defaultRouter\":\"\",\"children\":null,\"sysMenus\":null,\"sysUsers\":null},\"sysRoles\":[]}],\"total\":1}}', 0, 66, 'Other ', 'Other ', '192.168.8.1', '2024-12-15 01:05:40.556');
+INSERT INTO `sys_operate_log` VALUES (3, '2024-12-15 01:05:50.136', '2024-12-15 01:05:50.136', NULL, 1, 1, 'user', 0, '超管昵称', 'POST', '/admin-api/sys/user/list', '{\"email\":\"\",\"mobile\":\"\",\"nickname\":\"\",\"pageNum\":1,\"pageSize\":10,\"status\":1,\"tenantId\":2}', '{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"id\":2,\"mobile\":\"admin2\",\"sysType\":1,\"openID\":\"\",\"unionID\":\"\",\"isFirstLogin\":1,\"status\":1,\"deptID\":0,\"remark\":\"\",\"loginTime\":\"\",\"loginIp\":\"\",\"loginOs\":\"\",\"loginBrowser\":\"\",\"createdBy\":\"\",\"updatedBy\":\"\",\"tenantId\":0,\"roleID\":0,\"sysUserInfo\":{\"userId\":0,\"nickname\":\"\",\"mobileCountryCode\":\"\",\"email\":\"\",\"age\":0,\"sex\":0,\"avatar\":\"\"},\"sysTenant\":{\"id\":0,\"name\":\"\",\"sysRoles\":null},\"sysRole\":{\"id\":0,\"createdAt\":\"\",\"updatedAt\":\"\",\"deletedAt\":\"\",\"name\":\"\",\"parentId\":0,\"defaultRouter\":\"\",\"children\":null,\"sysMenus\":null,\"sysUsers\":null},\"sysRoles\":[]}],\"total\":1}}', 0, 44, 'Other ', 'Other ', '192.168.8.1', '2024-12-15 01:05:50.136');
+INSERT INTO `sys_operate_log` VALUES (4, '2024-12-15 01:05:50.993', '2024-12-15 01:05:50.993', NULL, 1, 1, 'user', 0, '超管昵称', 'POST', '/admin-api/sys/user/list', '{\"email\":\"\",\"mobile\":\"\",\"nickname\":\"\",\"pageNum\":1,\"pageSize\":10,\"status\":1,\"tenantId\":2}', '{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"id\":2,\"mobile\":\"admin2\",\"sysType\":1,\"openID\":\"\",\"unionID\":\"\",\"isFirstLogin\":1,\"status\":1,\"deptID\":0,\"remark\":\"\",\"loginTime\":\"\",\"loginIp\":\"\",\"loginOs\":\"\",\"loginBrowser\":\"\",\"createdBy\":\"\",\"updatedBy\":\"\",\"tenantId\":0,\"roleID\":0,\"sysUserInfo\":{\"userId\":0,\"nickname\":\"\",\"mobileCountryCode\":\"\",\"email\":\"\",\"age\":0,\"sex\":0,\"avatar\":\"\"},\"sysTenant\":{\"id\":0,\"name\":\"\",\"sysRoles\":null},\"sysRole\":{\"id\":0,\"createdAt\":\"\",\"updatedAt\":\"\",\"deletedAt\":\"\",\"name\":\"\",\"parentId\":0,\"defaultRouter\":\"\",\"children\":null,\"sysMenus\":null,\"sysUsers\":null},\"sysRoles\":[]}],\"total\":1}}', 0, 49, 'Other ', 'Other ', '192.168.8.1', '2024-12-15 01:05:50.993');
+
+-- ----------------------------
 -- Table structure for sys_role
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_role`;
@@ -290,7 +326,7 @@ CREATE TABLE `sys_role`  (
   `tenant_id` bigint NULL DEFAULT NULL COMMENT '用户所属租户id',
   `name` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL COMMENT '角色名称',
   `parent_id` bigint NULL DEFAULT NULL COMMENT '父角色ID',
-  `default_router` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL COMMENT '默认路由',
+  `default_router` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT 'dashboard' COMMENT '默认路由',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_sys_role_deleted_at`(`deleted_at` ASC) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色表' ROW_FORMAT = Dynamic;
@@ -507,11 +543,12 @@ CREATE TABLE `sys_user_token`  (
   `status` bigint NULL DEFAULT 1 COMMENT '状态 1 正常 2 冻结',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_sys_user_token_deleted_at`(`deleted_at` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户token表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户token表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_user_token
 -- ----------------------------
 INSERT INTO `sys_user_token` VALUES (1, '2024-12-14 00:37:15.757', '2024-12-14 00:37:15.760', NULL, 1, 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MzQxOTQyMzUsImlhdCI6MTczNDEwNzgzNSwiaXNzIjoiZ2ctYWRtaW4iLCJ1c2VySnd0SW5mbyI6IntcInRva2VuSWRcIjoxLFwiaWRcIjoxLFwibW9iaWxlXCI6XCJcIixcIm5pY2tuYW1lXCI6XCLotoXnrqHmmLXnp7BcIixcImF2YXRhclwiOlwiaHR0cHM6Ly9kdW1teWltYWdlLmNvbS8yMDB4MjAwLzFmNzVhYi9mZmZmZmYucG5nXCIsXCJzdGF0dXNcIjoxLFwicm9sZUlkXCI6MSxcInN5c1R5cGVcIjoxLFwidGVuYW50SWRcIjoxLFwidGVuYW50TmFtZVwiOlwiXCJ9In0.GDQ5pF-8boqPbexX9AxxkHOqpPaEv4cFdx17BBN-Yiw', 1, 1, 1734194235, 0, 1);
+INSERT INTO `sys_user_token` VALUES (2, '2024-12-15 00:58:18.628', '2024-12-15 00:58:18.633', NULL, 1, 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MzQyODE4OTgsImlhdCI6MTczNDE5NTQ5OCwiaXNzIjoiZ2ctYWRtaW4iLCJ1c2VySnd0SW5mbyI6IntcInRva2VuSWRcIjoyLFwiaWRcIjoxLFwibW9iaWxlXCI6XCJcIixcIm5pY2tuYW1lXCI6XCLotoXnrqHmmLXnp7BcIixcImF2YXRhclwiOlwiaHR0cHM6Ly9kdW1teWltYWdlLmNvbS8yMDB4MjAwLzFmNzVhYi9mZmZmZmYucG5nXCIsXCJzdGF0dXNcIjoxLFwicm9sZUlkXCI6MSxcInN5c1R5cGVcIjoxLFwidGVuYW50SWRcIjoxLFwidGVuYW50TmFtZVwiOlwiXCJ9In0.tzAvGiUq4eWXtbQAHEsfGzZIyPjmlSbgAvZHqDjvbo4', 1, 1, 1734281898, 0, 1);
 
 SET FOREIGN_KEY_CHECKS = 1;

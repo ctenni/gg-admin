@@ -15,6 +15,8 @@ COPY rpc/authHub/authHub /app/authHub
 COPY rpc/authHub/etc /app/etc
 
 EXPOSE 7030
+EXPOSE 7039
+EXPOSE 7038
 CMD ["sh", "-c", "./authHub -f ${CONFIG_FILE}"]
 
 RUN echo '构建结束...'
