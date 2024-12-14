@@ -1,0 +1,80 @@
+# my global config
+global:
+  scrape_interval: 15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
+  evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
+  # scrape_timeout is set to the global default (10s).
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+# - "first_rules.yml"
+# - "second_rules.yml"
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          instance: prometheus
+
+  - job_name: linux
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          instance: 192.168.8.10
+  #  - targets: ['192.168.1.22:9100']
+  #这里添加targets，可以使用Prometheus监控其他装有node_exporter的节点，单节点则不需要
+  #    labels:
+  #      instance: 192.168.1.22
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ['192.168.8.10:8080']
+        labels:
+          instance: cAdvisor
+
+  - job_name: mysqld
+    static_configs:
+      - targets: ['mysqld-exporter:9104']
+        labels:
+          instance: mysql-exporter
+
+#  - job_name: redis
+#    static_configs:
+#      - targets: ['redis-exporter:9121']
+#        labels:
+#          instance: redis-exporter
+  - job_name: 'redis_exporter_cluster_targets'
+      # redis 集群的ip:端口号，我用的在阿里云搭的redis集群
+      static_configs:
+        - targets:
+            - redis://ip:6381
+            - redis://ip:6382
+            - redis://ip:6383
+      params:
+        check-keys: ["metrics:*"]
+      metrics_path: /scrape
+      relabel_configs:
+        - source_labels: [__address__]
+          target_label: __param_target
+        - source_labels: [__param_target]
+          target_label: instance
+        - target_label: __address__
+          replacement: 172.19.0.11:9121
+
+  - job_name: "redis_exporter_cluster"
+    static_configs:
+      # 注意这里是容器间访问的端口，不是暴露给宿主机的
+      # 这里是redis_export的容器ip和容器间相互使用的端口（不是暴露给主机的）
+      - targets: ['172.19.0.11:9121']
+        labels:
+          instance: '集群'
