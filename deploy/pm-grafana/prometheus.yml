@@ -48,33 +48,14 @@ scrape_configs:
         labels:
           instance: mysql-exporter
 
-#  - job_name: redis
-#    static_configs:
-#      - targets: ['redis-exporter:9121']
-#        labels:
-#          instance: redis-exporter
-  - job_name: 'redis_exporter_cluster_targets'
-      # redis 集群的ip:端口号，我用的在阿里云搭的redis集群
-      static_configs:
-        - targets:
-            - redis://ip:6381
-            - redis://ip:6382
-            - redis://ip:6383
-      params:
-        check-keys: ["metrics:*"]
-      metrics_path: /scrape
-      relabel_configs:
-        - source_labels: [__address__]
-          target_label: __param_target
-        - source_labels: [__param_target]
-          target_label: instance
-        - target_label: __address__
-          replacement: 172.19.0.11:9121
-
-  - job_name: "redis_exporter_cluster"
+  - job_name: redis
     static_configs:
-      # 注意这里是容器间访问的端口，不是暴露给宿主机的
-      # 这里是redis_export的容器ip和容器间相互使用的端口（不是暴露给主机的）
-      - targets: ['172.19.0.11:9121']
+      - targets: ['redis-exporter:9121']
         labels:
-          instance: '集群'
+          instance: redis-exporter
+  - job_name: gg-admin-rpc-auth-hub
+    static_configs:
+      - targets: ['gg-admin-rpc-auth-hub:7038']
+        labels:
+          group: gg-admin
+          instance: gg-admin-rpc-auth-hub

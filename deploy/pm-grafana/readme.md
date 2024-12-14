@@ -6,6 +6,8 @@ extenal_links来连接各个exporter容器
 ```
 ### 参考
 https://blog.csdn.net/qq_39093474/article/details/135890643
+- 阿里官方
+  [prometheus 监控文档 可观测监控 Prometheus 版操作指南接入数据](https://help.aliyun.com/zh/prometheus/user-guide/access-data)
 ### pc 监控输出容器
 ```dockerfile
 docker run -itd --name node-exporter \
@@ -46,7 +48,15 @@ docker network connect pm-net redis-exporter
 ```
 
 ### 监控模板id
+- 登录官网https://grafana.com 搜索。结果为dashboard的数据打开，页面右侧有《dashboard ID copied》
+- grpc-go 14765
 - 主机 监控模板id 8919
 - 容器 监控模板id 179
 - redis 监控模板id 763
 - mysql 监控模板id 7362
+
+### gg-admin相关服务监控
+服务开启prometheus 数据端口，将服务容器加入到 pm-net 网络中
+```dockerfile
+docker network connect pm-net gg-admin-rpc-auth-hub
+```
