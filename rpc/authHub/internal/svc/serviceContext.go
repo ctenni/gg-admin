@@ -87,6 +87,16 @@ func initMysqlDb(c config.MySQLConf) *gorm.DB {
 	if err != nil {
 		logx.Must(err)
 	}
+	//mysqlDb.Use(dbresolver.Register(dbresolver.Config{
+	//	// use `db2` as sources, `db3`, `db4` as replicas
+	//	Sources:  []gorm.Dialector{dialector},
+	//	Replicas: []gorm.Dialector{dialector, dialector},
+	//	// sources/replicas load balancing policy
+	//	Policy: dbresolver.RandomPolicy{},
+	//	// print sources/replicas mode in logger
+	//	TraceResolverMode: true,
+	//}).Register(dbresolver.Config{}, &gg_admin_model.SysUser{}))
+
 	sqlMysqlDb, err := mysqlDb.DB()
 	if err != nil {
 		logx.Must(err)
