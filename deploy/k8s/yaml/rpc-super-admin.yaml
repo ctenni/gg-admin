@@ -5,8 +5,15 @@ kind: Deployment
 metadata:
   name: rpc-super-admin
   namespace: gg-admin
+  annotations:
+    kubernetes.io/change-cause: "修改原因：2024年12月21日22:13:40"
 spec:
   replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1 #在更新过程中的任意时刻，保证至少有 (replicas - maxUnavailable) 的Pod可用
+      maxSurge: 1 #在更新过程中，最多可以超过replicas数目的maxSurge个Pod处于运行状态。
   selector:
     matchLabels:
       app: rpc-super-admin
