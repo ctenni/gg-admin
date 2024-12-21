@@ -99,6 +99,7 @@ spec:
       containers:
       - name: redis
         image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/redis:7.2.4
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 6379
         volumeMounts:

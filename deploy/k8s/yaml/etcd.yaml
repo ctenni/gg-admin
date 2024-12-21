@@ -57,6 +57,7 @@ spec:
       containers:
         - name: etcd
           image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/bitnami-etcd:3.4
+          imagePullPolicy: IfNotPresent
           #        image: bitnami/etcd:latest
           #        restartPolicy: on-failure
           ports:

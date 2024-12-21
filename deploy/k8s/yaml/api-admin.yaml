@@ -1,0 +1,40 @@
+# deployment
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-admin
+  namespace: gg-admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-admin
+  template:
+    metadata:
+      labels:
+        app: api-admin
+    spec:
+      containers:
+      - name: api-admin
+        image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-k8s:api-admin-1.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8010
+
+# service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-admin
+  namespace: gg-admin
+spec:
+  selector:
+    app: api-admin
+  ports:
+  - protocol: TCP
+    port: 8010
+    targetPort: 8010
+    nodePort: 30010
+  type: NodePort
