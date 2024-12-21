@@ -1,6 +1,7 @@
 #!/bin/bash
 
 #2层构建
+#2024-12-21 并未成功，暂不使用
 
 #安装必要软件
 apt install -y curl docker.io docker-compose

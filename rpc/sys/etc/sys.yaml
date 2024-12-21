@@ -3,8 +3,12 @@ ListenOn: 0.0.0.0:7010
 Timeout: 30000
 Etcd:
   Hosts:
-    - 192.168.8.10:2379
+    - 192.168.8.81:2379
   Key: 1gg-admin-sys.rpc
+  CACertFile: etc/k8s/ca.crt
+  CertFile: etc/k8s/server.crt
+  CertKeyFile: etc/k8s/server.key
+
 #DevServer:
 #  Enabled: true
 #  Port: 8029
@@ -43,7 +47,7 @@ Mysql:
   LogLevel: 4 # 1 Silent 2 Error 3 Warn 4 Info
 CustomRedis:
   Host: 192.168.8.10:6379
-  Pass: 80jpnH4.r5g
+  Pass: Root@159!951
   Type: node
   DB: 0
   #key过期时间 s

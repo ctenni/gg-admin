@@ -1,7 +1,7 @@
 #!/bin/bash
-echo '本脚本前置脚本，要执行 deploy1-docker.sh，来构建本地镜像，再tag,然后push到阿里云镜像'
-echo '本脚本前置脚本，要执行 deploy1-docker.sh，来构建本地镜像，再tag,然后push到阿里云镜像'
-echo '本脚本前置脚本，要执行 deploy1-docker.sh，来构建本地镜像，再tag,然后push到阿里云镜像'
+echo '本脚本前置脚本，要执行 deploy-1layer-docker.sh，来构建本地镜像，再tag,然后push到阿里云镜像'
+echo '本脚本前置脚本，要执行 deploy-1layer-docker.sh，来构建本地镜像，再tag,然后push到阿里云镜像'
+echo '本脚本前置脚本，要执行 deploy-1layer-docker.sh，来构建本地镜像，再tag,然后push到阿里云镜像'
 # 构建镜像推到阿里云
 
 #安装必要软件

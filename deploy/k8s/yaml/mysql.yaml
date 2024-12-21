@@ -182,6 +182,7 @@ spec:
       containers:
       - name: mysql
         image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/mysql:8.2.0
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3306
         volumeMounts:

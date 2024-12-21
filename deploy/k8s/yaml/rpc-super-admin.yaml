@@ -17,7 +17,8 @@ spec:
     spec:
       containers:
       - name: rpc-super-admin
-        image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin:rpc-super-admin-1.0
+        image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-k8s:rpc-super-admin-1.0
+        imagePullPolicy: Always
         ports:
         - containerPort: 7020
 
