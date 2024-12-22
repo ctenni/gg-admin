@@ -4,7 +4,7 @@ Timeout: 30000
 Etcd:
   Hosts:
     - 192.168.8.10:2379
-  Key: 1gg-admin-superAdmin.rpc
+  Key: gg-admin/rpc/1gg-admin-superAdmin.rpc
 #DevServer:
 #  Enabled: true
 #  Port: 8029
@@ -53,4 +53,4 @@ SysRpc:
   Etcd:
     Hosts:
       - 192.168.8.10:2379
-    Key: 1gg-admin-sys.rpc
+    Key: gg-admin/rpc/1gg-admin-sys.rpc

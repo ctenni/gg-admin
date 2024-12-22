@@ -4,7 +4,7 @@ Timeout: 30000
 Etcd:
   Hosts:
     - 192.168.8.10:2379
-  Key: 1gg-admin-authHub.rpc
+  Key: gg-admin/rpc/1gg-admin-authHub.rpc
 #DevServer:
 #  Enabled: true
 #  Port: 8029
