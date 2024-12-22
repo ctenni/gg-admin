@@ -6,9 +6,9 @@ metadata:
   name: api-admin
   namespace: gg-admin
   annotations:
-    kubernetes.io/change-cause: "修改原因：2024年12月21日22:13:40"
+    kubernetes.io/change-cause: "delete之后重新创建 2024-12-22 20:50:11"
 spec:
-  replicas: 1
+  replicas: 2
   strategy:
     type: RollingUpdate
     rollingUpdate:

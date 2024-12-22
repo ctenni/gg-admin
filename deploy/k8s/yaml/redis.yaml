@@ -10,7 +10,7 @@ spec:
   capacity:
     storage: 5Gi
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   hostPath:
     path: /home/k8s-pv/gg-admin/redis/data
 #  storageClassName: manual
@@ -37,7 +37,7 @@ metadata:
   namespace: gg-admin
 spec:
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   resources:
     requests:
       storage: 5Gi
@@ -84,6 +84,8 @@ kind: Deployment
 metadata:
   name: redis
   namespace: gg-admin
+  annotations:
+    kubernetes.io/change-cause: "data 改为 ReadWriteMany delete之后重新创建 2024-12-22 20:50:11"
 spec:
   replicas: 1
   strategy:
