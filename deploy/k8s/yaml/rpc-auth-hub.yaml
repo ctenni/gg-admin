@@ -8,7 +8,7 @@ metadata:
   annotations:
     kubernetes.io/change-cause: "修改原因：2024年12月21日22:13:40"
 spec:
-  replicas: 1
+  replicas: 3
   strategy:
     type: RollingUpdate
     rollingUpdate:

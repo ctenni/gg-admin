@@ -4,7 +4,7 @@ Timeout: 30000
 Etcd:
   Hosts:
     - 192.168.8.81:2379
-  Key: gg-admin-superAdmin.rpc
+  Key: gg-admin/rpc/gg-admin-superAdmin.rpc
   CACertFile: etc/k8s/ca.crt
   CertFile: etc/k8s/server.crt
   CertKeyFile: etc/k8s/server.key
@@ -59,7 +59,7 @@ SysRpc:
   Etcd:
     Hosts:
       - 192.168.8.81:2379
-    Key: gg-admin-sys.rpc
+    Key: gg-admin/rpc/gg-admin-sys.rpc
     CACertFile: etc/k8s/ca.crt
     CertFile: etc/k8s/server.crt
     CertKeyFile: etc/k8s/server.key
