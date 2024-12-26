@@ -34,9 +34,10 @@ JwtAuth:
 CustomRedis:
 #  Host: localhost:6379
 #  Pass: 80jpnH4.r5g
-  Host: redis-svc.gg-admin.svc.cluster.local:6379
+  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:6379
 #  Host: gg-admin-redis:6379
-  Pass: Root@159!951
+  #  Pass: Root@159!951
+  Pass: Abc@123456
   Type: node
   DB: 0
   #key过期时间 s
@@ -50,38 +51,44 @@ ImportExcelCtl:
 SuperAdminRpc:
   Etcd:
     Hosts:
-      - 192.168.8.81:2379
+      - gg-admin-etcd-headless.gg-admin.svc.cluster.local:2379
+    User: root
+    Pass: Abc@123456
     #      - etcd-svc.gg-admin.svc.cluster.local:2379
 #      - gg-admin-etcd1:2379
     Key: gg-admin/rpc/gg-admin-superAdmin.rpc
-    CACertFile: etc/k8s/ca.crt
-    CertFile: etc/k8s/server.crt
-    CertKeyFile: etc/k8s/server.key
+#    CACertFile: etc/k8s/ca.crt
+#    CertFile: etc/k8s/server.crt
+#    CertKeyFile: etc/k8s/server.key
   Timeout: 30000
   NonBlock: true
 #UserAuthRpc
 UserAuthRpc:
   Etcd:
     Hosts:
-      - 192.168.8.81:2379
+      - gg-admin-etcd-headless.gg-admin.svc.cluster.local:2379
+    User: root
+    Pass: Abc@123456
     #      - etcd-svc.gg-admin.svc.cluster.local:2379
 #      - gg-admin-etcd1:2379
     Key: gg-admin/rpc/gg-admin-authHub.rpc
-    CACertFile: etc/k8s/ca.crt
-    CertFile: etc/k8s/server.crt
-    CertKeyFile: etc/k8s/server.key
+#    CACertFile: etc/k8s/ca.crt
+#    CertFile: etc/k8s/server.crt
+#    CertKeyFile: etc/k8s/server.key
   Timeout: 30000
   NonBlock: true
 #系统
 SysRpc:
   Etcd:
     Hosts:
-      - 192.168.8.81:2379
+      - gg-admin-etcd-headless.gg-admin.svc.cluster.local:2379
+    User: root
+    Pass: Abc@123456
 #      - etcd-svc.gg-admin.svc.cluster.local:2379
 #      - gg-admin-etcd1:2379
     Key: gg-admin/rpc/gg-admin-sys.rpc
-    CACertFile: etc/k8s/ca.crt
-    CertFile: etc/k8s/server.crt
-    CertKeyFile: etc/k8s/server.key
+#    CACertFile: etc/k8s/ca.crt
+#    CertFile: etc/k8s/server.crt
+#    CertKeyFile: etc/k8s/server.key
   Timeout: 30000
   NonBlock: true
