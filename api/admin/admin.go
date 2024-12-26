@@ -18,7 +18,7 @@ import (
 	"github.com/zeromicro/go-zero/rest"
 )
 
-var configFile = flag.String("f", "etc/admin-api.yaml", "the config file")
+var configFile = flag.String("f", "etc/api-admin.yaml", "the config file")
 
 func main() {
 	osTool.GetPwdAbsolutePath()
