@@ -1,3 +1,21 @@
+
+# pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gg-admin-rpc-auth-hub-pvc
+  labels:
+    pvc: gg-admin-rpc-auth-hub-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Mi
+  storageClassName: gg-admin-nfs-sc
+
 # deployment
 ---
 apiVersion: apps/v1
@@ -28,6 +46,13 @@ spec:
         imagePullPolicy: Always
         ports:
         - containerPort: 7030
+        volumeMounts:
+          - name: gg-admin-rpc-auth-hub-log-vm
+            mountPath: /app/logs/
+      volumes:
+        - name: gg-admin-rpc-auth-hub-log-vm
+          persistentVolumeClaim:
+            claimName: gg-admin-rpc-auth-hub-pvc
 
 # service
 ---

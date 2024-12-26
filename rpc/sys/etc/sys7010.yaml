@@ -25,10 +25,10 @@ JwtAuth:
   Issuer: gg-admin
 Log:
   ServiceName: sys7010
-#  Mode: file
-#  Encoding: json
-  Encoding: plain
-  Mode: console
+  Mode: file
+  Encoding: json
+#  Encoding: plain
+#  Mode: console
   Path: ./logs/sys7010/
   Stat: false
   Level: debug
@@ -49,8 +49,8 @@ Mysql:
 CustomRedis:
 #  Host: localhost:6379
 #  Pass: Abc@123456
-#  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:6379
-  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:6379
+#  Host: gg-admin-redis.gg-admin.svc.cluster.local:6379
+  Host: gg-admin-redis.gg-admin.svc.cluster.local:6379
 #  Pass: root
   Pass: Abc@123456
   Type: node

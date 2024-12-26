@@ -1,3 +1,21 @@
+
+# pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gg-admin-api-admin-pvc
+  labels:
+    pvc: gg-admin-api-admin-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Mi
+  storageClassName: gg-admin-nfs-sc
+  
 # deployment
 ---
 apiVersion: apps/v1
@@ -28,6 +46,13 @@ spec:
         imagePullPolicy: Always
         ports:
         - containerPort: 8010
+        volumeMounts:
+          - name: gg-admin-api-admin-log-vm
+            mountPath: /app/logs/
+      volumes:
+        - name: gg-admin-api-admin-log-vm
+          persistentVolumeClaim:
+            claimName: gg-admin-api-admin-pvc
 
 # service
 ---

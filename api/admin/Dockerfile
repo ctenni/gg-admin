@@ -8,11 +8,12 @@ RUN apk update --no-cache
 RUN apk add --no-cache ca-certificates
 RUN apk add --no-cache tzdata
 ENV TZ Asia/Shanghai
-ENV CONFIG_FILE etc/admin-api8010.yaml
+ENV CONFIG_FILE etc/api-admin8010.yaml
 
 WORKDIR /app
 COPY api/admin/admin /app/admin
 COPY api/admin/etc /app/etc
+COPY api/admin/resource /app/resource
 
 EXPOSE 8010
 CMD ["sh", "-c", "./admin -f ${CONFIG_FILE}"]
