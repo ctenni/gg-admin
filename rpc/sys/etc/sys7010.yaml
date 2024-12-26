@@ -49,8 +49,8 @@ Mysql:
 CustomRedis:
 #  Host: localhost:6379
 #  Pass: 80jpnH4.r5g
-#  Host: gg-admin-redis.gg-admin.svc.cluster.local:6379
-  Host: gg-admin-redis.gg-admin.svc.cluster.local:6379
+#  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:6379
+  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:6379
 #  Pass: Root@159!951
   Pass: Abc@123456
   Type: node
