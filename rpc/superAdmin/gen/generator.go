@@ -18,7 +18,7 @@ func main() {
 	})
 
 	//var dsn = "root:root@tcp(*.*.*.*:3306)/zero-sys?charset=utf8mb4&parseTime=true&loc=Asia%2FShanghai"
-	dsn := "gg_admin:gg_admin@tcp(192.168.8.10)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
+	dsn := "gg-admin:gg-admin@tcp(192.168.8.10)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
 	// Initialize a *gorm.DB instance
 	db, _ := gorm.Open(mysql.Open(dsn))
 

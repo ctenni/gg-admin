@@ -40,7 +40,7 @@ spec:
     - ReadWriteMany
   resources:
     requests:
-      storage: 5Gi
+      storage: 100Mi
 #  storageClassName: manual
   selector:										#定义标签选择器，用于关联具体使用哪个pv资源
     matchLabels:
