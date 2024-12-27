@@ -14,6 +14,7 @@
 ## @param global.redis.password Global Redis&reg; password (overrides `auth.password`)
 ##
 global:
+  timezone: "Asia/Shanghai"  # 设置为您所需的时区
   imageRegistry: ""
   ## E.g.
   ## imagePullSecrets:
@@ -175,7 +176,7 @@ existingConfigmap: ""
 master:
   ## @param master.count Number of Redis&reg; master instances to deploy (experimental, requires additional configuration)
   ##
-  count: 2
+  count: 3
   ## @param master.revisionHistoryLimit The number of old history to retain to allow rollback
   ## NOTE: Explicitly setting this field to 0, will result in cleaning up all the history, breaking ability to rollback
   revisionHistoryLimit: 10
@@ -469,6 +470,10 @@ master:
   ##    command: ['sh', '-c', 'echo "hello world"']
   ##
   initContainers: []
+#  initContainers:
+#    - name: set-timezone
+#      image: busybox
+#      command: [ "sh", "-c", "cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime" ]
   ## Persistence parameters
   ## ref: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
   ##
@@ -956,6 +961,10 @@ replica:
   ##    command: ['sh', '-c', 'echo "hello world"']
   ##
   initContainers: []
+#  initContainers:
+#    - name: set-timezone
+#      image: busybox
+#      command: [ "sh", "-c", "cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime" ]
   ## Persistence Parameters
   ## ref: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
   ##
@@ -1503,7 +1512,7 @@ sentinel:
     ##       If setting manually, please leave at least replica.replicaCount + 1 in between sentinel.service.nodePorts.redis and sentinel.service.nodePorts.sentinel to take into account the ports that will be created while incrementing that base port
     ##
     nodePorts:
-      redis: "30001"
+      redis: "30379"
     ## @param sentinel.masterService.externalTrafficPolicy Redis&reg; master service external traffic policy
     ## ref: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/#preserving-the-client-source-ip
     ##
