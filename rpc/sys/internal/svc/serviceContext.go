@@ -110,6 +110,7 @@ func initRedisCache(c config.Config) (rc *CustomRedis) {
 	newRedis := redis.MustNewRedis(c.CustomRedis.RedisConf)
 
 	if !newRedis.Ping() {
+		logx.Error(c.CustomRedis.RedisConf)
 		logx.Must(errorx.REDIS_LINK_DATA_ERROR)
 		return nil
 	}

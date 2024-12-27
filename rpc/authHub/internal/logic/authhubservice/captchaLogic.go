@@ -9,6 +9,7 @@ import (
 	"gg-admin/rpc/authHub/internal/svc"
 	"gg-admin/rpc/authHub/pb/authHubClient"
 	"github.com/dchest/captcha"
+	"log/slog"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -39,6 +40,7 @@ func (l *CaptchaLogic) Captcha(in *authHubClient.CaptchaReq) (resp *authHubClien
 	//验证码存入redis 缓存
 	err = l.svcCtx.CustomRedis.Redis.SetexCtx(l.ctx, "gg-admin:login:captchaId:"+captchaId, captchaValStr, 60)
 	if err != nil {
+		slog.Error("", "redisConf", l.svcCtx.Config.CustomRedis.RedisConf, "err", err)
 		logx.Error(err)
 		err = errorx.LOGIN_CAPTCHA_C_ERROR
 		return

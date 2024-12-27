@@ -26,6 +26,14 @@ chmod +x /home/gg-admin/deploy/k8s-helm/docker-start-init.sh
 sh /home/gg-admin/deploy/k8s-helm/docker-start-init.sh
 kubectl create -f /home/gg-admin/deploy/k8s-helm/yaml
 
+#推送镜像
+docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-k8s:api-admin-1.0
+docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-k8s:rpc-auth-hub-1.0
+docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-k8s:rpc-super-admin-1.0
+docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-k8s:rpc-sys-1.0
+docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-k8s:rpc-sys7011-1.0
+
+
 #重启gg-admin 微服务各个deploy
 kubectl rollout restart deployment -n gg-admin api-admin
 kubectl rollout restart deployment -n gg-admin rpc-sys
