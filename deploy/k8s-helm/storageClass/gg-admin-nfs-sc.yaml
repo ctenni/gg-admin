@@ -1,0 +1,5 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gg-admin-nfs-sc
+provisioner: gg-admin-nfs-provisinoer # 和上图配置文件中PROVISIONER_NAME的一直
