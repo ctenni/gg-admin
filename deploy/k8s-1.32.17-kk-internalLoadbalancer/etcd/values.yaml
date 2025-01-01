@@ -1,0 +1,329 @@
+global:
+  imageRegistry: ""
+  imagePullSecrets: []
+  defaultStorageClass: ""
+  storageClass: "gg-admin-nfs-sc"
+  security:
+    allowInsecureImages: false
+  compatibility:
+    openshift:
+      adaptSecurityContext: auto
+architecture: replicaset
+kubeVersion: ""
+nameOverride: ""
+fullnameOverride: "gg-admin-etcd"
+commonLabels: {}
+commonAnnotations: {}
+clusterDomain: cluster.local
+extraDeploy: []
+diagnosticMode:
+  enabled: false
+  command:
+    - sleep
+  args:
+    - infinity
+image:
+  registry: 192.168.0.50:5443/docker.io
+  repository: bitnami/etcd
+  tag: latest
+  digest: ""
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+  debug: false
+auth:
+  rbac:
+    create: true
+    allowNoneAuthentication: true
+    rootPassword: "Abc@123456"
+    existingSecret: ""
+    existingSecretPasswordKey: ""
+  token:
+    enabled: true
+    type: jwt
+    privateKey:
+      filename: jwt-token.pem
+      existingSecret: ""
+    signMethod: RS256
+    ttl: 10m
+  client:
+    secureTransport: false
+    useAutoTLS: false
+    existingSecret: ""
+    enableAuthentication: false
+    certFilename: cert.pem
+    certKeyFilename: key.pem
+    caFilename: ""
+  peer:
+    secureTransport: false
+    useAutoTLS: false
+    existingSecret: ""
+    enableAuthentication: false
+    certFilename: cert.pem
+    certKeyFilename: key.pem
+    caFilename: ""
+autoCompactionMode: ""
+autoCompactionRetention: ""
+initialClusterState: ""
+initialClusterToken: "etcd-cluster-k8s"
+logLevel: "info"
+maxProcs: ""
+removeMemberOnContainerTermination: true
+configuration: ""
+existingConfigmap: ""
+extraEnvVars: []
+extraEnvVarsCM: ""
+extraEnvVarsSecret: ""
+command: []
+args: []
+replicaCount: 3
+updateStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    partition: 1
+podManagementPolicy: Parallel
+automountServiceAccountToken: false
+hostAliases: []
+lifecycleHooks: {}
+containerPorts:
+  client: 2379
+  peer: 2380
+  metrics: 9090
+podSecurityContext:
+  enabled: true
+  fsGroupChangePolicy: Always
+  sysctls: []
+  supplementalGroups: []
+  fsGroup: 1001
+containerSecurityContext:
+  enabled: true
+  seLinuxOptions: {}
+  runAsUser: 1001
+  runAsGroup: 1001
+  runAsNonRoot: true
+  privileged: false
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+  seccompProfile:
+    type: "RuntimeDefault"
+resourcesPreset: "micro"
+resources: {}
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 60
+  periodSeconds: 30
+  timeoutSeconds: 5
+  successThreshold: 1
+  failureThreshold: 5
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 60
+  periodSeconds: 10
+  timeoutSeconds: 10
+  successThreshold: 1
+  failureThreshold: 5
+startupProbe:
+  enabled: false
+  initialDelaySeconds: 0
+  periodSeconds: 10
+  timeoutSeconds: 5
+  successThreshold: 1
+  failureThreshold: 60
+customLivenessProbe: {}
+customReadinessProbe: {}
+customStartupProbe: {}
+extraVolumes: []
+extraVolumeMounts: []
+extraVolumeClaimTemplates: []
+initContainers: []
+sidecars: []
+podAnnotations: {}
+podLabels: {}
+podAffinityPreset: ""
+podAntiAffinityPreset: soft
+nodeAffinityPreset:
+  type: ""
+  key: ""
+  values: []
+affinity: {}
+nodeSelector: {}
+tolerations: []
+terminationGracePeriodSeconds: ""
+schedulerName: ""
+priorityClassName: ""
+runtimeClassName: ""
+shareProcessNamespace: false
+topologySpreadConstraints: []
+persistentVolumeClaimRetentionPolicy:
+  enabled: false
+  whenScaled: Retain
+  whenDeleted: Retain
+service:
+  type: NodePort
+  enabled: true
+  clusterIP: ""
+  ports:
+    client: 2379
+    peer: 2380
+    metrics: 9090
+  nodePorts:
+    client: ""
+    peer: ""
+    metrics: ""
+  clientPortNameOverride: ""
+  peerPortNameOverride: ""
+  metricsPortNameOverride: ""
+  loadBalancerIP: ""
+  loadBalancerClass: ""
+  loadBalancerSourceRanges: []
+  externalIPs: []
+  externalTrafficPolicy: Cluster
+  extraPorts: []
+  annotations: {}
+  sessionAffinity: None
+  sessionAffinityConfig: {}
+  headless:
+    annotations: {}
+persistence:
+  enabled: true
+  storageClass: ""
+  annotations: {}
+  labels: {}
+  accessModes:
+    - ReadWriteOnce
+  size: 100Mi
+  selector: {}
+volumePermissions:
+  enabled: false
+  image:
+    registry: 192.168.0.50:5443/docker.io
+    repository: bitnami/os-shell
+    tag: 12-debian-12-r34
+    digest: ""
+    pullPolicy: IfNotPresent
+    pullSecrets: []
+  resourcesPreset: "nano"
+  resources: {}
+networkPolicy:
+  enabled: true
+  allowExternal: true
+  allowExternalEgress: true
+  extraIngress: []
+  extraEgress: []
+  ingressNSMatchLabels: {}
+  ingressNSPodMatchLabels: {}
+metrics:
+  enabled: true
+  useSeparateEndpoint: false
+  podAnnotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "{{ .Values.metrics.useSeparateEndpoint | ternary .Values.containerPorts.metrics .Values.containerPorts.client }}"
+  podMonitor:
+    enabled: false
+    namespace: monitoring
+    interval: 30s
+    scrapeTimeout: 30s
+    additionalLabels: {}
+    scheme: http
+    tlsConfig: {}
+    relabelings: []
+  prometheusRule:
+    enabled: false
+    namespace: ""
+    additionalLabels: {}
+    rules: []
+startFromSnapshot:
+  enabled: false
+  existingClaim: ""
+  snapshotFilename: ""
+disasterRecovery:
+  enabled: false
+  cronjob:
+    schedule: "*/30 * * * *"
+    historyLimit: 1
+    snapshotHistoryLimit: 1
+    snapshotsDir: "/snapshots"
+    podAnnotations: {}
+    podSecurityContext:
+      enabled: true
+      fsGroupChangePolicy: Always
+      sysctls: []
+      supplementalGroups: []
+      fsGroup: 1001
+    containerSecurityContext:
+      enabled: true
+      seLinuxOptions: {}
+      runAsUser: 1001
+      runAsGroup: 1001
+      runAsNonRoot: true
+      privileged: false
+      readOnlyRootFilesystem: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop: ["ALL"]
+      seccompProfile:
+        type: "RuntimeDefault"
+    resourcesPreset: "nano"
+    resources: {}
+    nodeSelector: {}
+    tolerations: []
+    podLabels: {}
+    serviceAccountName: ""
+    command: []
+  pvc:
+    existingClaim: ""
+    size: 100Mi
+    storageClassName: ""
+    subPath: ""
+serviceAccount:
+  create: true
+  name: ""
+  automountServiceAccountToken: false
+  annotations: {}
+  labels: {}
+defrag:
+  enabled: false
+  cronjob:
+    startingDeadlineSeconds: ""
+    schedule: "0 0 * * *"
+    concurrencyPolicy: Forbid
+    suspend: false
+    successfulJobsHistoryLimit: 1
+    failedJobsHistoryLimit: 1
+    labels: {}
+    annotations: {}
+    activeDeadlineSeconds: ""
+    restartPolicy: OnFailure
+    podLabels: {}
+    podAnnotations: {}
+    podSecurityContext:
+      enabled: true
+      fsGroupChangePolicy: Always
+      sysctls: []
+      supplementalGroups: []
+      fsGroup: 1001
+    containerSecurityContext:
+      enabled: true
+      seLinuxOptions: {}
+      runAsUser: 1001
+      runAsGroup: 1001
+      runAsNonRoot: true
+      privileged: false
+      readOnlyRootFilesystem: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop: ["ALL"]
+      seccompProfile:
+        type: "RuntimeDefault"
+    nodeSelector: {}
+    tolerations: []
+    serviceAccountName: ""
+    command: []
+    args: []
+    resourcesPreset: "nano"
+    resources: {}
+pdb:
+  create: true
+  minAvailable: 51%
+  maxUnavailable: ""
