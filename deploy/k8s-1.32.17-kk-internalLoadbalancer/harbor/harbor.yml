@@ -1,11 +1,11 @@
 # 参考 https://github.com/goharbor/harbor/issues/21200
-hostname: 192.168.0.50
+hostname: 10.0.0.50
 # http:
 #   port: 5180
 https:
   port: 5443 #修改端口之后，执行install.sh就可切换为新的端口
-  certificate: /harbor/cert/192.168.0.50.crt
-  private_key: /harbor/cert/192.168.0.50.key
+  certificate: /harbor/cert/10.0.0.50.crt
+  private_key: /harbor/cert/10.0.0.50.key
 harbor_admin_password: HarborAbc@123456
 database:
   password: root123
