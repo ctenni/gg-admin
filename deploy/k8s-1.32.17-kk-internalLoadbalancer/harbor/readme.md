@@ -25,7 +25,7 @@ subjectAltName = @alt_names
 
 [alt_names]
 DNS.1=10.0.0.50
-DNS.2=yourdomain
+DNS.2=www.13813838438.com
 DNS.3=k8s-harbor-50
 EOF
 
@@ -47,7 +47,10 @@ openssl x509 -inform PEM -in 10.0.0.50.crt -out 10.0.0.50.cert
 #### 打包
 zip -r 10.0.0.50-harbor-ca.zip 10.0.0.50.cert 10.0.0.50.key ca.crt
 #### 修改docker资源库配置
-```json
+复制到各个服务器
+[copy-ca.sh](copy-ca.sh)
+```shell
+cat >  /etc/docker/daemon.json <<-EOF
 {
   "log-opts": {
     "max-size": "5m",
@@ -56,13 +59,9 @@ zip -r 10.0.0.50-harbor-ca.zip 10.0.0.50.cert 10.0.0.50.key ca.crt
   "insecure-registries":["10.0.0.50:5443"],
   "exec-opts": ["native.cgroupdriver=systemd"]
 }
+EOF
 ```
 ##### 上传到docker客户端
-mkdir -p /etc/docker/certs.d/10.0.0.50:5443
-cd /etc/docker/certs.d/10.0.0.50:5443
-rz
-unzip 10.0.0.50-harbor-ca.zip
-systemctl restart docker
 docker login -u admin -p HarborAbc@123456 10.0.0.50:5443
 
 ### 安装最新版docker-compose
