@@ -47,15 +47,17 @@ openssl x509 -inform PEM -in 10.0.0.50.crt -out 10.0.0.50.cert
 #### 打包
 zip -r 10.0.0.50-harbor-ca.zip 10.0.0.50.cert 10.0.0.50.key ca.crt
 #### 修改docker资源库配置
-```json
+```shell
+cat >  /etc/docker/daemon.json <<-EOF
 {
-  "log-opts": {
-    "max-size": "5m",
-    "max-file":"3"
-  },
-  "insecure-registries":["10.0.0.50:5443"],
-  "exec-opts": ["native.cgroupdriver=systemd"]
+"log-opts": {
+"max-size": "5m",
+"max-file":"3"
+},
+"insecure-registries":["10.0.0.50:5443"],
+"exec-opts": ["native.cgroupdriver=systemd"]
 }
+EOF
 ```
 ##### 上传到docker客户端
 mkdir -p /etc/docker/certs.d/10.0.0.50:5443
