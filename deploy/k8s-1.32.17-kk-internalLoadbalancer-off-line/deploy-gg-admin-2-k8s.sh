@@ -15,6 +15,7 @@ go build -C rpc/sys --ldflags="-s -w" -o sys sys.go
 
 #构建服务
 docker build -t 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin-1.0 -f api/admin/Dockerfile .
+docker build -t 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin8011-1.0 -f api/admin/Dockerfile8011 .
 docker build -t 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-auth-hub-1.0 -f rpc/authHub/Dockerfile .
 docker build -t 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-super-admin-1.0 -f rpc/superAdmin/Dockerfile .
 docker build -t 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys-1.0 -f rpc/sys/Dockerfile .
@@ -22,12 +23,11 @@ docker build -t 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys7011-1.0 -f rpc/sys/
 
 docker rmi $(docker images | grep "none" | awk '{print $3}')
 #设置容器使用到的目录的权限
-chmod +x /home/gg-admin/deploy/k8s-1.32.17-kk-internalLoadbalancer/docker-start-init.sh
-sh /home/gg-admin/deploy/k8s-1.32.17-kk-internalLoadbalancer/docker-start-init.sh
-kubectl create -f /home/gg-admin/deploy/k8s-1.32.17-kk-internalLoadbalancer/yaml
+kubectl create -f /home/gg-admin/deploy/k8s-1.32.17-kk-internalLoadbalancer-off-line/yaml
 
 #推送镜像
 docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin-1.0
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin8011-1.0
 docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-auth-hub-1.0
 docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-super-admin-1.0
 docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys-1.0
@@ -35,6 +35,7 @@ docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys7011-1.0
 
 #重启gg-admin 微服务各个deploy
 kubectl rollout restart deployment -n gg-admin api-admin
+kubectl rollout restart deployment -n gg-admin api-admin8011
 kubectl rollout restart deployment -n gg-admin rpc-sys
 kubectl rollout restart deployment -n gg-admin rpc-auth-hub
 kubectl rollout restart deployment -n gg-admin rpc-super-admin

@@ -2,7 +2,7 @@
 apiVersion: kubekey.kubesphere.io/v1alpha2
 kind: Cluster
 metadata:
-  name: sample
+  name: k8s-saxc-offline-21
 spec:
   hosts:
   - {name: node11, address: 10.0.0.11, internalAddress: 10.0.0.11, user: gc, password: "gc"}
@@ -72,7 +72,7 @@ spec:
   local_registry: ""
   # dev_tag: ""
   etcd:
-    monitoring: false
+    monitoring: true
     endpointIps: localhost
     port: 2379
     tlsEnable: true
