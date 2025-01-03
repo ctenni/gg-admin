@@ -48,6 +48,7 @@ openssl x509 -inform PEM -in 10.0.0.50.crt -out 10.0.0.50.cert
 zip -r 10.0.0.50-harbor-ca.zip 10.0.0.50.cert 10.0.0.50.key ca.crt
 #### 修改docker资源库配置
 ```shell
+mkdir -p /etc/docker
 cat >  /etc/docker/daemon.json <<-EOF
 {
 "log-opts": {
