@@ -48,7 +48,7 @@ openssl x509 -inform PEM -in 10.0.0.50.crt -out 10.0.0.50.cert
 zip -r 10.0.0.50-harbor-ca.zip 10.0.0.50.cert 10.0.0.50.key ca.crt
 #### 修改docker资源库配置
 复制到各个服务器
-[copy-ca.sh](copy-ca.sh)
+[copy-ca.sh](copy-ca-11.sh)
 ```shell
 cat >  /etc/docker/daemon.json <<-EOF
 {
