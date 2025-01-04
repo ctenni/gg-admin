@@ -5,12 +5,12 @@ metadata:
   name: k8s-saxc-offline-21
 spec:
   hosts:
-  - {name: node11, address: 10.0.0.11, internalAddress: 10.0.0.11, user: gc, password: "gc"}
-  - {name: node12, address: 10.0.0.12, internalAddress: 10.0.0.12, user: gc, password: "gc"}
-  - {name: node13, address: 10.0.0.13, internalAddress: 10.0.0.13, user: gc, password: "gc"}
-  - {name: node14, address: 10.0.0.14, internalAddress: 10.0.0.14, user: gc, password: "gc"}
-  - {name: node15, address: 10.0.0.15, internalAddress: 10.0.0.15, user: gc, password: "gc"}
-  - {name: node16, address: 10.0.0.16, internalAddress: 10.0.0.16, user: gc, password: "gc"}
+  - {name: node11, address: 10.0.0.11, internalAddress: 10.0.0.11}
+  - {name: node12, address: 10.0.0.12, internalAddress: 10.0.0.12}
+  - {name: node13, address: 10.0.0.13, internalAddress: 10.0.0.13}
+  - {name: node14, address: 10.0.0.14, internalAddress: 10.0.0.14}
+  - {name: node15, address: 10.0.0.15, internalAddress: 10.0.0.15}
+  - {name: node16, address: 10.0.0.16, internalAddress: 10.0.0.16}
   roleGroups:
     etcd:
     - node11
@@ -25,33 +25,42 @@ spec:
     - node15
     - node16
   controlPlaneEndpoint:
-    ## Internal loadbalancer for apiservers 
+    # Internal loadbalancer for apiservers
     internalLoadbalancer: haproxy
-
     domain: lb.kubesphere.local
     address: ""
     port: 6443
+#    domain: lb.kubesphere.local
+#    address: "8.155.38.27"
+#    port: 6443
+
   kubernetes:
-    version: v1.23.15
+    version: v1.23.17
+    imageRepo: kubesphere
     clusterName: cluster.local
-    autoRenewCerts: true
-    containerManager: docker
+    masqueradeAll: false  # masqueradeAll tells kube-proxy to SNAT everything if using the pure iptables proxy mode. [Default: false]
+    maxPods: 110  # maxPods is the number of pods that can run on this Kubelet. [Default: 110]
+    nodeCidrMaskSize: 24  # internal network node size allocation. This is the size allocated to each node on your network. [Default: 24]
+    proxyMode: ipvs  # mode specifies which proxy mode to use. [Default: ipvs]
   etcd:
     type: kubekey
   network:
     plugin: calico
-    kubePodsCIDR: 10.233.64.0/16
-    kubeServiceCIDR: 10.233.0.0/16
-    ## multus support. https://github.com/k8snetworkplumbingwg/multus-cni
-    multusCNI:
-      enabled: false
+    calico:
+      ipipMode: Always  # IPIP Mode to use for the IPv4 POOL created at start up. If set to a value other than Never, vxlanMode should be set to "Never". [Always | CrossSubnet | Never] [Default: Always]
+      vxlanMode: Never  # VXLAN Mode to use for the IPv4 POOL created at start up. If set to a value other than Never, ipipMode should be set to "Never". [Always | CrossSubnet | Never] [Default: Never]
+      vethMTU: 1440  # The maximum transmission unit (MTU) setting determines the largest packet size that can be transmitted through your network. [Default: 1440]
+    kubePodsCIDR: 10.233.64.0/18
+    kubeServiceCIDR: 10.233.0.0/18
   registry:
-    auths:
-      "10.0.0.50:5443":
-        username: admin
-        password: Abc@123456
-    privateRegistry: "10.0.0.50:5443"
-    namespaceOverride: "kubesphereio"
+#    auths:
+#      "10.0.0.50:5443":
+#        username: admin
+#        password: Abc@123456
+#    privateRegistry: "10.0.0.50:5443"
+#    namespaceOverride: "kubesphereio"
+    privateRegistry: ""
+    namespaceOverride: ""
     registryMirrors: []
     insecureRegistries: []
   addons: []

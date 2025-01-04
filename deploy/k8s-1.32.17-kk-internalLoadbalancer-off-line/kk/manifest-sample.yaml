@@ -2,7 +2,7 @@
 apiVersion: kubekey.kubesphere.io/v1alpha2
 kind: Manifest
 metadata:
-  name: k8s-saxc
+  name: sample
 spec:
   arches:
   - amd64
@@ -14,8 +14,8 @@ spec:
     osImage: Ubuntu 20.04.3 LTS
     repository:
       iso:
-        localPath: /home/soft/kubekey/ubuntu-20.04-debs-amd64.iso
-        url: 
+        localPath: 
+        url:
   kubernetesDistributions:
   - type: kubernetes
     version: v1.23.17
@@ -28,16 +28,16 @@ spec:
       version: v3.5.13
     containerRuntimes:
     - type: docker
-      version: 20.10.8
+      version: 24.0.7
+    - type: docker
+      version: 24.0.9
     calicoctl:
       version: v3.27.4
     crictl: 
       version: v1.29.0
-    docker-compose:
-      version: v2.32.0
     
   images:
-  - 10.0.0.50:5443/base/alpine:latest
+  - 10.0.0.50:5443/csiplugin/snapshot-controller:v4.0.0
   - 10.0.0.50:5443/docker.io/bitnami/etcd:latest
   - 10.0.0.50:5443/docker.io/bitnami/kubectl:1.32.0-debian-12-r0
   - 10.0.0.50:5443/docker.io/bitnami/mysql:8.4.3-debian-12-r4
@@ -45,49 +45,46 @@ spec:
   - 10.0.0.50:5443/docker.io/bitnami/redis-sentinel:7.4.1-debian-12-r3
   - 10.0.0.50:5443/docker.io/bitnami/redis:7.4.1-debian-12-r3
   - 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin-1.0
+  - 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin8011-1.0
   - 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-auth-hub-1.0
   - 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-super-admin-1.0
   - 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys-1.0
   - 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys7011-1.0
-  - 10.0.0.50:5443/registry.k8s.io/sig-storage/nfs-subdir-external-provisioner:v4.0.2
-  - 10.0.0.50:5443/kubesphereio/alertmanager:v0.23.0
-  - 10.0.0.50:5443/kubesphereio/alpine:3.14
+  - 10.0.0.50:5443/kubesphere/ks-apiserver:v3.4.1
+  - 10.0.0.50:5443/kubesphere/ks-console:v3.4.1
+  - 10.0.0.50:5443/kubesphere/ks-controller-manager:v3.4.1
+  - 10.0.0.50:5443/kubesphere/kube-rbac-proxy:v0.11.0
+  - 10.0.0.50:5443/kubesphere/kube-state-metrics:v2.6.0
+  - 10.0.0.50:5443/kubesphere/kubectl:v1.22.0
+  - 10.0.0.50:5443/kubesphere/nginx-ingress-controller:v1.3.1
+  - 10.0.0.50:5443/kubesphere/notification-manager-operator:v2.3.0
+  - 10.0.0.50:5443/kubesphere/notification-manager:v2.3.0
+  - 10.0.0.50:5443/kubesphere/notification-tenant-sidecar:v3.2.0
+  - 10.0.0.50:5443/kubesphere/prometheus-config-reloader:v0.55.1
+  - 10.0.0.50:5443/kubesphere/prometheus-operator:v0.55.1
   - 10.0.0.50:5443/kubesphereio/cni:v3.27.4
   - 10.0.0.50:5443/kubesphereio/coredns:1.8.6
-  - 10.0.0.50:5443/kubesphereio/defaultbackend-amd64:1.4
   - 10.0.0.50:5443/kubesphereio/haproxy:2.9.6-alpine
   - 10.0.0.50:5443/kubesphereio/k8s-dns-node-cache:1.22.20
-  - 10.0.0.50:5443/kubesphereio/ks-apiserver:v3.4.1
-  - 10.0.0.50:5443/kubesphereio/ks-console:v3.4.1
-  - 10.0.0.50:5443/kubesphereio/ks-controller-manager:v3.4.1
   - 10.0.0.50:5443/kubesphereio/ks-installer:v3.4.1
   - 10.0.0.50:5443/kubesphereio/kube-apiserver:v1.23.17
   - 10.0.0.50:5443/kubesphereio/kube-controller-manager:v1.23.17
   - 10.0.0.50:5443/kubesphereio/kube-controllers:v3.27.4
   - 10.0.0.50:5443/kubesphereio/kube-proxy:v1.23.17
-  - 10.0.0.50:5443/kubesphereio/kube-rbac-proxy:v0.11.0
   - 10.0.0.50:5443/kubesphereio/kube-scheduler:v1.23.17
-  - 10.0.0.50:5443/kubesphereio/kube-state-metrics:v2.6.0
-  - 10.0.0.50:5443/kubesphereio/kubectl:v1.22.0
   - 10.0.0.50:5443/kubesphereio/linux-utils:3.3.0
-  - 10.0.0.50:5443/kubesphereio/node-exporter:v1.3.1
   - 10.0.0.50:5443/kubesphereio/node:v3.27.4
-  - 10.0.0.50:5443/kubesphereio/notification-manager-operator:v2.3.0
-  - 10.0.0.50:5443/kubesphereio/notification-manager:v2.3.0
-  - 10.0.0.50:5443/kubesphereio/notification-tenant-sidecar:v3.2.0
   - 10.0.0.50:5443/kubesphereio/pause:3.6
   - 10.0.0.50:5443/kubesphereio/pod2daemon-flexvol:v3.27.4
-  - 10.0.0.50:5443/kubesphereio/prometheus-config-reloader:v0.55.1
-  - 10.0.0.50:5443/kubesphereio/prometheus-operator:v0.55.1
-  - 10.0.0.50:5443/kubesphereio/prometheus:v2.39.1
   - 10.0.0.50:5443/kubesphereio/provisioner-localpv:3.3.0
-  - 10.0.0.50:5443/kubesphereio/redis:5.0.14-alpine
-  - 10.0.0.50:5443/kubesphereio/snapshot-controller:v4.0.0
+  - 10.0.0.50:5443/library/redis:5.0.14-alpine
+  - 10.0.0.50:5443/mirrorgooglecontainers/defaultbackend-amd64:1.4
+  - 10.0.0.50:5443/prom/alertmanager:v0.23.0
+  - 10.0.0.50:5443/prom/node-exporter:v1.3.1
+  - 10.0.0.50:5443/prom/prometheus:v2.39.1
+  - 10.0.0.50:5443/registry.k8s.io/sig-storage/nfs-subdir-external-provisioner:v4.0.2
+  - 10.0.0.50:5443/kubesphereio/alpine:3.14
+  - 10.0.0.50:5443/kubesphereio/node-exporter:v1.3.1
   registry:
-    auths: 
-      "10.0.0.50:5443":
-        username: admin
-        password: Abc@123456
-        skipTLSVerify: true # Allow contacting registries over HTTPS with failed TLS verification. 使用https请求docker仓库，如果仓库需要证书访问，则设置为true。在下边的certsPath中配置证书、(cert、crt、key)目录
-        plainHTTP: false # Allow contacting registries over HTTP.s
-        certsPath: "/etc/docker/certs.d/10.0.0.50:5443" # Use certificates at path (*.crt, *.cert, *.key) to connect to the registry.
+    auths: {}
+
