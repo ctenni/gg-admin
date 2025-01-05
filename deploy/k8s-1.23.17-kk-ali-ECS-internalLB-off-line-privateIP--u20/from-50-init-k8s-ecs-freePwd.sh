@@ -9,34 +9,17 @@ if [ ! -d "$DIRECTORY" ]; then
     exit 1
 fi
 
-SSH_ID_RSA="/root/.ssh/id_rsa"
-SSH_ID_RSA_PUB="/root/.ssh/id_rsa"
+SSH_ID_RSA="/root/.ssh/id_rsa.pub"
+SSH_ID_RSA_PUB="/root/.ssh/id_rsa.pub"
 if [ ! -f "$SSH_ID_RSA"  ]||[ ! -f "$SSH_ID_RSA_PUB"]; then
   echo "请先执行 ssh-keygen 生成公钥"
   exit 1
 fi
 
-# 继续执行脚本的其余部分
-
-echo '开始对处理 10.0.0.11 复制安装需要的文件 <-'
-ssh-copy-id 10.0.0.11
-
-ssh root@10.0.0.11 "mkdir -p /home/soft/kubekey"
-scp /home/soft/kubekey/kubekey-install-dir.zip root@10.0.0.11:/home/soft/kubekey/kubekey-install-dir.zip
-ssh root@10.0.0.11 "unzip -o /home/soft/kubekey/kubekey-install-dir.zip -d /home/soft/kubekey/"
-ssh root@10.0.0.11 "rm -f /home/soft/kubekey/kubekey-install-dir.zip"
-scp /home/soft/kubekey/kk root@10.0.0.11:/home/soft/kubekey/
-
-scp /home/gg-admin/deploy/k8s-1.32.17-kk-ILB-ali-ECS/kk/config-internalLoadbalancer.yaml root@10.0.0.11:/home/soft/kubekey/
-
-echo '10.0.0.11 复制安装需要的文件ok'
-echo ''
-
-
 # 定义IP地址范围
 START_IP=11
 END_IP=16
-echo '开始批量处理... $START_IP ---> $END_IP'
+echo "开始批量处理... $START_IP ---> $END_IP"
 
 # 定义常量
 SCP_FILE_DOCKER_COMPOSE='/home/soft/docker-compose'  # 确保路径正确
@@ -67,20 +50,26 @@ docker-compose "$@"
 '
 DOCKER_DKL='
 #!/bin/bash
-docker-compose "$@"
+docker logs -f "$@"
 '
 DOCKER_DKSPV='
 #!/bin/bash
-docker-compose "$@"
+docker system prune --volumes "$@"
 '
+for i in $(seq $START_IP $END_IP); do
+    IP="10.0.0.$i"
 
+    echo "开始处理 $IP 复制公钥<-"
+    echo "清除10.0.0.11 known_hosts"
+    ssh-keygen -f "/root/.ssh/known_hosts" -R $IP
+    echo "复制公钥到：$IP"
+    ssh-copy-id $IP
+done
 
 for i in $(seq $START_IP $END_IP); do
     IP="10.0.0.$i"
 
-    echo "开始处理 $IP <-"
-    echo "复制公钥到：$IP"
-    ssh-copy-id $IP
+    echo "开始处理 $IP 安装软件<-"
 
     ssh root@$IP "mkdir -p /home/soft/"
     scp /home/gg-admin/deploy/k8s-1.32.17-kk-ILB-ali-ECS/u-init-vim-ssh-root.sh root@$IP:/home/soft/
@@ -113,5 +102,18 @@ for i in $(seq $START_IP $END_IP); do
 
     echo "初始化安装软件ok $IP ->"
 done
-
 echo '所有服务器处理完毕。'
+
+
+echo '开始对处理 10.0.0.11 复制安装需要的文件 <-'
+
+ssh root@10.0.0.11 "mkdir -p /home/soft/kubekey"
+scp /home/soft/kubekey/kubekey-install-dir.zip root@10.0.0.11:/home/soft/kubekey/kubekey-install-dir.zip
+ssh root@10.0.0.11 "unzip -o /home/soft/kubekey/kubekey-install-dir.zip -d /home/soft/kubekey/"
+ssh root@10.0.0.11 "rm -f /home/soft/kubekey/kubekey-install-dir.zip"
+scp /home/soft/kubekey/kk root@10.0.0.11:/home/soft/kubekey/
+
+scp /home/gg-admin/deploy/k8s-1.23.17-kk-ali-ECS-off-line-internalLB-privateIP--u20/kk/config-internalLoadbalancer.yaml root@10.0.0.11:/home/soft/kubekey/
+
+echo '10.0.0.11 复制安装需要的文件ok'
+echo '安装kk 请使用 export KKZONE=cn'

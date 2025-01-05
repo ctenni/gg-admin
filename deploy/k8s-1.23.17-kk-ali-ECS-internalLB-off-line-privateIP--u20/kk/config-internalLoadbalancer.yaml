@@ -1,38 +1,38 @@
-
+---
 apiVersion: kubekey.kubesphere.io/v1alpha2
 kind: Cluster
 metadata:
-  name: sample
+  name: k8s-saxc-offline-21
 spec:
   hosts:
-    - {name: node11, address: 10.0.0.11, internalAddress: 10.0.0.11,user: root, password: Abc@123456}
-    - {name: node12, address: 10.0.0.12, internalAddress: 10.0.0.12}
-    - {name: node13, address: 10.0.0.13, internalAddress: 10.0.0.13}
-    - {name: node14, address: 10.0.0.14, internalAddress: 10.0.0.14}
-    - {name: node15, address: 10.0.0.15, internalAddress: 10.0.0.15}
-    - {name: node16, address: 10.0.0.16, internalAddress: 10.0.0.16}
+  - {name: node11, address: 10.0.0.11, internalAddress: 10.0.0.11,password: "Abc@123456"}
+  - {name: node12, address: 10.0.0.12, internalAddress: 10.0.0.12}
+  - {name: node13, address: 10.0.0.13, internalAddress: 10.0.0.13}
+  - {name: node14, address: 10.0.0.14, internalAddress: 10.0.0.14}
+  - {name: node15, address: 10.0.0.15, internalAddress: 10.0.0.15}
+  - {name: node16, address: 10.0.0.16, internalAddress: 10.0.0.16}
   roleGroups:
     etcd:
-      - node11
-      - node12
-      - node13
-    control-plane:
-      - node11
-      - node12
-      - node13
+    - node11
+    - node12
+    - node13
+    control-plane: 
+    - node11
+    - node12
+    - node13
     worker:
-      - node14
-      - node15
-      - node16
+    - node14
+    - node15
+    - node16
   controlPlaneEndpoint:
     ## Internal loadbalancer for apiservers 
-    # internalLoadbalancer: haproxy
+    internalLoadbalancer: haproxy
 
     domain: lb.kubesphere.local
-    address: "10.0.255.14"
+    address: ""
     port: 6443
   kubernetes:
-    version: v1.22.12
+    version: v1.23.17
     clusterName: cluster.local
     autoRenewCerts: true
     containerManager: docker
@@ -46,13 +46,15 @@ spec:
     multusCNI:
       enabled: false
   registry:
-    privateRegistry: ""
-    namespaceOverride: ""
+    auths:
+      "10.0.0.50:5443":
+        username: admin
+        password: Abc@123456
+    privateRegistry: "10.0.0.50:5443"
+    namespaceOverride: "kubesphereio"
     registryMirrors: []
     insecureRegistries: []
   addons: []
-
-
 
 ---
 apiVersion: installer.kubesphere.io/v1alpha1
@@ -70,7 +72,7 @@ spec:
   local_registry: ""
   # dev_tag: ""
   etcd:
-    monitoring: false
+    monitoring: true
     endpointIps: localhost
     port: 2379
     tlsEnable: true
@@ -100,9 +102,9 @@ spec:
         enabled: false
     gpu:
       kinds:
-        - resourceName: "nvidia.com/gpu"
-          resourceType: "GPU"
-          default: true
+      - resourceName: "nvidia.com/gpu"
+        resourceType: "GPU"
+        default: true
     es:
       # master:
       #   volumeSize: 4Gi
@@ -222,8 +224,8 @@ spec:
     istio:
       components:
         ingressGateways:
-          - name: istio-ingressgateway
-            enabled: false
+        - name: istio-ingressgateway
+          enabled: false
         cni:
           enabled: false
   edgeruntime:
@@ -257,3 +259,5 @@ spec:
   terminal:
     timeout: 600
   zone: ""
+
+
