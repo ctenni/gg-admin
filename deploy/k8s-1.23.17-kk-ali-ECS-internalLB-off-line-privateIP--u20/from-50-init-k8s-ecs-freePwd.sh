@@ -72,7 +72,7 @@ for i in $(seq $START_IP $END_IP); do
     echo "开始处理 $IP 安装软件<-"
 
     ssh root@$IP "mkdir -p /home/soft/"
-    scp /home/gg-admin/deploy/k8s-1.32.17-kk-ILB-ali-ECS/u-init-vim-ssh-root.sh root@$IP:/home/soft/
+    scp /home/gg-admin/deploy/k8s-1.23.17-kk-ali-ECS-internalLB-off-line-privateIP--u20/u-init-vim-ssh-root.sh root@$IP:/home/soft/
 
     # SCP copy docker-compose to remote server
     scp $SCP_FILE_DOCKER_COMPOSE root@$IP:$SCP_FILE_DOCKER_COMPOS_TO && \
@@ -113,7 +113,7 @@ ssh root@10.0.0.11 "unzip -o /home/soft/kubekey/kubekey-install-dir.zip -d /home
 ssh root@10.0.0.11 "rm -f /home/soft/kubekey/kubekey-install-dir.zip"
 scp /home/soft/kubekey/kk root@10.0.0.11:/home/soft/kubekey/
 
-scp /home/gg-admin/deploy/k8s-1.23.17-kk-ali-ECS-off-line-internalLB-privateIP--u20/kk/config-internalLoadbalancer.yaml root@10.0.0.11:/home/soft/kubekey/
+scp /home/gg-admin/deploy/k8s-1.23.17-kk-ali-ECS-internalLB-off-line-privateIP--u20/kk/config-internalLoadbalancer.yaml root@10.0.0.11:/home/soft/kubekey/
 
 echo '10.0.0.11 复制安装需要的文件ok'
 echo '安装kk 请使用 export KKZONE=cn'
