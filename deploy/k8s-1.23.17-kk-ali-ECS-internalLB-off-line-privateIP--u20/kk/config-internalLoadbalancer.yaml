@@ -6,11 +6,11 @@ metadata:
 spec:
   hosts:
   - {name: node11, address: 10.0.0.11, internalAddress: 10.0.0.11,password: "Abc@123456"}
-  - {name: node12, address: 10.0.0.12, internalAddress: 10.0.0.12}
-  - {name: node13, address: 10.0.0.13, internalAddress: 10.0.0.13}
-  - {name: node14, address: 10.0.0.14, internalAddress: 10.0.0.14}
-  - {name: node15, address: 10.0.0.15, internalAddress: 10.0.0.15}
-  - {name: node16, address: 10.0.0.16, internalAddress: 10.0.0.16}
+  - {name: node12, address: 10.0.0.12, internalAddress: 10.0.0.12,password: "Abc@123456"}
+  - {name: node13, address: 10.0.0.13, internalAddress: 10.0.0.13,password: "Abc@123456"}
+  - {name: node14, address: 10.0.0.14, internalAddress: 10.0.0.14,password: "Abc@123456"}
+  - {name: node15, address: 10.0.0.15, internalAddress: 10.0.0.15,password: "Abc@123456"}
+  - {name: node16, address: 10.0.0.16, internalAddress: 10.0.0.16,password: "Abc@123456"}
   roleGroups:
     etcd:
     - node11
