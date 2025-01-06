@@ -28,7 +28,7 @@ spec:
     # Internal loadbalancer for apiservers
 #    internalLoadbalancer: haproxy
     domain: lb.kubesphere.local
-    address: "10.0.0.51"
+    address: *.*.*.*
     port: 6443
 #    domain: lb.kubesphere.local
 #    address: "8.155.38.27"
