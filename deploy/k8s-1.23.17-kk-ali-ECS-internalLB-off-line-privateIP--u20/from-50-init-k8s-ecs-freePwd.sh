@@ -11,7 +11,7 @@ fi
 
 SSH_ID_RSA="/root/.ssh/id_rsa.pub"
 SSH_ID_RSA_PUB="/root/.ssh/id_rsa.pub"
-if [ ! -f "$SSH_ID_RSA"  ]||[ ! -f "$SSH_ID_RSA_PUB"]; then
+if [ ! -f $SSH_ID_RSA  ] || [ ! -f $SSH_ID_RSA_PUB ]; then
   echo "请先执行 ssh-keygen 生成公钥"
   exit 1
 fi
