@@ -34,7 +34,8 @@ JwtAuth:
 CustomRedis:
 #  Host: localhost:6379
 #  Pass: Abc@123456
-  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:6379
+  #  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:6379
+  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:30379
 #  Host: gg-admin-redis:6379
   #  Pass: root
   Pass: Abc@123456

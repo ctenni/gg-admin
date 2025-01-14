@@ -11,6 +11,7 @@ spec:
   - {name: node16, address: 10.0.0.16, internalAddress: 10.0.0.16, user: gc, password: "gc"}
   - {name: node17, address: 10.0.0.17, internalAddress: 10.0.0.17, user: gc, password: "gc"}
   - {name: node18, address: 10.0.0.18, internalAddress: 10.0.0.18, user: gc, password: "gc"}
+  - {name: node26, address: 10.0.0.26, internalAddress: 10.0.0.26, user: gc, password: "gc"}
   roleGroups:
     etcd:
     - node11
@@ -24,9 +25,10 @@ spec:
     - node16
     - node17
     - node18
+    - node26
   controlPlaneEndpoint:
     ## Internal loadbalancer for apiservers 
-    internalLoadbalancer: haproxy
+    #internalLoadbalancer: haproxy
 
     domain: lb.kubesphere.local
     address: 10.0.0.21
