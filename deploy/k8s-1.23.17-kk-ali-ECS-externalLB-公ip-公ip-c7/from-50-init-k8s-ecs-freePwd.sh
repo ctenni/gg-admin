@@ -17,12 +17,12 @@ if [ ! -f $SSH_ID_RSA  ] || [ ! -f $SSH_ID_RSA_PUB ]; then
 fi
 
 # 定义IP地址范围
-START_IP=(11 12 13 14 15 16 18 19)
+START_IP=(11 12 13 14 15 16)
 #END_IP=19
 echo "开始批量处理... $START_IP ---> $END_IP"
 
 # 当前脚本使用到的配置文件的目录
-CURRENT_DEPLOY_FILE_DIR="/home/gg-admin/deploy/k8s-1.23.17-kk-ali-ECS-externalLB-CLB-publicIP-c7"
+CURRENT_DEPLOY_FILE_DIR="/home/gg-admin/deploy/k8s-1.23.17-kk-ali-ECS-externalLB-公ip-公ip-c7"
 INIT_SCRIPT="u-init-vim-ssh-root.sh"
 SCP_TO_FILE="/home/soft"
 # 定义常量
@@ -113,7 +113,7 @@ ssh root@10.0.0.11 "unzip -o /home/soft/kubekey/kubekey-install-dir.zip -d /home
 ssh root@10.0.0.11 "rm -f /home/soft/kubekey/kubekey-install-dir.zip"
 scp /home/soft/kubekey/kk root@10.0.0.11:/home/soft/kubekey/
 
-scp $CURRENT_DEPLOY_FILE_DIR/kk/config-externalLoadbalancer-vip.yaml root@10.0.0.11:/home/soft/kubekey/
+scp $CURRENT_DEPLOY_FILE_DIR/kk/config-externalLoadbalancer.yaml root@10.0.0.11:/home/soft/kubekey/
 
 echo '10.0.0.11 复制安装需要的文件ok'
 #echo '安装kk 请使用 export KKZONE=cn'

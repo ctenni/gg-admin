@@ -51,13 +51,13 @@ spec:
     kubeServiceCIDR: 10.233.0.0/18
   registry:
     auths:
-    #      "10.0.0.50:5443":
-    #        username: admin
-    #        password: Abc@123456
-    #    privateRegistry: "10.0.0.50:5443"
-    #    namespaceOverride: "kubesphereio"
-    privateRegistry: ""
-    namespaceOverride: ""
+      "10.0.0.50:5443":
+        username: admin
+        password: Abc@123456
+    privateRegistry: "10.0.0.50:5443"
+    namespaceOverride: "kubesphereio"
+#    privateRegistry: ""
+#    namespaceOverride: ""
     registryMirrors: []
     insecureRegistries: []
   addons: []
