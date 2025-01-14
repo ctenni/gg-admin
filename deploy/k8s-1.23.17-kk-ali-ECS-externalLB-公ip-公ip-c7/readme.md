@@ -27,3 +27,33 @@
       4. journalctl -xeu kubelet
       5. tree /etc/kubernetes
       6. tree /etc/cni/net.d
+
+### 将本地镜像打包导入到云harbor
+```dockerfile
+
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin-1.0
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin8011-1.0
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-auth-hub-1.0
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-super-admin-1.0
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys-1.0
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys7011-1.0
+
+
+docker save -o gg-admin-1.0.tar bd82d144e778 8a49f8ffc82d 89a327417f69 e7dffc4e0875 d8faf1e49701 c7d5b0eb2e6d
+#云端可能需要修改tag
+docker tag bd82d144e778 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys7011-1.0    
+docker tag 8a49f8ffc82d 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys-1.0        
+docker tag 89a327417f69 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-super-admin-1.0
+docker tag e7dffc4e0875 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-auth-hub-1.0   
+docker tag d8faf1e49701 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin8011-1.0  
+docker tag c7d5b0eb2e6d 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin-1.0      
+
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys7011-1.0    
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-sys-1.0        
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-super-admin-1.0
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-auth-hub-1.0   
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin8011-1.0  
+docker push 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin-1.0      
+
+
+```
