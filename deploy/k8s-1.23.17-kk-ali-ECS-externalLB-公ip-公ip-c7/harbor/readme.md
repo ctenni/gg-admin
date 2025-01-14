@@ -25,7 +25,7 @@ subjectAltName = @alt_names
 
 [alt_names]
 DNS.1=10.0.0.50
-DNS.2=yourdomain
+DNS.2=47.120.67.24
 DNS.3=k8s-harbor-50
 EOF
 

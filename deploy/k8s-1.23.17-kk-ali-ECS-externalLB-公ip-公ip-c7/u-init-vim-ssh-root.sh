@@ -12,7 +12,7 @@
 
 #安装软件
 yum update -y
-yum install -y vim ssh lrzsz dstat bwm-ng net-tools tree curl openssl unzip socat conntrack ebtables ipset ipvsadm  nfs-common docker.io
+yum install -y vim ssh lrzsz dstat bwm-ng net-tools tree curl openssl unzip socat conntrack ebtables ipset ipvsadm nfs-utils docker.io
 sudo setenforce 0
 getenforce
 echo ''
