@@ -1,0 +1,21 @@
+Name: gg-admin-k8sApi.rpc
+ListenOn: 0.0.0.0:7040
+Timeout: 30000
+Etcd:
+  Hosts:
+    - gg-admin-etcd-headless.gg-admin.svc.cluster.local:2379
+  User: root
+  Pass: Abc@123456
+  Key: gg-admin/rpc/gg-admin-k8sApi.rpc
+Log:
+  ServiceName: k8sApi7040
+  Mode: file
+  Encoding: json
+  #  Mode: console
+  #  Encoding: plain
+  Path: ./logs/k8sApi7040/
+  Stat: false
+  Level: debug
+  KeepDays: 7
+  MaxContentLength: 1024
+  Compress: true

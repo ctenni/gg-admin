@@ -20,5 +20,7 @@ import (
 	"sys/SysRoleBtn.api"
 	"sys/sysRoleApi.api"
 	"sys/SysOperateLog.api"
+	//k8s相关api
+	"k8sApi/k8sApi.api"
 )
 

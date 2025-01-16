@@ -20,6 +20,14 @@ type ChangePasswordReq struct {
 type ChangePasswordResp struct {
 }
 
+type GetPodsByNsReq struct {
+	Namespace string `json:"namespace"`
+}
+
+type GetPodsByNsResp struct {
+	Pods []string `json:"pods"`
+}
+
 type LoginReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`
