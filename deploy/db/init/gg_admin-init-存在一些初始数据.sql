@@ -100,6 +100,7 @@ INSERT INTO `casbin_rule` VALUES (55, '2024-11-10 21:48:24.967', NULL, NULL, 'p'
 INSERT INTO `casbin_rule` VALUES (56, '2024-11-10 21:48:24.967', NULL, NULL, 'p', '2', '2', '/admin-api/sys/roleMenu/setRoleMenu', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (57, '2024-11-10 21:48:24.967', NULL, NULL, 'p', '2', '2', '/admin-api/sys/roleBtn/setRoleBtn', 'POST', '', '');
 INSERT INTO `casbin_rule` VALUES (58, '2024-11-10 21:48:24.967', NULL, NULL, 'p', '2', '2', '/admin-api/sys/roleApi/setRoleApi', 'POST', '', '');
+INSERT INTO `casbin_rule` VALUES (59, '2024-11-10 21:48:24.967', NULL, NULL, 'p', '1', '1', '/admin-api/k8sApi/ns/GetPodsByNs', 'GET', '', '');
 
 -- ----------------------------
 -- Table structure for sys_api
