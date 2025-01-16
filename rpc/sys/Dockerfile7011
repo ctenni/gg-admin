@@ -1,4 +1,4 @@
-FROM 192.168.0.50:5443/base/alpine:latest
+FROM 10.0.0.50:5443/base/alpine:latest
 
 RUN echo '开始构建...'
 

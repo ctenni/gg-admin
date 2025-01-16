@@ -7,6 +7,7 @@ import (
 	"gg-admin/common/jwtTool"
 	"gg-admin/rpc/authHub/client/authhubservice"
 	"gg-admin/rpc/authHub/client/casbinruleservice"
+	"gg-admin/rpc/k8sApi/client/k8sapiservice"
 	"gg-admin/rpc/superAdmin/client/sysapiservice"
 	"gg-admin/rpc/superAdmin/client/sysmenuservice"
 	"gg-admin/rpc/superAdmin/client/systenantservice"
@@ -45,6 +46,8 @@ type ServiceContext struct {
 	SysRoleBtnService    sysrolebtnservice.SysRoleBtnService
 	SysRoleMenuService   sysrolemenuservice.SysRoleMenuService
 	SysOperateLogService sysoperatelogservice.SysOperateLogService
+	//k8sApi
+	K8sApiService k8sapiservice.K8sApiService
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -54,6 +57,9 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 	authHubClient := zrpc.MustNewClient(c.UserAuthRpc)
 	sysClient := zrpc.MustNewClient(c.SysRpc)
+
+	//k8sapi
+	k8sApiClient := zrpc.MustNewClient(c.K8sApiRpc)
 
 	return &ServiceContext{
 		Config:        c,
@@ -76,6 +82,9 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		SysRoleBtnService:    sysrolebtnservice.NewSysRoleBtnService(sysClient),
 		SysRoleMenuService:   sysrolemenuservice.NewSysRoleMenuService(sysClient),
 		SysOperateLogService: sysoperatelogservice.NewSysOperateLogService(sysClient),
+
+		//k8sApi
+		K8sApiService: k8sapiservice.NewK8sApiService(k8sApiClient),
 	}
 }
 

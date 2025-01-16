@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	authHubuser "gg-admin/api/admin/internal/handler/authHub/user"
+	k8sApins "gg-admin/api/admin/internal/handler/k8sApi/ns"
 	superAdminapi "gg-admin/api/admin/internal/handler/superAdmin/api"
 	superAdminmenu "gg-admin/api/admin/internal/handler/superAdmin/menu"
 	superAdmintenant "gg-admin/api/admin/internal/handler/superAdmin/tenant"
@@ -47,6 +48,19 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			},
 		},
 		rest.WithPrefix("/admin-api/authHub/user"),
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
+				// GetPodsByNs
+				Method:  http.MethodGet,
+				Path:    "/GetPodsByNs",
+				Handler: k8sApins.GetPodsByNsHandler(serverCtx),
+			},
+		},
+		rest.WithJwt(serverCtx.Config.JwtAuth.AccessSecret),
+		rest.WithPrefix("/admin-api/k8sApi/ns"),
 	)
 
 	server.AddRoutes(

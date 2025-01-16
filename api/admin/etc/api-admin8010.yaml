@@ -93,3 +93,18 @@ SysRpc:
 #    CertKeyFile: etc/k8s/server.key
   Timeout: 30000
   NonBlock: true
+#系统
+K8sApiRpc:
+  Etcd:
+    Hosts:
+      - gg-admin-etcd-headless.gg-admin.svc.cluster.local:2379
+    User: root
+    Pass: Abc@123456
+    #      - etcd-svc.gg-admin.svc.cluster.local:2379
+    #      - gg-admin-etcd1:2379
+    Key: gg-admin/rpc/gg-admin-k8sApi.rpc
+  #    CACertFile: etc/k8s/ca.crt
+  #    CertFile: etc/k8s/server.crt
+  #    CertKeyFile: etc/k8s/server.key
+  Timeout: 30000
+  NonBlock: true

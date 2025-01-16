@@ -16,6 +16,7 @@ type Config struct {
 	SysRpc         zrpc.RpcClientConf
 	SuperAdminRpc  zrpc.RpcClientConf
 	UserAuthRpc    zrpc.RpcClientConf
+	K8sApiRpc      zrpc.RpcClientConf
 }
 
 type JwtAuthConf struct {

@@ -75,6 +75,7 @@ func (m *CheckRBACMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 			return
 		}
 		if !gResp.Ok {
+			logx.Debugf("CheckRBACMiddleware 用户有访问该资源的权限,UserJwtInfo:%v uri:%v method:%v", userJwtInfo, uri, method)
 			logx.Error(r.Context(), "用户没有访问该资源的权限")
 			w.WriteHeader(http.StatusForbidden)
 			//httpx.ErrorCtx(r.Context(), w, err)

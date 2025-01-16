@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package k8sApiClient;
+option go_package = "./k8sApiClient";
+
+message GetPodsByNsReq {
+  string Namespace = 1;
+}
+message GetPodsByNsResp {
+  repeated string Pods = 1;
+}
+service K8sApiService {
+  rpc GetPodsByNs(GetPodsByNsReq) returns (GetPodsByNsResp);
+}
