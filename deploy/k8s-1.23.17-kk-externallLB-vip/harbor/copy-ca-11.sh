@@ -1,5 +1,5 @@
 #!/bin/bash
-TARGET_IPS=(11 12 13 14 15 16,26)
+TARGET_IPS=(11 12 13 16 17 26)
 DOCKER_DAEMO_JSON='{
   "log-opts": {
     "max-size": "5m",

@@ -24,7 +24,7 @@ metadata:
   name: api-admin8011
   namespace: gg-admin
   annotations:
-    kubernetes.io/change-cause: "delete之后重新创建 2024-12-22 20:50:11"
+    kubernetes.io/change-cause: "添加k8sApi rpc"
 spec:
   replicas: 1
   strategy:
@@ -45,7 +45,7 @@ spec:
         image: 10.0.0.50:5443/gg-admin/gg-admin-k8s:api-admin8011-1.0
         imagePullPolicy: Always
         ports:
-        - containerPort: 8011
+        - containerPort: 8010
         volumeMounts:
           - name: gg-admin-api-admin8011-log-vm
             mountPath: /app/logs/
@@ -68,5 +68,5 @@ spec:
   - protocol: TCP
     port: 8011
     targetPort: 8011
-#    nodePort: 30010
+    nodePort: 30011
   type: LoadBalancer

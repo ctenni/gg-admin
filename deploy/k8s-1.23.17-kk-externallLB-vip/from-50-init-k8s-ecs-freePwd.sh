@@ -17,12 +17,12 @@ if [ ! -f $SSH_ID_RSA  ] || [ ! -f $SSH_ID_RSA_PUB ]; then
 fi
 
 # 定义IP地址范围
-START_IP=(11 12 13 14 15 16)
+START_IP=(11 12 13 16 17 26)
 #END_IP=19
 echo "开始批量处理... $START_IP ---> $END_IP"
 
 # 当前脚本使用到的配置文件的目录
-CURRENT_DEPLOY_FILE_DIR="/home/gg-admin/deploy/k8s-1.23.17-kk-ali-ECS-externalLB-公ip-公ip-c7"
+CURRENT_DEPLOY_FILE_DIR="/home/gg-admin/deploy/k8s-1.23.17-kk-externallLB-vip"
 INIT_SCRIPT="u-init-vim-ssh-root.sh"
 SCP_TO_FILE="/home/soft"
 # 定义常量

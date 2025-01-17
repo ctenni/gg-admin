@@ -1,5 +1,7 @@
 ###
-使用 [nfs-subdir-external-provisioner](nfs-subdir-external-provisioner) 文件骄傲离线安装
+使用 [nfs-subdir-external-provisioner](nfs-subdir-external-provisioner) 文件离线安装
+cd ./nfs 
+执行以下命令
 ```shell
 helm install gg-admin-nfs-subdir-external-provisioner nfs-subdir-external-provisioner \
 --set storageClass.name=gg-admin-nfs-sc \
