@@ -21,3 +21,5 @@
       5. ![ingress-路由规则.png](md-img%2Fingress-%C2%B7%D3%C9%B9%E6%D4%F2.png)
       6. kubesphere web页面-集群设置-网关设置-集群网关-NodePort(访问模式)(worker-processes:4)-确定
       7. kubesphere web页面-集群设置-网关设置-项目网关
+   3. k8sApi获取信息需要添加k8s角色
+      1. kubectl create clusterrolebinding default-view --clusterrole=view --serviceaccount=gg-admin:default
