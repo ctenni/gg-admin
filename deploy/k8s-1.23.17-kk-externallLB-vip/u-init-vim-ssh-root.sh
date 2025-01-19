@@ -13,6 +13,7 @@ sudo sed -i "s@http://.*security.ubuntu.com@https://mirrors.aliyun.com/@g" /etc/
 #安装软件
 apt update
 apt install -y vim ssh lrzsz dstat bwm-ng net-tools tree curl openssl socat conntrack ebtables ipset ipvsadm  nfs-common docker.io
-#设置ll信息的日期格式
-echo "alias ll='ls -l --time-style=+\"%Y-%m-%d %H:%M:%S\"'" >> ~/.bash_profile
-source ~/.bash_profile
+
+echo "改变ll命令的日期输出格式， 请执行下边的命令"
+echo "echo \"alias ll='ls -l --time-style=+\\\"%Y-%m-%d %H:%M:%S\\\"'\" >> /etc/profile"
+echo "source /etc/profile"
