@@ -93,7 +93,7 @@ SysRpc:
 #    CertKeyFile: etc/k8s/server.key
   Timeout: 30000
   NonBlock: true
-#系统
+#K8sApi
 K8sApiRpc:
   Etcd:
     Hosts:

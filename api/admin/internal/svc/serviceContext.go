@@ -59,7 +59,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	sysClient := zrpc.MustNewClient(c.SysRpc)
 
 	//k8sapi
-	k8sApiClient := zrpc.MustNewClient(c.K8sApiRpc)
+	//k8sApiClient := zrpc.MustNewClient(c.K8sApiRpc)
 
 	return &ServiceContext{
 		Config:        c,
@@ -84,7 +84,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		SysOperateLogService: sysoperatelogservice.NewSysOperateLogService(sysClient),
 
 		//k8sApi
-		K8sApiService: k8sapiservice.NewK8sApiService(k8sApiClient),
+		//K8sApiService: k8sapiservice.NewK8sApiService(k8sApiClient),
 	}
 }
 

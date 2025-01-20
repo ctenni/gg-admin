@@ -32,8 +32,8 @@ JwtAuth:
 #  AccessExpire: 30
   Issuer: gg-admin
 CustomRedis:
-  Host: 192.168.8.10:6379
-  Pass: 80jpnH4.r5g
+  Host: 192.168.8.11:6379
+  Pass: Abc@123456
   Type: node
   DB: 0
   #key过期时间 s
@@ -47,7 +47,7 @@ ImportExcelCtl:
 SuperAdminRpc:
   Etcd:
     Hosts:
-      - 192.168.8.10:2379
+      - 192.168.8.11:2379
     Key: gg-admin/rpc/1gg-admin-superAdmin.rpc
   Timeout: 30000
   NonBlock: true
@@ -55,7 +55,7 @@ SuperAdminRpc:
 UserAuthRpc:
   Etcd:
     Hosts:
-      - 192.168.8.10:2379
+      - 192.168.8.11:2379
     Key: gg-admin/rpc/1gg-admin-authHub.rpc
   Timeout: 30000
   NonBlock: true
@@ -63,7 +63,22 @@ UserAuthRpc:
 SysRpc:
   Etcd:
     Hosts:
-      - 192.168.8.10:2379
+      - 192.168.8.11:2379
     Key: gg-admin/rpc/1gg-admin-sys.rpc
+  Timeout: 30000
+  NonBlock: true
+#K8sApi
+K8sApiRpc:
+  Etcd:
+    Hosts:
+      - gg-admin-etcd-headless.gg-admin.svc.cluster.local:2379
+    User: root
+    Pass: Abc@123456
+    #      - etcd-svc.gg-admin.svc.cluster.local:2379
+    #      - gg-admin-etcd1:2379
+    Key: gg-admin/rpc/gg-admin-k8sApi.rpc
+  #    CACertFile: etc/k8s/ca.crt
+  #    CertFile: etc/k8s/server.crt
+  #    CertKeyFile: etc/k8s/server.key
   Timeout: 30000
   NonBlock: true
