@@ -15,6 +15,7 @@ ENV CONFIG_FILE etc/sys7010.yaml
 WORKDIR /app
 COPY rpc/sys/sys /app/sys
 COPY rpc/sys/etc /app/etc
+#RUN chmod +x /app/sys
 
 EXPOSE 7010
 CMD ["sh", "-c", "./sys -f ${CONFIG_FILE}"]
