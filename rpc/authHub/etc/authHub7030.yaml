@@ -36,7 +36,7 @@ Log:
   MaxContentLength: 1024
   Compress: true
 Mysql:
-  DS: gg_admin:gg_admin@tcp(gg-admin-mysql-master.gg-admin.svc.cluster.local:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
+  DS: gg_admin:gg_admin@tcp(gg-admin-mysql-master-headless.gg-admin.svc.cluster.local:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
   #设置打开数据库连接的最大数量
   MaxOpenConns: 10
   #设置空闲连接池中连接的最大数量
@@ -49,9 +49,10 @@ Mysql:
 CustomRedis:
 #  Host: localhost:6379
 #  Pass: 80jpnH4.r5g
-  #  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:6379
-  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:30379
-#  Host: gg-admin-redis:6379
+#  Host: gg-admin-redis.gg-admin.svc.cluster.local:6379  #这是标准的连接redis集群的方式
+#  Host: gg-admin-redis-headless.gg-admin.svc.cluster.local:6379 #也可以访问成功 nslookup解析出3个ip
+#  Host: gg-admin-redis-node-0.gg-admin-redis-headless.gg-admin.svc.cluster.local:6379 # 直接访问gg-admin-redis-node-0 这个pod
+  Host: gg-admin-redis-master.gg-admin.svc.cluster.local:30379 #连接主节点，一般写操作连接这个
   #  Pass: Root@159!951
   Pass: Abc@123456
   Type: node
