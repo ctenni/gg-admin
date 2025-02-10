@@ -1,0 +1,42 @@
+kind: Ingress
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: gg-admin-nginx
+  namespace: gg-admin
+  annotations:
+    kubesphere.io/creator: admin
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /admin-api/
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: api-admin
+                port:
+                  number: 8010
+          - path: /admin-api/authHub/
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: api-admin8011
+                port:
+                  number: 8011
+    - host: www.13813838438.com
+      http:
+        paths:
+          - path: /admin-api/
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: api-admin
+                port:
+                  number: 8010
+          - path: /admin-api/authHub/
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: api-admin8011
+                port:
+                  number: 8011
