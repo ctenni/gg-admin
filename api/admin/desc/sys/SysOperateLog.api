@@ -1,0 +1,88 @@
+    // message SysOperateLog {
+        //  string Title = 1;
+        //  int64 Type = 2;
+        //  int64 UserID = 3;
+        //  string Nickname = 4;
+        //  string Method = 5;
+        //  string Url = 6;
+        //  string Req = 7;
+        //  string Resp = 8;
+        //  int64 Status = 9;
+        //  int64 UseTime = 10;
+        //  string Browser = 11;
+        //  string Os = 12;
+        //  string IP = 13;
+        //  string OprTime = 14;
+        //}
+        //message SysOperateLogPageReq {
+        //  int64 PageNum = 1;
+        //  int64 PageSize = 2;
+        //  string Title = 3;
+        //  string Nickname = 4;
+        //  string Url = 5;
+        //  string Req = 6;
+        //  string Resp = 7;
+        //  string OprTimeStart = 8;
+        //  string OprTimeEnd = 9;
+        //}
+        //message SysOperateLogPageResp {
+        //  repeated SysOperateLog List = 1;
+        //  int64 Total = 2;
+        //}
+
+    type (
+        SysOperateLog {
+            Title string `json:"title"`
+            Type int64 `json:"type"`
+            UserID int64 `json:"userID"`
+            Nickname string `json:"nickname"`
+            Method string `json:"method"`
+            Url string `json:"url"`
+            Req string `json:"req"`
+            Resp string `json:"resp"`
+            Status int64 `json:"status"`
+            UseTime int64 `json:"useTime"`
+            Browser string `json:"browser"`
+            Os string `json:"os"`
+            IP string `json:"ip"`
+            OprTime string `json:"oprTime"`
+        }
+        SysOperateLogDeleteReq {
+            IDs []int64 `json:"ids"`
+        }
+        SysOperateLogDeleteResp {
+
+        }
+
+        SysOperateLogPageReq {
+            TenantID int64 `json:"tenantID,optional,"`
+            PageNum int64 `json:"pageNum"`
+            PageSize int64 `json:"pageSize"`
+            Title string `json:"title,optional,"`
+            Nickname string `json:"nickname,optional,"`
+            Url string `json:"url,optional,"`
+            Req string `json:"req,optional,"`
+            Resp string `json:"resp,optional,"`
+            OprTimeStart string `json:"oprTimeStart,optional,"`
+            OprTimeEnd string `json:"oprTimeEnd,optional,"`
+        }
+        SysOperateLogPageResp {
+            List []*SysOperateLog `json:"list"`
+            Total int64 `json:"total"`
+        }
+    )
+    @server(
+        prefix: /admin-api/sys/operateLog
+        group: sys/operateLog
+        jwt: JwtAuth
+        middleware: CheckJwtBlack,CheckRBAC,UserTenant
+    )
+    service admin-api {
+        @doc "删除"
+        @handler Delete
+        post /delete (SysOperateLogDeleteReq) returns (SysOperateLogDeleteResp)
+
+        @doc "分页查询"
+        @handler Page
+        post /page (SysOperateLogPageReq) returns (SysOperateLogPageResp)
+    }

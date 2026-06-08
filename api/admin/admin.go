@@ -18,7 +18,7 @@ import (
 	"github.com/zeromicro/go-zero/rest"
 )
 
-var configFile = flag.String("f", "etc/admin-api.yaml", "the config file")
+var configFile = flag.String("f", "etc/api-admin.yaml", "the config file")
 
 func main() {
 	osTool.GetPwdAbsolutePath()
@@ -31,7 +31,16 @@ func main() {
 	defer server.Stop()
 
 	ctx := svc.NewServiceContext(c)
+
 	handler.RegisterHandlers(server, ctx)
+
+	//添加全局中间件,请求会按照 server.Use() 顺序执行
+	//全局操作日志
+	server.Use(ctx.OperationLog)
+	//jwt黑名单校验
+	//server.Use(ctx.CheckJwtBlack)
+	//权限校验
+	server.Use(ctx.CheckRBAC)
 
 	httpx.SetErrorHandlerCtx(func(ctx context.Context, err error) (httpCodeResp int, errResp any) {
 		errx := errorx.SERVER_COMMON_ERROR

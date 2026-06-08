@@ -4,7 +4,7 @@ package sysclient;
 
 option go_package = "./sysclient";
 
-//======================sysUser======================
+//============================================ sysUser ============================================
 message SysUser {
   int64 ID = 1;
   string Mobile = 2;
@@ -22,6 +22,9 @@ message SysUser {
   string CreatedBy = 14;
   string UpdatedBy = 15;
   int64 IsDeleted = 16;
+  SysUserInfo SysUserInfo =17;
+  SysRole SysRole = 18;
+  repeated SysRole SysRoles = 19;
 }
 message SysUserInfo{
   int64 UserID = 1;
@@ -61,6 +64,7 @@ message RegisterResp {
   string AccessToken = 1;
   int64 AccessExpire = 2;
   int64 RefreshAfter = 3;
+  SysUserInfo SysUserInfo = 4;
 }
 message SysUserLoginReq {
   string Mobile = 1;
@@ -73,7 +77,7 @@ message SysUserLoginResp {
   string AccessToken = 1;
   int64 AccessExpire = 2;
   int64 RefreshAfter = 3;
-  SysUserInfo UserInfo = 4;
+  SysUserInfo SysUserInfo = 4;
 }
 message LoginXcxReq {
   string Code = 1;
@@ -83,16 +87,348 @@ message LoginXcxResp {
   string AccessToken = 1;
   int64 AccessExpire = 2;
   int64 RefreshAfter = 3;
+  SysUserInfo SysUserInfo = 4;
 }
+
+message ChangePasswordReq {
+  int64 UserID = 1;
+  string OldPassword = 2;
+  string NewPassword = 3;
+}
+message ChangePasswordResp {
+}
+
+
+message SysUserCreateReq {
+  string Mobile = 1;
+  string Password = 2;
+  string Nickname = 3;
+  string Email = 4;
+  int64 Age = 5;
+  int64 Sex = 6;
+  string Avatar = 7;
+  repeated int64 RoleIDS = 8;
+  int64 Status = 9;
+  int64 SysType = 10;
+}
+message SysUserCreateResp {
+}
+
+message SysUserListReq {
+  int64 PageNum = 1;
+  int64 PageSize = 2;
+  string Nickname = 3;
+  string Email = 4;
+  int64 Status = 5;
+  string Mobile = 6;
+}
+message SysUserListResp {
+  repeated SysUser List = 1;
+  int64 Total = 2;
+}
+
+message SysUserGetReq {
+  int64 ID = 1;
+}
+message SysUserGetResp {
+  SysUser SysUser = 1;
+}
+
+message SysUserUpdateReq {
+  int64 ID = 1;
+  string Nickname = 2;
+  string Email = 3;
+  int64 Age = 4;
+  int64 Sex = 5;
+  string Avatar = 6;
+  repeated int64 RoleIDS = 7;
+  int64 status = 8;
+}
+message SysUserUpdateResp {
+}
+
+message SysUserDeleteReq {
+  int64 ID = 1;
+}
+message SysUserDeleteResp {
+}
+
+message SysUserResetPasswordReq {
+  int64 ID = 1;
+}
+message SysUserResetPasswordResp {
+}
+
+message SysUserGetMenuReq{
+  int64 UserID = 1;
+  int64 RoleID = 2;
+}
+message SysUserGetMenuResp {
+  repeated SysMenu SysMenus = 1;
+}
+
+message SysUserGetInfoReq{
+  int64 UserID = 1;
+}
+message SysUserGetInfoResp {
+  SysUser SysUser = 1;
+}
+
 service SysUserService {
-  //获取验证码
-  rpc Captcha(CaptchaReq) returns (CaptchaResp);
-  //验证验证码
-  rpc VerifyCaptcha(VerifyCaptchaReq) returns (VerifyCaptchaResp);
-  //注册
-  rpc Register(RegisterReq) returns (RegisterResp);
-  //登录
-  rpc Login(SysUserLoginReq) returns (SysUserLoginResp);
-  //小程序登录
-  rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
+//  //获取验证码
+//  rpc Captcha(CaptchaReq) returns (CaptchaResp);
+//  //验证验证码
+//  rpc VerifyCaptcha(VerifyCaptchaReq) returns (VerifyCaptchaResp);
+//  //注册
+//  rpc Register(RegisterReq) returns (RegisterResp);
+//  //登录
+//  rpc Login(SysUserLoginReq) returns (SysUserLoginResp);
+//  //小程序登录
+//  rpc LoginXcx(LoginXcxReq) returns (LoginXcxResp);
+  //修改密码
+  rpc ChangePassword(ChangePasswordReq) returns (ChangePasswordResp);
+
+  //创建
+  rpc Create(SysUserCreateReq) returns (SysUserCreateResp);
+
+  //获取列表
+  rpc List(SysUserListReq) returns (SysUserListResp);
+
+  //获取详情
+  rpc Get(SysUserGetReq) returns (SysUserGetResp);
+
+  //修改信息
+  rpc Update(SysUserUpdateReq) returns (SysUserUpdateResp);
+
+  //删除
+  rpc Delete(SysUserDeleteReq) returns (SysUserDeleteResp);
+
+  //重置密码
+  rpc ResetPassword(SysUserResetPasswordReq) returns (SysUserResetPasswordResp);
+
+  //获取当前用户菜单列表
+  rpc GetMenu(SysUserGetMenuReq) returns (SysUserGetMenuResp);
+
+  //获取当前用户信息
+  rpc GetInfo(SysUserGetInfoReq) returns (SysUserGetInfoResp);
+
+}
+
+//============================================ SysMenu ============================================
+
+message SysMenu {
+  int64 ID = 1;
+  int64 MenuLevel = 2;
+  int64 ParentID = 3;
+  string Path = 4;
+  string Name = 5;
+  int64 Hidden = 6;
+  string Component = 7;
+  int64 Sort = 8;
+  Meta Meta = 9;
+  repeated SysMenu Children = 10;
+  repeated SysMenuBtn SysMenuBtns = 11;
+}
+message Meta {
+  string ActiveName = 1;
+  int64 KeepAlive = 2;
+  int64 DefaultMenu = 3;
+  string Title = 4;
+  string Icon = 5;
+  int64 CloseTab = 6;
+}
+message SysMenuBtn{
+  int64 ID = 1;
+  int64 MenuID = 2;
+  string Name = 3;
+  string Desc = 4;
+}
+
+//============================================ SysRole ============================================
+
+message SysRole {
+  int64 ID = 1;
+  string CreatedAt = 2;
+  string UpdatedAt = 3;
+  string DeletedAt = 4;
+  string Name = 5;
+  int64 ParentID = 6;
+  string DefaultRouter = 7;
+  repeated SysRole Children = 8;
+  repeated SysMenu SysMenus = 9;
+  repeated SysUser SysUsers = 10;
+}
+
+
+message SysRoleCreateReq {
+  string Name = 1;
+  int64 ParentID = 2;
+}
+message SysRoleCreateResp {
+}
+
+message SysRoleDeleteReq {
+  int64 ID = 1;
+}
+message SysRoleDeleteResp {
+}
+
+message SysRoleUpdateReq {
+  int64 ID = 1;
+  string Name = 2;
+}
+message SysRoleUpdateResp {
+}
+
+message SysRoleGetReq{
+  int64 ID = 1;
+}
+message SysRoleGetResp {
+  SysRole SysRole = 1;
+}
+
+//获取列表
+message SysRoleListReq {
+}
+message SysRoleListResp {
+  repeated SysRole List = 1;
+}
+
+//获取角色菜单
+message SysRoleGetMenuReq {
+  int64 RoleID = 1;
+}
+message SysRoleGetMenuResp {
+  repeated SysMenu SysMenus = 1;
+}
+
+//获取角色菜单按钮
+message SysRoleGetMenuBtnReq {
+  int64 RoleID = 1;
+  int64 MenuID = 2;
+}
+message SysRoleGetMenuBtnResp {
+  repeated SysMenuBtn SysMenuBtns = 1;
+}
+
+
+//根据tenantId获取角色列表
+message SysRoleGetListByTenantIdReq {
+  int64 TenantId = 1;
+}
+message SysRoleGetListByTenantIdResp {
+  repeated SysRole List = 1;
+}
+
+service SysRoleService {
+  // 新增
+  rpc Create(SysRoleCreateReq) returns (SysRoleCreateResp);
+  // 删除
+  rpc Delete(SysRoleDeleteReq) returns (SysRoleDeleteResp);
+  // 更新
+  rpc Update(SysRoleUpdateReq) returns (SysRoleUpdateResp);
+  // 获取详情
+  rpc Get(SysRoleGetReq) returns (SysRoleGetResp);
+  // 获取列表
+  rpc List(SysRoleListReq) returns (SysRoleListResp);
+
+  // 获取角色菜单
+  rpc GetMenu(SysRoleGetMenuReq) returns (SysRoleGetMenuResp);
+  // 获取角色按钮
+  rpc GetMenuBtn(SysRoleGetMenuBtnReq) returns (SysRoleGetMenuBtnResp);
+
+  // 根据tenantId获取角色列表
+  rpc GetRoleListByTenantId(SysRoleGetListByTenantIdReq) returns (SysRoleGetListByTenantIdResp);
+}
+
+
+//=========================================== SysRoleBtn ============================================
+message SysRoleBtn {
+  int64 ID = 1;
+  int64 RoleID = 2;
+  int64 MenuID = 3;
+  int64 BtnID = 4;
+}
+message SetRoleBtnReq {
+  int64 RoleID = 1;
+  int64 MenuID = 2;
+  repeated int64 BtnIDs = 3;
+}
+message SetRoleBtnResp {
+}
+service SysRoleBtnService {
+  rpc SetRoleBtn(SetRoleBtnReq) returns (SetRoleBtnResp);
+}
+
+//=========================================== SysRoleMenu ============================================
+message SysRoleMenu {
+  int64 ID = 1;
+  int64 RoleID = 2;
+  int64 MenuID = 3;
+}
+message SetRoleMenuReq {
+  int64 RoleID = 1;
+  repeated int64 MenuIDs = 2;
+}
+message SetRoleMenuResp {
+}
+service SysRoleMenuService {
+  rpc SetRoleMenu(SetRoleMenuReq) returns (SetRoleMenuResp);
+}
+
+
+//=========================================== SysOperateLog ============================================
+
+message SysOperateLog {
+  string Title = 1;
+  int64 Type = 2;
+  int64 UserID = 3;
+  string Nickname = 4;
+  string Method = 5;
+  string Url = 6;
+  string Req = 7;
+  string Resp = 8;
+  int64 Status = 9;
+  int64 UseTime = 10;
+  string Browser = 11;
+  string Os = 12;
+  string IP = 13;
+  string OprTime = 14;
+}
+
+message SysOperateLogCreateReq {
+  SysOperateLog SysOperateLog = 1;
+}
+message SysOperateLogCreateResp {
+}
+
+message SysOperateLogDeleteReq {
+  repeated int64 Ids = 1;
+}
+message SysOperateLogDeleteResp {
+}
+
+message SysOperateLogPageReq {
+  int64 TenantID =1;
+  int64 PageNum = 2;
+  int64 PageSize = 3;
+  string Title = 4;
+  string Nickname = 5;
+  string Url = 6;
+  string Req = 7;
+  string Resp = 8;
+  string OprTimeStart = 9;
+  string OprTimeEnd = 10;
+}
+message SysOperateLogPageResp {
+  repeated SysOperateLog List = 1;
+  int64 Total = 2;
+}
+service SysOperateLogService {
+  // 新增
+  rpc Create(SysOperateLogCreateReq) returns (SysOperateLogCreateResp);
+  // 删除
+  rpc Delete(SysOperateLogDeleteReq) returns (SysOperateLogDeleteResp);
+  // 分页
+  rpc Page(SysOperateLogPageReq) returns (SysOperateLogPageResp);
 }

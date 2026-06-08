@@ -32,6 +32,7 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 	_sysUser.CreatedAt = field.NewTime(tableName, "created_at")
 	_sysUser.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysUser.DeletedAt = field.NewField(tableName, "deleted_at")
+	_sysUser.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysUser.Mobile = field.NewString(tableName, "mobile")
 	_sysUser.Password = field.NewString(tableName, "password")
 	_sysUser.SysType = field.NewInt64(tableName, "sys_type")
@@ -40,7 +41,6 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 	_sysUser.UnionID = field.NewString(tableName, "union_id")
 	_sysUser.IsFirstLogin = field.NewInt64(tableName, "is_first_login")
 	_sysUser.Status = field.NewInt64(tableName, "status")
-	_sysUser.DeptID = field.NewInt64(tableName, "dept_id")
 	_sysUser.Remark = field.NewString(tableName, "remark")
 	_sysUser.LoginTime = field.NewTime(tableName, "login_time")
 	_sysUser.LoginIp = field.NewString(tableName, "login_ip")
@@ -48,7 +48,112 @@ func newSysUser(db *gorm.DB, opts ...gen.DOOption) sysUser {
 	_sysUser.LoginBrowser = field.NewString(tableName, "login_browser")
 	_sysUser.CreatedBy = field.NewString(tableName, "created_by")
 	_sysUser.UpdatedBy = field.NewString(tableName, "updated_by")
-	_sysUser.IsDeleted = field.NewInt64(tableName, "is_deleted")
+	_sysUser.RoleID = field.NewInt64(tableName, "role_id")
+	_sysUser.SysUserInfo = sysUserHasOneSysUserInfo{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysUserInfo", "model.SysUserInfo"),
+	}
+
+	_sysUser.SysTenant = sysUserHasOneSysTenant{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysTenant", "model.SysTenant"),
+	}
+
+	_sysUser.SysRole = sysUserHasOneSysRole{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysRole", "model.SysRole"),
+		Children: struct {
+			field.RelationField
+		}{
+			RelationField: field.NewRelation("SysRole.Children", "model.SysRole"),
+		},
+		SysMenus: struct {
+			field.RelationField
+			Children struct {
+				field.RelationField
+			}
+			SysMenuBtns struct {
+				field.RelationField
+			}
+		}{
+			RelationField: field.NewRelation("SysRole.SysMenus", "model.SysMenu"),
+			Children: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysMenus.Children", "model.SysMenu"),
+			},
+			SysMenuBtns: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysMenus.SysMenuBtns", "model.SysMenuBtn"),
+			},
+		},
+		SysUsers: struct {
+			field.RelationField
+			SysUserInfo struct {
+				field.RelationField
+			}
+			SysTenant struct {
+				field.RelationField
+			}
+			SysRole struct {
+				field.RelationField
+			}
+			SysUserTokens struct {
+				field.RelationField
+			}
+			SysRoles struct {
+				field.RelationField
+			}
+		}{
+			RelationField: field.NewRelation("SysRole.SysUsers", "model.SysUser"),
+			SysUserInfo: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysUserInfo", "model.SysUserInfo"),
+			},
+			SysTenant: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysTenant", "model.SysTenant"),
+			},
+			SysRole: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysRole", "model.SysRole"),
+			},
+			SysUserTokens: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysUserTokens", "model.SysUserToken"),
+			},
+			SysRoles: struct {
+				field.RelationField
+			}{
+				RelationField: field.NewRelation("SysRole.SysUsers.SysRoles", "model.SysRole"),
+			},
+		},
+		SysMenuBtns: struct {
+			field.RelationField
+		}{
+			RelationField: field.NewRelation("SysRole.SysMenuBtns", "model.SysMenuBtn"),
+		},
+	}
+
+	_sysUser.SysUserTokens = sysUserHasManySysUserTokens{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysUserTokens", "model.SysUserToken"),
+	}
+
+	_sysUser.SysRoles = sysUserManyToManySysRoles{
+		db: db.Session(&gorm.Session{}),
+
+		RelationField: field.NewRelation("SysRoles", "model.SysRole"),
+	}
 
 	_sysUser.fillFieldMap()
 
@@ -63,6 +168,7 @@ type sysUser struct {
 	CreatedAt    field.Time
 	UpdatedAt    field.Time
 	DeletedAt    field.Field
+	TenantID     field.Int64
 	Mobile       field.String
 	Password     field.String
 	SysType      field.Int64
@@ -71,7 +177,6 @@ type sysUser struct {
 	UnionID      field.String
 	IsFirstLogin field.Int64
 	Status       field.Int64
-	DeptID       field.Int64
 	Remark       field.String
 	LoginTime    field.Time
 	LoginIp      field.String
@@ -79,7 +184,16 @@ type sysUser struct {
 	LoginBrowser field.String
 	CreatedBy    field.String
 	UpdatedBy    field.String
-	IsDeleted    field.Int64
+	RoleID       field.Int64
+	SysUserInfo  sysUserHasOneSysUserInfo
+
+	SysTenant sysUserHasOneSysTenant
+
+	SysRole sysUserHasOneSysRole
+
+	SysUserTokens sysUserHasManySysUserTokens
+
+	SysRoles sysUserManyToManySysRoles
 
 	fieldMap map[string]field.Expr
 }
@@ -100,6 +214,7 @@ func (s *sysUser) updateTableName(table string) *sysUser {
 	s.CreatedAt = field.NewTime(table, "created_at")
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.Mobile = field.NewString(table, "mobile")
 	s.Password = field.NewString(table, "password")
 	s.SysType = field.NewInt64(table, "sys_type")
@@ -108,7 +223,6 @@ func (s *sysUser) updateTableName(table string) *sysUser {
 	s.UnionID = field.NewString(table, "union_id")
 	s.IsFirstLogin = field.NewInt64(table, "is_first_login")
 	s.Status = field.NewInt64(table, "status")
-	s.DeptID = field.NewInt64(table, "dept_id")
 	s.Remark = field.NewString(table, "remark")
 	s.LoginTime = field.NewTime(table, "login_time")
 	s.LoginIp = field.NewString(table, "login_ip")
@@ -116,7 +230,7 @@ func (s *sysUser) updateTableName(table string) *sysUser {
 	s.LoginBrowser = field.NewString(table, "login_browser")
 	s.CreatedBy = field.NewString(table, "created_by")
 	s.UpdatedBy = field.NewString(table, "updated_by")
-	s.IsDeleted = field.NewInt64(table, "is_deleted")
+	s.RoleID = field.NewInt64(table, "role_id")
 
 	s.fillFieldMap()
 
@@ -133,11 +247,12 @@ func (s *sysUser) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysUser) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 21)
+	s.fieldMap = make(map[string]field.Expr, 26)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
+	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["mobile"] = s.Mobile
 	s.fieldMap["password"] = s.Password
 	s.fieldMap["sys_type"] = s.SysType
@@ -146,7 +261,6 @@ func (s *sysUser) fillFieldMap() {
 	s.fieldMap["union_id"] = s.UnionID
 	s.fieldMap["is_first_login"] = s.IsFirstLogin
 	s.fieldMap["status"] = s.Status
-	s.fieldMap["dept_id"] = s.DeptID
 	s.fieldMap["remark"] = s.Remark
 	s.fieldMap["login_time"] = s.LoginTime
 	s.fieldMap["login_ip"] = s.LoginIp
@@ -154,7 +268,8 @@ func (s *sysUser) fillFieldMap() {
 	s.fieldMap["login_browser"] = s.LoginBrowser
 	s.fieldMap["created_by"] = s.CreatedBy
 	s.fieldMap["updated_by"] = s.UpdatedBy
-	s.fieldMap["is_deleted"] = s.IsDeleted
+	s.fieldMap["role_id"] = s.RoleID
+
 }
 
 func (s sysUser) clone(db *gorm.DB) sysUser {
@@ -165,6 +280,395 @@ func (s sysUser) clone(db *gorm.DB) sysUser {
 func (s sysUser) replaceDB(db *gorm.DB) sysUser {
 	s.sysUserDo.ReplaceDB(db)
 	return s
+}
+
+type sysUserHasOneSysUserInfo struct {
+	db *gorm.DB
+
+	field.RelationField
+}
+
+func (a sysUserHasOneSysUserInfo) Where(conds ...field.Expr) *sysUserHasOneSysUserInfo {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysUserHasOneSysUserInfo) WithContext(ctx context.Context) *sysUserHasOneSysUserInfo {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysUserHasOneSysUserInfo) Session(session *gorm.Session) *sysUserHasOneSysUserInfo {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysUserHasOneSysUserInfo) Model(m *model.SysUser) *sysUserHasOneSysUserInfoTx {
+	return &sysUserHasOneSysUserInfoTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysUserHasOneSysUserInfoTx struct{ tx *gorm.Association }
+
+func (a sysUserHasOneSysUserInfoTx) Find() (result *model.SysUserInfo, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysUserHasOneSysUserInfoTx) Append(values ...*model.SysUserInfo) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysUserHasOneSysUserInfoTx) Replace(values ...*model.SysUserInfo) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysUserHasOneSysUserInfoTx) Delete(values ...*model.SysUserInfo) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysUserHasOneSysUserInfoTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysUserHasOneSysUserInfoTx) Count() int64 {
+	return a.tx.Count()
+}
+
+type sysUserHasOneSysTenant struct {
+	db *gorm.DB
+
+	field.RelationField
+}
+
+func (a sysUserHasOneSysTenant) Where(conds ...field.Expr) *sysUserHasOneSysTenant {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysUserHasOneSysTenant) WithContext(ctx context.Context) *sysUserHasOneSysTenant {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysUserHasOneSysTenant) Session(session *gorm.Session) *sysUserHasOneSysTenant {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysUserHasOneSysTenant) Model(m *model.SysUser) *sysUserHasOneSysTenantTx {
+	return &sysUserHasOneSysTenantTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysUserHasOneSysTenantTx struct{ tx *gorm.Association }
+
+func (a sysUserHasOneSysTenantTx) Find() (result *model.SysTenant, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysUserHasOneSysTenantTx) Append(values ...*model.SysTenant) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysUserHasOneSysTenantTx) Replace(values ...*model.SysTenant) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysUserHasOneSysTenantTx) Delete(values ...*model.SysTenant) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysUserHasOneSysTenantTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysUserHasOneSysTenantTx) Count() int64 {
+	return a.tx.Count()
+}
+
+type sysUserHasOneSysRole struct {
+	db *gorm.DB
+
+	field.RelationField
+
+	Children struct {
+		field.RelationField
+	}
+	SysMenus struct {
+		field.RelationField
+		Children struct {
+			field.RelationField
+		}
+		SysMenuBtns struct {
+			field.RelationField
+		}
+	}
+	SysUsers struct {
+		field.RelationField
+		SysUserInfo struct {
+			field.RelationField
+		}
+		SysTenant struct {
+			field.RelationField
+		}
+		SysRole struct {
+			field.RelationField
+		}
+		SysUserTokens struct {
+			field.RelationField
+		}
+		SysRoles struct {
+			field.RelationField
+		}
+	}
+	SysMenuBtns struct {
+		field.RelationField
+	}
+}
+
+func (a sysUserHasOneSysRole) Where(conds ...field.Expr) *sysUserHasOneSysRole {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysUserHasOneSysRole) WithContext(ctx context.Context) *sysUserHasOneSysRole {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysUserHasOneSysRole) Session(session *gorm.Session) *sysUserHasOneSysRole {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysUserHasOneSysRole) Model(m *model.SysUser) *sysUserHasOneSysRoleTx {
+	return &sysUserHasOneSysRoleTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysUserHasOneSysRoleTx struct{ tx *gorm.Association }
+
+func (a sysUserHasOneSysRoleTx) Find() (result *model.SysRole, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysUserHasOneSysRoleTx) Append(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysUserHasOneSysRoleTx) Replace(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysUserHasOneSysRoleTx) Delete(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysUserHasOneSysRoleTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysUserHasOneSysRoleTx) Count() int64 {
+	return a.tx.Count()
+}
+
+type sysUserHasManySysUserTokens struct {
+	db *gorm.DB
+
+	field.RelationField
+}
+
+func (a sysUserHasManySysUserTokens) Where(conds ...field.Expr) *sysUserHasManySysUserTokens {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysUserHasManySysUserTokens) WithContext(ctx context.Context) *sysUserHasManySysUserTokens {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysUserHasManySysUserTokens) Session(session *gorm.Session) *sysUserHasManySysUserTokens {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysUserHasManySysUserTokens) Model(m *model.SysUser) *sysUserHasManySysUserTokensTx {
+	return &sysUserHasManySysUserTokensTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysUserHasManySysUserTokensTx struct{ tx *gorm.Association }
+
+func (a sysUserHasManySysUserTokensTx) Find() (result []*model.SysUserToken, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysUserHasManySysUserTokensTx) Append(values ...*model.SysUserToken) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysUserHasManySysUserTokensTx) Replace(values ...*model.SysUserToken) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysUserHasManySysUserTokensTx) Delete(values ...*model.SysUserToken) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysUserHasManySysUserTokensTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysUserHasManySysUserTokensTx) Count() int64 {
+	return a.tx.Count()
+}
+
+type sysUserManyToManySysRoles struct {
+	db *gorm.DB
+
+	field.RelationField
+}
+
+func (a sysUserManyToManySysRoles) Where(conds ...field.Expr) *sysUserManyToManySysRoles {
+	if len(conds) == 0 {
+		return &a
+	}
+
+	exprs := make([]clause.Expression, 0, len(conds))
+	for _, cond := range conds {
+		exprs = append(exprs, cond.BeCond().(clause.Expression))
+	}
+	a.db = a.db.Clauses(clause.Where{Exprs: exprs})
+	return &a
+}
+
+func (a sysUserManyToManySysRoles) WithContext(ctx context.Context) *sysUserManyToManySysRoles {
+	a.db = a.db.WithContext(ctx)
+	return &a
+}
+
+func (a sysUserManyToManySysRoles) Session(session *gorm.Session) *sysUserManyToManySysRoles {
+	a.db = a.db.Session(session)
+	return &a
+}
+
+func (a sysUserManyToManySysRoles) Model(m *model.SysUser) *sysUserManyToManySysRolesTx {
+	return &sysUserManyToManySysRolesTx{a.db.Model(m).Association(a.Name())}
+}
+
+type sysUserManyToManySysRolesTx struct{ tx *gorm.Association }
+
+func (a sysUserManyToManySysRolesTx) Find() (result []*model.SysRole, err error) {
+	return result, a.tx.Find(&result)
+}
+
+func (a sysUserManyToManySysRolesTx) Append(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Append(targetValues...)
+}
+
+func (a sysUserManyToManySysRolesTx) Replace(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Replace(targetValues...)
+}
+
+func (a sysUserManyToManySysRolesTx) Delete(values ...*model.SysRole) (err error) {
+	targetValues := make([]interface{}, len(values))
+	for i, v := range values {
+		targetValues[i] = v
+	}
+	return a.tx.Delete(targetValues...)
+}
+
+func (a sysUserManyToManySysRolesTx) Clear() error {
+	return a.tx.Clear()
+}
+
+func (a sysUserManyToManySysRolesTx) Count() int64 {
+	return a.tx.Count()
 }
 
 type sysUserDo struct{ gen.DO }
@@ -231,18 +735,15 @@ type ISysUserDo interface {
 
 	GetByID(id int64) (result model.SysUser, err error)
 	DeleteRealByID(id int64) (err error)
-	GetByMobile(mobile string) (result model.SysUser, err error)
-	GetByOpenID(openID string) (result model.SysUser, err error)
 }
 
-// 根据id查询
 // select * from @@table where id = @id
 func (s sysUserDo) GetByID(id int64) (result model.SysUser, err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, id)
-	generateSQL.WriteString("根据id查询 select * from sys_user where id = ? ")
+	generateSQL.WriteString("select * from sys_user where id = ? ")
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
@@ -251,49 +752,16 @@ func (s sysUserDo) GetByID(id int64) (result model.SysUser, err error) {
 	return
 }
 
-// 真实删除
 // delete from @@table where id = @id
 func (s sysUserDo) DeleteRealByID(id int64) (err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, id)
-	generateSQL.WriteString("真实删除 delete from sys_user where id = ? ")
+	generateSQL.WriteString("delete from sys_user where id = ? ")
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// 根据手机号查询
-// select * from @@table where mobile = @mobile
-func (s sysUserDo) GetByMobile(mobile string) (result model.SysUser, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, mobile)
-	generateSQL.WriteString("根据手机号查询 select * from sys_user where mobile = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// 根据OpenID查询
-// select * from @@table where open_id = @openID
-func (s sysUserDo) GetByOpenID(openID string) (result model.SysUser, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, openID)
-	generateSQL.WriteString("根据OpenID查询 select * from sys_user where open_id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return

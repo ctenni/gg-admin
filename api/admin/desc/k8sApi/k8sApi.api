@@ -1,0 +1,22 @@
+syntax ="v1"
+
+type (
+    GetPodsByNsReq {
+        Namespace string `json:"namespace"`
+    }
+    GetPodsByNsResp {
+        Pods []string `json:"pods"`
+    }
+)
+
+@server (
+    prefix: /admin-api/k8sApi/ns
+    group: k8sApi/ns
+    jwt: JwtAuth
+)
+
+service admin-api {
+    @doc "GetPodsByNs"
+    @handler GetPodsByNs
+    get /GetPodsByNs (GetPodsByNsReq) returns (GetPodsByNsResp)
+}

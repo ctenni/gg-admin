@@ -23,32 +23,56 @@ func NewSysUserServiceServer(svcCtx *svc.ServiceContext) *SysUserServiceServer {
 	}
 }
 
-// 获取验证码
-func (s *SysUserServiceServer) Captcha(ctx context.Context, in *sysclient.CaptchaReq) (*sysclient.CaptchaResp, error) {
-	l := sysuserservicelogic.NewCaptchaLogic(ctx, s.svcCtx)
-	return l.Captcha(in)
+// //获取验证码
+func (s *SysUserServiceServer) ChangePassword(ctx context.Context, in *sysclient.ChangePasswordReq) (*sysclient.ChangePasswordResp, error) {
+	l := sysuserservicelogic.NewChangePasswordLogic(ctx, s.svcCtx)
+	return l.ChangePassword(in)
 }
 
-// 验证验证码
-func (s *SysUserServiceServer) VerifyCaptcha(ctx context.Context, in *sysclient.VerifyCaptchaReq) (*sysclient.VerifyCaptchaResp, error) {
-	l := sysuserservicelogic.NewVerifyCaptchaLogic(ctx, s.svcCtx)
-	return l.VerifyCaptcha(in)
+// 创建
+func (s *SysUserServiceServer) Create(ctx context.Context, in *sysclient.SysUserCreateReq) (*sysclient.SysUserCreateResp, error) {
+	l := sysuserservicelogic.NewCreateLogic(ctx, s.svcCtx)
+	return l.Create(in)
 }
 
-// 注册
-func (s *SysUserServiceServer) Register(ctx context.Context, in *sysclient.RegisterReq) (*sysclient.RegisterResp, error) {
-	l := sysuserservicelogic.NewRegisterLogic(ctx, s.svcCtx)
-	return l.Register(in)
+// 获取列表
+func (s *SysUserServiceServer) List(ctx context.Context, in *sysclient.SysUserListReq) (*sysclient.SysUserListResp, error) {
+	l := sysuserservicelogic.NewListLogic(ctx, s.svcCtx)
+	return l.List(in)
 }
 
-// 登录
-func (s *SysUserServiceServer) Login(ctx context.Context, in *sysclient.SysUserLoginReq) (*sysclient.SysUserLoginResp, error) {
-	l := sysuserservicelogic.NewLoginLogic(ctx, s.svcCtx)
-	return l.Login(in)
+// 获取详情
+func (s *SysUserServiceServer) Get(ctx context.Context, in *sysclient.SysUserGetReq) (*sysclient.SysUserGetResp, error) {
+	l := sysuserservicelogic.NewGetLogic(ctx, s.svcCtx)
+	return l.Get(in)
 }
 
-// 小程序登录
-func (s *SysUserServiceServer) LoginXcx(ctx context.Context, in *sysclient.LoginXcxReq) (*sysclient.LoginXcxResp, error) {
-	l := sysuserservicelogic.NewLoginXcxLogic(ctx, s.svcCtx)
-	return l.LoginXcx(in)
+// 修改信息
+func (s *SysUserServiceServer) Update(ctx context.Context, in *sysclient.SysUserUpdateReq) (*sysclient.SysUserUpdateResp, error) {
+	l := sysuserservicelogic.NewUpdateLogic(ctx, s.svcCtx)
+	return l.Update(in)
+}
+
+// 删除
+func (s *SysUserServiceServer) Delete(ctx context.Context, in *sysclient.SysUserDeleteReq) (*sysclient.SysUserDeleteResp, error) {
+	l := sysuserservicelogic.NewDeleteLogic(ctx, s.svcCtx)
+	return l.Delete(in)
+}
+
+// 重置密码
+func (s *SysUserServiceServer) ResetPassword(ctx context.Context, in *sysclient.SysUserResetPasswordReq) (*sysclient.SysUserResetPasswordResp, error) {
+	l := sysuserservicelogic.NewResetPasswordLogic(ctx, s.svcCtx)
+	return l.ResetPassword(in)
+}
+
+// 获取当前用户菜单列表
+func (s *SysUserServiceServer) GetMenu(ctx context.Context, in *sysclient.SysUserGetMenuReq) (*sysclient.SysUserGetMenuResp, error) {
+	l := sysuserservicelogic.NewGetMenuLogic(ctx, s.svcCtx)
+	return l.GetMenu(in)
+}
+
+// 获取当前用户信息
+func (s *SysUserServiceServer) GetInfo(ctx context.Context, in *sysclient.SysUserGetInfoReq) (*sysclient.SysUserGetInfoResp, error) {
+	l := sysuserservicelogic.NewGetInfoLogic(ctx, s.svcCtx)
+	return l.GetInfo(in)
 }

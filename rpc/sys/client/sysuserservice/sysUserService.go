@@ -14,30 +14,89 @@ import (
 )
 
 type (
-	CaptchaReq        = sysclient.CaptchaReq
-	CaptchaResp       = sysclient.CaptchaResp
-	LoginXcxReq       = sysclient.LoginXcxReq
-	LoginXcxResp      = sysclient.LoginXcxResp
-	RegisterReq       = sysclient.RegisterReq
-	RegisterResp      = sysclient.RegisterResp
-	SysUser           = sysclient.SysUser
-	SysUserInfo       = sysclient.SysUserInfo
-	SysUserLoginReq   = sysclient.SysUserLoginReq
-	SysUserLoginResp  = sysclient.SysUserLoginResp
-	VerifyCaptchaReq  = sysclient.VerifyCaptchaReq
-	VerifyCaptchaResp = sysclient.VerifyCaptchaResp
+	CaptchaReq                   = sysclient.CaptchaReq
+	CaptchaResp                  = sysclient.CaptchaResp
+	ChangePasswordReq            = sysclient.ChangePasswordReq
+	ChangePasswordResp           = sysclient.ChangePasswordResp
+	LoginXcxReq                  = sysclient.LoginXcxReq
+	LoginXcxResp                 = sysclient.LoginXcxResp
+	Meta                         = sysclient.Meta
+	RegisterReq                  = sysclient.RegisterReq
+	RegisterResp                 = sysclient.RegisterResp
+	SetRoleBtnReq                = sysclient.SetRoleBtnReq
+	SetRoleBtnResp               = sysclient.SetRoleBtnResp
+	SetRoleMenuReq               = sysclient.SetRoleMenuReq
+	SetRoleMenuResp              = sysclient.SetRoleMenuResp
+	SysMenu                      = sysclient.SysMenu
+	SysMenuBtn                   = sysclient.SysMenuBtn
+	SysOperateLog                = sysclient.SysOperateLog
+	SysOperateLogCreateReq       = sysclient.SysOperateLogCreateReq
+	SysOperateLogCreateResp      = sysclient.SysOperateLogCreateResp
+	SysOperateLogDeleteReq       = sysclient.SysOperateLogDeleteReq
+	SysOperateLogDeleteResp      = sysclient.SysOperateLogDeleteResp
+	SysOperateLogPageReq         = sysclient.SysOperateLogPageReq
+	SysOperateLogPageResp        = sysclient.SysOperateLogPageResp
+	SysRole                      = sysclient.SysRole
+	SysRoleBtn                   = sysclient.SysRoleBtn
+	SysRoleCreateReq             = sysclient.SysRoleCreateReq
+	SysRoleCreateResp            = sysclient.SysRoleCreateResp
+	SysRoleDeleteReq             = sysclient.SysRoleDeleteReq
+	SysRoleDeleteResp            = sysclient.SysRoleDeleteResp
+	SysRoleGetListByTenantIdReq  = sysclient.SysRoleGetListByTenantIdReq
+	SysRoleGetListByTenantIdResp = sysclient.SysRoleGetListByTenantIdResp
+	SysRoleGetMenuBtnReq         = sysclient.SysRoleGetMenuBtnReq
+	SysRoleGetMenuBtnResp        = sysclient.SysRoleGetMenuBtnResp
+	SysRoleGetMenuReq            = sysclient.SysRoleGetMenuReq
+	SysRoleGetMenuResp           = sysclient.SysRoleGetMenuResp
+	SysRoleGetReq                = sysclient.SysRoleGetReq
+	SysRoleGetResp               = sysclient.SysRoleGetResp
+	SysRoleListReq               = sysclient.SysRoleListReq
+	SysRoleListResp              = sysclient.SysRoleListResp
+	SysRoleMenu                  = sysclient.SysRoleMenu
+	SysRoleUpdateReq             = sysclient.SysRoleUpdateReq
+	SysRoleUpdateResp            = sysclient.SysRoleUpdateResp
+	SysUser                      = sysclient.SysUser
+	SysUserCreateReq             = sysclient.SysUserCreateReq
+	SysUserCreateResp            = sysclient.SysUserCreateResp
+	SysUserDeleteReq             = sysclient.SysUserDeleteReq
+	SysUserDeleteResp            = sysclient.SysUserDeleteResp
+	SysUserGetInfoReq            = sysclient.SysUserGetInfoReq
+	SysUserGetInfoResp           = sysclient.SysUserGetInfoResp
+	SysUserGetMenuReq            = sysclient.SysUserGetMenuReq
+	SysUserGetMenuResp           = sysclient.SysUserGetMenuResp
+	SysUserGetReq                = sysclient.SysUserGetReq
+	SysUserGetResp               = sysclient.SysUserGetResp
+	SysUserInfo                  = sysclient.SysUserInfo
+	SysUserListReq               = sysclient.SysUserListReq
+	SysUserListResp              = sysclient.SysUserListResp
+	SysUserLoginReq              = sysclient.SysUserLoginReq
+	SysUserLoginResp             = sysclient.SysUserLoginResp
+	SysUserResetPasswordReq      = sysclient.SysUserResetPasswordReq
+	SysUserResetPasswordResp     = sysclient.SysUserResetPasswordResp
+	SysUserUpdateReq             = sysclient.SysUserUpdateReq
+	SysUserUpdateResp            = sysclient.SysUserUpdateResp
+	VerifyCaptchaReq             = sysclient.VerifyCaptchaReq
+	VerifyCaptchaResp            = sysclient.VerifyCaptchaResp
 
 	SysUserService interface {
-		// 获取验证码
-		Captcha(ctx context.Context, in *CaptchaReq, opts ...grpc.CallOption) (*CaptchaResp, error)
-		// 验证验证码
-		VerifyCaptcha(ctx context.Context, in *VerifyCaptchaReq, opts ...grpc.CallOption) (*VerifyCaptchaResp, error)
-		// 注册
-		Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error)
-		// 登录
-		Login(ctx context.Context, in *SysUserLoginReq, opts ...grpc.CallOption) (*SysUserLoginResp, error)
-		// 小程序登录
-		LoginXcx(ctx context.Context, in *LoginXcxReq, opts ...grpc.CallOption) (*LoginXcxResp, error)
+		// //获取验证码
+		ChangePassword(ctx context.Context, in *ChangePasswordReq, opts ...grpc.CallOption) (*ChangePasswordResp, error)
+		// 创建
+		Create(ctx context.Context, in *SysUserCreateReq, opts ...grpc.CallOption) (*SysUserCreateResp, error)
+		// 获取列表
+		List(ctx context.Context, in *SysUserListReq, opts ...grpc.CallOption) (*SysUserListResp, error)
+		// 获取详情
+		Get(ctx context.Context, in *SysUserGetReq, opts ...grpc.CallOption) (*SysUserGetResp, error)
+		// 修改信息
+		Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error)
+		// 删除
+		Delete(ctx context.Context, in *SysUserDeleteReq, opts ...grpc.CallOption) (*SysUserDeleteResp, error)
+		// 重置密码
+		ResetPassword(ctx context.Context, in *SysUserResetPasswordReq, opts ...grpc.CallOption) (*SysUserResetPasswordResp, error)
+		// 获取当前用户菜单列表
+		GetMenu(ctx context.Context, in *SysUserGetMenuReq, opts ...grpc.CallOption) (*SysUserGetMenuResp, error)
+		// 获取当前用户信息
+		GetInfo(ctx context.Context, in *SysUserGetInfoReq, opts ...grpc.CallOption) (*SysUserGetInfoResp, error)
 	}
 
 	defaultSysUserService struct {
@@ -51,32 +110,56 @@ func NewSysUserService(cli zrpc.Client) SysUserService {
 	}
 }
 
-// 获取验证码
-func (m *defaultSysUserService) Captcha(ctx context.Context, in *CaptchaReq, opts ...grpc.CallOption) (*CaptchaResp, error) {
+// //获取验证码
+func (m *defaultSysUserService) ChangePassword(ctx context.Context, in *ChangePasswordReq, opts ...grpc.CallOption) (*ChangePasswordResp, error) {
 	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
-	return client.Captcha(ctx, in, opts...)
+	return client.ChangePassword(ctx, in, opts...)
 }
 
-// 验证验证码
-func (m *defaultSysUserService) VerifyCaptcha(ctx context.Context, in *VerifyCaptchaReq, opts ...grpc.CallOption) (*VerifyCaptchaResp, error) {
+// 创建
+func (m *defaultSysUserService) Create(ctx context.Context, in *SysUserCreateReq, opts ...grpc.CallOption) (*SysUserCreateResp, error) {
 	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
-	return client.VerifyCaptcha(ctx, in, opts...)
+	return client.Create(ctx, in, opts...)
 }
 
-// 注册
-func (m *defaultSysUserService) Register(ctx context.Context, in *RegisterReq, opts ...grpc.CallOption) (*RegisterResp, error) {
+// 获取列表
+func (m *defaultSysUserService) List(ctx context.Context, in *SysUserListReq, opts ...grpc.CallOption) (*SysUserListResp, error) {
 	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
-	return client.Register(ctx, in, opts...)
+	return client.List(ctx, in, opts...)
 }
 
-// 登录
-func (m *defaultSysUserService) Login(ctx context.Context, in *SysUserLoginReq, opts ...grpc.CallOption) (*SysUserLoginResp, error) {
+// 获取详情
+func (m *defaultSysUserService) Get(ctx context.Context, in *SysUserGetReq, opts ...grpc.CallOption) (*SysUserGetResp, error) {
 	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
-	return client.Login(ctx, in, opts...)
+	return client.Get(ctx, in, opts...)
 }
 
-// 小程序登录
-func (m *defaultSysUserService) LoginXcx(ctx context.Context, in *LoginXcxReq, opts ...grpc.CallOption) (*LoginXcxResp, error) {
+// 修改信息
+func (m *defaultSysUserService) Update(ctx context.Context, in *SysUserUpdateReq, opts ...grpc.CallOption) (*SysUserUpdateResp, error) {
 	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
-	return client.LoginXcx(ctx, in, opts...)
+	return client.Update(ctx, in, opts...)
+}
+
+// 删除
+func (m *defaultSysUserService) Delete(ctx context.Context, in *SysUserDeleteReq, opts ...grpc.CallOption) (*SysUserDeleteResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.Delete(ctx, in, opts...)
+}
+
+// 重置密码
+func (m *defaultSysUserService) ResetPassword(ctx context.Context, in *SysUserResetPasswordReq, opts ...grpc.CallOption) (*SysUserResetPasswordResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.ResetPassword(ctx, in, opts...)
+}
+
+// 获取当前用户菜单列表
+func (m *defaultSysUserService) GetMenu(ctx context.Context, in *SysUserGetMenuReq, opts ...grpc.CallOption) (*SysUserGetMenuResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.GetMenu(ctx, in, opts...)
+}
+
+// 获取当前用户信息
+func (m *defaultSysUserService) GetInfo(ctx context.Context, in *SysUserGetInfoReq, opts ...grpc.CallOption) (*SysUserGetInfoResp, error) {
+	client := sysclient.NewSysUserServiceClient(m.cli.Conn())
+	return client.GetInfo(ctx, in, opts...)
 }

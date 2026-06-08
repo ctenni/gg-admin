@@ -11,7 +11,7 @@ import (
 	"github.com/wechatpay-apiv3/wechatpay-go/services/refunddomestic"
 	"github.com/wechatpay-apiv3/wechatpay-go/services/transferbatch"
 	"github.com/wechatpay-apiv3/wechatpay-go/utils"
-	"github.com/zeromicro/go-zero/core/logc"
+	"github.com/zeromicro/go-zero/core/logx"
 	"log"
 )
 
@@ -28,7 +28,7 @@ func JsapiInitWeChatPayJsapiApiService(ApiClientKeyPath, MchID, MchCertificateSe
 	// 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名
 	mchPrivateKey, err := utils.LoadPrivateKeyWithPath(ApiClientKeyPath)
 	if err != nil {
-		logc.Errorf(ctx, "load merchant private key error:%s", err.Error())
+		logx.Errorf("load merchant private key error:%s", err.Error())
 		return
 	}
 
@@ -38,7 +38,7 @@ func JsapiInitWeChatPayJsapiApiService(ApiClientKeyPath, MchID, MchCertificateSe
 	}
 	client, err := core.NewClient(ctx, opts...)
 	if err != nil {
-		logc.Errorf(ctx, "平台证书下载管理器 err:%s", err.Error())
+		logx.Errorf("平台证书下载管理器 err:%s", err.Error())
 		return
 	}
 
@@ -48,7 +48,7 @@ func JsapiInitWeChatPayJsapiApiService(ApiClientKeyPath, MchID, MchCertificateSe
 	// https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml
 	//svc := certificates.CertificatesApiService{Client: client}
 	//resp, result, err := svc.DownloadCertificates(ctx)
-	//logc.Infof(ctx, "resp:%+v, result:%+v, err:%v", resp, result, err)
+	//logx.Infof( "resp:%+v, result:%+v, ERR:%v", resp, result, err)
 
 	return
 }
@@ -75,8 +75,8 @@ func JsapiInitWeChatPayJsapiApiNotifyHandler(ApiClientKeyPath, MchID, MchCertifi
 	// 3. 使用证书访问器初始化 `notify.Handler`
 	handler, err = notify.NewRSANotifyHandler(MchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))
 	if err != nil {
-		logc.Errorf(context.Background(), "JsapiInitWeChatPayJsapiApiNotifyHandler err:%v", err)
-		logc.Must(err)
+		logx.Errorf("JsapiInitWeChatPayJsapiApiNotifyHandler ERR:%v", err)
+		logx.Must(err)
 		return nil
 	}
 
@@ -96,7 +96,7 @@ func JsapiInitWeChatTransferBatchApiService(ApiClientKeyPath, MchID, MchCertific
 	// 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名
 	mchPrivateKey, err := utils.LoadPrivateKeyWithPath(ApiClientKeyPath)
 	if err != nil {
-		logc.Errorf(ctx, "load merchant private key error:%s", err.Error())
+		logx.Errorf("load merchant private key error:%s", err.Error())
 		return
 	}
 
@@ -106,7 +106,7 @@ func JsapiInitWeChatTransferBatchApiService(ApiClientKeyPath, MchID, MchCertific
 	}
 	client, err := core.NewClient(ctx, opts...)
 	if err != nil {
-		logc.Errorf(ctx, "平台证书下载管理器 err:%s", err.Error())
+		logx.Errorf("平台证书下载管理器 err:%s", err.Error())
 		return
 	}
 	svc = &transferbatch.TransferBatchApiService{Client: client}
@@ -115,7 +115,7 @@ func JsapiInitWeChatTransferBatchApiService(ApiClientKeyPath, MchID, MchCertific
 	// https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml
 	//svc := certificates.CertificatesApiService{Client: client}
 	//resp, result, err := svc.DownloadCertificates(ctx)
-	//logc.Infof(ctx, "resp:%+v, result:%+v, err:%v", resp, result, err)
+	//logx.Infof( "resp:%+v, result:%+v, ERR:%v", resp, result, err)
 
 	return
 }
@@ -133,7 +133,7 @@ func JsapiInitRefundsApiService(ApiClientKeyPath, MchID, MchCertificateSerialNum
 	// 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名
 	mchPrivateKey, err := utils.LoadPrivateKeyWithPath(ApiClientKeyPath)
 	if err != nil {
-		logc.Errorf(ctx, "load merchant private key error:%s", err.Error())
+		logx.Errorf("load merchant private key error:%s", err.Error())
 		return
 	}
 
@@ -143,7 +143,7 @@ func JsapiInitRefundsApiService(ApiClientKeyPath, MchID, MchCertificateSerialNum
 	}
 	client, err := core.NewClient(ctx, opts...)
 	if err != nil {
-		logc.Errorf(ctx, "平台证书下载管理器 err:%s", err.Error())
+		logx.Errorf("平台证书下载管理器 err:%s", err.Error())
 		return
 	}
 
@@ -153,7 +153,7 @@ func JsapiInitRefundsApiService(ApiClientKeyPath, MchID, MchCertificateSerialNum
 	// https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml
 	//svc := certificates.CertificatesApiService{Client: client}
 	//resp, result, err := svc.DownloadCertificates(ctx)
-	//logc.Infof(ctx, "resp:%+v, result:%+v, err:%v", resp, result, err)
+	//logx.Infof( "resp:%+v, result:%+v, ERR:%v", resp, result, err)
 
 	return
 }

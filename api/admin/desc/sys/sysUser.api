@@ -1,0 +1,206 @@
+info(
+    desc: "用户信息"
+    author: "liufeihua"
+    email: "1002219331@qq.com"
+)
+
+
+//====================================================SysUser================================================================
+
+type (
+    SysUser {
+        ID int64 `json:"id"`
+        Mobile string `json:"mobile"`
+        SysType int64 `json:"sysType"`
+        OpenID string `json:"openID"`
+        UnionID string `json:"unionID"`
+        IsFirstLogin int64 `json:"isFirstLogin"`
+        Status int64 `json:"status"`
+        DeptID int64 `json:"deptID"`
+        Remark string `json:"remark"`
+
+        LoginTime string `json:"loginTime"`
+        LoginIp string `json:"loginIp"`
+        LoginOs string `json:"loginOs"`
+        LoginBrowser string `json:"loginBrowser"`
+
+        CreatedBy string `json:"createdBy"`
+        UpdatedBy string `json:"updatedBy"`
+    //	TenantID int64 `json:"tenantId" gorm:"comment:用户所属租户id"`
+    //	RoleID   int64 `json:"RoleID" gorm:"column:role_id;comment:当前角色ID"`
+    //
+        TenantID int64 `json:"tenantId" gorm:"comment:用户所属租户id"`
+        RoleID int64 `json:"roleID"`
+
+        SysUserInfo SysUserInfo `json:"sysUserInfo"`
+        SysTenant SysTenant `json:"sysTenant"`
+        SysRole SysRole `json:"sysRole"`
+
+        SysRoles []SysRole `json:"sysRoles"`
+//        SysUserTokens []SysUserToken `json:"sysUserTokens"`
+    }
+    SysUserInfo {
+        UserID int64 `json:"userId"`
+        Nickname string `json:"nickname"`
+        MobileCountryCode string `json:"mobileCountryCode"`
+        Email string `json:"email"`
+        Age int64 `json:"age"`
+        Sex int64 `json:"sex"`
+        Avatar string `json:"avatar"`
+    }
+)
+
+
+type (
+    //新增信息
+    SysuserCreateReq {
+        Mobile string `json:"mobile"`
+        Password string `json:"password"`
+        Nickname string `json:"nickname"`
+        Email string `json:"email,optional,"`
+        Age int64 `json:"age,optional,"`
+        Sex int64 `json:"sex,optional,"`
+        Avatar string `json:"avatar,optional,"`
+        RoleIDS []int64 `json:"roleIds,optional"`
+        Satus int64 `json:"status"`
+        SysType int64 `json:"sysType"`
+    }
+    SysuserCreateResp {
+    }
+
+    SysUserListReq {
+        PageNum int64 `json:"pageNum"`
+        PageSize int64 `json:"pageSize"`
+        Mobile string `json:"mobile,optional,"`
+        Nickname string `json:"nickname,optional,"`
+        Email string `json:"email,optional,"`
+        Status int64 `json:"status,options=1|2"`
+    }
+    SysUserListResp {
+        List []SysUser `json:"list"`
+        Total int64 `json:"total"`
+    }
+
+    SysUserGetReq {
+        ID int64 `json:"id"`
+    }
+    SysUserGetResp {
+        SysUser SysUser `json:"sysUser"`
+    }
+        //修改信息
+    SysuserUpdateReq {
+        ID int64 `json:"id"`
+        Nickname string `json:"nickname"`
+        Email string `json:"email,optional,"`
+        Age int64 `json:"age,optional,`
+        Sex int64 `json:"sex,optional,"`
+        Avatar string `json:"avatar,optional,"`
+        RoleIDS []int64 `json:"roleIds,optional"`
+        status int64 `json:"status"`
+    }
+    SysuserUpdateResp {
+    }
+
+        //删除
+    SysuserDeleteReq {
+        ID int64 `json:"id"`
+    }
+    SysuserDeleteResp {
+    }
+        //重置密码
+    SysuserResetPasswordReq {
+        ID int64 `json:"id"`
+    }
+    SysuserResetPasswordResp {
+    }
+
+    SysUserGetMenuReq{
+        UserID int64 `json:"userId,optional,"`
+        RoleID int64 `json:"roleId,optional,"`
+    }
+    SysUserGetMenuResp{
+        SysMenus []SysMenu `json:"sysMenus"`
+    }
+
+    SysUserGetInfoReq{
+        UserID int64 `json:"userId,optional,"`
+    }
+    SysUserGetInfoResp{
+        SysUser SysUser `json:"sysUser"`
+    }
+)
+
+
+@server(
+    prefix: /admin-api/sys/user
+    group: sys/user
+    jwt: JwtAuth
+    middleware: CheckJwtBlack,CheckRBAC,UserTenant
+)
+service admin-api {
+    @doc "新增信息"
+    @handler Create
+    post /create (SysuserCreateReq) returns (SysuserCreateResp)
+
+    @doc "删除"
+    @handler Delete
+    post /delete (SysuserDeleteReq) returns (SysuserDeleteResp)
+
+    @doc "修改信息"
+    @handler Update
+    post /update (SysuserUpdateReq) returns (SysuserUpdateResp)
+
+    @doc "获取信息"
+    @handler Get
+    post /get (SysUserGetReq) returns (SysUserGetResp)
+
+    @doc "获取用户列表"
+    @handler List
+    post /list (SysUserListReq) returns (SysUserListResp)
+
+
+    @doc "重置密码"
+    @handler ResetPassword
+    post /resetPassword (SysuserResetPasswordReq) returns (SysuserResetPasswordResp)
+
+    @doc "获取当前用户菜单列表"
+    @handler GetMenu
+    post /getMenu (SysUserGetMenuReq) returns (SysUserGetMenuResp)
+
+    @doc "获取当前用户信息"
+    @handler GetInfo
+    post /getInfo (SysUserGetInfoReq) returns (SysUserGetInfoResp)
+}
+
+
+type (
+    //退出登录
+    LogoutReq {
+    }
+    LogoutResp {
+    }
+        //修改密码
+    ChangePasswordReq {
+        UserID int64 `json:"userID,optional,"`
+        OldPassword string `json:"oldPassword"`
+        NewPassword string `json:"newPassword"`
+    }
+    ChangePasswordResp {
+    }
+)
+
+@server(
+    prefix: /admin-api/sys/user
+    group: sys/user
+    jwt: JwtAuth // 开启 jwt 认证
+    middleware: CheckJwtBlack,UserTenant
+)
+service admin-api {
+    @doc "退出登录"
+    @handler Logout
+    post /logout (LogoutReq) returns (LogoutResp)
+
+    @doc "修改密码"
+    @handler ChangePassword
+    post /changePassword (ChangePasswordReq) returns (ChangePasswordResp)
+}

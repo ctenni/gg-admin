@@ -7,15 +7,16 @@ import (
 
 type Config struct {
 	zrpc.RpcServerConf
-	JWT         JwtAuthConf
-	Mysql       MySQLConf
-	CustomRedis CustomRedisConf
-	MiniProgram MiniProgramConf
+	JwtAuth       JwtAuthConf
+	Mysql         MySQLConf
+	CustomRedis   CustomRedisConf
+	SuperAdminRpc zrpc.RpcClientConf
 }
 
 type JwtAuthConf struct {
 	AccessSecret string
 	AccessExpire int64
+	Issuer       string
 }
 type MySQLConf struct {
 	DS                       string `json:"ds"`
@@ -29,8 +30,4 @@ type MySQLConf struct {
 type CustomRedisConf struct {
 	redis.RedisConf
 	KeyExpire int `json:"keyExpire"`
-}
-type MiniProgramConf struct {
-	AppID     string `json:"appId"`
-	AppSecret string `json:"appSecret"`
 }

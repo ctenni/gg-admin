@@ -2,22 +2,27 @@
 package main
 
 import (
+	"gg-admin/rpc/sys/gen/genInterface"
 	"gg-admin/rpc/sys/model"
 	"gorm.io/driver/mysql"
 	"gorm.io/gen"
 	"gorm.io/gorm"
+	"os"
 )
 
 func main() {
 	// Initialize the generator with configuration
 	g := gen.NewGenerator(gen.Config{
-		OutPath:       "./gen/query",                                                      // output directory, default value is ./query
+		OutPath:       "./query",                                                          // output directory, default value is ./query
 		Mode:          gen.WithoutContext | gen.WithDefaultQuery | gen.WithQueryInterface, // generate mode
 		FieldNullable: true,
 	})
 
-	//var dsn = "root:oMbPi5munxCsBSsiLoPV@tcp(110.41.179.89:3306)/zero-sys?charset=utf8mb4&parseTime=true&loc=Asia%2FShanghai"
-	dsn := "gg_admin:gg_admin@tcp(192.168.0.10)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
+	//var dsn = "root:root@tcp(*.*.*.*:3306)/zero-sys?charset=utf8mb4&parseTime=true&loc=Asia%2FShanghai"
+	dsn := os.Getenv("MYSQL_DSN")
+	if dsn == "" {
+		dsn = "gg_admin:gg_admin@tcp(127.0.0.1:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
+	}
 	// Initialize a *gorm.DB instance
 	db, _ := gorm.Open(mysql.Open(dsn))
 
@@ -45,12 +50,27 @@ func generateFromStruct(g *gen.Generator) {
 	//通过struct生成 DAO interface
 	//g.ApplyBasic(model.SysTenant{})
 	//生成带dynamic sql interface func 的DAO
-	g.ApplyInterface(func(querier QuerierBase) {}, model.SysUser{})
-	g.ApplyInterface(func(querier QuerierForUser) {}, model.SysUser{})
 
-	//userInfo表
-	g.ApplyInterface(func(querier QuerierBase) {}, model.SysUserInfo{})
-	g.ApplyInterface(func(querier QuerierForUesrInfo) {}, model.SysUserInfo{})
+	g.ApplyInterface(func(genInterface.QuerierBase) {},
+		model.SysArea{},
+		model.SysRole{},
+		model.SysRoleBtn{},
+		model.SysRoleMenu{},
+		model.SysUser{},
+		model.SysUserInfo{},
+		model.SysUserRole{},
+		model.SysUserToken{},
+		model.SysOperateLog{},
+	)
+
+	//sysUser表
+	g.ApplyBasic(model.SysUser{}, model.SysUserInfo{}, model.SysRole{}, model.SysTenant{}, model.SysUserToken{})
+
+	//SysMenuBtns
+	g.ApplyInterface(func(genInterface.QuerierForSysMenuBtns) {}, model.SysMenuBtn{})
+
+	//SysRole
+	g.ApplyBasic(model.SysRole{}, model.SysMenu{}, model.SysUser{}, model.SysMenuBtn{})
 
 }
 
@@ -83,34 +103,8 @@ func genarateFromStructAndTable(g *gen.Generator) {
 	//嵌入dynamic sql interface func
 	//struct和table同时生成 DAO interface
 	g.ApplyInterface(
-		func(querier QuerierBase) {},
+		func(querier genInterface.QuerierBase) {},
 		model.SysUser{},
 		g.GenerateModel("sys_tenant"),
 	)
-}
-
-/*
-gen的动态sql
-*/
-type QuerierBase interface {
-	//根据id查询
-	//select * from @@table where id = @id
-	GetByID(id int64) (gen.T, error)
-	//真实删除
-	//delete from @@table where id = @id
-	DeleteRealByID(id int64) error
-}
-type QuerierForUser interface {
-	//根据手机号查询
-	//select * from @@table where mobile = @mobile
-	GetByMobile(mobile string) (gen.T, error)
-	//根据OpenID查询
-	//select * from @@table where open_id = @openID
-	GetByOpenID(openID string) (gen.T, error)
-}
-
-type QuerierForUesrInfo interface {
-	//根据userID获取用户信息
-	//select * from @@table where user_id = @userID
-	GetByuserID(userID int64) (gen.T, error)
 }

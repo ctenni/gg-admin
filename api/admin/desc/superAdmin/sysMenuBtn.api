@@ -1,0 +1,8 @@
+type (
+    SysMenuBtn{
+        ID int64 `json:"id,optional,"`
+        MenuID int64 `json:"menuId,optional,"`
+        Name string `json:"name"`
+        Desc string `json:"desc,optional,"`
+    }
+)

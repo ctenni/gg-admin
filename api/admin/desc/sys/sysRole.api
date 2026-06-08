@@ -1,0 +1,132 @@
+syntax = "v1"
+
+info(
+    title: "sysRole"
+    desc: "type desc here"
+    author: "type author here"
+    email: "type email here"
+    version: "type version here"
+)
+type (
+    SysRole {
+        ID int64 `json:"id"`
+        CreatedAt string `json:"createdAt"`
+        UpdatedAt string `json:"updatedAt"`
+        DeletedAt string `json:"deletedAt"`
+        Name string `json:"name"`
+        ParentID int64 `json:"parentId"`
+        DefaultRouter string `json:"defaultRouter"`
+        Children []*SysRole `json:"children"`
+        SysMenus []*SysMenu `json:"sysMenus"`
+        SysUsers []*SysUser `json:"sysUsers"`
+    }
+
+        //C
+    SysRoleCreateReq {
+        TenantID int64 `json:"tenantId,optional,"`
+        Name string `json:"name"`
+        ParentID int64 `json:"parentId"`
+    }
+    SysRoleCreateResp {
+    }
+        //D
+    SysRoleDeleteReq {
+        TenantID int64 `json:"tenantId,optional,"`
+        ID int64 `json:"id"`
+    }
+    SysRoleDeleteResp {
+    }
+
+        //U
+    SysRoleUpdateReq {
+        TenantID int64 `json:"tenantId,optional,"`
+        ID int64 `json:"id"`
+        Name string `json:"name"`
+        //        ParentID int64 `json:"parentId"`
+    }
+    SysRoleUpdateResp {
+    }
+
+    SysRoleGetReq{
+        TenantID int64 `json:"tenantId,optional,"`
+        ID int64 `json:"id"`
+    }
+    SysRoleGetResp {
+        SysRole SysRole `json:"sysRole"`
+    }
+        //获取列表
+    SysRoleListReq {
+        TenantID int64 `json:"tenantId,optional,"`
+    }
+    SysRoleListResp {
+        List []*SysRole `json:"list"`
+    }
+        //GetRoleMenuReq
+    SysRoleGetMenuReq {
+        TenantID int64 `json:"tenantId,optional,"`
+        RoleID int64 `json:"roleId"`
+    }
+    SysRoleGetMenuResp {
+        SysMenus []*SysMenu `json:"sysMenus"`
+    }
+        //获取角色某个菜单下的按钮权限列表
+    SysRoleGetMenuBtnReq {
+        TenantID int64 `json:"tenantId,optional,"`
+        RoleID int64 `json:"roleId"`
+        MenuID int64 `json:"menuId"`
+    }
+    SysRoleGetMenuBtnResp {
+        SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
+    }
+
+    //获取角色的api权限列表
+    SysRoleGetApiReq {
+        TenantID int64 `json:"tenantId,optional,"`
+        RoleID int64 `json:"roleId"`
+    }
+    SysRoleGetApiResp {
+        RbacApis []RbacApi `json:"rbacApis"`
+    }
+)
+
+@server(
+    prefix: /admin-api/sys/role
+    group: sys/role
+    jwt: JwtAuth
+    middleware: CheckJwtBlack,CheckRBAC,UserTenant
+)
+service admin-api {
+
+    @doc "创建角色"
+    @handler Create
+    post /create (SysRoleCreateReq) returns (SysRoleCreateResp);
+
+    @doc "删除角色"
+    @handler Delete
+    post /delete (SysRoleDeleteReq) returns (SysRoleDeleteResp);
+
+    @doc "更新角色"
+    @handler Update
+    post /update (SysRoleUpdateReq) returns (SysRoleUpdateResp);
+
+    @doc "获取角色详情"
+    @handler Get
+    post /get (SysRoleGetReq) returns (SysRoleGetResp);
+
+    @doc "获取角色列表"
+    @handler List
+    post /list (SysRoleListReq) returns (SysRoleListResp);
+
+
+    @doc "获取角色菜单"
+    @handler GetMenu
+    post /getMenu (SysRoleGetMenuReq) returns (SysRoleGetMenuResp);
+
+    @doc "获取角色菜单按钮权限"
+    @handler GetMenuBtn
+    post /getMenuBtn (SysRoleGetMenuBtnReq) returns (SysRoleGetMenuBtnResp);
+
+    @doc "获取角色api权限"
+    @handler GetApi
+    post /getApi (SysRoleGetApiReq) returns (SysRoleGetApiResp);
+}

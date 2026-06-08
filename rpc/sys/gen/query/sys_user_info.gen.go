@@ -32,6 +32,7 @@ func newSysUserInfo(db *gorm.DB, opts ...gen.DOOption) sysUserInfo {
 	_sysUserInfo.CreatedAt = field.NewTime(tableName, "created_at")
 	_sysUserInfo.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_sysUserInfo.DeletedAt = field.NewField(tableName, "deleted_at")
+	_sysUserInfo.TenantID = field.NewInt64(tableName, "tenant_id")
 	_sysUserInfo.UserID = field.NewInt64(tableName, "user_id")
 	_sysUserInfo.Nickname = field.NewString(tableName, "nickname")
 	_sysUserInfo.MobileCountryCode = field.NewString(tableName, "mobile_country_code")
@@ -53,6 +54,7 @@ type sysUserInfo struct {
 	CreatedAt         field.Time
 	UpdatedAt         field.Time
 	DeletedAt         field.Field
+	TenantID          field.Int64
 	UserID            field.Int64
 	Nickname          field.String
 	MobileCountryCode field.String
@@ -80,6 +82,7 @@ func (s *sysUserInfo) updateTableName(table string) *sysUserInfo {
 	s.CreatedAt = field.NewTime(table, "created_at")
 	s.UpdatedAt = field.NewTime(table, "updated_at")
 	s.DeletedAt = field.NewField(table, "deleted_at")
+	s.TenantID = field.NewInt64(table, "tenant_id")
 	s.UserID = field.NewInt64(table, "user_id")
 	s.Nickname = field.NewString(table, "nickname")
 	s.MobileCountryCode = field.NewString(table, "mobile_country_code")
@@ -103,11 +106,12 @@ func (s *sysUserInfo) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (s *sysUserInfo) fillFieldMap() {
-	s.fieldMap = make(map[string]field.Expr, 11)
+	s.fieldMap = make(map[string]field.Expr, 12)
 	s.fieldMap["id"] = s.ID
 	s.fieldMap["created_at"] = s.CreatedAt
 	s.fieldMap["updated_at"] = s.UpdatedAt
 	s.fieldMap["deleted_at"] = s.DeletedAt
+	s.fieldMap["tenant_id"] = s.TenantID
 	s.fieldMap["user_id"] = s.UserID
 	s.fieldMap["nickname"] = s.Nickname
 	s.fieldMap["mobile_country_code"] = s.MobileCountryCode
@@ -191,17 +195,15 @@ type ISysUserInfoDo interface {
 
 	GetByID(id int64) (result model.SysUserInfo, err error)
 	DeleteRealByID(id int64) (err error)
-	GetByuserID(userID int64) (result model.SysUserInfo, err error)
 }
 
-// 根据id查询
 // select * from @@table where id = @id
 func (s sysUserInfoDo) GetByID(id int64) (result model.SysUserInfo, err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, id)
-	generateSQL.WriteString("根据id查询 select * from sys_user_info where id = ? ")
+	generateSQL.WriteString("select * from sys_user_info where id = ? ")
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
@@ -210,33 +212,16 @@ func (s sysUserInfoDo) GetByID(id int64) (result model.SysUserInfo, err error) {
 	return
 }
 
-// 真实删除
 // delete from @@table where id = @id
 func (s sysUserInfoDo) DeleteRealByID(id int64) (err error) {
 	var params []interface{}
 
 	var generateSQL strings.Builder
 	params = append(params, id)
-	generateSQL.WriteString("真实删除 delete from sys_user_info where id = ? ")
+	generateSQL.WriteString("delete from sys_user_info where id = ? ")
 
 	var executeSQL *gorm.DB
 	executeSQL = s.UnderlyingDB().Exec(generateSQL.String(), params...) // ignore_security_alert
-	err = executeSQL.Error
-
-	return
-}
-
-// 根据userID获取用户信息
-// select * from @@table where user_id = @userID
-func (s sysUserInfoDo) GetByuserID(userID int64) (result model.SysUserInfo, err error) {
-	var params []interface{}
-
-	var generateSQL strings.Builder
-	params = append(params, userID)
-	generateSQL.WriteString("根据userID获取用户信息 select * from sys_user_info where user_id = ? ")
-
-	var executeSQL *gorm.DB
-	executeSQL = s.UnderlyingDB().Raw(generateSQL.String(), params...).Take(&result) // ignore_security_alert
 	err = executeSQL.Error
 
 	return

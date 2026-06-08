@@ -11,6 +11,23 @@ type CaptchaResp struct {
 	OpenCaptcha   bool   `json:"openCaptcha"`
 }
 
+type ChangePasswordReq struct {
+	UserID      int64  `json:"userID,optional,"`
+	OldPassword string `json:"oldPassword"`
+	NewPassword string `json:"newPassword"`
+}
+
+type ChangePasswordResp struct {
+}
+
+type GetPodsByNsReq struct {
+	Namespace string `json:"namespace"`
+}
+
+type GetPodsByNsResp struct {
+	Pods []string `json:"pods"`
+}
+
 type LoginReq struct {
 	Mobile     string `json:"mobile"`
 	Password   string `json:"password"`
@@ -21,9 +38,43 @@ type LoginReq struct {
 
 type LoginResp struct {
 	AccessToken  string      `json:"accessToken"`
+	RefreshToken string      `json:"refreshToken"`
 	AccessExpire int64       `json:"accessExpire"`
 	RefreshAfter int64       `json:"refreshAfter"`
 	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
+}
+
+type LoginXcxReq struct {
+	Code    string `json:"code"`
+	SysType int64  `json:"sysType,options=3"`
+}
+
+type LoginXcxResp struct {
+	AccessToken  string      `json:"accessToken"`
+	RefreshToken string      `json:"refreshToken"`
+	AccessExpire int64       `json:"accessExpire"`
+	RefreshAfter int64       `json:"refreshAfter"`
+	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
+}
+
+type LogoutReq struct {
+}
+
+type LogoutResp struct {
+}
+
+type Meta struct {
+	ActiveName  string `json:"activeName,optional"`
+	KeepAlive   int64  `json:"keepAlive,options=1|2"`
+	DefaultMenu int64  `json:"defaultMenu,options=1|2"`
+	Title       string `json:"title,optional"`
+	Icon        string `json:"icon,optional"`
+	CloseTab    int64  `json:"closeTab,options=1|2"`
+}
+
+type RbacApi struct {
+	Path   string `json:"path"`
+	Method string `json:"method"`
 }
 
 type RegisterReq struct {
@@ -41,31 +92,500 @@ type RegisterResp struct {
 	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
 }
 
+type SetRoleBtnReq struct {
+	TenantId int64   `json:"tenantId,optional,"`
+	RoleID   int64   `json:"roleId"`
+	MenuID   int64   `json:"menuId"`
+	BtnIDs   []int64 `json:"btnIds"`
+}
+
+type SetRoleBtnResp struct {
+}
+
+type SetSysRoleApiReq struct {
+	TenantID int64     `json:"tenantId,optional,"`
+	UserID   int64     `json:"userId,optional,"`
+	RoleID   int64     `json:"roleId"`
+	RbacApis []RbacApi `json:"rbacApis"`
+}
+
+type SetSysRoleApiResp struct {
+}
+
+type SysApi struct {
+	ID       int64  `json:"id"`
+	ParentID int64  `json:"parentId"`
+	Name     string `json:"name"`
+	Path     string `json:"path,options=POST|GET|DELETE|PUT"`
+	Desc     string `json:"desc"`
+	Method   string `json:"method"`
+}
+
+type SysApiCreatReq struct {
+	ParentID int64  `json:"parentId"`
+	Name     string `json:"name"`
+	Path     string `json:"path"`
+	Desc     string `json:"desc"`
+	Method   string `json:"method,options=POST|GET|DELETE|PUT"`
+}
+
+type SysApiCreateParentReq struct {
+	ParentID int64  `json:"parentId,options=0"`
+	Name     string `json:"name"`
+}
+
+type SysApiCreateParentResp struct {
+	ID   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type SysApiCreateResp struct {
+	ID uint `json:"id"`
+}
+
+type SysApiDeleteReq struct {
+	IDs []int64 `json:"ids"`
+}
+
+type SysApiDeleteResp struct {
+}
+
+type SysApiGetReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysApiGetResp struct {
+	SysApi SysApi `json:"sysApi"`
+}
+
+type SysApiListParentReq struct {
+}
+
+type SysApiListParentResp struct {
+	List []SysApi `json:"list"`
+}
+
+type SysApiListReq struct {
+}
+
+type SysApiListResp struct {
+	List []SysApi `json:"list"`
+}
+
+type SysApiPageReq struct {
+	PageNum  int    `json:"pageNum"`
+	PageSize int    `json:"pageSize"`
+	Desc     string `json:"desc"`
+	Path     string `json:"path"`
+	Method   string `json:"method,options=POST|GET|DELETE|PUT"`
+}
+
+type SysApiPageResp struct {
+	List  []SysApi `json:"list"`
+	Total int64    `json:"total"`
+}
+
+type SysApiTenantListReq struct {
+}
+
+type SysApiTenantListResp struct {
+	List []SysApi `json:"list"`
+}
+
+type SysApiUpdateReq struct {
+	ID       int64  `json:"id"`
+	ParentID int64  `json:"parentId"`
+	Name     string `json:"name"`
+	Path     string `json:"path"`
+	Desc     string `json:"desc"`
+	Method   string `json:"method,options=POST|GET|DELETE|PUT"`
+}
+
+type SysApiUpdateResp struct {
+}
+
+type SysMenu struct {
+	ID          int64        `json:"id"`
+	MenuLevel   int64        `json:"menuLevel"` // 菜单层级
+	ParentID    int64        `json:"parentId"`  // 父菜单ID
+	Path        string       `json:"path"`      // 路由path
+	Name        string       `json:"name"`      // 路由name
+	Hidden      int64        `json:"hidden"`    // 是否在列表隐藏
+	Component   string       `json:"component"` // 对应前端文件路径
+	Sort        int64        `json:"sort"`      // 排序标记
+	Meta        Meta         `json:"meta"`
+	Children    []SysMenu    `json:"children"`
+	SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
+}
+
+type SysMenuBtn struct {
+	ID     int64  `json:"id,optional,"`
+	MenuID int64  `json:"menuId,optional,"`
+	Name   string `json:"name"`
+	Desc   string `json:"desc,optional,"`
+}
+
+type SysMenuCreateReq struct {
+	MenuLevel   int64        `json:"menuLevel,optional,"` // 菜单层级
+	ParentID    int64        `json:"parentId"`            // 父菜单ID
+	Path        string       `json:"path"`                // 路由path
+	Name        string       `json:"name"`                // 路由name
+	Hidden      int64        `json:"hidden"`              // 是否在列表隐藏
+	Component   string       `json:"component"`           // 对应前端文件路径
+	Sort        int64        `json:"sort"`                // 排序标记
+	Meta        Meta         `json:"meta"`
+	SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
+}
+
+type SysMenuCreateResp struct {
+	ID int64 `json:"id"`
+}
+
+type SysMenuDeleteReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysMenuDeleteResp struct {
+}
+
+type SysMenuGetReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysMenuGetResp struct {
+	SysMenu SysMenu `json:"menu"`
+}
+
+type SysMenuListReq struct {
+}
+
+type SysMenuListResp struct {
+	List []SysMenu `json:"list"`
+}
+
+type SysMenuTenantListReq struct {
+}
+
+type SysMenuTenantListResp struct {
+	List []SysMenu `json:"list"`
+}
+
+type SysMenuUPdateResp struct {
+}
+
+type SysMenuUpdateReq struct {
+	ID          int64        `json:"id"`
+	MenuLevel   int64        `json:"menuLevel,optional,"` // 菜单层级
+	ParentID    int64        `json:"parentId"`            // 父菜单ID
+	Path        string       `json:"path"`                // 路由path
+	Name        string       `json:"name"`                // 路由name
+	Hidden      int64        `json:"hidden"`              // 是否在列表隐藏
+	Component   string       `json:"component"`           // 对应前端文件路径
+	Sort        int64        `json:"sort"`                // 排序标记
+	Meta        Meta         `json:"meta"`
+	SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
+}
+
+type SysOperateLog struct {
+	Title    string `json:"title"`
+	Type     int64  `json:"type"`
+	UserID   int64  `json:"userID"`
+	Nickname string `json:"nickname"`
+	Method   string `json:"method"`
+	Url      string `json:"url"`
+	Req      string `json:"req"`
+	Resp     string `json:"resp"`
+	Status   int64  `json:"status"`
+	UseTime  int64  `json:"useTime"`
+	Browser  string `json:"browser"`
+	Os       string `json:"os"`
+	IP       string `json:"ip"`
+	OprTime  string `json:"oprTime"`
+}
+
+type SysOperateLogDeleteReq struct {
+	IDs []int64 `json:"ids"`
+}
+
+type SysOperateLogDeleteResp struct {
+}
+
+type SysOperateLogPageReq struct {
+	TenantID     int64  `json:"tenantID,optional,"`
+	PageNum      int64  `json:"pageNum"`
+	PageSize     int64  `json:"pageSize"`
+	Title        string `json:"title,optional,"`
+	Nickname     string `json:"nickname,optional,"`
+	Url          string `json:"url,optional,"`
+	Req          string `json:"req,optional,"`
+	Resp         string `json:"resp,optional,"`
+	OprTimeStart string `json:"oprTimeStart,optional,"`
+	OprTimeEnd   string `json:"oprTimeEnd,optional,"`
+}
+
+type SysOperateLogPageResp struct {
+	List  []*SysOperateLog `json:"list"`
+	Total int64            `json:"total"`
+}
+
+type SysRole struct {
+	ID            int64      `json:"id"`
+	CreatedAt     string     `json:"createdAt"`
+	UpdatedAt     string     `json:"updatedAt"`
+	DeletedAt     string     `json:"deletedAt"`
+	Name          string     `json:"name"`
+	ParentID      int64      `json:"parentId"`
+	DefaultRouter string     `json:"defaultRouter"`
+	Children      []*SysRole `json:"children"`
+	SysMenus      []*SysMenu `json:"sysMenus"`
+	SysUsers      []*SysUser `json:"sysUsers"`
+}
+
+type SysRoleBtn struct {
+	ID     int64 `json:"id,optional,"`
+	RoleID int64 `json:"roleId"`
+	MenuID int64 `json:"menuId"`
+	BtnID  int64 `json:"btnId"`
+}
+
+type SysRoleCreateReq struct {
+	TenantID int64  `json:"tenantId,optional,"`
+	Name     string `json:"name"`
+	ParentID int64  `json:"parentId"`
+}
+
+type SysRoleCreateResp struct {
+}
+
+type SysRoleDeleteReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	ID       int64 `json:"id"`
+}
+
+type SysRoleDeleteResp struct {
+}
+
+type SysRoleGetApiReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	RoleID   int64 `json:"roleId"`
+}
+
+type SysRoleGetApiResp struct {
+	RbacApis []RbacApi `json:"rbacApis"`
+}
+
+type SysRoleGetMenuBtnReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	RoleID   int64 `json:"roleId"`
+	MenuID   int64 `json:"menuId"`
+}
+
+type SysRoleGetMenuBtnResp struct {
+	SysMenuBtns []SysMenuBtn `json:"sysMenuBtns"`
+}
+
+type SysRoleGetMenuReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	RoleID   int64 `json:"roleId"`
+}
+
+type SysRoleGetMenuResp struct {
+	SysMenus []*SysMenu `json:"sysMenus"`
+}
+
+type SysRoleGetReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+	ID       int64 `json:"id"`
+}
+
+type SysRoleGetResp struct {
+	SysRole SysRole `json:"sysRole"`
+}
+
+type SysRoleListReq struct {
+	TenantID int64 `json:"tenantId,optional,"`
+}
+
+type SysRoleListResp struct {
+	List []*SysRole `json:"list"`
+}
+
+type SysRoleUpdateReq struct {
+	TenantID int64  `json:"tenantId,optional,"`
+	ID       int64  `json:"id"`
+	Name     string `json:"name"`
+}
+
+type SysRoleUpdateResp struct {
+}
+
+type SysTenant struct {
+	ID       int64      `json:"id"`
+	Name     string     `json:"name"`
+	SysRoles []*SysRole `json:"sysRoles"`
+}
+
+type SysTenantCreateReq struct {
+	Name string `json:"name"`
+}
+
+type SysTenantCreateResp struct {
+}
+
+type SysTenantDeleteReq struct {
+	IDs []int64 `json:"ids"`
+}
+
+type SysTenantDeleteResp struct {
+}
+
+type SysTenantGetReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysTenantGetResp struct {
+	SysTenant
+}
+
+type SysTenantListReq struct {
+}
+
+type SysTenantListResp struct {
+	List []*SysTenant `json:"list"`
+}
+
+type SysTenantPageReq struct {
+	PageNum  int    `json:"pageNum"`
+	PageSize int    `json:"pageSize"`
+	Name     string `json:"name"`
+}
+
+type SysTenantPageResp struct {
+	List  []*SysTenant `json:"list"`
+	Total int64        `json:"total"`
+}
+
+type SysTenantUpdateReq struct {
+	ID   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type SysTenantUpdateResp struct {
+}
+
 type SysUser struct {
-	ID           int64  `json:"id"`
-	Mobile       string `json:"mobile"`
-	SysType      int64  `json:"sysType"`
-	OpenID       string `json:"openID"`
-	UnionID      string `json:"unionID"`
-	IsFirstLogin int64  `json:"isFirstLogin"`
-	Status       int64  `json:"status"`
-	DeptID       int64  `json:"deptID"`
-	Remark       string `json:"remark"`
-	LoginTime    string `json:"loginTime"`
-	LoginIp      string `json:"loginIp"`
-	LoginOs      string `json:"loginOs"`
-	LoginBrowser string `json:"loginBrowser"`
-	CreatedBy    string `json:"createdBy"`
-	UpdatedBy    string `json:"updatedBy"`
-	IsDeleted    int64  `json:"isDeleted"`
+	ID           int64       `json:"id"`
+	Mobile       string      `json:"mobile"`
+	SysType      int64       `json:"sysType"`
+	OpenID       string      `json:"openID"`
+	UnionID      string      `json:"unionID"`
+	IsFirstLogin int64       `json:"isFirstLogin"`
+	Status       int64       `json:"status"`
+	DeptID       int64       `json:"deptID"`
+	Remark       string      `json:"remark"`
+	LoginTime    string      `json:"loginTime"`
+	LoginIp      string      `json:"loginIp"`
+	LoginOs      string      `json:"loginOs"`
+	LoginBrowser string      `json:"loginBrowser"`
+	CreatedBy    string      `json:"createdBy"`
+	UpdatedBy    string      `json:"updatedBy"`
+	TenantID     int64       `json:"tenantId" gorm:"comment:用户所属租户id"`
+	RoleID       int64       `json:"roleID"`
+	SysUserInfo  SysUserInfo `json:"sysUserInfo"`
+	SysTenant    SysTenant   `json:"sysTenant"`
+	SysRole      SysRole     `json:"sysRole"`
+	SysRoles     []SysRole   `json:"sysRoles"`
+}
+
+type SysUserGetInfoReq struct {
+	UserID int64 `json:"userId,optional,"`
+}
+
+type SysUserGetInfoResp struct {
+	SysUser SysUser `json:"sysUser"`
+}
+
+type SysUserGetMenuReq struct {
+	UserID int64 `json:"userId,optional,"`
+	RoleID int64 `json:"roleId,optional,"`
+}
+
+type SysUserGetMenuResp struct {
+	SysMenus []SysMenu `json:"sysMenus"`
+}
+
+type SysUserGetReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysUserGetResp struct {
+	SysUser SysUser `json:"sysUser"`
 }
 
 type SysUserInfo struct {
-	UserID            int64  `json:"userID"`
+	UserID            int64  `json:"userId"`
 	Nickname          string `json:"nickname"`
 	MobileCountryCode string `json:"mobileCountryCode"`
 	Email             string `json:"email"`
 	Age               int64  `json:"age"`
 	Sex               int64  `json:"sex"`
 	Avatar            string `json:"avatar"`
+}
+
+type SysUserListReq struct {
+	PageNum  int64  `json:"pageNum"`
+	PageSize int64  `json:"pageSize"`
+	Mobile   string `json:"mobile,optional,"`
+	Nickname string `json:"nickname,optional,"`
+	Email    string `json:"email,optional,"`
+	Status   int64  `json:"status,options=1|2"`
+}
+
+type SysUserListResp struct {
+	List  []SysUser `json:"list"`
+	Total int64     `json:"total"`
+}
+
+type SysuserCreateReq struct {
+	Mobile   string  `json:"mobile"`
+	Password string  `json:"password"`
+	Nickname string  `json:"nickname"`
+	Email    string  `json:"email,optional,"`
+	Age      int64   `json:"age,optional,"`
+	Sex      int64   `json:"sex,optional,"`
+	Avatar   string  `json:"avatar,optional,"`
+	RoleIDS  []int64 `json:"roleIds,optional"`
+	Satus    int64   `json:"status"`
+	SysType  int64   `json:"sysType"`
+}
+
+type SysuserCreateResp struct {
+}
+
+type SysuserDeleteReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysuserDeleteResp struct {
+}
+
+type SysuserResetPasswordReq struct {
+	ID int64 `json:"id"`
+}
+
+type SysuserResetPasswordResp struct {
+}
+
+type SysuserUpdateReq struct {
+	ID       int64   `json:"id"`
+	Nickname string  `json:"nickname"`
+	Email    string  `json:"email,optional,"`
+	Age      int64   `json:"age,optional,`
+	Sex      int64   `json:"sex,optional,"`
+	Avatar   string  `json:"avatar,optional,"`
+	RoleIDS  []int64 `json:"roleIds,optional"`
+	Status   int64   `json:"status"`
+}
+
+type SysuserUpdateResp struct {
 }

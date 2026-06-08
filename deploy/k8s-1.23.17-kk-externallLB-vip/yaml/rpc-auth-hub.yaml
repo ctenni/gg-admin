@@ -1,0 +1,71 @@
+
+# pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gg-admin-rpc-auth-hub-pvc
+  labels:
+    pvc: gg-admin-rpc-auth-hub-pvc
+  namespace: gg-admin
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Mi
+  storageClassName: gg-admin-nfs-sc
+
+# deployment
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rpc-auth-hub
+  namespace: gg-admin
+  annotations:
+    kubernetes.io/change-cause: "delete之后重新创建 2024-12-22 20:50:11"
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1 #在更新过程中的任意时刻，保证至少有 (replicas - maxUnavailable) 的Pod可用
+      maxSurge: 1 #在更新过程中，最多可以超过replicas数目的maxSurge个Pod处于运行状态。
+  selector:
+    matchLabels:
+      app: rpc-auth-hub
+  template:
+    metadata:
+      labels:
+        app: rpc-auth-hub
+    spec:
+      containers:
+      - name: rpc-auth-hub
+        image: 10.0.0.50:5443/gg-admin/gg-admin-k8s:rpc-auth-hub-1.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 7030
+        volumeMounts:
+          - name: gg-admin-rpc-auth-hub-log-vm
+            mountPath: /app/logs/
+      volumes:
+        - name: gg-admin-rpc-auth-hub-log-vm
+          persistentVolumeClaim:
+            claimName: gg-admin-rpc-auth-hub-pvc
+
+# service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rpc-auth-hub
+  namespace: gg-admin
+spec:
+  selector:
+    app: rpc-auth-hub
+  ports:
+  - protocol: TCP
+    port: 7030
+    targetPort: 7030
+  type: ClusterIP

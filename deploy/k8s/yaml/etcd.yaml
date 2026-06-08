@@ -1,0 +1,84 @@
+# configMap
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: etcd-config
+  namespace: gg-admin
+data:
+  etcd.conf.yaml: |
+    name: "etcd-cluster"
+    data-dir: "/var/lib/etcd"
+    initial-cluster: "etcd-cluster-1=http://etccluster-1:2380,etcd-cluster-2=http://etcd-cluster-2:2380"
+    initial-cluster-state: "new"
+
+
+#sericve
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: etcd-svc
+  namespace: gg-admin
+  labels:
+    app: etcd-svc
+spec:
+  ports:
+    - name: client
+      port: 2379
+      targetPort: 2379
+      nodePort: 30079
+    - name: peer
+      port: 2380
+      targetPort: 2380
+      nodePort: 30080
+  selector:
+    app: etcd
+  type: NodePort
+
+
+#deployment
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etcd
+  namespace: gg-admin
+  annotations:
+    kubernetes.io/change-cause: "delete之后重新创建 2024-12-22 20:50:11"
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1 #在更新过程中的任意时刻，保证至少有 (replicas - maxUnavailable) 的Pod可用
+      maxSurge: 1 #在更新过程中，最多可以超过replicas数目的maxSurge个Pod处于运行状态。
+  selector:
+    matchLabels:
+      app: etcd
+  template:
+    metadata:
+      labels:
+        app: etcd
+    spec:
+      containers:
+        - name: etcd
+          image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/bitnami-etcd:3.4
+          imagePullPolicy: IfNotPresent
+          #        image: bitnami/etcd:latest
+          #        restartPolicy: on-failure
+          ports:
+            - containerPort: 2379
+            - containerPort: 2380
+          env:
+            - name: ALLOW_NONE_AUTHENTICATION
+              value: 'yes'
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/etcd
+#          command:
+#            - etcd --config-file=/etc/etcd/etcd.conf.yaml"]
+      volumes:
+        - name: config-volume
+          configMap:
+            name: etcd-config

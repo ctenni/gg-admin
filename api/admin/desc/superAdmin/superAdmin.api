@@ -1,0 +1,6 @@
+import (
+    "sysTenant.api"
+    "sysMenu.api"
+    "sysMenuBtn.api"
+    "sysApi.api"
+)

@@ -1,0 +1,163 @@
+﻿kind: StatefulSet
+apiVersion: apps/v1
+metadata:
+  name: opensearch-cluster-data
+  namespace: kubesphere-logging-system
+  labels:
+    app.kubernetes.io/component: opensearch-cluster-data
+    app.kubernetes.io/instance: opensearch-data
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: opensearch
+    app.kubernetes.io/version: 2.6.0
+    helm.sh/chart: opensearch-2.11.0
+  annotations:
+    majorVersion: '2'
+    meta.helm.sh/release-name: opensearch-data
+    meta.helm.sh/release-namespace: kubesphere-logging-system
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: opensearch-data
+      app.kubernetes.io/name: opensearch
+  template:
+    metadata:
+      name: opensearch-cluster-data
+      creationTimestamp: null
+      labels:
+        app.kubernetes.io/component: opensearch-cluster-data
+        app.kubernetes.io/instance: opensearch-data
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: opensearch
+        app.kubernetes.io/version: 2.6.0
+        helm.sh/chart: opensearch-2.11.0
+      annotations:
+        configchecksum: 7ae9ee8976556684117227f195eef403383946c42d4a80240e54080c8fb0393
+        kubesphere.io/restartedAt: '2025-01-14T08:37:10.184Z'
+    spec:
+      volumes:
+        - name: config
+          configMap:
+            name: opensearch-cluster-data-config
+            defaultMode: 420
+      initContainers:
+        - name: fsgroup-volume
+          image: '10.0.0.50:5443/busybox/busybox:latest'
+          command:
+            - sh
+            - '-c'
+          args:
+            - 'chown -R 1000:1000 /usr/share/opensearch/data'
+          resources: {}
+          volumeMounts:
+            - name: opensearch-cluster-data
+              mountPath: /usr/share/opensearch/data
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 0
+      containers:
+        - name: opensearch
+          image: 'registry.cn-beijing.aliyuncs.com/kubesphereio/opensearch:2.6.0'
+          ports:
+            - name: http
+              containerPort: 9200
+              protocol: TCP
+            - name: transport
+              containerPort: 9300
+              protocol: TCP
+          env:
+            - name: node.name
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.name
+            - name: discovery.seed_hosts
+              value: opensearch-cluster-master-headless
+            - name: cluster.name
+              value: opensearch-cluster
+            - name: network.host
+              value: 0.0.0.0
+            - name: OPENSEARCH_JAVA_OPTS
+              value: '-Xmx1536M -Xms1536M'
+            - name: node.roles
+              value: 'ingest,data,remote_cluster_client,'
+          resources:
+            requests:
+              cpu: '1'
+              memory: 1536Mi
+          volumeMounts:
+            - name: opensearch-cluster-data
+              mountPath: /usr/share/opensearch/data
+            - name: config
+              mountPath: /usr/share/opensearch/config/opensearch.yml
+              subPath: opensearch.yml
+          readinessProbe:
+            tcpSocket:
+              port: 9200
+            timeoutSeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            failureThreshold: 3
+          startupProbe:
+            tcpSocket:
+              port: 9200
+            initialDelaySeconds: 5
+            timeoutSeconds: 3
+            periodSeconds: 10
+            successThreshold: 1
+            failureThreshold: 30
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            capabilities:
+              drop:
+                - ALL
+            runAsUser: 1000
+            runAsNonRoot: true
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 120
+      dnsPolicy: ClusterFirst
+      securityContext:
+        runAsUser: 1000
+        fsGroup: 1000
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 1
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app.kubernetes.io/instance
+                      operator: In
+                      values:
+                        - opensearch-data
+                    - key: app.kubernetes.io/name
+                      operator: In
+                      values:
+                        - opensearch
+                topologyKey: kubernetes.io/hostname
+      schedulerName: default-scheduler
+      enableServiceLinks: true
+  volumeClaimTemplates:
+    - kind: PersistentVolumeClaim
+      apiVersion: v1
+      metadata:
+        name: opensearch-cluster-data
+        creationTimestamp: null
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 20Gi
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  serviceName: opensearch-cluster-data-headless
+  podManagementPolicy: Parallel
+  updateStrategy:
+    type: RollingUpdate
+  revisionHistoryLimit: 10

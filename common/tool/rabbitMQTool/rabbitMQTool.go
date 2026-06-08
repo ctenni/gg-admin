@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	amqp "github.com/rabbitmq/amqp091-go"
-	"github.com/zeromicro/go-zero/core/logc"
+	"github.com/zeromicro/go-zero/core/logx"
 	"time"
 )
 
@@ -15,10 +15,10 @@ func InitRqbbitMQConnection(user, password, host string) (conn *amqp.Connection)
 	url := fmt.Sprintf("amqp://%v:%v@%v", user, password, host)
 	conn, err := amqp.Dial(url)
 	if err != nil {
-		logc.Errorf(context.Background(), "初始化rabbitMQ失败,ERR:%+v", err.Error())
+		logx.Errorf("初始化rabbitMQ失败,ERR:%+v", err.Error())
 		return nil
 	}
-	logc.Info(context.Background(), "初始化rabbitMQ成功")
+	logx.Info("初始化rabbitMQ成功")
 	return
 }
 
@@ -30,7 +30,7 @@ func Write2RabbitMQ(conn *amqp.Connection, contentType, queueName string, data [
 	ch, err := conn.Channel()
 
 	if err != nil {
-		logc.Errorf(context.Background(), "Write2RabbitMQ Failed to open a channel rabbitMQ %s  ,ERR:%V", queueName, err.Error())
+		logx.Errorf("Write2RabbitMQ Failed to open a channel rabbitMQ %s  ,ERR:%V", queueName, err.Error())
 		return
 	}
 	defer ch.Close()
@@ -45,7 +45,7 @@ func Write2RabbitMQ(conn *amqp.Connection, contentType, queueName string, data [
 	)
 
 	if err != nil {
-		logc.Errorf(context.Background(), "Write2RabbitMQ Failed to declare a queue rabbitMQ %s ,ERR:%V", queueName, err.Error())
+		logx.Errorf("Write2RabbitMQ Failed to declare a queue rabbitMQ %s ,ERR:%V", queueName, err.Error())
 		return
 	}
 
@@ -63,10 +63,10 @@ func Write2RabbitMQ(conn *amqp.Connection, contentType, queueName string, data [
 			Body:         data,
 		})
 	if err != nil {
-		logc.Errorf(context.Background(), "Write2RabbitMQ publish a message rabbitMQ %s failed,ERR:%V", queueName, err.Error())
+		logx.Errorf("Write2RabbitMQ publish a message rabbitMQ %s failed,ERR:%V", queueName, err.Error())
 		return
 	}
-	logc.Infof(context.Background(), "Write2RabbitMQ publish a message rabbitMQ %s成功", queueName)
+	logx.Infof("Write2RabbitMQ publish a message rabbitMQ %s成功", queueName)
 	return
 
 }
@@ -81,7 +81,7 @@ func ReadOneFromRabbitMQ(conn *amqp.Connection, contentType, queueName string) (
 	ch, err := conn.Channel()
 
 	if err != nil {
-		logc.Errorf(context.Background(), "Failed to open a channel,ERR:%v", err.Error())
+		logx.Errorf("Failed to open a channel,ERR:%v", err.Error())
 	}
 	defer ch.Close()
 
@@ -94,7 +94,7 @@ func ReadOneFromRabbitMQ(conn *amqp.Connection, contentType, queueName string) (
 		nil,       // arguments
 	)
 	if err != nil {
-		logc.Errorf(context.Background(), "Failed to declare a queue,ERR:%v", err.Error())
+		logx.Errorf("Failed to declare a queue,ERR:%v", err.Error())
 	}
 	msgs, err := ch.Consume(
 		q.Name, // queue
@@ -106,13 +106,13 @@ func ReadOneFromRabbitMQ(conn *amqp.Connection, contentType, queueName string) (
 		nil,    // args
 	)
 	if err != nil {
-		logc.Errorf(context.Background(), "Failed to register a consumer,ERR:%v", err.Error())
+		logx.Errorf("Failed to register a consumer,ERR:%v", err.Error())
 	}
 	//阻塞进程，一直读取队列中的消息
 	for d := range msgs {
 		// 处理消息
 		data = d.Body
-		logc.Infof(context.Background(), "Received a message: %s", data)
+		logx.Infof("Received a message: %s", data)
 		d.Ack(false)
 		return
 

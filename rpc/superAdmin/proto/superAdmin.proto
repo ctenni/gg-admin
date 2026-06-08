@@ -1,0 +1,334 @@
+syntax = "proto3";
+
+package superAdminclient;
+
+option go_package = "./superAdminclient";
+
+//============================================ SysRole ============================================
+
+message SysRole {
+  int64 ID = 1;
+  string CreatedAt = 2;
+  string UpdatedAt = 3;
+  string DeletedAt = 4;
+  string Name = 5;
+  int64 ParentID = 6;
+  string DefaultRouter = 7;
+  repeated SysRole Children = 8;
+  repeated SysMenu SysMenus = 9;
+  repeated SysUser SysUsers = 10;
+}
+//============================================ sysUser ============================================
+message SysUser {
+  int64 ID = 1;
+  string Mobile = 2;
+  int64 SysType = 3;
+  string OpenID = 4;
+  string UnionID = 5;
+  int64 IsFirstLogin = 6;
+  int64 Status = 7;
+  int64 DeptID = 8;
+  string Remark = 9;
+  string LoginTime = 10;
+  string LoginIp = 11;
+  string LoginOs = 12;
+  string LoginBrowser = 13;
+  string CreatedBy = 14;
+  string UpdatedBy = 15;
+  int64 IsDeleted = 16;
+  SysUserInfo SysUserInfo =17;
+  repeated SysRole SysRoles = 18;
+}
+message SysUserInfo{
+  int64 UserID = 1;
+  string Nickname = 2;
+  string MobileCountryCode = 3;
+  string Email = 4;
+  int64 Age = 5;
+  int64 Sex = 6;
+  string Avatar = 7;
+}
+//============================================ sysTenant ============================================
+
+message SysTenant {
+  int64 ID = 1;
+  string Name = 2;
+  repeated SysRole SysRoles = 3;
+}
+message SysTenantCreateReq {
+  string Name = 1;
+}
+message SysTenantCreateResp{
+}
+
+message SysTenantDeleteReq {
+  repeated int64 IDs = 1;
+}
+message SysTenantDeleteResp{
+}
+message SysTenantUpdateReq {
+  int64 ID = 1;
+  string Name = 2;
+}
+message SysTenantUpdateResp{
+}
+message SysTenantGetReq {
+  int64 ID = 1;
+}
+message SysTenantGetResp {
+  SysTenant SysTenant = 1;
+}
+message SysTenantPageReq{
+  int64 PageNum = 1;
+  int64 PageSize = 2;
+  string Name = 3;
+}
+message SysTenantPageResp {
+  repeated SysTenant List = 1;
+  int64 Total = 2;
+}
+message SysTenantListReq{
+}
+message SysTenantListResp {
+  repeated SysTenant List = 1;
+}
+
+service SysTenantService {
+  //增
+  rpc Create(SysTenantCreateReq) returns (SysTenantCreateResp);
+  //删
+  rpc Delete(SysTenantDeleteReq) returns (SysTenantDeleteResp);
+  //改
+  rpc Update(SysTenantUpdateReq) returns (SysTenantUpdateResp);
+  //查
+  rpc Get(SysTenantGetReq) returns (SysTenantGetResp);
+  //分页
+  rpc Page(SysTenantPageReq) returns (SysTenantPageResp);
+  //列表
+  rpc List(SysTenantListReq) returns (SysTenantListResp);
+}
+
+//============================================ SysMenu ============================================
+
+message SysMenu {
+  int64 ID = 1;
+  int64 MenuLevel = 2;
+  int64 ParentID = 3;
+  string Path = 4;
+  string Name = 5;
+  int64 Hidden = 6;
+  string Component = 7;
+  int64 Sort = 8;
+  Meta Meta = 9;
+  repeated SysMenu Children = 10;
+  repeated SysMenuBtn SysMenuBtns = 11;
+}
+message Meta {
+  string ActiveName = 1;
+  int64 KeepAlive = 2;
+  int64 DefaultMenu = 3;
+  string Title = 4;
+  string Icon = 5;
+  int64 CloseTab = 6;
+}
+
+message SysMenuBtn{
+  int64 ID = 1;
+  int64 MenuID = 2;
+  string Name = 3;
+  string Desc = 4;
+}
+
+message SysMenuCreateReq {
+  int64 MenuLevel = 1;
+  int64 ParentID = 2;
+  string Path = 3;
+  string Name = 4;
+  int64 Hidden = 5;
+  string Component = 6;
+  int64 Sort = 7;
+  Meta Meta = 8;
+  repeated SysMenuBtn SysMenuBtns = 9;
+}
+message SysMenuCreateResp {
+  int64 ID = 1;
+}
+
+message SysMenuDeleteReq {
+  int64 ID = 1;
+}
+message SysMenuDeleteResp {
+}
+
+message SysMenuUpdateReq {
+  int64 ID = 1;
+  int64 MenuLevel = 2;
+  int64 ParentID = 3;
+  string Path = 4;
+  string Name = 5;
+  int64 Hidden = 6;
+  string Component = 7;
+  int64 Sort = 8;
+  Meta Meta = 9;
+  repeated SysMenuBtn SysMenuBtns = 10;
+}
+message SysMenuUpdateResp {
+}
+
+message SysMenuGetReq {
+  int64 ID = 1;
+}
+message SysMenuGetResp {
+  SysMenu SysMenu = 1;
+}
+
+message SysMenuListReq {
+}
+message SysMenuListResp {
+  repeated SysMenu List = 1;
+}
+
+// 获取租户菜单列表
+message SysMenuTenantListReq{
+
+}
+message SysMenuTenantListResp {
+  repeated SysMenu List = 1;
+}
+
+service SysMenuService {
+  // 新增菜单
+  rpc Create(SysMenuCreateReq) returns (SysMenuCreateResp);
+  // 删除菜单
+  rpc Delete(SysMenuDeleteReq) returns (SysMenuDeleteResp);
+  // 更新菜单
+  rpc Update(SysMenuUpdateReq) returns (SysMenuUpdateResp);
+  // 获取菜单
+  rpc Get(SysMenuGetReq) returns (SysMenuGetResp);
+  // 获取菜单列表
+  rpc List(SysMenuListReq) returns (SysMenuListResp);
+
+  // 获取租户菜单列表
+  rpc TenantList(SysMenuTenantListReq) returns (SysMenuTenantListResp);
+}
+
+
+//=========================================== SysApi ============================================
+
+message SysApi {
+  int64 ID = 1;
+  int64 ParentID = 2;
+  string Name = 3;
+  string Path = 4;
+  string Desc = 5;
+  string Method = 6;
+}
+
+message SysApiCreateParentReq{
+  int64 ParentID = 1;
+  string Name = 2;
+}
+message SysApiCreateParentResp{
+  int64 ID = 1;
+  string Name = 2;
+}
+
+message SysApiListParentReq{
+}
+message SysApiListParentResp{
+  repeated SysApi List = 1;
+}
+
+message SysApiCreatReq {
+  int64 ParentID = 1;
+  string Name = 2;
+  string Path = 3;
+  string Desc = 4;
+  string Method = 5;
+}
+message SysApiCreateResp{
+  int64 ID = 1;
+}
+
+message SysApiDeleteReq {
+  repeated int64 IDs = 1;
+}
+message SysApiDeleteResp{
+}
+
+message SysApiUpdateReq {
+  int64 ID = 1;
+  int64 ParentID = 2;
+  string Name = 3;
+  string Path = 4;
+  string Desc = 5;
+  string Method = 6;
+}
+message SysApiUpdateResp{
+}
+
+message SysApiGetReq {
+  int64 ID = 1;
+}
+message SysApiGetResp {
+  SysApi SysApi = 1;
+}
+
+message SysApiPageReq{
+  int64 PageNum = 1;
+  int64 PageSize = 2;
+  string Desc = 3;
+  string Path = 4;
+  string Method = 5;
+}
+message SysApiPageResp {
+  repeated SysApi List = 1;
+  int64 Total = 2;
+}
+
+message SysApiListReq{
+}
+message SysApiListResp {
+  repeated SysApi List = 1;
+}
+
+// 获取租户api列表
+message SysApiTenantListReq{
+
+}
+message SysApiTenantListResp {
+  repeated SysApi List = 1;
+}
+
+//通过path获取api
+message SysApiGetByPathReq{
+  string Path = 1;
+}
+message SysApiGetByPathResp{
+  SysApi SysApi = 1;
+}
+
+service SysApiService {
+  //新增api父级
+  rpc CreateParent(SysApiCreateParentReq) returns (SysApiCreateParentResp);
+  // 获取api父级列表
+  rpc ListParent(SysApiListParentReq) returns (SysApiListParentResp);
+  // 新增api
+  rpc Create(SysApiCreatReq) returns (SysApiCreateResp);
+  // 删除api
+  rpc Delete(SysApiDeleteReq) returns (SysApiDeleteResp);
+  // 更新api
+  rpc Update(SysApiUpdateReq) returns (SysApiUpdateResp);
+  // 获取api
+  rpc Get(SysApiGetReq) returns (SysApiGetResp);
+  // 分页api
+  rpc Page(SysApiPageReq) returns (SysApiPageResp);
+  // 列表api
+  rpc List(SysApiListReq) returns (SysApiListResp);
+
+  // 获取租户api列表
+  rpc TenantList(SysApiTenantListReq) returns (SysApiTenantListResp);
+
+  // 通过path获取api
+  rpc GetByPath(SysApiGetByPathReq) returns (SysApiGetByPathResp);
+}

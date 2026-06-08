@@ -1,0 +1,53 @@
+Name: gg-admin-authHub.rpc
+ListenOn: 0.0.0.0:7030
+Timeout: 30000
+Etcd:
+  Hosts:
+    - 127.0.0.1:2379
+  Key: gg-admin/rpc/1gg-admin-authHub.rpc
+#DevServer:
+#  Enabled: true
+#  Port: 8029
+#  HealthPath: "/ping"
+#Prometheus:
+#  Host: localhost
+#  Port: 9098
+#  Path: /metrics
+JwtAuth:
+  AccessSecret: Abc@123456
+  AccessExpire: 86400 # 24小时
+  #  AccessExpire: 30
+  Issuer: gg-admin
+Log:
+  ServiceName: authHub7030
+  #  Mode: file
+  #  Encoding: json
+  Mode: console
+  Encoding: plain
+  Path: ./logs/authHub7030/
+  Stat: false
+  Level: debug
+  KeepDays: 7
+  MaxContentLength: 1024
+  Compress: true
+Mysql:
+  DS: gg_admin:gg_admin@tcp(127.0.0.1:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
+  #设置打开数据库连接的最大数量
+  MaxOpenConns: 10
+  #设置空闲连接池中连接的最大数量
+  MaxIdleConns: 5
+  #连接最大空闲时间 单位秒
+  ConnMaxIdleTime: 60
+  #设置连接可复用的最大时间 单位秒
+  ConnMaxLifetime: 60
+  LogLevel: 4 # 1 Silent 2 Error 3 Warn 4 Info
+CustomRedis:
+  Host: 127.0.0.1:6379
+  Pass: Abc@123456
+  Type: node
+  DB: 0
+  #key过期时间 s
+  KeyExpire: 300
+MiniProgram:
+  AppID: abc
+  AppSecret: 123456
