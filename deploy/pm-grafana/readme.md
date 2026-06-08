@@ -38,11 +38,11 @@ docker network connect pm-net mysqld-exporter
 ### redis 输出容器
 ```dockerfile
 #不带密码
-docker run -itd --name redis-exporter -p 9121:9121 oliver006/redis_exporter --redis.addr redis://192.168.8.10:6379
+docker run -itd --name redis-exporter -p 9121:9121 oliver006/redis_exporter --redis.addr redis://127.0.0.1:6379
 
 # 绑定集群中一个redis实例就可以了
 # 带密码
-docker run -itd --name redis-exporter -p 9121:9121 oliver006/redis_exporter --redis.addr redis://192.168.8.10:6379 --redis.password 'mypassword'
+docker run -itd --name redis-exporter -p 9121:9121 oliver006/redis_exporter --redis.addr redis://127.0.0.1:6379 --redis.password 'mypassword'
 # 加入pm网络
 docker network connect pm-net redis-exporter
 ```
