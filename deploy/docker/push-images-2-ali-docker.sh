@@ -23,25 +23,25 @@ echo '本脚本前置脚本，要执行 deploy-1layer-docker.sh，来构建本�
 #go build -C rpc/sys --ldflags="-s -w" -o sys sys.go
 
 #构建服务
-#docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:api-admin-1.0 -f api/admin/Dockerfile .
-#docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-auth-hub-1.0 -f rpc/authHub/Dockerfile .
-#docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-super-admin-1.0 -f rpc/superAdmin/Dockerfile .
-#docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys-1.0 -f rpc/sys/Dockerfile .
-#docker build -t crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys7011-1.0 -f rpc/sys/Dockerfile7011 .
+#docker build -t your-registry.example.com/gg-admin:api-admin-1.0 -f api/admin/Dockerfile .
+#docker build -t your-registry.example.com/gg-admin:rpc-auth-hub-1.0 -f rpc/authHub/Dockerfile .
+#docker build -t your-registry.example.com/gg-admin:rpc-super-admin-1.0 -f rpc/superAdmin/Dockerfile .
+#docker build -t your-registry.example.com/gg-admin:rpc-sys-1.0 -f rpc/sys/Dockerfile .
+#docker build -t your-registry.example.com/gg-admin:rpc-sys7011-1.0 -f rpc/sys/Dockerfile7011 .
 
 # 将本地的镜像tag一下
-docker tag gg-admin-docker:api-admin-1.0 crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:api-admin-1.0
-docker tag gg-admin-docker:rpc-auth-hub-1.0 crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-auth-hub-1.0
-docker tag gg-admin-docker:rpc-super-admin-1.0 crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-super-admin-1.0
-docker tag gg-admin-docker:rpc-sys-1.0 crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys-1.0
-docker tag gg-admin-docker:rpc-sys7011-1.0 crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys7011-1.0
+docker tag gg-admin-docker:api-admin-1.0 your-registry.example.com/gg-admin:api-admin-1.0
+docker tag gg-admin-docker:rpc-auth-hub-1.0 your-registry.example.com/gg-admin:rpc-auth-hub-1.0
+docker tag gg-admin-docker:rpc-super-admin-1.0 your-registry.example.com/gg-admin:rpc-super-admin-1.0
+docker tag gg-admin-docker:rpc-sys-1.0 your-registry.example.com/gg-admin:rpc-sys-1.0
+docker tag gg-admin-docker:rpc-sys7011-1.0 your-registry.example.com/gg-admin:rpc-sys7011-1.0
 
 #推送镜像
-docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:api-admin-1.0
-docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-auth-hub-1.0
-docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-super-admin-1.0
-docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys-1.0
-docker push crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys7011-1.0
+docker push your-registry.example.com/gg-admin:api-admin-1.0
+docker push your-registry.example.com/gg-admin:rpc-auth-hub-1.0
+docker push your-registry.example.com/gg-admin:rpc-super-admin-1.0
+docker push your-registry.example.com/gg-admin:rpc-sys-1.0
+docker push your-registry.example.com/gg-admin:rpc-sys7011-1.0
 
 #设置容器使用到的目录的权限
 #chmod +x deploy/docker-start-init.sh

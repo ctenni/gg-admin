@@ -67,7 +67,7 @@ services:
       - /home/docker/gg-admin/etcd/etcd-data:/bitnami/etcd
       - /etc/localtime:/etc/localtime
   gg-admin-rpc-sys:
-    image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys-1.0
+    image: your-registry.example.com/gg-admin:rpc-sys-1.0
     container_name: gg-admin-rpc-sys
     restart: always
     privileged: true
@@ -87,7 +87,7 @@ services:
     volumes:
       - /home/gg-admin/logs/sys7010/:/app/logs/sys7010/
   gg-admin-rpc-sys7011:
-    image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-sys7011-1.0
+    image: your-registry.example.com/gg-admin:rpc-sys7011-1.0
     container_name: gg-admin-rpc-sys7011
     restart: always
     privileged: true
@@ -107,7 +107,7 @@ services:
     volumes:
       - /home/gg-admin/logs/sys7011/:/app/logs/sys7011/
   gg-admin-rpc-super-admin:
-    image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-super-admin-1.0
+    image: your-registry.example.com/gg-admin:rpc-super-admin-1.0
     container_name: gg-admin-rpc-super-admin
     restart: always
     privileged: true
@@ -128,7 +128,7 @@ services:
     volumes:
       - /home/gg-admin/logs/superAdmin7020/:/app/logs/superAdmin7020/
   gg-admin-rpc-auth-hub:
-    image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:rpc-auth-hub-1.0
+    image: your-registry.example.com/gg-admin:rpc-auth-hub-1.0
     container_name: gg-admin-rpc-auth-hub
     restart: always
     privileged: true
@@ -150,7 +150,7 @@ services:
     volumes:
       - /home/gg-admin/logs/authHub7030/:/app/logs/authHub7030/
   gg-admin-api-admin:
-    image: crpi-8zytf0mvodj87d04.cn-hangzhou.personal.cr.aliyuncs.com/od-go/gg-admin-docker:api-admin-1.0
+    image: your-registry.example.com/gg-admin:api-admin-1.0
     container_name: gg-admin-api-admin
     restart: always
     privileged: true
