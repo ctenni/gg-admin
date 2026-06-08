@@ -135,6 +135,12 @@ cd api/admin && go run admin.go -f etc/api-admin.yaml
 
 API 网关默认运行在 `http://localhost:8010`
 
+## 更多部署方式
+
+- [Docker 部署](docs/deployment/docker-deploy.md)
+- [Kubernetes 部署](docs/deployment/k8s-deploy.md)
+- [手动部署](docs/deployment/manual-deploy.md)
+
 ## 架构图
 
 ```mermaid
