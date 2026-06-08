@@ -73,7 +73,7 @@ spec:
 #  namespace: gg-admin
 #data:
 #  redis.conf: |
-#    requirepass root
+#    requirepass Abc@123456
 
 
 

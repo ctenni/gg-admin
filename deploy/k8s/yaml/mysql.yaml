@@ -209,12 +209,10 @@ spec:
         - name: TZ
           value: Asia/Shanghai
         - name: MYSQL_ROOT_PASSWORD
-          #value: 'root'
           value: 'root'
         - name: MYSQL_USER
           value: 'gg_admin'  #创建普通用户
         - name: MYSQL_PASSWORD
-          #value: 'gg_admin'
           value: 'gg_admin'  #普通用户密码
         - name: MYSQL_DATABASE
           value: 'gg_admin' #创建一个库
