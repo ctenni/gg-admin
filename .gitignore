@@ -35,3 +35,13 @@ static/
 binary*/
 dist*/
 prompt/
+
+# TLS 私钥和证书
+*.key
+*.crt
+
+# IDE 运行时配置
+.run/
+
+# 环境变量文件（不提交真实配置）
+.env
