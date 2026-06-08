@@ -1,10 +1,10 @@
 /*
  Navicat Premium Data Transfer
 
- Source Server         : 192.168.8.10
+ Source Server         : 127.0.0.1
  Source Server Type    : MySQL
  Source Server Version : 80200
- Source Host           : 192.168.8.10:3306
+ Source Host           : 127.0.0.1:3306
  Source Schema         : gg_admin
 
  Target Server Type    : MySQL
