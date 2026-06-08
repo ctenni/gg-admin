@@ -27,12 +27,12 @@ Log:
   Compress: true
 
 JwtAuth:
-  AccessSecret: gg-admin
+  AccessSecret: Abc@123456
   AccessExpire: 86400 # 24小时
 #  AccessExpire: 30
   Issuer: gg-admin
 CustomRedis:
-  Host: 192.168.8.10:6379
+  Host: 127.0.0.1:6379
   Pass: Abc@123456
   Type: node
   DB: 0
@@ -47,7 +47,7 @@ ImportExcelCtl:
 SuperAdminRpc:
   Etcd:
     Hosts:
-      - 192.168.8.10:2379
+      - 127.0.0.1:2379
     Key: gg-admin/rpc/1gg-admin-superAdmin.rpc
   Timeout: 30000
   NonBlock: true
@@ -55,7 +55,7 @@ SuperAdminRpc:
 UserAuthRpc:
   Etcd:
     Hosts:
-      - 192.168.8.10:2379
+      - 127.0.0.1:2379
     Key: gg-admin/rpc/1gg-admin-authHub.rpc
   Timeout: 30000
   NonBlock: true
@@ -63,7 +63,7 @@ UserAuthRpc:
 SysRpc:
   Etcd:
     Hosts:
-      - 192.168.8.10:2379
+      - 127.0.0.1:2379
     Key: gg-admin/rpc/1gg-admin-sys.rpc
   Timeout: 30000
   NonBlock: true

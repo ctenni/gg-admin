@@ -3,7 +3,7 @@ ListenOn: 0.0.0.0:7010
 Timeout: 30000
 Etcd:
   Hosts:
-    - 192.168.8.81:2379
+    - 127.0.0.1:2379
   Key: gg-admin/rpc/1gg-admin-sys.rpc
   CACertFile: etc/k8s/ca.crt
   CertFile: etc/k8s/server.crt
@@ -18,7 +18,7 @@ Etcd:
 #  Port: 9098
 #  Path: /metrics
 JwtAuth:
-  AccessSecret: gg-admin
+  AccessSecret: Abc@123456
   AccessExpire: 86400 # 24小时
 #  AccessExpire: 30
   Issuer: gg-admin
@@ -35,7 +35,7 @@ Log:
   MaxContentLength: 1024
   Compress: true
 Mysql:
-  DS: gg_admin:gg_admin@tcp(192.168.8.10:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
+  DS: gg_admin:gg_admin@tcp(127.0.0.1:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local
   #设置打开数据库连接的最大数量
   MaxOpenConns: 10
   #设置空闲连接池中连接的最大数量
@@ -46,8 +46,8 @@ Mysql:
   ConnMaxLifetime: 60
   LogLevel: 4 # 1 Silent 2 Error 3 Warn 4 Info
 CustomRedis:
-  Host: 192.168.8.10:6379
-  Pass: root
+  Host: 127.0.0.1:6379
+  Pass: Abc@123456
   Type: node
   DB: 0
   #key过期时间 s
