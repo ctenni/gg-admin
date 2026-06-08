@@ -28,10 +28,10 @@ kubectl apply -f deploy/k8s/yaml/redis.yaml -n gg-admin
 ### 4. Deploy RPC Services
 
 ```bash
-kubectl apply -f deploy/k8s/yaml/sys.yaml -n gg-admin
-kubectl apply -f deploy/k8s/yaml/superadmin.yaml -n gg-admin
-kubectl apply -f deploy/k8s/yaml/authhub.yaml -n gg-admin
-kubectl apply -f deploy/k8s/yaml/k8sapi.yaml -n gg-admin
+kubectl apply -f deploy/k8s/yaml/rpc-sys.yaml -n gg-admin
+kubectl apply -f deploy/k8s/yaml/rpc-super-admin.yaml -n gg-admin
+kubectl apply -f deploy/k8s/yaml/rpc-auth-hub.yaml -n gg-admin
+kubectl apply -f deploy/k8s/yaml/rpc-k8s-api.yaml -n gg-admin
 ```
 
 ### 5. Deploy API Gateway

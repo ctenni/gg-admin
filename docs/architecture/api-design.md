@@ -96,35 +96,38 @@ Content-Type: application/json
 
 ## API 端点示例
 
+所有 API 使用 POST 方法，路径以 `/admin-api` 为前缀。
+
 ### 用户管理
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| GET | /sys/user/list | 用户列表（分页） |
-| POST | /sys/user | 创建用户 |
-| PUT | /sys/user/:id | 更新用户 |
-| DELETE | /sys/user/:id | 删除用户 |
-| PUT | /sys/user/:id/reset-pwd | 重置密码 |
+| POST | /admin-api/sys/user/list | 用户列表（分页） |
+| POST | /admin-api/sys/user/create | 创建用户 |
+| POST | /admin-api/sys/user/update | 更新用户 |
+| POST | /admin-api/sys/user/delete | 删除用户 |
+| POST | /admin-api/sys/user/get | 获取用户详情 |
+| POST | /admin-api/sys/user/resetPassword | 重置密码 |
 
 ### 角色管理
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| GET | /sys/role/list | 角色列表 |
-| POST | /sys/role | 创建角色 |
-| PUT | /sys/role/:id | 更新角色 |
-| DELETE | /sys/role/:id | 删除角色 |
-| POST | /sys/role/:id/menus | 分配菜单 |
-| POST | /sys/role/:id/apis | 分配 API |
+| POST | /admin-api/sys/role/list | 角色列表 |
+| POST | /admin-api/sys/role/create | 创建角色 |
+| POST | /admin-api/sys/role/update | 更新角色 |
+| POST | /admin-api/sys/role/delete | 删除角色 |
+| POST | /admin-api/sys/roleApi/setRoleApi | 分配 API 权限 |
+| POST | /admin-api/sys/roleBtn/setRoleBtn | 分配按钮权限 |
 
 ### 菜单管理
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| GET | /sys/menu/tree | 菜单树 |
-| POST | /sys/menu | 创建菜单 |
-| PUT | /sys/menu/:id | 更新菜单 |
-| DELETE | /sys/menu/:id | 删除菜单 |
+| POST | /admin-api/superAdmin/menu/list | 菜单列表 |
+| POST | /admin-api/superAdmin/menu/create | 创建菜单 |
+| POST | /admin-api/superAdmin/menu/update | 更新菜单 |
+| POST | /admin-api/superAdmin/menu/delete | 删除菜单 |
 
 ## 请求规范
 

@@ -29,25 +29,25 @@ docker-compose -f deploy/docker/docker-compose-docker.yaml up -d
 mysql -u root -p < deploy/db/init/db-create.sql
 ```
 
-### 4. 启动服务
-
-依次启动各 RPC 服务：
+### 4. 使用 Docker Compose 启动完整服务
 
 ```bash
-# 启动系统管理服务
-cd rpc/sys && go run sys.go -f etc/sys.yaml
+# 使用 Docker Compose 一键启动所有服务（MySQL + Redis + Etcd + RPC + API）
+docker-compose -f deploy/docker/docker-compose-docker.yaml up -d
+```
 
-# 启动超管服务
-cd rpc/superAdmin && go run superAdmin.go -f etc/superAdmin.yaml
+> **注意**：`docker-compose-docker.yaml` 包含了完整的服务编排。如果只需要中间件（MySQL/Redis/Etcd），请使用精简版配置。
 
-# 启动认证中心
-cd rpc/authHub && go run authHub.go -f etc/authHub.yaml
+### 5. 构建并运行自定义镜像
 
-# 启动 K8s API 服务
-cd rpc/k8sApi && go run k8sApi.go -f etc/k8sApi.yaml
+如果需要构建自定义镜像：
 
-# 启动 API 网关
-cd api/admin && go run admin.go -f etc/api-admin.yaml
+```bash
+# 构建所有服务镜像
+docker-compose -f deploy/docker/docker-compose-docker.yaml build
+
+# 启动服务
+docker-compose -f deploy/docker/docker-compose-docker.yaml up -d
 ```
 
 ### 5. 访问

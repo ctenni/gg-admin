@@ -66,3 +66,35 @@ Authorization: Bearer <access_token>
 | 10004 | Invalid token |
 | 10005 | Permission denied |
 | 50000 | Internal error |
+
+## API Endpoints
+
+All APIs use POST method with `/admin-api` prefix.
+
+### User Management
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | /admin-api/sys/user/list | User list (paginated) |
+| POST | /admin-api/sys/user/create | Create user |
+| POST | /admin-api/sys/user/update | Update user |
+| POST | /admin-api/sys/user/delete | Delete user |
+| POST | /admin-api/sys/user/resetPassword | Reset password |
+
+### Role Management
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | /admin-api/sys/role/list | Role list |
+| POST | /admin-api/sys/role/create | Create role |
+| POST | /admin-api/sys/role/update | Update role |
+| POST | /admin-api/sys/role/delete | Delete role |
+
+### Menu Management
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | /admin-api/superAdmin/menu/list | Menu list |
+| POST | /admin-api/superAdmin/menu/create | Create menu |
+| POST | /admin-api/superAdmin/menu/update | Update menu |
+| POST | /admin-api/superAdmin/menu/delete | Delete menu |

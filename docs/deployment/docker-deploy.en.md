@@ -28,16 +28,19 @@ docker-compose -f deploy/docker/docker-compose-docker.yaml up -d
 mysql -u root -p < deploy/db/init/db-create.sql
 ```
 
-### 4. Start Services
-
-Start RPC services in order:
+### 4. Start All Services with Docker Compose
 
 ```bash
-cd rpc/sys && go run sys.go -f etc/sys.yaml
-cd rpc/superAdmin && go run superAdmin.go -f etc/superAdmin.yaml
-cd rpc/authHub && go run authHub.go -f etc/authHub.yaml
-cd rpc/k8sApi && go run k8sApi.go -f etc/k8sApi.yaml
-cd api/admin && go run admin.go -f etc/api-admin.yaml
+docker-compose -f deploy/docker/docker-compose-docker.yaml up -d
+```
+
+> **Note**: `docker-compose-docker.yaml` includes the full service orchestration. For middleware only (MySQL/Redis/Etcd), use a simplified configuration.
+
+### 5. Build Custom Images
+
+```bash
+docker-compose -f deploy/docker/docker-compose-docker.yaml build
+docker-compose -f deploy/docker/docker-compose-docker.yaml up -d
 ```
 
 ### 5. Access
