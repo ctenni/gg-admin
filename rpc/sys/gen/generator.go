@@ -7,6 +7,7 @@ import (
 	"gorm.io/driver/mysql"
 	"gorm.io/gen"
 	"gorm.io/gorm"
+	"os"
 )
 
 func main() {
@@ -18,7 +19,10 @@ func main() {
 	})
 
 	//var dsn = "root:root@tcp(*.*.*.*:3306)/zero-sys?charset=utf8mb4&parseTime=true&loc=Asia%2FShanghai"
-	dsn := "gg-admin:gg-admin@tcp(192.168.8.10)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
+	dsn := os.Getenv("MYSQL_DSN")
+	if dsn == "" {
+		dsn = "gg_admin:gg_admin@tcp(127.0.0.1:3306)/gg_admin?charset=utf8mb4&parseTime=true&loc=Local"
+	}
 	// Initialize a *gorm.DB instance
 	db, _ := gorm.Open(mysql.Open(dsn))
 
