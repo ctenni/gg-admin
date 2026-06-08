@@ -20,7 +20,7 @@ import (
 	"github.com/zeromicro/go-zero/rest"
 )
 
-//go:embed swagger.json
+//go:embed ../../swagger/swagger.json
 var swaggerJSON embed.FS
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {

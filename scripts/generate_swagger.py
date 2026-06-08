@@ -143,7 +143,7 @@ def generate_swagger():
         ('description', 'admin 管理端 api'),
         ('version', 'v1'),
     ])
-    swagger['host'] = 'localhost:8888'
+    swagger['host'] = 'localhost:8010'
     swagger['basePath'] = '/'
     swagger['schemes'] = ['http', 'https']
 
