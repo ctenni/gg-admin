@@ -1,0 +1,3481 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "admin 管理端 api",
+    "description": "admin 管理端 api",
+    "version": "v1"
+  },
+  "host": "localhost:8010",
+  "basePath": "/",
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "paths": {
+    "/admin-api/authHub/user/captcha": {
+      "post": {
+        "tags": [
+          "authHub/user"
+        ],
+        "summary": "验证码",
+        "description": "验证码",
+        "operationId": "captcha",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/CaptchaResp"
+            }
+          }
+        }
+      }
+    },
+    "/admin-api/authHub/user/register": {
+      "post": {
+        "tags": [
+          "authHub/user"
+        ],
+        "summary": "注册",
+        "description": "注册",
+        "operationId": "register",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RegisterReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/RegisterResp"
+            }
+          }
+        }
+      }
+    },
+    "/admin-api/authHub/user/login": {
+      "post": {
+        "tags": [
+          "authHub/user"
+        ],
+        "summary": "login",
+        "description": "login",
+        "operationId": "login",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LoginReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/LoginResp"
+            }
+          }
+        }
+      }
+    },
+    "/admin-api/authHub/user/loginXcx": {
+      "post": {
+        "tags": [
+          "authHub/user"
+        ],
+        "summary": "xcx login",
+        "description": "xcx login",
+        "operationId": "loginXcx",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LoginXcxReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/LoginXcxResp"
+            }
+          }
+        }
+      }
+    },
+    "/admin-api/k8sApi/ns/GetPodsByNs": {
+      "get": {
+        "tags": [
+          "k8sApi/ns"
+        ],
+        "summary": "GetPodsByNs",
+        "description": "GetPodsByNs",
+        "operationId": "GetPodsByNs",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GetPodsByNsReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/GetPodsByNsResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/api/createParent": {
+      "post": {
+        "tags": [
+          "superAdmin/api"
+        ],
+        "summary": "api父级创建",
+        "description": "api父级创建",
+        "operationId": "CreateParent",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysApiCreateParentReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysApiCreateParentResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/api/listParent": {
+      "post": {
+        "tags": [
+          "superAdmin/api"
+        ],
+        "summary": "api父级列表获取",
+        "description": "api父级列表获取",
+        "operationId": "ListParent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysApiListParentResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/api/create": {
+      "post": {
+        "tags": [
+          "superAdmin/api"
+        ],
+        "summary": "api创建",
+        "description": "api创建",
+        "operationId": "Create",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysApiCreatReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysApiCreateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/api/delete": {
+      "post": {
+        "tags": [
+          "superAdmin/api"
+        ],
+        "summary": "api删除",
+        "description": "api删除",
+        "operationId": "Delete",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysApiDeleteReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysApiDeleteResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/api/update": {
+      "post": {
+        "tags": [
+          "superAdmin/api"
+        ],
+        "summary": "api修改",
+        "description": "api修改",
+        "operationId": "Update",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysApiUpdateReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysApiUpdateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/api/get": {
+      "post": {
+        "tags": [
+          "superAdmin/api"
+        ],
+        "summary": "api获取",
+        "description": "api获取",
+        "operationId": "Get",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysApiGetReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysApiGetResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/api/page": {
+      "post": {
+        "tags": [
+          "superAdmin/api"
+        ],
+        "summary": "api分页列表",
+        "description": "api分页列表",
+        "operationId": "Page",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysApiPageReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysApiPageResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/api/list": {
+      "post": {
+        "tags": [
+          "superAdmin/api"
+        ],
+        "summary": "api列表",
+        "description": "api列表",
+        "operationId": "List",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysApiListResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/api/tenantList": {
+      "post": {
+        "tags": [
+          "superAdmin/api"
+        ],
+        "summary": "api租户列表",
+        "description": "api租户列表",
+        "operationId": "TenantList",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysApiTenantListResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/menu/create": {
+      "post": {
+        "tags": [
+          "superAdmin/menu"
+        ],
+        "summary": "添加菜单",
+        "description": "添加菜单",
+        "operationId": "Create",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysMenuCreateReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysMenuCreateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/menu/delete": {
+      "post": {
+        "tags": [
+          "superAdmin/menu"
+        ],
+        "summary": "删除菜单",
+        "description": "删除菜单",
+        "operationId": "Delete",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysMenuDeleteReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysMenuDeleteResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/menu/update": {
+      "post": {
+        "tags": [
+          "superAdmin/menu"
+        ],
+        "summary": "更新菜单",
+        "description": "更新菜单",
+        "operationId": "Update",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysMenuUpdateReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysMenuUPdateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/menu/get": {
+      "post": {
+        "tags": [
+          "superAdmin/menu"
+        ],
+        "summary": "获取菜单",
+        "description": "获取菜单",
+        "operationId": "Get",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysMenuGetReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysMenuGetResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/menu/list": {
+      "post": {
+        "tags": [
+          "superAdmin/menu"
+        ],
+        "summary": "获取菜单列表",
+        "description": "获取菜单列表",
+        "operationId": "List",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysMenuListResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/menu/tenantList": {
+      "post": {
+        "tags": [
+          "superAdmin/menu"
+        ],
+        "summary": "获取租户菜单列表",
+        "description": "获取租户菜单列表",
+        "operationId": "TenantList",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysMenuTenantListResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/tenant/create": {
+      "post": {
+        "tags": [
+          "superAdmin/tenant"
+        ],
+        "summary": "租户新增",
+        "description": "租户新增",
+        "operationId": "Create",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysTenantCreateReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysTenantCreateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/tenant/update": {
+      "post": {
+        "tags": [
+          "superAdmin/tenant"
+        ],
+        "summary": "租户更新",
+        "description": "租户更新",
+        "operationId": "Update",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysTenantUpdateReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysTenantUpdateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/tenant/delete": {
+      "post": {
+        "tags": [
+          "superAdmin/tenant"
+        ],
+        "summary": "租户删除",
+        "description": "租户删除",
+        "operationId": "Delete",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysTenantDeleteReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysTenantDeleteResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/tenant/get": {
+      "post": {
+        "tags": [
+          "superAdmin/tenant"
+        ],
+        "summary": "租户详情",
+        "description": "租户详情",
+        "operationId": "Get",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysTenantGetReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysTenantGetResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/tenant/page": {
+      "post": {
+        "tags": [
+          "superAdmin/tenant"
+        ],
+        "summary": "租户分页",
+        "description": "租户分页",
+        "operationId": "Page",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysTenantPageReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysTenantPageResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/superAdmin/tenant/list": {
+      "post": {
+        "tags": [
+          "superAdmin/tenant"
+        ],
+        "summary": "租户列表",
+        "description": "租户列表",
+        "operationId": "List",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysTenantListResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/operateLog/delete": {
+      "post": {
+        "tags": [
+          "sys/operateLog"
+        ],
+        "summary": "删除",
+        "description": "删除",
+        "operationId": "Delete",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysOperateLogDeleteReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysOperateLogDeleteResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/operateLog/page": {
+      "post": {
+        "tags": [
+          "sys/operateLog"
+        ],
+        "summary": "分页查询",
+        "description": "分页查询",
+        "operationId": "Page",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysOperateLogPageReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysOperateLogPageResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/role/create": {
+      "post": {
+        "tags": [
+          "sys/role"
+        ],
+        "summary": "创建角色",
+        "description": "创建角色",
+        "operationId": "Create",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysRoleCreateReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysRoleCreateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/role/delete": {
+      "post": {
+        "tags": [
+          "sys/role"
+        ],
+        "summary": "删除角色",
+        "description": "删除角色",
+        "operationId": "Delete",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysRoleDeleteReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysRoleDeleteResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/role/update": {
+      "post": {
+        "tags": [
+          "sys/role"
+        ],
+        "summary": "更新角色",
+        "description": "更新角色",
+        "operationId": "Update",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysRoleUpdateReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysRoleUpdateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/role/get": {
+      "post": {
+        "tags": [
+          "sys/role"
+        ],
+        "summary": "获取角色详情",
+        "description": "获取角色详情",
+        "operationId": "Get",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysRoleGetReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysRoleGetResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/role/list": {
+      "post": {
+        "tags": [
+          "sys/role"
+        ],
+        "summary": "获取角色列表",
+        "description": "获取角色列表",
+        "operationId": "List",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysRoleListReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysRoleListResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/role/getMenu": {
+      "post": {
+        "tags": [
+          "sys/role"
+        ],
+        "summary": "获取角色菜单",
+        "description": "获取角色菜单",
+        "operationId": "GetMenu",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysRoleGetMenuReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysRoleGetMenuResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/role/getMenuBtn": {
+      "post": {
+        "tags": [
+          "sys/role"
+        ],
+        "summary": "获取角色菜单按钮权限",
+        "description": "获取角色菜单按钮权限",
+        "operationId": "GetMenuBtn",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysRoleGetMenuBtnReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysRoleGetMenuBtnResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/role/getApi": {
+      "post": {
+        "tags": [
+          "sys/role"
+        ],
+        "summary": "获取角色api权限",
+        "description": "获取角色api权限",
+        "operationId": "GetApi",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysRoleGetApiReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysRoleGetApiResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/roleApi/setRoleApi": {
+      "post": {
+        "tags": [
+          "sys/roleApi"
+        ],
+        "summary": "设置角色菜单关联",
+        "description": "设置角色菜单关联",
+        "operationId": "SetRoleApi",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SetSysRoleApiReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SetSysRoleApiResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/roleBtn/setRoleBtn": {
+      "post": {
+        "tags": [
+          "sys/roleBtn"
+        ],
+        "summary": "设置角色按钮关联",
+        "description": "设置角色按钮关联",
+        "operationId": "SetRoleBtn",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SetRoleBtnReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SetRoleBtnResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/roleMenu/setRoleMenu": {
+      "post": {
+        "tags": [
+          "sys/roleMenu"
+        ],
+        "summary": "设置角色菜单关联",
+        "description": "设置角色菜单关联",
+        "operationId": "SetRoleMenu",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SetSysRoleMenuReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SetSysRoleMenuResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/create": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "新增信息",
+        "description": "新增信息",
+        "operationId": "Create",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysuserCreateReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysuserCreateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/delete": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "删除",
+        "description": "删除",
+        "operationId": "Delete",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysuserDeleteReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysuserDeleteResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/update": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "修改信息",
+        "description": "修改信息",
+        "operationId": "Update",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysuserUpdateReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysuserUpdateResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/get": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "获取信息",
+        "description": "获取信息",
+        "operationId": "Get",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysUserGetReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysUserGetResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/list": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "获取用户列表",
+        "description": "获取用户列表",
+        "operationId": "List",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysUserListReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysUserListResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/resetPassword": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "重置密码",
+        "description": "重置密码",
+        "operationId": "ResetPassword",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysuserResetPasswordReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysuserResetPasswordResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/getMenu": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "获取当前用户菜单列表",
+        "description": "获取当前用户菜单列表",
+        "operationId": "GetMenu",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysUserGetMenuReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysUserGetMenuResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/getInfo": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "获取当前用户信息",
+        "description": "获取当前用户信息",
+        "operationId": "GetInfo",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SysUserGetInfoReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/SysUserGetInfoResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/logout": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "退出登录",
+        "description": "退出登录",
+        "operationId": "Logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/LogoutResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/changePassword": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "修改密码",
+        "description": "修改密码",
+        "operationId": "ChangePassword",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ChangePasswordReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/ChangePasswordResp"
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/admin-api/sys/user/captcha": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "验证码",
+        "description": "验证码",
+        "operationId": "captcha",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/CaptchaResp"
+            }
+          }
+        }
+      }
+    },
+    "/admin-api/sys/user/register": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "注册",
+        "description": "注册",
+        "operationId": "register",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RegisterReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/RegisterResp"
+            }
+          }
+        }
+      }
+    },
+    "/admin-api/sys/user/login": {
+      "post": {
+        "tags": [
+          "sys/user"
+        ],
+        "summary": "login",
+        "description": "login",
+        "operationId": "login",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LoginReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/LoginResp"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "CaptchaResp": {
+      "type": "object",
+      "properties": {
+        "captchaId": {
+          "type": "string"
+        },
+        "picPath": {
+          "type": "string"
+        },
+        "captchaLength": {
+          "type": "integer"
+        },
+        "openCaptcha": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RegisterReq": {
+      "type": "object",
+      "properties": {
+        "mobile": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "captchaId": {
+          "type": "string"
+        },
+        "captchaVal": {
+          "type": "string"
+        },
+        "sysType": {
+          "type": "integer"
+        }
+      }
+    },
+    "RegisterResp": {
+      "type": "object",
+      "properties": {
+        "accessToken": {
+          "type": "string"
+        },
+        "accessExpire": {
+          "type": "integer"
+        },
+        "refreshAfter": {
+          "type": "integer"
+        },
+        "sysUserInfo": {
+          "type": "object",
+          "properties": {
+            "userID": {
+              "type": "integer"
+            },
+            "nickname": {
+              "type": "string"
+            },
+            "mobileCountryCode": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "age": {
+              "type": "integer"
+            },
+            "sex": {
+              "type": "integer"
+            },
+            "avatar": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "LoginReq": {
+      "type": "object",
+      "properties": {
+        "mobile": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "captchaId": {
+          "type": "string"
+        },
+        "captchaVal": {
+          "type": "string"
+        },
+        "sysType": {
+          "type": "integer"
+        }
+      }
+    },
+    "LoginResp": {
+      "type": "object",
+      "properties": {
+        "accessToken": {
+          "type": "string"
+        },
+        "accessExpire": {
+          "type": "integer"
+        },
+        "refreshAfter": {
+          "type": "integer"
+        },
+        "sysUserInfo": {
+          "type": "object",
+          "properties": {
+            "userID": {
+              "type": "integer"
+            },
+            "nickname": {
+              "type": "string"
+            },
+            "mobileCountryCode": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "age": {
+              "type": "integer"
+            },
+            "sex": {
+              "type": "integer"
+            },
+            "avatar": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "LoginXcxReq": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "sysType": {
+          "type": "integer"
+        }
+      }
+    },
+    "LoginXcxResp": {
+      "type": "object",
+      "properties": {
+        "accessToken": {
+          "type": "string"
+        },
+        "refreshToken": {
+          "type": "string"
+        },
+        "accessExpire": {
+          "type": "integer"
+        },
+        "refreshAfter": {
+          "type": "integer"
+        },
+        "sysUserInfo": {
+          "type": "object",
+          "properties": {
+            "userID": {
+              "type": "integer"
+            },
+            "nickname": {
+              "type": "string"
+            },
+            "mobileCountryCode": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "age": {
+              "type": "integer"
+            },
+            "sex": {
+              "type": "integer"
+            },
+            "avatar": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "GetPodsByNsReq": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string"
+        }
+      }
+    },
+    "GetPodsByNsResp": {
+      "type": "object",
+      "properties": {
+        "pods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "SysApiCreateParentReq": {
+      "type": "object",
+      "properties": {
+        "parentId": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "SysApiCreateParentResp": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "SysApiListParentResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "parentId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysApiCreatReq": {
+      "type": "object",
+      "properties": {
+        "parentId": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        }
+      }
+    },
+    "SysApiCreateResp": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysApiDeleteReq": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "SysApiDeleteResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysApiUpdateReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "parentId": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        }
+      }
+    },
+    "SysApiUpdateResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysApiGetReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysApiGetResp": {
+      "type": "object",
+      "properties": {
+        "sysApi": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "parentId": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "desc": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "SysApiPageReq": {
+      "type": "object",
+      "properties": {
+        "pageNum": {
+          "type": "integer"
+        },
+        "pageSize": {
+          "type": "integer"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        }
+      }
+    },
+    "SysApiPageResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "parentId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "total": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysApiListResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "parentId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysApiTenantListResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "parentId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysMenuCreateReq": {
+      "type": "object",
+      "properties": {
+        "menuLevel": {
+          "type": "integer"
+        },
+        "parentId": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "hidden": {
+          "type": "integer"
+        },
+        "component": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "integer"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "activeName": {
+              "type": "string"
+            },
+            "keepAlive": {
+              "type": "integer"
+            },
+            "defaultMenu": {
+              "type": "integer"
+            },
+            "title": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "closeTab": {
+              "type": "integer"
+            }
+          }
+        },
+        "sysMenuBtns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "menuId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysMenuCreateResp": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysMenuDeleteReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysMenuDeleteResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysMenuUpdateReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "menuLevel": {
+          "type": "integer"
+        },
+        "parentId": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "hidden": {
+          "type": "integer"
+        },
+        "component": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "integer"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "activeName": {
+              "type": "string"
+            },
+            "keepAlive": {
+              "type": "integer"
+            },
+            "defaultMenu": {
+              "type": "integer"
+            },
+            "title": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "closeTab": {
+              "type": "integer"
+            }
+          }
+        },
+        "sysMenuBtns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "menuId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysMenuUPdateResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysMenuGetReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysMenuGetResp": {
+      "type": "object",
+      "properties": {
+        "menu": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "menuLevel": {
+              "type": "integer"
+            },
+            "parentId": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "hidden": {
+              "type": "integer"
+            },
+            "component": {
+              "type": "string"
+            },
+            "sort": {
+              "type": "integer"
+            },
+            "meta": {
+              "type": "object",
+              "properties": {
+                "activeName": {
+                  "type": "string"
+                },
+                "keepAlive": {
+                  "type": "integer"
+                },
+                "defaultMenu": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "closeTab": {
+                  "type": "integer"
+                }
+              }
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {},
+                "description": "reference to SysMenu"
+              }
+            },
+            "sysMenuBtns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "menuId": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "desc": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysMenuListResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "menuLevel": {
+                "type": "integer"
+              },
+              "parentId": {
+                "type": "integer"
+              },
+              "path": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "hidden": {
+                "type": "integer"
+              },
+              "component": {
+                "type": "string"
+              },
+              "sort": {
+                "type": "integer"
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "activeName": {
+                    "type": "string"
+                  },
+                  "keepAlive": {
+                    "type": "integer"
+                  },
+                  "defaultMenu": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "icon": {
+                    "type": "string"
+                  },
+                  "closeTab": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "reference to SysMenu"
+                }
+              },
+              "sysMenuBtns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "menuId": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "desc": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysMenuTenantListResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "menuLevel": {
+                "type": "integer"
+              },
+              "parentId": {
+                "type": "integer"
+              },
+              "path": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "hidden": {
+                "type": "integer"
+              },
+              "component": {
+                "type": "string"
+              },
+              "sort": {
+                "type": "integer"
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "activeName": {
+                    "type": "string"
+                  },
+                  "keepAlive": {
+                    "type": "integer"
+                  },
+                  "defaultMenu": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "icon": {
+                    "type": "string"
+                  },
+                  "closeTab": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "reference to SysMenu"
+                }
+              },
+              "sysMenuBtns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "menuId": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "desc": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysTenantCreateReq": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "SysTenantCreateResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysTenantUpdateReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "SysTenantUpdateResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysTenantDeleteReq": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "SysTenantDeleteResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysTenantGetReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysTenantGetResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysTenantPageReq": {
+      "type": "object",
+      "properties": {
+        "pageNum": {
+          "type": "integer"
+        },
+        "pageSize": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "SysTenantPageResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "total": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysTenantListResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "SysOperateLogDeleteReq": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "SysOperateLogDeleteResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysOperateLogPageReq": {
+      "type": "object",
+      "properties": {
+        "tenantID": {
+          "type": "integer"
+        },
+        "pageNum": {
+          "type": "integer"
+        },
+        "pageSize": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "req": {
+          "type": "string"
+        },
+        "resp": {
+          "type": "string"
+        },
+        "oprTimeStart": {
+          "type": "string"
+        },
+        "oprTimeEnd": {
+          "type": "string"
+        }
+      }
+    },
+    "SysOperateLogPageResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "total": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysRoleCreateReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysRoleCreateResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysRoleDeleteReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysRoleDeleteResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysRoleUpdateReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "SysRoleUpdateResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysRoleGetReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysRoleGetResp": {
+      "type": "object",
+      "properties": {
+        "sysRole": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "deletedAt": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "parentId": {
+              "type": "integer"
+            },
+            "defaultRouter": {
+              "type": "string"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sysMenus": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sysUsers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysRoleListReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysRoleListResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "SysRoleGetMenuReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "roleId": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysRoleGetMenuResp": {
+      "type": "object",
+      "properties": {
+        "sysMenus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "SysRoleGetMenuBtnReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "roleId": {
+          "type": "integer"
+        },
+        "menuId": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysRoleGetMenuBtnResp": {
+      "type": "object",
+      "properties": {
+        "sysMenuBtns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "menuId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysRoleGetApiReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "roleId": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysRoleGetApiResp": {
+      "type": "object",
+      "properties": {
+        "rbacApis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SetSysRoleApiReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "userId": {
+          "type": "integer"
+        },
+        "roleId": {
+          "type": "integer"
+        },
+        "rbacApis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SetSysRoleApiResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SetRoleBtnReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "roleId": {
+          "type": "integer"
+        },
+        "menuId": {
+          "type": "integer"
+        },
+        "btnIds": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "SetRoleBtnResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SetSysRoleMenuReq": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "integer"
+        },
+        "roleId": {
+          "type": "integer"
+        },
+        "menuIds": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "SetSysRoleMenuResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysuserCreateReq": {
+      "type": "object",
+      "properties": {
+        "mobile": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "age": {
+          "type": "integer"
+        },
+        "sex": {
+          "type": "integer"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "roleIds": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "status": {
+          "type": "integer"
+        },
+        "sysType": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysuserCreateResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysuserDeleteReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysuserDeleteResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysuserUpdateReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "sex": {
+          "type": "integer"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "roleIds": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "status": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysuserUpdateResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysUserGetReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysUserGetResp": {
+      "type": "object",
+      "properties": {
+        "sysUser": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "mobile": {
+              "type": "string"
+            },
+            "sysType": {
+              "type": "integer"
+            },
+            "openID": {
+              "type": "string"
+            },
+            "unionID": {
+              "type": "string"
+            },
+            "isFirstLogin": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "deptID": {
+              "type": "integer"
+            },
+            "remark": {
+              "type": "string"
+            },
+            "loginTime": {
+              "type": "string"
+            },
+            "loginIp": {
+              "type": "string"
+            },
+            "loginOs": {
+              "type": "string"
+            },
+            "loginBrowser": {
+              "type": "string"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            },
+            "isDeleted": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "SysUserListReq": {
+      "type": "object",
+      "properties": {
+        "pageNum": {
+          "type": "integer"
+        },
+        "pageSize": {
+          "type": "integer"
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysUserListResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "mobile": {
+                "type": "string"
+              },
+              "sysType": {
+                "type": "integer"
+              },
+              "openID": {
+                "type": "string"
+              },
+              "unionID": {
+                "type": "string"
+              },
+              "isFirstLogin": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "integer"
+              },
+              "deptID": {
+                "type": "integer"
+              },
+              "remark": {
+                "type": "string"
+              },
+              "loginTime": {
+                "type": "string"
+              },
+              "loginIp": {
+                "type": "string"
+              },
+              "loginOs": {
+                "type": "string"
+              },
+              "loginBrowser": {
+                "type": "string"
+              },
+              "createdBy": {
+                "type": "string"
+              },
+              "updatedBy": {
+                "type": "string"
+              },
+              "isDeleted": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "total": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysuserResetPasswordReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysuserResetPasswordResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "SysUserGetMenuReq": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "integer"
+        },
+        "roleId": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysUserGetMenuResp": {
+      "type": "object",
+      "properties": {
+        "sysMenus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "menuLevel": {
+                "type": "integer"
+              },
+              "parentId": {
+                "type": "integer"
+              },
+              "path": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "hidden": {
+                "type": "integer"
+              },
+              "component": {
+                "type": "string"
+              },
+              "sort": {
+                "type": "integer"
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "activeName": {
+                    "type": "string"
+                  },
+                  "keepAlive": {
+                    "type": "integer"
+                  },
+                  "defaultMenu": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "icon": {
+                    "type": "string"
+                  },
+                  "closeTab": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "reference to SysMenu"
+                }
+              },
+              "sysMenuBtns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "menuId": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "desc": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "SysUserGetInfoReq": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "integer"
+        }
+      }
+    },
+    "SysUserGetInfoResp": {
+      "type": "object",
+      "properties": {
+        "sysUser": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "mobile": {
+              "type": "string"
+            },
+            "sysType": {
+              "type": "integer"
+            },
+            "openID": {
+              "type": "string"
+            },
+            "unionID": {
+              "type": "string"
+            },
+            "isFirstLogin": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "deptID": {
+              "type": "integer"
+            },
+            "remark": {
+              "type": "string"
+            },
+            "loginTime": {
+              "type": "string"
+            },
+            "loginIp": {
+              "type": "string"
+            },
+            "loginOs": {
+              "type": "string"
+            },
+            "loginBrowser": {
+              "type": "string"
+            },
+            "createdBy": {
+              "type": "string"
+            },
+            "updatedBy": {
+              "type": "string"
+            },
+            "isDeleted": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "LogoutResp": {
+      "type": "object",
+      "properties": {}
+    },
+    "ChangePasswordReq": {
+      "type": "object",
+      "properties": {
+        "userID": {
+          "type": "integer"
+        },
+        "oldPassword": {
+          "type": "string"
+        },
+        "newPassword": {
+          "type": "string"
+        }
+      }
+    },
+    "ChangePasswordResp": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header"
+    }
+  }
+}

@@ -2,6 +2,7 @@
 package handler
 
 import (
+	"embed"
 	"net/http"
 
 	authHubuser "gg-admin/api/admin/internal/handler/authHub/user"
@@ -19,13 +20,22 @@ import (
 	"github.com/zeromicro/go-zero/rest"
 )
 
+//go:embed swagger.json
+var swaggerJSON embed.FS
+
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	// Swagger API 文档
 	server.AddRoute(rest.Route{
 		Method:  http.MethodGet,
 		Path:    "/swagger",
 		Handler: func(w http.ResponseWriter, r *http.Request) {
-			http.ServeFile(w, r, "swagger/swagger.json")
+			data, err := swaggerJSON.ReadFile("swagger.json")
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			w.Write(data)
 		},
 	})
 
