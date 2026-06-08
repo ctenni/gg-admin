@@ -8,7 +8,7 @@ https:
   private_key: /harbor/cert/10.0.0.50.key
 harbor_admin_password: Abc@123456
 database:
-  password: root123
+  password: Abc@123456
   max_idle_conns: 100
   max_open_conns: 900
   conn_max_lifetime: 5m
