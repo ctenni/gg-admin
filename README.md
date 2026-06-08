@@ -184,6 +184,12 @@ graph TB
 
 启动服务后访问 Swagger 文档：`http://localhost:8010/swagger`
 
+Swagger JSON 文件由 `scripts/generate_swagger.py` 脚本从 `api/admin/desc/*.api` 定义文件自动生成。若修改了 `.api` 文件，请重新运行：
+
+```bash
+python scripts/generate_swagger.py
+```
+
 ## 许可证
 
 [Apache License 2.0](LICENSE) · Copyright 2026 ctenni

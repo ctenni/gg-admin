@@ -20,6 +20,15 @@ import (
 )
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
+	// Swagger API 文档
+	server.AddRoute(rest.Route{
+		Method:  http.MethodGet,
+		Path:    "/swagger",
+		Handler: func(w http.ResponseWriter, r *http.Request) {
+			http.ServeFile(w, r, "swagger/swagger.json")
+		},
+	})
+
 	server.AddRoutes(
 		[]rest.Route{
 			{
