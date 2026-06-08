@@ -5,13 +5,13 @@ metadata:
   name: k8s-saxc-offline-21
 spec:
   hosts:
-  - {name: node11, address: 10.0.0.11, internalAddress: 10.0.0.11, user: gc, password: "gc"}
-  - {name: node12, address: 10.0.0.12, internalAddress: 10.0.0.12, user: gc, password: "gc"}
-  - {name: node13, address: 10.0.0.13, internalAddress: 10.0.0.13, user: gc, password: "gc"}
-  - {name: node16, address: 10.0.0.16, internalAddress: 10.0.0.16, user: gc, password: "gc"}
-  - {name: node17, address: 10.0.0.17, internalAddress: 10.0.0.17, user: gc, password: "gc"}
-  - {name: node18, address: 10.0.0.18, internalAddress: 10.0.0.18, user: gc, password: "gc"}
-  - {name: node26, address: 10.0.0.26, internalAddress: 10.0.0.26, user: gc, password: "gc"}
+  - {name: node11, address: 10.0.0.11, internalAddress: 10.0.0.11, user: gc, password: "Abc@123456"}
+  - {name: node12, address: 10.0.0.12, internalAddress: 10.0.0.12, user: gc, password: "Abc@123456"}
+  - {name: node13, address: 10.0.0.13, internalAddress: 10.0.0.13, user: gc, password: "Abc@123456"}
+  - {name: node16, address: 10.0.0.16, internalAddress: 10.0.0.16, user: gc, password: "Abc@123456"}
+  - {name: node17, address: 10.0.0.17, internalAddress: 10.0.0.17, user: gc, password: "Abc@123456"}
+  - {name: node18, address: 10.0.0.18, internalAddress: 10.0.0.18, user: gc, password: "Abc@123456"}
+  - {name: node26, address: 10.0.0.26, internalAddress: 10.0.0.26, user: gc, password: "Abc@123456"}
   roleGroups:
     etcd:
     - node11
@@ -140,7 +140,7 @@ spec:
       basicAuth:
         enabled: true
         username: "admin"
-        password: "admin"
+        password: "Abc@123456"
       externalOpensearchHost: ""
       externalOpensearchPort: ""
       dashboard:
